@@ -1,0 +1,15 @@
+name: E05 - Paired objective comparison
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e05_loss_comparison
+      thesis_section: section4_6
+      assets: 'paired_ba_rows.tex geometry_rows.tex comparison_curves.tex diagnostic_curves.tex'
+      artifact_name: E05-paired-objective-comparison

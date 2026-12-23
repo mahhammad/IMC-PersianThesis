@@ -22,6 +22,7 @@ Available experiments:
 - [E02 — Uniform policy sensitivity](experiments/e02_uniform_sensitivity/README.md)
 - [E03 — Guided probability mixture](experiments/e03_guided_mixture/README.md)
 - [E04 — Shared policy training](experiments/e04_shared_training/README.md)
+- [E05 — Paired objective comparison](experiments/e05_loss_comparison/README.md)
 
 All workflows reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. All experiment and PDF workflows are manual-only.

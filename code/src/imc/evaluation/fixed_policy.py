@@ -58,10 +58,13 @@ def evaluate_policy_run(run_id: str, params: WalkParameters, train_steps, val_st
     return run, {"train": train, "validation": val, "centers": centers}
 
 
-def policy_summary_rows(result: dict, extra_fields: tuple[str, ...] = ()) -> list[dict]:
-    """Flatten common metrics and compare paired predictions with the first run."""
-    rows = []
+def policy_summary_rows(result: dict, extra_fields: tuple[str, ...] = (), *,
+                        baseline_group_fields: tuple[str, ...] = ()) -> list[dict]:
+    """Flatten metrics and compare predictions only within the same baseline group."""
+    rows, baselines = [], {}
     for run in result["runs"]:
+        group = tuple(run[k] for k in baseline_group_fields)
+        baseline = baselines.setdefault(group, run)
         row = {k: run[k] for k in ("run_id", *extra_fields, "beta", "lambda", "horizon",
                                    "expected_length", "effective_depth")}
         row.update(run["separation"])
@@ -74,7 +77,7 @@ def policy_summary_rows(result: dict, extra_fields: tuple[str, ...] = ()) -> lis
             row[f"{split}_median_similarity_margin"] = m["margin_similarity_quantiles"]["0.5"]
             row[f"{split}_prediction_changes_from_baseline"] = sum(
                 a != b for a, b in zip(m["predictions"],
-                                      result["runs"][0][split]["predictions"], strict=True)
+                                      baseline[split]["predictions"], strict=True)
             )
         rows.append(row)
     return rows
@@ -91,7 +94,8 @@ def _json_safe(value):
     return value
 
 
-def save_policy_results(result: dict, snapshots: dict, outdir: Path, rows: list[dict]) -> None:
+def save_policy_results(result: dict, snapshots: dict, outdir: Path, rows: list[dict], *,
+                        per_class_fields: tuple[str, ...] = ()) -> None:
     """Save complete metrics, compact CSVs and full representations."""
     outdir.mkdir(parents=True, exist_ok=True)
     write_json(outdir / "metrics.json", _json_safe(result))
@@ -101,7 +105,8 @@ def save_policy_results(result: dict, snapshots: dict, outdir: Path, rows: list[
         for split in ("train", "validation"):
             m = run[split]
             for c, radius in enumerate(m["compactness"]["by_class"]):
-                per_class.append({"run_id": run["run_id"], "split": split, "class_zero_based": c,
+                per_class.append({"run_id": run["run_id"], **{k: run[k] for k in per_class_fields},
+                                  "split": split, "class_zero_based": c,
                                   "recall": m["recall"][c], "precision": m["precision"][c], **radius})
     write_csv(outdir / "per_class.csv", per_class, list(per_class[0]))
     np.savez_compressed(outdir / "representations.npz", **{

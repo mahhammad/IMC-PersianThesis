@@ -7,7 +7,9 @@ from imc.evaluation.feature_selection import feature_selection_summary
 from imc.graph import FeatureGraph
 from imc.metrics import class_centers
 from imc.policy import SharedPolicy
-from imc.training import softplus_js_loss, softplus_js_value_grad, train_shared
+from imc.training import (sigmoid_js_loss, sigmoid_js_value_grad,
+                          softplus_js_loss, softplus_js_value_grad, train_shared)
+from imc.training.objectives import _sigmoid_terms
 from imc.training.optimizer import Adam
 from imc.walk import ExactWalk, WalkParameters
 from imc.walk.gradient import training_vjp
@@ -86,6 +88,44 @@ class GradientTests(unittest.TestCase):
                       for q in (self.z + dz, self.z - dz)]
             expected[i, j] = (values[0] - values[1]) / 2e-5
         np.testing.assert_allclose(actual, expected, atol=1e-9, rtol=1e-5)
+
+    def test_sigmoid_loss_derivative_along_simplex(self):
+        p = self.rng.dirichlet(np.ones(3) * 3, size=len(self.y))
+        direction = self.rng.normal(size=p.shape)
+        direction -= direction.mean(axis=1, keepdims=True)
+        loss, grad = sigmoid_js_value_grad(p, self.y, .005)
+
+        def f(q):
+            return sigmoid_js_loss(q, self.y, class_centers(q, self.y), .005)
+
+        self.assertAlmostEqual(loss, f(p), places=14)
+        expected = (f(p + 1e-6*direction) - f(p - 1e-6*direction)) / (2e-6)
+        np.testing.assert_allclose(np.sum(grad * direction), expected, atol=1e-7, rtol=1e-6)
+
+    def test_sigmoid_rival_tie_and_zero_sum(self):
+        distances = np.array([[.2, .2, .1], [.2, .1, .2]])
+        y = np.array([2, 1])
+        loss, gradient = _sigmoid_terms(distances, y, np.array([.5,.5]), .1)
+        self.assertAlmostEqual(loss, 1/(1+np.e))
+        # Both rivals are tied; the smallest rival index is selected.
+        self.assertTrue(np.all(gradient[:, 0] < 0))
+        self.assertEqual(gradient[0, 1], 0)
+        self.assertEqual(gradient[1, 2], 0)
+        np.testing.assert_allclose(gradient.sum(axis=1), 0, atol=1e-15)
+
+    def test_sigmoid_end_to_end_gradient(self):
+        params = WalkParameters(.4, .8, 4)
+        def f(z):
+            p = params.combine(self.walk.training_steps(SharedPolicy(z), params.horizon))
+            return sigmoid_js_value_grad(p, self.y, .005)
+        _, upstream = f(self.z)
+        actual = training_vjp(self.walk, SharedPolicy(self.z), params, upstream, batch_size=3)
+        expected = np.zeros_like(self.z)
+        for i,j in np.ndindex(self.z.shape):
+            dz = np.zeros_like(self.z)
+            dz[i,j] = 1e-5
+            expected[i,j] = (f(self.z+dz)[0]-f(self.z-dz)[0])/2e-5
+        np.testing.assert_allclose(actual, expected, atol=1e-7, rtol=1e-5)
 
     def test_shared_trainer_fixed_budget_and_no_query(self):
         params = WalkParameters(.4, .8, 3)
