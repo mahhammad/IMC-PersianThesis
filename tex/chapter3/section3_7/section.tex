@@ -1,0 +1,1436 @@
+\section{تراکم و گستردگی بازنمایی‌ها}
+\label{cmp:sec:ch3-quality-criteria}
+
+پس از معرفی بازنمایی نمونه‌ها، مراکز طبقه‌ها و سازوکار
+یادگیری سیاست انتخاب ویژگی، در این بخش ساختار
+درون‌طبقه‌ای بازنمایی‌های حاصل از یک سیاست معین را
+بررسی می‌کنیم. برای نمونه‌های دارای برچسب واقعی،
+مبنای بررسی افراز داده‌ها بر اساس همان برچسب‌هاست.
+
+چهار رویکرد مکمل برای سنجش تراکم و گستردگی معرفی
+می‌شوند. نخست، میانگین ناهمانندی اعضا نسبت به مرکز
+طبقه و سپس میانگین ناهمانندی زوج‌های بازنمایی‌ها،
+مستقل از انتخاب مرکز، بررسی می‌شود. صورت‌های این
+دو معیار برای واگرایی کولبک--لایبلر و خانوادهٔ
+جنسن--شنون به تفکیک بیان می‌شوند. رویکرد سوم،
+پوشش چندکی بر اساس ترتیب‌های مبتنی بر مرکز یا
+ناهمانندی‌های زوجی، امکان انتخاب سهم معینی از اعضا
+و بررسی اثر اعضای دورافتاده بر گستردگی و مرکز طبقه
+را فراهم می‌آورد. در ادامه، با آزادگذاشتن مرکز،
+شعاع چندکی بهینه و دو صورت کمینهٔ پوشاننده، یعنی
+ناحیهٔ مبتنی بر واگرایی KL در سیمپلکس و توپ
+مبتنی بر جذر جنسن--شنون در فضای هیلبرت، معرفی
+می‌شوند.
+
+این معیارها مکمل معیارهای عملکرد طبقه‌بندی‌اند،
+نه جایگزین آن‌ها. پراکندگی بیشتر درون یک طبقه
+به‌تنهایی نشان‌دهندهٔ نامطلوب بودن بازنمایی‌ها نیست؛
+زیرا ممکن است اعضای آن همچنان از طبقه‌های رقیب
+به‌خوبی متمایز باشند. بنابراین کمینه‌سازی ناهمانندی
+درون‌طبقه‌ای لزوماً هدف مستقلی برای یادگیری سیاست
+نیست. جدایی و موقعیت نسبی طبقه‌ها در
+بخش~\ref{cmp:sec:ch3-interclass-geometry} بررسی می‌شود.
+روابط نظری تکمیلی و اثبات‌ها در پیوست~\ref{app:model-geometry}
+ارائه شده‌اند.
+
+\subsection{تعریف عمومی معیارهای تراکم}
+\label{cmp:subsec:ch3-within-class-compactness}
+تراکم درون‌طبقه‌ای بیانگر میزان نزدیکی بازنمایی‌های
+اعضای یک طبقه به یکدیگر است. با استفاده از سنجهٔ
+ناهمانندی $d_\psi$ معرفی‌شده در
+بخش~\ref{cmp:subsec:ch3-decision-dissimilarities}،
+دو معیار عمومی زیر را تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-compactness-general}
+\begin{aligned}
+R_{c,\psi}&=\frac1{|D_c|}\sum_{X_i\in D_c}
+d_\psi(\mathscr Y_i,\mathcal V_c),\\
+R_{c,\psi}^{\mathrm{pair}}&=\frac1{|D_c|^2}
+\sum_{X_i,X_j\in D_c}d_\psi(\mathscr Y_i,\mathscr Y_j).
+\end{aligned}
+\end{equation}
+معیار نخست، پراکندگی مرکزی نسبت به همان مرکز حسابی
+تعریف‌شده در رابطه~\eqref{cmp:eq:ch3-class-center} است.
+معیار دوم، پراکندگی زوجی میان همهٔ زوج‌های مرتب
+بازنمایی‌ها، شامل زوج‌های خودی، است. در محاسبهٔ آن
+نیازی به تعیین مرکز طبقه نیست.
+
+اهمیت استقلال معیار زوجی از انتخاب مرکز، به‌ویژه
+هنگامی آشکار می‌شود که سنجهٔ ناهمانندی با معیار
+تعیین مرکز متفاوت باشد. مطابق زیربخش~\ref{cmp:subsec:ch3-class-centers}،
+مرکز حسابی از دید درست‌نمایی مورد انتظار و کمینه‌سازی
+میانگین واگرایی کولبک--لایبلر در جهت نمونه به مرکز
+بهینه است، اما این بهینگی لزوماً برای سایر سنجه‌ها
+برقرار نیست.
+
+برای بررسی هندسهٔ خانوادهٔ جنسن--شنون، فضای هیلبرت
+$\mathcal H=L^2((0,\infty);\mathbb R^K)$
+را با اندازهٔ لبگ و ضرب داخلی
+\[
+\langle f,g\rangle_{\mathcal H}
+=\sum_{j=1}^K\int_0^\infty f_j(t)g_j(t)\,dt
+\]
+در نظر می‌گیریم. برای هر توزیع
+$P=(p_1,\ldots,p_K)\in\Delta_K$، نگاشت
+$\Phi:\Delta_K\longrightarrow\mathcal H$
+را به‌صورت زیر تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-js-Hilbert-map}
+\boxed{
+\Phi(P)(t)=
+\left(\frac{1-e^{-p_1t}}{2t},\ldots,
+\frac{1-e^{-p_Kt}}{2t}\right),\qquad t>0.
+}
+\end{equation}
+این نگاشت یک‌به‌یک است و ترتیب مؤلفه‌های احتمال
+را در مؤلفه‌های تصویر برای هر $t>0$ حفظ می‌کند.
+برای $K\ge2$، نگاشت غیرخطی است؛ به‌ویژه، تصویر
+میانگین دو توزیع متمایز لزوماً با میانگین تصاویر
+آن‌ها یکسان نیست. مربع نرم تصویر هر توزیع ثابت است:
+\[
+\|\Phi(P)\|_{\mathcal H}^2=\frac{\log2}{2}.
+\]
+بنابراین تصویر سیمپلکس روی کره‌ای به مرکز مبدأ
+و شعاع $\sqrt{\log2/2}$ در فضای هیلبرت قرار دارد.
+مؤلفه‌های تصاویر نامنفی‌اند، اما تصویر سیمپلکس
+تمام بخش نامنفی این کره را در بر نمی‌گیرد.
+نگاشت نسبت به متریک جذر جنسن--شنون ایزومتریک است؛
+یعنی برای هر $P,Q\in\Delta_K$ داریم:
+\[
+d_{\sqrt{\mathrm{JS}}}(P,Q)=\|\Phi(P)-\Phi(Q)\|_{\mathcal H}.
+\]
+با بسط مربع فاصلهٔ تصاویر و استفاده از ثابت بودن
+نرم آن‌ها، رابطهٔ واگرایی جنسن--شنون با ضرب داخلی
+تصاویر به دست می‌آید:
+\begin{equation}\label{cmp:eq:ch3-js-Hilbert-cosine}
+\boxed{
+d_{\mathrm{JS}}(P,Q)
+=\log2-2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}.
+}
+\end{equation}
+بنابراین ضرب داخلی تصاویر را می‌توان مستقیماً از
+واگرایی میان توزیع‌های متناظر محاسبه کرد، بدون آنکه
+نیازی به محاسبهٔ صریح نگاشت $\Phi$ باشد.
+اثبات خواص نگاشت و محاسبات مربوط به نرم، ضرب داخلی و فاصلهٔ تصاویر در
+بخش~\ref{app:probability-dissimilarity-proofs} از پیوست~\ref{app:probability-dissimilarity}
+آمده‌اند. محدود بودن تصویر به زیرمجموعه‌ای حقیقی از بخش نامنفی کره نیز در رابطهٔ~\eqref{cmp:eq:ch3-js-positive-spherical-image} همان پیوست اثبات شده است.
+
+حتی در خانوادهٔ جنسن--شنون، انتخاب
+مرکز به معیار بهینگی بستگی دارد. برای مثال، کمینه‌سازی
+میانگین واگرایی جنسن--شنون معادل یافتن توزیعی است که
+تصویر هیلبرتی آن به میانگین حسابی تصاویر بازنمایی‌ها
+نزدیک‌ترین باشد (بخش~\ref{app:geometry-js-hilbert-dispersion}
+از پیوست هندسهٔ مدل). این توزیع لزوماً همان مرکز
+حسابی توزیع‌ها نیست. در مقابل، معیار زوجی برای
+بازنمایی‌های ثابت، پراکندگی اعضای طبقه را مستقل از
+انتخاب نمایندهٔ طبقه اندازه می‌گیرد.
+متناهی بودن هر دو معیار به سنجهٔ انتخاب‌شده بستگی دارد.
+
+با قرارداد وزن‌دهی طبقه‌ها در
+رابطه~\eqref{cmp:eq:ch3-training-weighted-loss}،
+معیارهای تجمیع‌شده عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-compactness-general-weighted}
+R_\psi=\sum_{c:\omega_c>0}\omega_cR_{c,\psi},
+\qquad
+R_\psi^{\mathrm{pair}}=\sum_{c:\omega_c>0}\omega_cR_{c,\psi}^{\mathrm{pair}}.
+\end{equation}
+طبقه‌های با وزن صفر در تجمیع سهمی ندارند.
+مقادیر کوچک‌تر این معیارها نشان‌دهندهٔ پراکندگی
+کمتر و در نتیجه تراکم بیشتر در معنای سنجهٔ منتخب‌اند.
+
+چهار شیوهٔ سنجش تراکم و گستردگی بازنمایی‌های یک طبقه
+به‌صورت شماتیک در شکل~\ref{cmp:fig:ch3-compactness-four-views}
+مقایسه شده‌اند.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\centering
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}[
+    x=1cm,y=1cm,
+    sample/.style={fill=black!70,draw=white,line width=0.25pt},
+    outside/.style={fill=orange!85!black,draw=white,line width=0.25pt},
+    meanmark/.style={draw=teal!80!black,fill=teal!80!black,line width=0.5pt},
+    freemark/.style={draw=blue!70!black,fill=white,line width=0.9pt},
+    panel/.style={draw=black!25,rounded corners=2pt},
+    link/.style={draw=teal!75!black,line width=0.45pt},
+    paneltitle/.style={font=\small,align=center},
+    panelsub/.style={font=\footnotesize,align=center}
+]
+% نقاط مشترک هر چهار قاب؛ میانگین حسابی در این مثال دوبعدی
+% برابر (-0.2125,0.025) است و توپ کمینه مرکز (0,0) و شعاع 1.4 دارد.
+\def\geompoints{1/-1.4/0,2/1.4/0,3/-0.8/0.4,4/-0.6/-0.5,5/-0.4/0.55,6/0.1/-0.45,7/0.2/0.35,8/-0.2/-0.15}
+\pgfmathsetmacro{\geomquantile}{sqrt(0.5875^2+0.375^2)}
+\foreach \px/\py/\panelid in {0/0/1,4.6/0/2,0/-4.05/3,4.6/-4.05/4}{
+    \begin{scope}[shift={(\px,\py)}]
+      \draw[panel] (-2.15,-1.94) rectangle (2.15,1.94);
+      \foreach \k/\xx/\yy in \geompoints {
+          \coordinate (gp\k) at (\xx,\yy);
+      }
+      \coordinate (gc) at (-0.2125,0.025);
+      \ifnum\panelid=1\relax
+          \node[paneltitle] at (0,1.72) {\rl{(الف) تراکم مرکزی}};
+          \foreach \k in {1,...,8}{
+              \draw[link,dashed] (gc) -- (gp\k);
+          }
+          \foreach \k in {1,...,8}{\filldraw[sample] (gp\k) circle (2pt);}
+          \filldraw[meanmark] (gc) ++(0,0.08) -- ++(0.08,-0.08)
+              -- ++(-0.08,-0.08) -- ++(-0.08,0.08) -- cycle;
+          \node[panelsub] at (0,-1.72) {$\mathcal V_c$};
+      \fi
+      \ifnum\panelid=2\relax
+          \node[paneltitle] at (0,1.72) {\rl{(ب) تراکم زوجی}};
+          \foreach \k in {1,...,8}{
+              \foreach \j in {1,...,8}{
+                  \ifnum\k<\j\relax
+                      \draw[link,opacity=0.45] (gp\k) -- (gp\j);
+                  \fi
+              }
+          }
+          \foreach \k in {1,...,8}{\filldraw[sample] (gp\k) circle (2pt);}
+          \node[panelsub] at (0,-1.72) {\rl{مقایسهٔ مستقیم اعضا}};
+      \fi
+      \ifnum\panelid=3\relax
+          \node[paneltitle] at (0,1.72) {\rl{(پ) پوشش چندکی}};
+          \draw[teal!75!black,dashed,fill=teal!5] (gc) circle (\geomquantile cm);
+          \draw[link] (gc) -- ++(-0.5875,0.375);
+          \foreach \k in {3,...,8}{\filldraw[sample] (gp\k) circle (2pt);}
+          \foreach \k in {1,2}{\filldraw[outside] (gp\k) circle (2pt);}
+          \filldraw[meanmark] (gc) ++(0,0.08) -- ++(0.08,-0.08)
+              -- ++(-0.08,-0.08) -- ++(-0.08,0.08) -- cycle;
+          \node[panelsub] at (0,-1.72) {$\alpha=3/4$};
+      \fi
+      \ifnum\panelid=4\relax
+          \node[paneltitle] at (0,1.72) {\rl{(ت) توپ کمینهٔ پوشاننده}};
+          \draw[blue!65!black,fill=blue!4] (0,0) circle (1.4cm);
+          \draw[link] (0,0) -- (gp2);
+          \foreach \k in {1,...,8}{\filldraw[sample] (gp\k) circle (2pt);}
+          \filldraw[freemark] (-0.07,-0.07) rectangle (0.07,0.07);
+          \node[panelsub,above] at (0.72,0.06) {$R_{c,1}^{(\mathcal H,\mathrm{free})}$};
+          \node[panelsub] at (0,-1.72) {\rl{مرکز آزاد توپ}};
+      \fi
+    \end{scope}
+}
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{مقایسهٔ شماتیک چهار شیوهٔ سنجش تراکم و گستردگی درون‌طبقه‌ای
+با هشت بازنمایی یکسان در هر قاب: (الف) مقایسهٔ نمونه‌ها با مرکز
+حسابی؛ (ب) مقایسهٔ زوجی نمونه‌ها؛ (پ) پوشش چندکی حول مرکز
+ثابت، با پوشش شش نمونه از هشت نمونه در این مثال؛ (ت) کوچک‌ترین
+توپ پوشاننده با مرکز آزاد. لوزی، مرکز حسابی و مربع، مرکز توپ
+کمینه را نشان می‌دهد. این شکل یک مثال اقلیدسی دوبعدی برای
+توضیح تفاوت معیارهاست، نه نگاشت دقیق جنسن--شنون یا نمایش
+ناحیهٔ پوشش KL؛ ناحیهٔ ناهمانندی KL الزاماً توپ متریک نیست.}
+\label{cmp:fig:ch3-compactness-four-views}
+\end{figure}
+
+\subsection{تراکم مبتنی بر واگرایی کولبک--لایبلر}
+\label{cmp:subsec:ch3-compactness-KL}
+
+\paragraph{تراکم مرکزی.}
+در زیربخش~\ref{cmp:subsec:ch3-class-centers}، میانگین
+حسابی بازنمایی‌های اعضای هر طبقه را به‌عنوان نمایندهٔ
+یکتای بهینه از دید درست‌نمایی مورد انتظار معرفی کردیم.
+مطابق رابطه~\eqref{cmp:eq:ch3-center-excess-average-kl}،
+هزینهٔ مدل‌کردن بازنمایی‌های اعضای طبقه با یک توزیع
+مشترک، به هزینهٔ تجمیع در مرکز حسابی و هزینهٔ اضافی
+انتخاب نماینده‌ای غیر از آن مرکز تجزیه می‌شود.
+
+اکنون با انتخاب KL در تعریف عمومی
+رابطه~\eqref{cmp:eq:ch3-compactness-general}، همان هزینهٔ
+تجمیع را به‌عنوان معیار تراکم مرکزی در نظر می‌گیریم:
+\begin{equation}\label{cmp:eq:ch3-R-class}
+R_c=R_{c,\mathrm{KL}}
+=\frac1{|D_c|}\sum_{X_i\in D_c}
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
+\end{equation}
+بنابراین، نتیجهٔ آماری پیشین تعبیری هندسی نیز دارد:
+برای بازنمایی‌های ثابت اعضای طبقه، مرکز حسابی یگانه
+مرکزی است که میانگین ناهمانندی KL در جهت نمونه به
+مرکز را کمینه می‌کند:
+\begin{equation}\label{cmp:eq:ch3-KL-min-mean-radius}
+R_c=\min_{Q\in\Delta_K}\frac1{|D_c|}
+\sum_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
+\end{equation}
+به این معنا، مرکز حسابی دارای کمترین شعاع متوسط
+در معنای KL است؛ این نتیجه دربارهٔ میانگین ناهمانندی
+است، نه بیشترین ناهمانندی یا شعاع پوشش چندکی.
+
+این معیار همان کمترین هزینهٔ اضافی مورد انتظار
+مدل‌کردن مشاهدات برچسب همسایگی با یک توزیع مشترک
+به‌جای توزیع‌های اختصاصی اعضای طبقه است.
+با انتخاب $P_r$ از بازنمایی‌های اعضای طبقهٔ $c$ و
+وزن‌های برابر $\eta_r=1/|D_c|$ در هویت عمومی آنتروپی
+مخلوط، رابطه~\eqref{eq:app-ch3-mixture-entropy}،
+داریم:
+\begin{equation}\label{cmp:eq:ch3-R-entropy}
+R_c=H(\mathcal V_c)-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i).
+\end{equation}
+این هزینه با زیان پیش‌بینی برچسب واقعی نمونه یکسان
+نیست. معیار مرکزی KL همواره متناهی است و تنها در
+صورت یکسان بودن همهٔ بازنمایی‌های طبقه صفر می‌شود.
+با استفاده از هویت آنتروپی مخلوط معرفی‌شده در
+زیربخش~\ref{cmp:subsec:ch3-class-centers} و نامنفی بودن
+آنتروپی بازنمایی‌ها، کران
+$0\le R_c\le H(\mathcal V_c)\le\log K$
+به دست می‌آید (رابطه~\eqref{cmp:eq:ch3-R-KL-bounds}).
+با در نظر گرفتن تعداد اعضای طبقه، کران
+رابطه~\eqref{eq:app-ch3-R-sample-bound} را نیز داریم:
+\[
+0\le R_c\le\log\min\{K,|D_c|\}.
+\]
+اثبات این کران‌ها و بررسی شرایط تساوی در
+بخش~\ref{app:ch3-compactness-entropy-relations} آمده است.
+
+صورت تجمیع‌شده، مطابق
+رابطه~\eqref{cmp:eq:ch3-compactness-general-weighted}،
+برابر است با:
+\begin{equation}\label{cmp:eq:ch3-R-average}
+R=R_{\mathrm{KL}}=\sum_{c=1}^K\omega_c R_c.
+\end{equation}
+توجیه آماری، اثبات خواص و قرارداد محاسبهٔ عددی این
+معیار در بخش~\ref{app:ch3-mixture-likelihood} از پیوست
+هندسهٔ مدل آمده‌اند.
+
+\paragraph{تراکم زوجی.}
+با انتخاب KL در صورت زوجی تعریف عمومی داریم:
+\begin{equation}\label{cmp:eq:ch3-KL-pair}
+R_{c,\mathrm{KL}}^{\mathrm{pair}}
+=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
+d_{\mathrm{KL}}(\mathscr Y_i,\mathscr Y_j).
+\end{equation}
+این معیار به مجموع صورت مرکزی مستقیم و معکوس
+تجزیه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-KL-reverse}
+R_c^{\mathrm{rev}}=\frac1{|D_c|}\sum_{X_i\in D_c}
+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i),
+\end{equation}
+\begin{equation}\label{cmp:eq:ch3-KL-pair-decomposition}
+R_{c,\mathrm{KL}}^{\mathrm{pair}}=R_c+R_c^{\mathrm{rev}}.
+\end{equation}
+صورت معکوس و در نتیجه صورت زوجی در صورت ناهمسانی
+تکیه‌گاه بازنمایی‌های طبقه نامتناهی می‌شوند. تعریف
+معیار همچنان معتبر است، اما در این وضعیت امکان
+مشاهدهٔ تفاوت شدت پراکندگی میان سیاست‌هایی که
+مقدار معیار برای آن‌ها نامتناهی است وجود ندارد.
+
+\paragraph{صورت اصلاح‌شدهٔ تراکم معکوس و زوجی.}
+برای حفظ بخش قابل مشاهدهٔ صورت معکوس، تکیه‌گاه
+بازنمایی نمونه و مکمل آن را به‌ترتیب با
+\begin{equation}\label{cmp:eq:ch3-KL-mask-support}
+\begin{aligned}
+\mathcal U_i&=\{u\in\{1,\ldots,K\}:\mathscr Y_i(u)>0\},\\
+\mathcal U_i^{\complement}&=\{1,\ldots,K\}\setminus\mathcal U_i
+\end{aligned}
+\end{equation}
+نشان می‌دهیم. جرم مرکز خارج از تکیه‌گاه نمونه
+عبارت است از:
+\begin{equation}\label{cmp:eq:ch3-KL-mask-mass}
+p_{c,i}^{\mathrm{out}}=\sum_{u\in\mathcal U_i^{\complement}}
+\mathcal V_c(u),\qquad X_i\in D_c.
+\end{equation}
+با اختصار $p=p_{c,i}^{\mathrm{out}}$، که $0\le p<1$،
+توزیع‌های شرطی مرکز را تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-KL-mask-conditional}
+\begin{aligned}
+\mathcal V_{c\mid\mathcal U_i}(u)
+&=\frac{\mathcal V_c(u)\mathbf1_{\{u\in\mathcal U_i\}}}{1-p},\\
+\mathcal V_{c\mid\mathcal U_i^{\complement}}(u)
+&=\frac{\mathcal V_c(u)\mathbf1_{\{u\in\mathcal U_i^{\complement}\}}}{p}
+\quad(p>0).
+\end{aligned}
+\end{equation}
+صورت اصلاح‌شدهٔ ناهمانندی معکوس به شکل زیر تعریف
+می‌شود:
+\begin{equation}\label{cmp:eq:ch3-KL-mask-corrected-dissimilarity}
+\boxed{\begin{aligned}
+\widetilde d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i)
+={}&(1-p)d_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i},\mathscr Y_i)\\
+&+pH(\mathcal V_{c\mid\mathcal U_i^{\complement}}).
+\end{aligned}}
+\end{equation}
+برای $p=0$ جملهٔ دوم را صفر در نظر می‌گیریم.
+جملهٔ نخست ناهمانندی معکوس روی تکیه‌گاه نمونه و
+جملهٔ دوم عدم قطعیت وزن‌دار در بخش حذف‌شده را
+می‌سنجد. در سطح طبقه، معیارهای اصلاح‌شده عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-KL-mask-corrected-reverse}
+\widetilde R_c^{\mathrm{rev}}=\frac1{|D_c|}\sum_{X_i\in D_c}
+\widetilde d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i),
+\end{equation}
+\begin{equation}\label{cmp:eq:ch3-KL-mask-corrected-pair}
+\boxed{\widetilde R_{c,\mathrm{KL}}^{\mathrm{pair}}
+=R_c+\widetilde R_c^{\mathrm{rev}}.}
+\end{equation}
+صورت معکوس اصلاح‌شده ممکن است برای دو توزیع متفاوت
+صفر باشد؛ اما صورت زوجی اصلاح‌شده همواره نامنفی و
+متناهی است و تنها برای بازنمایی‌های یکسان در طبقه
+صفر می‌شود. با یکسان بودن تکیه‌گاه‌ها، صورت زوجی
+اصلاح‌شده به KL زوجی دقیق بازمی‌گردد. این صورت یک
+معیار تحلیلی پیشنهادی است، نه میانگین دقیق
+واگرایی‌های زوجی یا معیاری با اعتبار تجربی اثبات‌شده.
+با وجود متناهی‌بودن، صورت‌های معکوس و زوجی
+اصلاح‌شده کران بالای یکنواخت ندارند و در مرز
+تغییر تکیه‌گاه لزوماً پیوسته نیستند؛ این محدودیت
+در تفسیر معیار و کاربرد احتمالی آن به‌عنوان
+تابع هدف اهمیت دارد.
+مسیر استخراج، توجیه جایگزینی جملهٔ نامتناهی و
+بررسی حالت‌های مرزی در بخش~\ref{app:geometry-KL-pair-mask}
+از پیوست هندسهٔ مدل آمده‌اند.
+
+\subsection{تراکم مبتنی بر جنسن--شنون}
+\label{cmp:subsec:ch3-compactness-JS}
+
+در زیربخش~\ref{cmp:subsec:ch3-decision-dissimilarities}،
+فاصلهٔ متریک جذر جنسن--شنون و تابع شباهت متقارن
+متناظر با آن معرفی شدند. مطابق
+روابط~\eqref{cmp:eq:ch3-decision-js-metric}
+و~\eqref{cmp:eq:ch3-decision-js-similarity}، میان فاصله
+و شباهت دو توزیع رابطهٔ زیر برقرار است:
+\begin{equation}\label{cmp:eq:ch3-js-compactness-distance-similarity}
+d_{\sqrt{\mathrm{JS}}}(P,Q)^2
+=d_{\mathrm{JS}}(P,Q)=\log 2\,[1-s(P,Q)].
+\end{equation}
+بنابراین، واگرایی جنسن--شنون علاوه بر سنجش
+ناهمانندی اطلاعاتی دو توزیع، دارای تعبیر هندسی
+به‌عنوان مربع فاصلهٔ متریک آن‌ها نیز هست.
+از این ویژگی برای بررسی پراکندگی بازنمایی‌های
+اعضای طبقه استفاده می‌کنیم.
+
+\paragraph{تراکم مرکزی.}
+با انتخاب فاصلهٔ جنسن--شنون و مربع آن در تعریف عمومی
+معیارهای تراکم، رابطه~\eqref{cmp:eq:ch3-compactness-general}،
+داریم:
+\begin{equation}\label{cmp:eq:ch3-R-JS-central}
+\begin{aligned}
+R_{c,\sqrt{\mathrm{JS}}}
+&=\frac1{|D_c|}\sum_{X_i\in D_c}
+d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c),\\
+R_{c,\mathrm{JS}}
+&=\frac1{|D_c|}\sum_{X_i\in D_c}
+d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)^2.
+\end{aligned}
+\end{equation}
+معیار نخست، میانگین فاصلهٔ بازنمایی‌های اعضای طبقه
+از مرکز آن و معیار دوم، میانگین مربع این فاصله‌هاست.
+در معیار دوم، فاصله‌های بزرگ‌تر سهم نسبی بیشتری
+در اندازه‌گیری پراکندگی دارند.
+
+در اختیار داشتن هر دو معیار، امکان اندازه‌گیری
+واریانس فاصله‌های اعضای طبقه از مرکز را نیز فراهم
+می‌کند:
+\begin{equation}\label{cmp:eq:ch3-js-central-distance-variance}
+\boxed{
+\operatorname{Var}_{X_i\in D_c}
+[d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)]
+=R_{c,\mathrm{JS}}-R_{c,\sqrt{\mathrm{JS}}}^{2}.
+}
+\end{equation}
+بنابراین، علاوه بر اندازه‌گیری گستردگی متوسط
+بازنمایی‌ها پیرامون مرکز، می‌توان میزان همگنی
+فاصلهٔ اعضای طبقه از مرکز را نیز ارزیابی کرد.
+در این رابطه و روابط بعدی، واریانس با وزن برابر
+تمام اعضا یا زوج‌های مرتب مورد بررسی محاسبه می‌شود.
+
+\paragraph{تراکم زوجی.}
+با یادآوری تعریف عمومی تراکم زوجی و استقلال آن از
+انتخاب مرکز در زیربخش~\ref{cmp:subsec:ch3-within-class-compactness}،
+برای خانوادهٔ جنسن--شنون داریم:
+\begin{equation}\label{cmp:eq:ch3-R-JS-pair-general}
+\begin{aligned}
+R_{c,\sqrt{\mathrm{JS}}}^{\mathrm{pair}}
+&=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
+d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j),\\
+R_{c,\mathrm{JS}}^{\mathrm{pair}}
+&=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
+d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j)^2.
+\end{aligned}
+\end{equation}
+این دو معیار به‌ترتیب میانگین فاصله و میانگین مربع
+فاصلهٔ بازنمایی‌های اعضای طبقه از یکدیگر را اندازه
+می‌گیرند. واریانس فاصله‌های زوجی نیز برابر است با:
+\begin{equation}\label{cmp:eq:ch3-js-pair-distance-variance}
+\boxed{\begin{aligned}
+&\operatorname{Var}_{X_i,X_j\in D_c}
+[d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j)]\\
+&\qquad=R_{c,\mathrm{JS}}^{\mathrm{pair}}
+-\bigl(R_{c,\sqrt{\mathrm{JS}}}^{\mathrm{pair}}\bigr)^2.
+\end{aligned}}
+\end{equation}
+هر چهار معیار جنسن--شنون حتی برای بازنمایی‌هایی با
+تکیه‌گاه‌های متفاوت متناهی‌اند.
+
+تجمیع هر چهار معیار روی طبقه‌ها مطابق قرارداد وزن‌دهی
+رابطه~\eqref{cmp:eq:ch3-compactness-general-weighted}
+انجام می‌شود. برای صورت‌های مرکزی به‌ویژه داریم:
+\begin{equation}\label{cmp:eq:ch3-R-JS-forms}
+R_{\mathrm{JS}}=\sum_{c=1}^K\omega_c R_{c,\mathrm{JS}},
+\qquad
+R_{\sqrt{\mathrm{JS}}}=\sum_{c=1}^K\omega_c R_{c,\sqrt{\mathrm{JS}}}.
+\end{equation}
+
+\paragraph{ارتباط هندسی معیارهای مرکزی و زوجی.}
+با نگاشت هیلبرتی $\Phi$ در
+رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map}،
+$\Phi(\mathcal V_c)$ نگاشت مرکز حسابی طبقه در فضای
+هیلبرت است. میانگین حسابی نگاشت بازنمایی‌های اعضای
+طبقه در این فضا برابر است با:
+\begin{equation}\label{cmp:eq:ch3-js-hilbert-mean}
+\overline{\Phi}_c=\frac1{|D_c|}\sum_{X_i\in D_c}
+\Phi(\mathscr Y_i).
+\end{equation}
+این دو نقطه لزوماً یکسان نیستند. ارتباط میان تراکم
+مرکزی و زوجی مبتنی بر مربع فاصله عبارت است از:
+\begin{equation}\label{cmp:eq:ch3-js-hilbert-dispersion-decomposition}
+\boxed{R_{c,\mathrm{JS}}=\frac12R_{c,\mathrm{JS}}^{\mathrm{pair}}
++\|\Phi(\mathcal V_c)-\overline{\Phi}_c\|_{\mathcal H}^{2}.}
+\end{equation}
+این رابطه، پراکندگی ذاتی بازنمایی‌های اعضای طبقه را
+از اختلاف هندسی میان مرکز حسابی نگاشت‌ها و نگاشت
+مرکز حسابی توزیع‌ها تفکیک می‌کند.
+
+همچنین با توجه به ارتباط اطلاعاتی واگرایی‌های
+کولبک--لایبلر و جنسن--شنون، داریم:
+\begin{equation}\label{cmp:eq:ch3-js-compactness-chain}
+\boxed{
+R_{c,\mathrm{JS}}^{\mathrm{pair}}
+\le 2R_{c,\mathrm{JS}}
+\le R_{c,\mathrm{KL}}.
+}
+\end{equation}
+برای معیارهای مبتنی بر خود فاصلهٔ متریک نیز، با توجه
+به نامساوی مثلثی، رابطهٔ زیر برقرار است:
+\begin{equation}\label{cmp:eq:ch3-js-root-pair-inequality}
+\boxed{R_{c,\sqrt{\mathrm{JS}}}^{\mathrm{pair}}
+\le 2R_{c,\sqrt{\mathrm{JS}}}.}
+\end{equation}
+اثبات این روابط در بخش~\ref{app:geometry-js-hilbert-dispersion}
+از پیوست هندسهٔ مدل ارائه شده است.
+
+\paragraph{تعبیر شباهتی.}
+با توجه به رابطه~\eqref{cmp:eq:ch3-js-compactness-distance-similarity}،
+میانگین شباهت بازنمایی‌های اعضای طبقه به مرکز آن
+برابر است با:
+\begin{equation}\label{cmp:eq:ch3-js-central-similarity}
+\frac1{|D_c|}\sum_{X_i\in D_c}s(\mathscr Y_i,\mathcal V_c)
+=1-\frac{R_{c,\mathrm{JS}}}{\log2}.
+\end{equation}
+به همین ترتیب، میانگین شباهت زوجی اعضای طبقه
+برابر است با:
+\begin{equation}\label{cmp:eq:ch3-js-pair-similarity}
+\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}s(\mathscr Y_i,\mathscr Y_j)
+=1-\frac{R_{c,\mathrm{JS}}^{\mathrm{pair}}}{\log2}.
+\end{equation}
+بنابراین، معیارهای مبتنی بر واگرایی جنسن--شنون علاوه
+بر تعبیر هندسی، مستقیماً بیانگر میزان شباهت متوسط
+بازنمایی‌ها نیز هستند.
+
+\subsection{گستردگی بازنمایی‌ها بر اساس پوشش چندکی}
+\label{cmp:subsec:ch3-quantile-coverage}
+
+\paragraph{مرکز وزن‌دار طبقه.}
+در زیربخش~\ref{cmp:subsec:ch3-class-centers}، مرکز
+اصلی طبقه با سهم برابر بازنمایی‌های اعضای آن تعریف
+شد. برای بررسی اثر سهم نسبی اعضا در تشکیل مرکز،
+با اختصاص وزن $w_i$ به بازنمایی نمونهٔ $X_i\in D_c$،
+مرکز وزن‌دار طبقه را تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-outlier-weighted-center}
+\widetilde{\mathcal V}_c(w)=
+\frac{\sum_{X_i\in D_c}w_i\mathscr Y_i}
+{\sum_{X_i\in D_c}w_i},
+\qquad
+0\le w_i\le1,\quad \sum_{X_i\in D_c}w_i>0.
+\end{equation}
+وزن‌های مثبت و برابر، مرکز حسابی اصلی را بازتولید
+می‌کنند. برای کاهش تأثیر بازنمایی‌های دورافتاده،
+می‌توان وزن آن‌ها را نسبت به سایر اعضا کاهش داد
+یا در حالت حدی، برابر صفر قرار داد. صفرکردن وزن
+فقط سهم بازنمایی نمونه را در تشکیل مرکز حذف می‌کند،
+نه خود نمونه را از داده، گراف یا گشت. به این ترتیب،
+حذف سهم نقاط دورافتاده و تعدیل سهم آن‌ها دو حالت
+از یک قرارداد وزن‌دهی‌اند.
+
+صفر کردن وزن برخی اعضا ممکن است تکیه‌گاه مرکز
+وزن‌دار را کاهش دهد و ناهمانندی KL آن اعضا نسبت
+به مرکز جدید را نامتناهی کند. در صورت نیاز به حفظ
+تکیه‌گاه مرکز اصلی، می‌توان از مرکز آمیخته
+$(1-\varepsilon)\widetilde{\mathcal V}_c(w)
++\varepsilon\mathcal V_c$ برای $0<\varepsilon\le1$
+استفاده کرد؛ این مرکز ناهمانندی KL پیشرو از تمام
+بازنمایی‌های آموزشی همان طبقه را متناهی نگه می‌دارد.
+مرکز آمیخته لزوماً کمینه‌ساز همان زیان وزن‌دار پیشین
+نیست.
+
+معیارهای مرکزی پیشین، گستردگی متوسط بازنمایی‌ها
+پیرامون مرکز را اندازه می‌گیرند، اما میانگین و
+واریانس ناهمانندی‌ها به‌تنهایی مشخص نمی‌کنند چه
+آستانه‌ای برای پوشش سهم معینی از اعضای طبقه لازم
+است. پوشش چندکی علاوه بر اندازه‌گیری این گستردگی،
+می‌تواند مبنایی برای تعیین وزن اعضا نیز فراهم کند.
+در تعریف پوشش زیر، ابتدا مرکز حسابی اصلی را ثابت
+نگه می‌داریم.
+
+\paragraph{ترتیب بازنمایی‌ها نسبت به مرکز ثابت.}
+برای سنجهٔ $d_\psi$ معرفی‌شده در
+زیربخش~\ref{cmp:subsec:ch3-decision-dissimilarities}،
+می‌توان اعضای طبقه را بر اساس ناهمانندی آن‌ها
+نسبت به مرکز مرتب کرد و به هر عضو شماره‌ای ترتیبی
+اختصاص داد. این شماره، تعیین موقعیت نسبی عضو در
+طبقه و انتخاب اعضای متناظر با سطح پوشش معین را
+آسان می‌کند.
+
+در قرارداد نخست، مرکز حسابی $\mathcal V_c$ از
+تمام اعضای طبقه تشکیل می‌شود و در طول مرتب‌سازی
+ثابت می‌ماند. برای طبقه و سنجهٔ ثابت، ناهمانندی
+هر عضو را به‌اختصار با $d_i$ نشان می‌دهیم.
+ترتیب شناسه‌های اعضای طبقه را با نگاشت یک‌به‌یک
+و پوشای $\sigma:\{1,\ldots,|D_c|\}\to
+\{i:X_i\in D_c\}$ مشخص می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-quantile-order}
+\begin{aligned}
+d_i&=d_\psi(\mathscr Y_i,\mathcal V_c),\qquad X_i\in D_c,\\
+d_{\sigma(1)}&\le\cdots\le d_{\sigma(|D_c|)},\\
+D_{c,\sigma}^{[:r]}&=\{X_{\sigma(j)}:1\le j\le r\},
+\qquad 1\le r\le |D_c|.
+\end{aligned}
+\end{equation}
+در این قرارداد، $\sigma(r)$ شناسهٔ عضو دارای رتبهٔ
+$r$ و $D_{c,\sigma}^{[:r]}$ مجموعهٔ نخستین $r$ عضو
+است. در هر یک از ترتیب‌های بعدی نیز از همین نماد
+$\sigma$ برای ترتیب متناظر با همان سنجه و قرارداد
+رتبه‌بندی استفاده می‌کنیم.
+به این ترتیب، اعضای دارای شمارهٔ کمتر به مرکز
+نزدیک‌ترند یا ناهمانندی برابر دارند. نسبت
+$r/|D_c|$ سطح پوشش ترتیبی متناظر با رتبهٔ $r$
+است. هر عضو یک‌بار لحاظ می‌شود و برای اعضای
+دارای ناهمانندی برابر، ترتیب شناسه‌های نمونه‌ها
+را به‌عنوان قرارداد شکستن تساوی به کار می‌بریم.
+در این حالت، چندک تجربی بر اساس ناهمانندی ممکن
+است چند عضو هم‌فاصله را هم‌زمان پوشش دهد.
+
+\paragraph{ترتیب سلسله‌مراتبی با بازبرآورد مرکز.}
+با صفرکردن وزن بازنمایی‌های دورافتاده، مکان مرکز
+وزن‌دار تغییر می‌کند و ممکن است ترتیب ناهمانندی
+اعضای باقی‌مانده نیز تغییر کند. ازاین‌رو قرارداد
+دومی را در نظر می‌گیریم که در آن، ناهمانندی هر
+عضو با مرکز اعضای دارای شمارهٔ کمتر از خود آن
+سنجیده می‌شود؛ خود عضو در تشکیل این مرکز سهمی
+ندارد.
+
+برای ساخت این ترتیب از شمارهٔ بزرگ‌تر به کوچک‌تر،
+ابتدا $D_{c,\sigma}^{[:|D_c|]}=D_c$ قرار می‌دهیم. در هر مرحله
+با $r=|D_{c,\sigma}^{[:r]}|\ge2$، برای هر عضو نامزد، مرکز
+سایر اعضای باقی‌مانده را محاسبه می‌کنیم و
+دورترین عضو نسبت به مرکز اختصاصی سایر اعضا
+را به شمارهٔ $r$ اختصاص می‌دهیم:
+\begin{equation}\label{cmp:eq:ch3-recursive-order}
+\begin{aligned}
+\sigma(r)
+&\in\underset{i:\,X_i\in D_{c,\sigma}^{[:r]}}{\arg\max}\;
+d_\psi\left(\mathscr Y_i,
+\frac{\sum_{X_j\in D_{c,\sigma}^{[:r]}\setminus\{X_i\}}\mathscr Y_j}{r-1}\right),\\
+D_{c,\sigma}^{[:r-1]}
+&=D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}.
+\end{aligned}
+\end{equation}
+در صورت تساوی، عضو دارای کوچک‌ترین شناسه انتخاب
+می‌شود تا هر عضو شمارهٔ ترتیبی یکتایی داشته باشد.
+آخرین عضو باقی‌مانده شمارهٔ یک را می‌گیرد.
+
+در نتیجه، ناهمانندی عضو دارای شمارهٔ $r\ge2$
+در این قرارداد با نماد محلی $d_{\sigma(r)}$ برابر است با:
+\begin{equation}\label{cmp:eq:ch3-recursive-order-distance}
+d_{\sigma(r)}
+=d_\psi\left(
+\mathscr Y_{\sigma(r)},
+\frac{1}{r-1}\sum_{\ell=1}^{r-1}
+\mathscr Y_{\sigma(\ell)}
+\right).
+\end{equation}
+این مرکز همان مرکز وزن‌دار
+رابطه~\eqref{cmp:eq:ch3-outlier-weighted-center}
+با وزن یک برای اعضای دارای شمارهٔ کمتر و وزن
+صفر برای سایر اعضاست. برای عضو دارای شمارهٔ یک،
+مرکز اعضای پیشین وجود ندارد و ناهمانندی فوق
+تعریف نمی‌شود.
+
+این ترتیب، یک رتبه‌بندی حریصانه مبتنی بر
+بازبرآورد مرکز است، نه مرتب‌سازی فاصله‌ها نسبت
+به یک مرکز مشترک. ازاین‌رو نسبت $r/|D_c|$ در
+آن سهم اعضای باقی‌مانده را بیان می‌کند و لزوماً
+چندک تجربی یک مجموعهٔ ثابت از ناهمانندی‌ها نیست.
+همچنین در سنجهٔ KL، حذف سهم یک عضو ممکن است
+تکیه‌گاه مرکز سایر اعضا را کاهش دهد و ناهمانندی
+آن عضو نامتناهی شود؛ این مسئله در متریک جذر
+جنسن--شنون وجود ندارد.
+
+\paragraph{مثال تفاوت دو ترتیب.}
+تفاوت دو قرارداد ممکن است حتی در انتخاب نخستین
+عضو دورافتاده، پیش از هرگونه تغییر در اعضای
+مؤثر مرکز، ظاهر شود. سه بازنمایی زیر را در نظر
+می‌گیریم:
+\[
+\mathscr Y_1=(0.25,0.75),\qquad
+\mathscr Y_2=(0.80,0.20),\qquad
+\mathscr Y_3=(1,0).
+\]
+مرکز حسابی کامل آن‌ها برابر
+$\mathcal V_c=(41/60,19/60)$ است. مقادیر
+واگرایی جنسن--شنون نسبت به مرکز کامل و نسبت
+به مرکز حسابی سایر اعضا، با لگاریتم طبیعی،
+به‌ترتیب عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-ordering-example}
+\begin{array}{c|cc}
+i & d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
+& d_{\mathrm{JS}}\left(\mathscr Y_i,
+\tfrac12\sum_{j\ne i}\mathscr Y_j\right)\\ \hline
+1 & 0.09759 & 0.23815\\
+2 & 0.00894 & 0.01892\\
+3 & 0.12473 & 0.20223
+\end{array}
+\end{equation}
+در قرارداد مرکز ثابت، عضو سوم دورترین عضو است،
+اما در قرارداد سلسله‌مراتبی، عضو نخست شمارهٔ سه
+را می‌گیرد. بنابراین ترتیب صعودی شناسه‌ها در
+قرارداد نخست $(2,1,3)$ و در قرارداد دوم، با
+قرارداد شکستن تساوی پیشین، $(3,2,1)$ است.
+همین تفاوت برای متریک جذر جنسن--شنون نیز برقرار
+است، زیرا جذر گرفتن ترتیب مقادیر نامنفی را
+تغییر نمی‌دهد. در نتیجه، دورترین عضو نسبت به
+مرکز کامل الزاماً دورترین عضو نسبت به مرکز
+سایر اعضا نیست.
+
+\paragraph{ترتیب ثابت زوجی.}
+دو ترتیب پیشین به انتخاب یک مرکز وابسته‌اند.
+برای رتبه‌بندی مستقل از مرکز، می‌توان از
+ناهمانندی‌های زوجی اعضای طبقه استفاده کرد.
+در اینجا دو قرارداد زوجی را فقط برای
+$\psi\in\{\mathrm{JS},\sqrt{\mathrm{JS}}\}$
+در نظر می‌گیریم؛ KL به‌دلیل جهت‌داری و امکان
+نامتناهی‌بودن ناهمانندی‌های زوجی در این دو
+قرارداد به کار نمی‌رود.
+
+در ترتیب ثابت زوجی، امتیاز هر عضو برابر مجموع
+ناهمانندی آن با تمام اعضای طبقه است:
+\begin{equation}\label{cmp:eq:ch3-pairwise-fixed-order}
+\sum_{X_j\in D_c}d_\psi(\mathscr Y_i,\mathscr Y_j),
+\qquad X_i\in D_c.
+\end{equation}
+ترتیب $\sigma$ از مرتب‌سازی صعودی این امتیازها
+به دست می‌آید؛ این ترتیب برای بیش از یک عضو با ترتیب
+میانگین ناهمانندی هر عضو با سایر اعضا یکسان است.
+در صورت تساوی، ترتیب صعودی شناسه‌ها ملاک است. بنابراین اعضای دارای شمارهٔ کمتر
+در مجموع به سایر اعضای طبقه نزدیک‌ترند.
+
+\paragraph{ترتیب سلسله‌مراتبی زوجی.}
+در قرارداد دوم زوجی، پس از کنارگذاری هر عضو،
+ناهمانندی آن دیگر در امتیاز اعضای باقی‌مانده
+سهمی ندارد. با قرار دادن $D_{c,\sigma}^{[:|D_c|]}=D_c$،
+برای $r=|D_{c,\sigma}^{[:r]}|\ge2$ داریم:
+\begin{equation}\label{cmp:eq:ch3-pairwise-recursive-order}
+\begin{aligned}
+\sigma(r)&=\min\left(\underset{i:\,X_i\in D_{c,\sigma}^{[:r]}}{\arg\max}
+\sum_{X_j\in D_{c,\sigma}^{[:r]}}d_\psi(\mathscr Y_i,\mathscr Y_j)\right),\\
+D_{c,\sigma}^{[:r-1]}&=D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}.
+\end{aligned}
+\end{equation}
+عضو $X_{\sigma(r)}$ رتبهٔ $r$ را می‌گیرد و آخرین عضو
+باقی‌مانده رتبهٔ یک را دارد. وابستگی $\sigma$ به سنجه و قرارداد رتبه‌بندی ضمنی است. زوج‌های
+خودی سهم صفر دارند. در هر مرحله شمار اعضا برای تمام
+نامزدها یکسان است؛ بنابراین استفاده از مجموع
+به‌جای میانگین، انتخاب عضو حذفی را تغییر نمی‌دهد.
+این ترتیب حریصانه است و لزوماً زیرمجموعهٔ دارای
+کمترین پراکندگی زوجی را به دست نمی‌دهد.
+
+چهار ترتیب معرفی‌شده لزوماً یکسان نیستند.
+در مثال رابطه~\eqref{cmp:eq:ch3-ordering-example}،
+مجموع ناهمانندی‌های زوجی مبتنی بر JSD به‌ترتیب
+شناسه‌ها برابر $0.54092$، $0.23541$، $0.45528$ است.
+در نتیجه ترتیب ثابت زوجی $(2,3,1)$ و ترتیب
+سلسله‌مراتبی زوجی $(3,2,1)$ است. همچنین بر خلاف
+رتبه‌بندی بر اساس ناهمانندی منفرد نسبت به مرکز،
+جایگزینی JSD با جذر آن در مجموع ناهمانندی‌های
+زوجی لزوماً ترتیب را حفظ نمی‌کند.
+
+\paragraph{پوشش چندکی با مرکز ثابت.}
+برای سطح پوشش $0<\alpha\le1$ و آستانهٔ ناهمانندی
+$R_{\mathrm{cut}}\ge0$، شعاع چندکی با مرکز ثابت و تابع پوشش
+تجربی با استفاده از ترتیب مرکز ثابت
+رابطه~\eqref{cmp:eq:ch3-quantile-order}
+به‌ترتیب عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-outlier-quantile-coverage}
+\boxed{\begin{aligned}
+n_{c,\alpha}&=\lceil\alpha|D_c|\rceil,\\
+R_{c,\alpha}^{(\psi,\mathrm{fix})}
+&=d_{\sigma(n_{c,\alpha})},\\
+\widehat F_{c,\psi}(R_{\mathrm{cut}})
+&=\frac1{|D_c|}\sum_{X_i\in D_c}
+\mathbf1\{d_\psi(\mathscr Y_i,\mathcal V_c)\le R_{\mathrm{cut}}\}.
+\end{aligned}}
+\end{equation}
+$R_{c,\alpha}^{(\psi,\mathrm{fix})}$ کمترین آستانهٔ ناهمانندی
+است که دست‌کم سهم $\alpha$ از اعضای طبقه را
+پوشش می‌دهد؛ یعنی
+\[
+\widehat F_{c,\psi}(R_{c,\alpha}^{(\psi,\mathrm{fix})})\ge\alpha.
+\]
+در صورت وجود ناهمانندی‌های مساوی، پوشش واقعی
+ممکن است از $\alpha$ بیشتر باشد. منحنی
+$\alpha\mapsto R_{c,\alpha}^{(\psi,\mathrm{fix})}$ غیرنزولی
+و برای مجموعه‌ای متناهی از نمونه‌ها پله‌ای است.
+در $\alpha=1$ این شعاع برابر بیشترین ناهمانندی
+اعضای طبقه از مرکز ثابت است.
+
+در سنجهٔ KL، این شعاع آستانهٔ هزینهٔ اضافی
+مدل‌کردن مشاهدات برچسب همسایگی نمونه با توزیع
+مشترک طبقه است (زیربخش~\ref{cmp:subsec:ch3-compactness-KL})،
+نه شعاع یک توپ متریک. برای این سنجه، نمادهای
+اختصاری $R_{c,\alpha}=R_{c,\alpha}^{(\mathrm{KL},\mathrm{fix})}$
+و $\widehat F_c(R_{\mathrm{cut}})=\widehat F_{c,\mathrm{KL}}(R_{\mathrm{cut}})$
+را به کار می‌بریم.
+
+برای $z\in\mathcal H$ و $r\ge0$، کره و توپ بسته را
+به‌ترتیب با
+\begin{equation}\label{cmp:eq:ch3-hilbert-sphere-ball}
+\begin{aligned}
+S(z,r)&=\{x\in\mathcal H:\|x-z\|_{\mathcal H}=r\},\\
+\mathbb B(z,r)&=\{x\in\mathcal H:\|x-z\|_{\mathcal H}\le r\}
+\end{aligned}
+\end{equation}
+نشان می‌دهیم. مجموعه‌های نمونه‌های متناظر عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-geometry-sample-subsets}
+\begin{aligned}
+D_{S(z,r)}&=\{X_i\in D:\Phi(\mathscr Y_i)\in S(z,r)\},\\
+D_{\mathbb B(z,r)}&=\{X_i\in D:\Phi(\mathscr Y_i)\in\mathbb B(z,r)\}.
+\end{aligned}
+\end{equation}
+برای محدودسازی به طبقهٔ $c$، اشتراک با $D_c$ را
+با زیرنویس اضافی $c$ نشان می‌دهیم؛ برای مثال،
+$D_{c,\mathbb B(z,r)}=D_c\cap D_{\mathbb B(z,r)}$.
+
+در مقابل، برای متریک جذر جنسن--شنون، شعاع چندکی
+تعبیر هندسی مستقیم دارد: کمترین شعاع توپ بسته
+حول $\Phi(\mathcal V_c)$ است که دست‌کم سهم
+$\alpha$ از تصاویر بازنمایی‌های اعضای طبقه را
+در فضای هیلبرت در بر می‌گیرد.
+از آنجا که واگرایی جنسن--شنون مربع همین فاصله
+است و مربع‌کردن ترتیب فاصله‌های نامنفی را
+حفظ می‌کند، داریم:
+\begin{equation}\label{cmp:eq:ch3-quantile-js-square}
+R_{c,\alpha}^{(\mathrm{JS},\mathrm{fix})}
+=\bigl(R_{c,\alpha}^{(\sqrt{\mathrm{JS}},\mathrm{fix})}\bigr)^2.
+\end{equation}
+بنابراین دو شعاع جنسن--شنون در یک سطح پوشش،
+برخلاف میانگین‌های آن‌ها، اطلاعات پوششی یکسانی
+ارائه می‌کنند.
+
+\paragraph{شعاع پوشش چندکی با بازبرآورد مرکز.}
+با استفاده از ترتیب سلسله‌مراتبی
+رابطه~\eqref{cmp:eq:ch3-recursive-order}، برای سطح
+پوشش $0<\alpha\le1$، تعداد اعضای مورد نظر همان $n_{c,\alpha}$ در
+رابطه~\eqref{cmp:eq:ch3-outlier-quantile-coverage} است.
+مرکز حسابی نخستین $n_{c,\alpha}$ عضو این ترتیب و شعاع
+پوشانندهٔ آن‌ها برابرند با:
+\begin{equation}\label{cmp:eq:ch3-recursive-quantile-coverage}
+\boxed{\begin{aligned}
+\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{rec})}
+&=\frac{1}{n_{c,\alpha}}\sum_{X_i\in D_{c,\sigma}^{[:n_{c,\alpha}]}}
+\mathscr Y_i,\\
+R_{c,\alpha}^{(\psi,\mathrm{rec})}
+&=\max_{X_i\in D_{c,\sigma}^{[:n_{c,\alpha}]}}
+d_\psi\left(
+\mathscr Y_i,
+\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{rec})}
+\right).
+\end{aligned}}
+\end{equation}
+در این قرارداد، شعاع نسبت به مرکز بازبرآوردشده
+محاسبه می‌شود و دست‌کم $n_{c,\alpha}$ عضو از طبقه را پوشش
+می‌دهد. این شعاع با ناهمانندی عضو دارای رتبهٔ
+$n_{c,\alpha}$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
+متفاوت است؛ در آن رابطه، خود عضو در تشکیل مرکز
+مشارکت ندارد. به‌دلیل تغییر مرکز، شعاع پوشش
+سلسله‌مراتبی لزوماً نسبت به $\alpha$ غیرنزولی
+نیست و کمینهٔ شعاع پوشش میان تمام زیرمجموعه‌ها
+و مراکز ممکن را نیز تضمین نمی‌کند. در $\alpha=1$،
+مرکز و شعاع حاصل با صورت مرکز ثابت یکسان‌اند،
+و برای $n_{c,\alpha}=1$ شعاع برابر صفر است.
+
+در دو ترتیب زوجی نیز می‌توان نخستین $n_{c,\alpha}$
+عضو را برای پوشش انتخاب کرد و شعاع پوشش نسبت
+به مرکز حسابی همین زیرمجموعه را با جایگزینی
+اعضای منتخب در رابطه~
+\eqref{cmp:eq:ch3-recursive-quantile-coverage}
+محاسبه کرد. امتیاز رتبه‌بندی زوجی، به‌خودی‌خود
+شعاع پوشش حول یک مرکز نیست.
+
+\paragraph{روندهای محاسبهٔ شعاع چندکی.}
+در الگوریتم~\ref{cmp:alg:ch3-fixed-quantile-radius}،
+شعاع رابطه~\eqref{cmp:eq:ch3-outlier-quantile-coverage}
+حول مرکز حسابی اصلی محاسبه می‌شود.
+ترتیب شناسه‌ها برای شکستن تساوی به کار می‌رود.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{FixedQuantileRadius}$: شعاع چندکی با مرکز ثابت}
+\label{cmp:alg:ch3-fixed-quantile-radius}
+\begin{algorithmic}[1]
+\REQUIRE بازنمایی‌های $(\mathscr Y_i)_{X_i\in D_c}$؛ طبقهٔ ناتهی $D_c$؛ مرکز حسابی $\mathcal V_c$؛ سنجهٔ $\psi$؛ سطح پوشش $0<\alpha\le1$
+\ENSURE شعاع $R_{c,\alpha}^{(\psi,\mathrm{fix})}$ و مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\STATE $n_{c,\alpha}\gets\lceil\alpha|D_c|\rceil$
+\FORALL{$X_i\in D_c$ \textbf{به‌صورت موازی}}
+    \STATE $u_i\gets d_\psi(\mathscr Y_i,\mathcal V_c)$
+\ENDFOR
+\STATE $(\sigma(1),\ldots,\sigma(|D_c|))\gets$ ترتیب صعودی زوج‌های $(u_i,i)$
+\STATE $D_{c,\sigma}^{[:n_{c,\alpha}]}\gets\{X_{\sigma(j)}:1\le j\le n_{c,\alpha}\}$
+\STATE \textbf{بازگردان} $u_{\sigma(n_{c,\alpha})},D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\end{algorithmic}
+\end{algorithm}
+
+مجموعهٔ منتخب دقیقاً $n_{c,\alpha}$ عضو دارد؛ ناحیهٔ
+پوشش واقعی ممکن است به‌علت تساوی ناهمانندی‌ها اعضای
+بیشتری را در بر گیرد. اگر فقط شعاع و مجموعهٔ منتخب
+مورد نیاز باشند، به‌جای مرتب‌سازی کامل می‌توان
+آمارهٔ ترتیبی $n_{c,\alpha}$ام را با همان قرارداد شکستن
+تساوی انتخاب کرد.
+
+الگوریتم~\ref{cmp:alg:ch3-recursive-quantile-radius}
+رابطه‌های~\eqref{cmp:eq:ch3-recursive-order} و
+\eqref{cmp:eq:ch3-recursive-quantile-coverage}
+را پیاده می‌کند. در هر مرحله مجموع بازنمایی‌های
+باقی‌مانده، با نماد محلی $b$، تنها با یک تفریق
+برداری به‌روز می‌شود. برای یک سطح پوشش مشخص،
+حذف اعضا به‌محض رسیدن به $n_{c,\alpha}$ متوقف
+می‌شود؛ بنابراین ساخت کل ترتیب ضرورت ندارد.
+در این حالت، $D_{c,\sigma}^{[:r]}$ در مراحل حذف
+مجموعهٔ اعضای باقی‌مانده در پیشوند ترتیب نهایی است،
+حتی اگر ترتیب درونی این پیشوند هنوز تعیین نشده باشد.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{RecursiveQuantileRadius}$: شعاع چندکی با بازبرآورد مرکز}
+\label{cmp:alg:ch3-recursive-quantile-radius}
+\begin{algorithmic}[1]
+\REQUIRE بازنمایی‌های $(\mathscr Y_i)_{X_i\in D_c}$؛ طبقهٔ ناتهی $D_c$؛ سنجهٔ $\psi$؛ سطح پوشش $0<\alpha\le1$
+\ENSURE شعاع $R_{c,\alpha}^{(\psi,\mathrm{rec})}$، مرکز بازبرآوردشده و مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\STATE $r\gets|D_c|$؛ $D_{c,\sigma}^{[:r]}\gets D_c$؛ $n_{c,\alpha}\gets\lceil\alpha r\rceil$
+\STATE $b\gets\sum_{X_i\in D_{c,\sigma}^{[:r]}}\mathscr Y_i$
+\WHILE{$r>n_{c,\alpha}$}
+    \FORALL{$X_i\in D_{c,\sigma}^{[:r]}$ \textbf{به‌صورت موازی}}
+        \STATE $u_i\gets d_\psi(\mathscr Y_i,(b-\mathscr Y_i)/(r-1))$
+    \ENDFOR
+    \STATE $\sigma(r)\gets\min(\arg\max_{i:\,X_i\in D_{c,\sigma}^{[:r]}}u_i)$
+    \STATE $b\gets b-\mathscr Y_{\sigma(r)}$؛ $D_{c,\sigma}^{[:r-1]}\gets D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}$
+    \STATE $r\gets r-1$
+\ENDWHILE
+\STATE $v\gets b/r$
+\FORALL{$X_i\in D_{c,\sigma}^{[:r]}$ \textbf{به‌صورت موازی}}
+    \STATE $u_i\gets d_\psi(\mathscr Y_i,v)$
+\ENDFOR
+\STATE \textbf{بازگردان} $\max_{X_i\in D_{c,\sigma}^{[:r]}}u_i,v,D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\end{algorithmic}
+\end{algorithm}
+
+اگر کل ترتیب نیز مورد نیاز باشد، حذف را تا
+باقی‌ماندن یک عضو ادامه می‌دهیم و شناسهٔ آخرین عضو
+را در $\sigma(1)$ قرار می‌دهیم.
+ناهمانندی‌های حذف در این ترتیب، جایگزین محاسبهٔ
+شعاع نسبت به مرکز بازبرآوردشده نیستند.
+برای KL، مقادیر نامتناهی در مرحلهٔ انتخاب عضو
+حذفی معتبرند و تساوی میان آن‌ها نیز با انتخاب
+کوچک‌ترین شناسه شکسته می‌شود. در محاسبات ممیز
+شناور باید مراقب خطای تفریق مجموع‌ها، به‌ویژه
+در مؤلفه‌هایی با جرم صفر، بود؛ حفظ شمار اعضای
+دارای جرم مثبت در هر مؤلفه امکان تشخیص صفر
+ساختاری مرکز را فراهم می‌کند.
+
+الگوریتم~\ref{cmp:alg:ch3-pairwise-quantile-subset}
+زیرمجموعهٔ منتخب را برای هر یک از دو ترتیب زوجی
+تعیین می‌کند. اندیس سطرها و ستون‌های ماتریس
+محلی $\Psi$ شناسهٔ اعضای طبقه است.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{PairwiseQuantileSubset}$: انتخاب چندکی با ترتیب زوجی}
+\label{cmp:alg:ch3-pairwise-quantile-subset}
+\begin{algorithmic}[1]
+\REQUIRE بازنمایی‌های طبقهٔ ناتهی $D_c$؛ $\psi\in\{\mathrm{JS},\sqrt{\mathrm{JS}}\}$؛ سطح پوشش $0<\alpha\le1$؛ قرارداد ثابت یا سلسله‌مراتبی
+\ENSURE مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\STATE $n_c\gets|D_c|$؛ $n_{c,\alpha}\gets\lceil\alpha n_c\rceil$
+\FORALL{$X_i,X_j\in D_c,\ i\le j$ \textbf{به‌صورت موازی}}
+    \STATE $\Psi_{ij}\gets d_\psi(\mathscr Y_i,\mathscr Y_j)$؛ $\Psi_{ji}\gets \Psi_{ij}$
+\ENDFOR
+\STATE $\mathbf b^{(n_c)}\gets \Psi\mathbf1$؛ $D_{c,\sigma}^{[:n_c]}\gets D_c$
+\IF{قرارداد ثابت}
+    \STATE $(\sigma(1),\ldots,\sigma(n_c))\gets$ ترتیب صعودی $(b_i^{(n_c)},i)$
+    \STATE $D_{c,\sigma}^{[:n_{c,\alpha}]}\gets\{X_{\sigma(j)}:1\le j\le n_{c,\alpha}\}$
+\ELSE
+    \FOR{$r=n_c,\ldots,n_{c,\alpha}+1$}
+        \STATE $\sigma(r)\gets\min(\arg\max_{i:\,X_i\in D_{c,\sigma}^{[:r]}}b_i^{(r)})$
+        \STATE $\mathbf b^{(r-1)}\gets\mathbf b^{(r)}-\Psi_{:,\sigma(r)}$
+        \STATE $D_{c,\sigma}^{[:r-1]}\gets D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}$
+    \ENDFOR
+\ENDIF
+\STATE \textbf{بازگردان} $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{هزینهٔ محاسباتی و موازی‌سازی.}
+با قرارداد $n_c=|D_c|$، محاسبهٔ هر ناهمانندی
+روی بردارهای $K$ مؤلفه‌ای برای سنجه‌های مورد
+بحث از مرتبهٔ $O(K)$ است. محاسبهٔ شعاع ثابت با
+مرتب‌سازی کامل به $O(n_cK+n_c\log n_c)$
+عملیات نیاز دارد؛ با انتخاب خطی آمارهٔ ترتیبی،
+این هزینه به $O(n_cK)$ کاهش می‌یابد.
+
+در ترتیب سلسله‌مراتبی، محاسبهٔ مستقل مرکز سایر
+اعضا از ابتدا برای هر نامزد در مرحلهٔ $r$،
+هزینه‌ای از مرتبهٔ $O(r^2K)$ دارد. با به‌روزرسانی
+مجموع بازنمایی‌ها در الگوریتم~
+\ref{cmp:alg:ch3-recursive-quantile-radius}،
+هزینهٔ هر مرحله به $O(rK)$ کاهش می‌یابد. هزینهٔ
+کل برای یک سطح پوشش، با احتساب تشکیل مجموع
+اولیه و محاسبهٔ شعاع نهایی، از مرتبهٔ زیر است:
+\begin{equation}\label{cmp:eq:ch3-recursive-quantile-complexity}
+\begin{aligned}
+&O\left(K\left[n_c+n_{c,\alpha}+
+\sum_{r=n_{c,\alpha}+1}^{n_c}r\right]\right)\\
+&=O\left(K\left[n_c+
+(n_c-n_{c,\alpha})(n_c+n_{c,\alpha}+1)\right]\right).
+\end{aligned}
+\end{equation}
+بنابراین هزینهٔ ساخت کل ترتیب، $O(Kn_c^2)$
+است، نه $O(Kn_c^3)$؛ و برای حذف شمار ثابتی
+از اعضا، هزینه نسبت به $n_c$ خطی است.
+
+با قرارداد ظرفیت پردازش موازی $\mathrm{PC}$،
+در مرحلهٔ $r$ می‌توان ناهمانندی‌ها را در
+$O(K\lceil r/\mathrm{PC}\rceil)$ زمان
+محاسبه کرد و سپس بیشینه را همراه با شناسهٔ
+کوچک‌ترین بیشینه‌ساز، با کاهش درختی در
+$O(\log\min(r,\mathrm{PC}))$ زمان به دست آورد.
+به‌روزرسانی مجموع $O(K)$ هزینه دارد. در مدل
+اجرای موازی با حافظهٔ مشترک، با صرف‌نظر از
+هزینهٔ جابه‌جایی داده‌ها و سربار زمان‌بندی،
+زمان کل مرحله‌های حذف از مرتبهٔ
+\[
+O\left(\sum_{r=n_{c,\alpha}+1}^{n_c}
+\left[K\lceil r/\mathrm{PC}\rceil+
+\log\min(r,\mathrm{PC})\right]\right)
+\]
+است؛ تشکیل مجموع اولیه و ارزیابی شعاع نهایی
+نیز دو پیمایش موازی جداگانه‌اند. در صورت
+وجود واحد پردازشی کافی برای همهٔ نامزدها،
+هزینهٔ هر مرحله به $O(K+\log r)$ کاهش
+می‌یابد، اما مراحل حذف متوالی‌اند. ازاین‌رو
+با درنظرگرفتن هزینهٔ کاهش درختی، برای کل ترتیب
+کران $O(n_c(K+\log n_c))$ در این مدل حاصل
+می‌شود؛ خطی‌بودن تعداد مراحل نباید با خطی‌بودن
+شمار کل عملیات اشتباه شود. برای محاسبهٔ یک
+سطح پوشش، حافظهٔ کمکی اجرای ترتیبی (جدا از
+بازنمایی‌های ورودی) از مرتبهٔ $O(n_c+K)$ است،
+مشروط بر آنکه مراکز نامزدها به‌صورت یک ماتریس
+کامل ذخیره نشوند؛ در اجرای موازی، فضای کاری
+محلی واحدهای پردازشی نیز باید لحاظ شود.
+
+در دو ترتیب زوجی، تشکیل ماتریس متقارن $\Psi$
+و بردار مجموع سطرهای آن به‌ترتیب
+$O(n_c^2K)$ و $O(n_c^2)$ عملیات نیاز دارد و
+قابل موازی‌سازی است. در قرارداد ثابت، مرتب‌سازی
+$O(n_c\log n_c)$ عملیات دارد. در قرارداد
+سلسله‌مراتبی، پس از تعیین عضو حذفی، امتیازها با
+کم‌کردن یک ستون ماتریس به‌روز می‌شوند؛ نیازی به
+محاسبهٔ دوبارهٔ ناهمانندی‌ها یا تقسیم امتیازها نیست.
+انتخاب بیشینه و به‌روزرسانی بردار در هر مرحله
+$O(n_c)$ عملیات دارند و در مجموع از
+$O(n_c^2)$ فراتر نمی‌روند. بنابراین هزینهٔ کل
+هر دو قرارداد $O(n_c^2K)$ و حافظهٔ کمکی
+$O(n_c^2)$ است. محاسبهٔ ناهمانندی‌های ماتریس،
+مجموع سطرها و تفریق برداری در هر مرحله قابل
+موازی‌سازی‌اند؛ مرحله‌های حذف متوالی‌اند.
+
+\paragraph{وزن‌دهی بر اساس پوشش چندکی.}
+با استفاده از شعاع چندکی نسبت به مرکز اصلی،
+می‌توان وزن اعضای خارج از ناحیهٔ پوشش را صفر
+در نظر گرفت:
+\begin{equation}\label{cmp:eq:ch3-quantile-hard-weights}
+w_i=\mathbf1\{d_\psi(\mathscr Y_i,\mathcal V_c)
+\le R_{c,\alpha}^{(\psi,\mathrm{fix})}\},
+\qquad X_i\in D_c.
+\end{equation}
+جایگذاری این وزن‌ها در
+رابطه~\eqref{cmp:eq:ch3-outlier-weighted-center}
+مرکز حسابی اعضای پوشش‌یافته را به دست می‌دهد.
+به‌جای صفرکردن وزن اعضای خارج از ناحیهٔ پوشش،
+می‌توان وزن‌های مثبت ولی کاهش‌یافته‌ای به آن‌ها
+اختصاص داد. نحوهٔ تعیین این وزن‌ها به هدف تحلیل
+یا برآورد مقاوم مرکز بستگی دارد. شعاع چندکی در
+این قرارداد نسبت به مرکز اصلی محاسبه شده است؛
+مرکز وزن‌دار حاصل لزوماً شعاع پوشش را کمینه
+نمی‌کند.
+
+شکل~\ref{cmp:fig:ch3-quantile-weighted-centers}
+اثر کاهش وزن بازنمایی‌های دورافتاده بر مکان مرکز
+را در یک مثال هندسی نشان می‌دهد.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[
+    x=1cm,y=1cm,
+    panel/.style={draw=black!25,rounded corners=2pt},
+    sample/.style={fill=teal!75!black,draw=white,line width=0.25pt},
+    meanmark/.style={fill=black!85,draw=white,line width=0.35pt},
+    paneltitle/.style={font=\small,align=center},
+    panelsub/.style={font=\footnotesize,align=center}
+]
+% هر سه قاب دارای هفت نقطه با وزن واحد و دو نقطهٔ دورافتاده‌اند.
+% مرکزها از میانگین وزن‌دار همین مختصات محاسبه شده‌اند.
+\def\weightedpoints{1/-1.20000/0.66667,2/-0.96667/-0.16667,3/-0.43333/1.06667,4/-0.36667/0.33333,5/-0.70000/-0.60000,6/-0.10000/-0.26667,7/-0.03333/0.66667,8/1.50000/1.26667,9/1.33333/-1.26667}
+\foreach \px/\panelid/\cx/\cy in {0/1/-0.10741/0.18889,4.1/2/-0.34188/0.21795,8.2/3/-0.54286/0.24286}{
+  \begin{scope}[shift={(\px,0)}]
+    \draw[panel] (-1.92,-1.98) rectangle (1.92,1.98);
+    \foreach \k/\xx/\yy in \weightedpoints {
+      \ifnum\k<8\relax
+        \filldraw[sample] (\xx,\yy) circle (2.1pt);
+      \else
+        \ifnum\panelid=1\relax
+          \filldraw[fill=orange!85!black,draw=orange!85!black]
+            (\xx,\yy) circle (2.1pt);
+        \fi
+        \ifnum\panelid=2\relax
+          \filldraw[fill=orange!30,draw=orange!85!black]
+            (\xx,\yy) circle (2.1pt);
+        \fi
+        \ifnum\panelid=3\relax
+          \draw[orange!85!black,dashed,line width=0.65pt]
+            (\xx,\yy) circle (2.1pt);
+        \fi
+      \fi
+    }
+    \filldraw[meanmark] (\cx,\cy) ++(0,0.11)
+      -- ++(0.11,-0.11) -- ++(-0.11,-0.11)
+      -- ++(-0.11,0.11) -- cycle;
+    \ifnum\panelid=1\relax
+      \node[paneltitle] at (0,1.72) {\rl{مرکز اصلی}};
+      \node[panelsub] at (0,-1.72) {$w_i=1$};
+    \fi
+    \ifnum\panelid=2\relax
+      \node[paneltitle] at (0,1.72) {\rl{تعدیل وزن}};
+      \node[panelsub] at (0,-1.72) {$0<w_i<1$};
+    \fi
+    \ifnum\panelid=3\relax
+      \node[paneltitle] at (0,1.72) {\rl{صفرکردن وزن}};
+      \node[panelsub] at (0,-1.72) {$w_i=0$};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمایش شماتیک اثر کاهش سهم نقاط دورافتاده بر مکان مرکز
+طبقه. در هر سه قاب، مکان تمام نقاط ثابت است و تنها وزن دو
+نقطهٔ نارنجی به‌ترتیب از یک به $0.4$ و سپس صفر تغییر می‌کند.
+وزن سایر نقاط یک است و لوزی مکان مرکز وزن‌دار را نشان می‌دهد.
+دایره‌های توخالی نشان‌دهندهٔ وزن صفر هستند، نه حذف نمونه‌ها.
+شکل یک مثال اقلیدسی دوبعدی برای توضیح میانگین وزن‌دار است.}
+\label{cmp:fig:ch3-quantile-weighted-centers}
+\end{figure}
+
+\paragraph{پوشش با مرکز آزاد.}
+در قراردادهای مرکزی پیشین، مرکز از همهٔ اعضا یا
+از اعضای منتخب تشکیل می‌شود. در مقابل، می‌توان
+انتخاب مرکز را نیز به مسئلهٔ کمینه‌سازی شعاع
+واگذار کرد. این مدل را در زیربخش بعد، نخست برای
+پوشش کامل طبقه و سپس برای پوشش چندکی، بررسی می‌کنیم.
+
+\subsection{ناحیه‌ها و توپ‌های کمینهٔ پوشاننده}
+\label{cmp:subsec:ch3-minimum-enclosing-ball}
+
+در ادامهٔ زیربخش~\ref{cmp:subsec:ch3-quantile-coverage}،
+انتخاب مرکز را آزاد می‌گذاریم و کمترین شعاع لازم
+برای پوشش اعضای طبقه را بررسی می‌کنیم. ابتدا
+پوشش کامل، یعنی $\alpha=1$، و سپس پوشش چندکی
+را در نظر می‌گیریم. در تمام این محاسبات،
+بازنمایی‌ها ثابت‌اند و $n_c=|D_c|>0$ است.
+
+\paragraph{ناحیهٔ کمینهٔ پوشاننده بر اساس KL.}
+برای پوشش تمام اعضای طبقه و با حفظ جهت واگرایی
+از بازنمایی به مرکز، داریم:
+\begin{equation}\label{cmp:eq:ch3-kl-enclosing-region}
+\boxed{\begin{aligned}
+R_{c,1}^{(\mathrm{KL},\mathrm{free})}
+&=\min_{Q\in\Delta_K}
+\max_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,Q),\\
+\mathcal V_{c,n_c}^{(\mathrm{KL},\mathrm{free})}
+&\in\underset{Q\in\Delta_K}{\arg\min}\;
+\max_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
+\end{aligned}}
+\end{equation}
+ناحیهٔ پوشانندهٔ متناظر عبارت است از:
+\begin{equation}\label{cmp:eq:ch3-kl-enclosing-set}
+\mathcal B_{c,1}^{(\mathrm{KL})}=
+\left\{P\in\Delta_K:
+d_{\mathrm{KL}}\left(P,\mathcal V_{c,n_c}^{(\mathrm{KL},\mathrm{free})}\right)
+\le R_{c,1}^{(\mathrm{KL},\mathrm{free})}\right\}.
+\end{equation}
+این ناحیه محدب است، اما چون KL متریک نیست،
+توپ متریک به شمار نمی‌رود. شعاع اطلاعاتی آن
+متناهی و مرکز آن یکتاست. برخلاف تراکم مرکزی KL،
+در این مسئله بیشترین هزینهٔ اضافی مدل‌سازی، نه
+میانگین آن، کمینه می‌شود؛ بنابراین مرکز بهینه
+لزوماً مرکز حسابی نیست.
+
+مسئلهٔ بالا همان صورت کمینه--بیشینهٔ شعاع اطلاعاتی
+در نظریهٔ اطلاعات است. بنا بر قضیهٔ ۱۳.۱.۱ در
+بخش ۱۳.۱ کتاب کاور و توماس \cite{CoverThomas2006}،
+اگر بازنمایی‌های اعضای طبقه را سطرهای ماتریس انتقال
+یک کانال گسسته در نظر بگیریم، شعاع اطلاعاتی برابر
+ظرفیت آن کانال است. ورودی کانال شناسهٔ عضو و
+خروجی آن برچسب همسایگی است. با وزن‌های نامنفی
+$w_i$ با مجموع یک روی اعضای طبقه و مخلوط
+$Q_w=\sum_{X_i\in D_c}w_i\mathscr Y_i$،
+صورت دوگان مسئلهٔ پوشش کامل عبارت است از:
+\begin{equation}\label{cmp:eq:ch3-kl-full-coverage-dual}
+\begin{aligned}
+R_{c,1}^{(\mathrm{KL},\mathrm{free})}
+&=\max_{\substack{w_i\ge0\\\sum_{X_i\in D_c}w_i=1}}
+\left[H(Q_w)-\sum_{X_i\in D_c}w_iH(\mathscr Y_i)\right],\\
+\mathcal V_{c,n_c}^{(\mathrm{KL},\mathrm{free})}
+&=Q_{w^{\mathrm{opt}}},
+\end{aligned}
+\end{equation}
+که در آن $w^{\mathrm{opt}}$ هر جواب بهینهٔ مسئلهٔ
+دوگان است. تابع هدف نسبت به وزن‌ها مقعر است.
+مرکز یکتا است، هرچند وزن‌های بهینه لزوماً یکتا
+نیستند. هر عضو با وزن بهینهٔ مثبت، آستانهٔ پوشش
+را با تساوی محقق می‌کند. اثبات و حالت خاص
+دو بازنمایی در بخش~\ref{app:geometry-kl-information-radius}
+از پیوست هندسهٔ مدل آمده‌اند. این تعبیر مستلزم تغییر
+سیاست یا تعریف مرکز اصلی طبقه نیست.
+
+چون مرکز حسابی یکی از مراکز مجاز است،
+\begin{equation}\label{cmp:eq:ch3-kl-enclosing-fixed-bound}
+R_{c,1}^{(\mathrm{KL},\mathrm{free})}
+\le R_{c,1}^{(\mathrm{KL},\mathrm{fix})}.
+\end{equation}
+
+\paragraph{توپ کمینهٔ پوشاننده در فضای هیلبرت.}
+با استفاده از نگاشت هیلبرتی
+رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map}،
+مرکز توپ را در کل فضای $\mathcal H$ آزاد می‌گذاریم.
+برای پوشش کامل، شعاع و مرکز به‌ترتیب عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-outlier-js-meb-primal}
+\boxed{\begin{aligned}
+R_{c,1}^{(\mathcal H,\mathrm{free})}
+&=\min_{\zeta\in\mathcal H}
+\max_{X_i\in D_c}\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H},\\
+\zeta_{c,1}^{\mathrm{opt}}
+&\in\underset{\zeta\in\mathcal H}{\arg\min}\;
+\max_{X_i\in D_c}\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H}.
+\end{aligned}}
+\end{equation}
+با استفاده از تعریف توپ بسته در
+رابطه~\eqref{cmp:eq:ch3-hilbert-sphere-ball}،
+توپ متناظر را به صورت
+\begin{equation}\label{cmp:eq:ch3-meb-ball}
+\mathbb B_{c,1}=
+\mathbb B\left(\zeta_{c,1}^{\mathrm{opt}},
+R_{c,1}^{(\mathcal H,\mathrm{free})}\right)
+\end{equation}
+نشان می‌دهیم. برای مجموعه‌ای متناهی و ناتهی،
+مرکز این توپ وجود دارد و یکتاست
+(پیوست~\ref{app:ch3-js-enclosing-balls}).
+این مرکز لزوماً تصویر هیچ توزیعی در $\Delta_K$
+نیست؛ ازاین‌رو نباید آن را با نگاشت مرکز حسابی
+$\Phi(\mathcal V_c)$ یکی دانست.
+از آنجا که تصویر مرکز حسابی نیز یکی از مکان‌های
+مجاز مرکز توپ است، داریم:
+\begin{equation}\label{cmp:eq:ch3-meb-fixed-radius-bound}
+R_{c,1}^{(\mathcal H,\mathrm{free})}
+\le R_{c,1}^{(\sqrt{\mathrm{JS}},\mathrm{fix})}.
+\end{equation}
+بالانویس $\mathcal H$ به معنای آزادی مرکز در
+کل فضای هیلبرت است، نه تعریف سنجه‌ای تازه.
+
+با همان قرارداد وزن‌های نامنفی با مجموع یک، صورت
+دوگان مسئلهٔ توپ کمینهٔ پوشاننده در حالت پوشش
+کامل عبارت است از:
+\begin{equation}\label{cmp:eq:ch3-hilbert-full-coverage-dual}
+\begin{aligned}
+\left(R_{c,1}^{(\mathcal H,\mathrm{free})}\right)^2
+&=\max_{\substack{w_i\ge0\\\sum_{X_i\in D_c}w_i=1}}
+\frac12\sum_{X_i,X_j\in D_c}w_iw_j
+d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j),\\
+\zeta_{c,1}^{\mathrm{opt}}
+&=\sum_{X_i\in D_c}w_i^{\mathrm{opt}}\Phi(\mathscr Y_i).
+\end{aligned}
+\end{equation}
+در این رابطه، $w^{\mathrm{opt}}$ جواب بهینهٔ
+دوگان هیلبرتی است و لزوماً با وزن‌های بهینهٔ
+دوگان KL یکسان نیست. تابع هدف دوگان روی
+سیمپلکس وزن‌ها مقعر است. اگر ماتریس ناهمانندی
+زوجی $\Psi$ را با سنجهٔ $\psi=\mathrm{JS}$
+برای اعضای طبقه تشکیل دهیم، تابع هدف برابر
+$\tfrac12 w^{\mathsf T}\Psi w$ است. بنابراین
+شعاع و ضرایب تشکیل مرکز بهینه را می‌توان بدون
+محاسبهٔ صریح نگاشت بی‌نهایت‌بعدی $\Phi$ به دست
+آورد. هر عضو با وزن بهینهٔ مثبت روی مرز توپ
+قرار دارد، اما عکس این گزاره لزوماً برقرار
+نیست. اثبات دوگان و خواص تکمیلی در
+پیوست~\ref{app:ch3-js-enclosing-balls} آمده‌اند.
+
+\paragraph{پوشش چندکی با مرکز آزاد.}
+با کاهش سطح پوشش از یک، دیگر نیازی به پوشاندن
+تمام اعضای طبقه نیست. برای پوشش دست‌کم سهم
+$0<\alpha\le1$ از اعضا، تعداد لازم همان
+$n_{c,\alpha}$ در رابطه~
+\eqref{cmp:eq:ch3-outlier-quantile-coverage} است.
+برخلاف ترتیب‌های زیربخش پیشین، در اینجا انتخاب
+اعضای تحت پوشش به مکان مرکز نامزد وابسته است.
+
+برای مرکز آزاد در سیمپلکس و سنجهٔ $d_\psi$،
+از جمله KL، تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-outlier-optimized-quantile}
+\boxed{\begin{aligned}
+R_{c,\alpha}^{(\psi,\mathrm{free})}
+&=\min_{Q\in\Delta_K}
+\max_{X_i\in D_{c,\sigma_Q}^{[:n_{c,\alpha}]}}
+d_\psi(\mathscr Y_i,Q),\\
+\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{free})}
+&\in\underset{Q\in\Delta_K}{\arg\min}\;
+\max_{X_i\in D_{c,\sigma_Q}^{[:n_{c,\alpha}]}}
+d_\psi(\mathscr Y_i,Q).
+\end{aligned}}
+\end{equation}
+در این رابطه، برای هر مرکز نامزد $Q$، ترتیب
+$\sigma_Q$ با مرتب‌سازی صعودی ناهمانندی‌های اعضا
+از آن مرکز به دست می‌آید:
+\begin{equation}\label{cmp:eq:ch3-free-simplex-order}
+\begin{aligned}
+d_i(Q)&=d_\psi(\mathscr Y_i,Q),\qquad X_i\in D_c,\\
+d_{\sigma_Q(1)}(Q)&\le\cdots\le d_{\sigma_Q(n_c)}(Q).
+\end{aligned}
+\end{equation}
+در صورت تساوی، ترتیب صعودی شناسه‌ها ملاک است.
+برای هر $Q$، بیشینهٔ ناهمانندی در مجموعهٔ
+$D_{c,\sigma_Q}^{[:n_{c,\alpha}]}$ همان آمارهٔ
+ترتیبی $n_{c,\alpha}$ام است. بنابراین مسئلهٔ بالا
+کمترین شعاع ممکن را در میان تمام مراکز و
+زیرمجموعه‌های دارای شمار اعضای لازم به دست می‌دهد.
+در حالت KL، رابطه~
+\eqref{cmp:eq:ch3-kl-enclosing-set} با جایگزینی
+$\alpha$ به‌جای $1$ و $n_{c,\alpha}$ به‌جای $n_c$،
+ناحیهٔ $\mathcal B_{c,\alpha}^{(\mathrm{KL})}$ را
+برای یکی از مراکز بهینه تعیین می‌کند.
+برای KL از صورت اختصاری
+$R_{c,\alpha}^{(\mathrm{free})}
+=R_{c,\alpha}^{(\mathrm{KL},\mathrm{free})}$ نیز
+می‌توان استفاده کرد.
+
+برای مرکز آزاد در کل فضای هیلبرت نیز داریم:
+\begin{equation}\label{cmp:eq:ch3-free-hilbert-quantile}
+\boxed{\begin{aligned}
+R_{c,\alpha}^{(\mathcal H,\mathrm{free})}
+&=\min_{\zeta\in\mathcal H}
+\max_{X_i\in D_{c,\sigma_\zeta}^{[:n_{c,\alpha}]}}
+\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H},\\
+\zeta_{c,\alpha}^{\mathrm{opt}}
+&\in\underset{\zeta\in\mathcal H}{\arg\min}\;
+\max_{X_i\in D_{c,\sigma_\zeta}^{[:n_{c,\alpha}]}}
+\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H}.
+\end{aligned}}
+\end{equation}
+برای هر مکان نامزد $\zeta$، ترتیب را از
+\begin{equation}\label{cmp:eq:ch3-free-hilbert-order}
+\begin{aligned}
+d_i(\zeta)&=\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H},
+\qquad X_i\in D_c,\\
+d_{\sigma_\zeta(1)}(\zeta)&\le\cdots\le
+d_{\sigma_\zeta(n_c)}(\zeta)
+\end{aligned}
+\end{equation}
+و با همان قرارداد شکستن تساوی تعیین می‌کنیم.
+توپ $\mathbb B_{c,\alpha}$ نیز از
+رابطه~\eqref{cmp:eq:ch3-meb-ball} با جایگزینی
+$\alpha$ به‌جای $1$ حاصل می‌شود.
+
+\paragraph{خواص پوشش با مرکز آزاد.}
+برای هر زیرمجموعهٔ ثابت و ناتهی، کمینهٔ شعاع
+در سیمپلکس محقق می‌شود؛ برای KL از نیمه‌پیوستگی
+پایین و فشردگی سیمپلکس و برای دو سنجهٔ جنسن--شنون
+از پیوستگی و فشردگی آن نتیجه می‌شود. در فضای
+هیلبرت نیز توپ کمینهٔ پوشاننده وجود دارد. چون
+تعداد زیرمجموعه‌های با شمار اعضای لازم متناهی
+است، کمینه در مدل آزاد چندکی نیز محقق می‌شود.
+
+در KL و فضای هیلبرت، مرکز برای هر زیرمجموعهٔ
+ثابت یکتاست، اما با آزاد بودن انتخاب اعضا، ممکن
+است چند مرکز بهینه با شعاع یکسان وجود داشته باشد.
+برای تعیین یک جواب مشخص، از میان پیشوندهای
+$D_{c,\sigma_Q}^{[:n_{c,\alpha}]}$ یا
+$D_{c,\sigma_\zeta}^{[:n_{c,\alpha}]}$ متناظر با
+مراکز بهینه، زیرمجموعه‌ای را برمی‌گزینیم که دنبالهٔ
+صعودی شناسه‌های اعضای آن در ترتیب واژه‌نامه‌ای
+کوچک‌ترین باشد. مرکز هر یک از این پیشوندها خود
+مرکز کمینهٔ پوشانندهٔ همان زیرمجموعه است؛ در نتیجه،
+در KL و فضای هیلبرت این قرارداد جواب منتخب را
+یکتا می‌کند، نه مجموعهٔ جواب‌های بهینه را.
+
+با کاهش $\alpha$، شعاع بهینه ثابت می‌ماند یا کاهش
+می‌یابد؛ زیرا هر مرکز و شعاعی که پوشش بیشتری را
+تأمین کند، برای پوشش کمتر نیز مجاز است. این شعاع
+نسبت به $\alpha$ پله‌ای است. بااین‌حال، مرکز بهینه
+و ترتیب متناظر با آن ممکن است تغییر کنند و
+زیرمجموعه‌های منتخب لزوماً تودرتو نیستند. در
+$\alpha=1$ پوشش کامل و در $n_{c,\alpha}=1$
+شعاع صفر به دست می‌آید.
+
+شکل~\ref{cmp:fig:ch3-free-quantile-coverage}
+تغییر مرکز و شعاع را با کاهش سطح پوشش یک طبقه
+در یک مثال دوبعدی نشان می‌دهد.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\centering
+\resizebox{0.95\linewidth}{!}{%
+\input{./img/chap3/free_quantile_coverage_tikz.tex}%
+}
+\end{LTR}
+\caption{نمایش شماتیک پوشش کامل و پوشش چندکی با مرکز آزاد
+برای یک طبقه. مکان هر ده نقطه در دو قاب ثابت است.
+در قاب (الف)، توپ کمینه تمام اعضا را پوشش می‌دهد.
+در قاب (ب)، با کاهش سطح پوشش به $0.7$، هفت عضو
+پوشش داده می‌شوند و مرکز و شعاع دوباره بهینه می‌شوند.
+مربع‌ها مراکز توپ‌ها و دایرهٔ خط‌چین مرز توپ پیشین را
+نشان می‌دهند. سه نقطهٔ علامت‌خورده از پوشش خارج‌اند،
+نه از مجموعهٔ داده‌ها. این شکل یک مثال اقلیدسی دوبعدی
+است، نه نگاشت دقیق هیلبرتی جنسن--شنون.}
+\label{cmp:fig:ch3-free-quantile-coverage}
+\end{figure}
+
+
+چون مرکز ثابت و مرکز بازبرآوردشده از گزینه‌های
+مجاز در سیمپلکس هستند، داریم:
+\[
+R_{c,\alpha}^{(\psi,\mathrm{free})}
+\le \min\left\{
+R_{c,\alpha}^{(\psi,\mathrm{fix})},
+R_{c,\alpha}^{(\psi,\mathrm{rec})}\right\}.
+\]
+همچنین آزادی مرکز در کل فضای هیلبرت از آزادی آن
+در تصویر سیمپلکس کمتر نیست؛ بنابراین
+\[
+R_{c,\alpha}^{(\mathcal H,\mathrm{free})}
+\le R_{c,\alpha}^{(\sqrt{\mathrm{JS}},\mathrm{free})}.
+\]
+برای هر یک از چهار ترتیب زیربخش پیشین نیز
+می‌توان ابتدا زیرمجموعه را ثابت کرد و سپس مرکز
+کمینهٔ پوشانندهٔ آن را یافت. این راه شعاعی شدنی
+برای مدل آزاد به دست می‌دهد، اما لزوماً کمینهٔ
+سراسری را محقق نمی‌کند. دوگان شعاع اطلاعاتی و
+خواص توپ کمینه برای چنین زیرمجموعهٔ ثابتی برقرارند.
+
+معیارهای این بخش تراکم و گستردگی بازنمایی‌های یک
+طبقه را توصیف می‌کنند. بررسی موقعیت نسبی طبقه‌ها
+و جدایی آن‌ها موضوع بخش~\ref{cmp:sec:ch3-interclass-geometry}
+است.

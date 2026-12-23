@@ -1,0 +1,1504 @@
+\section{محاسبهٔ گرادیان تابع هدف}
+\label{cmp:sec:ch3-gradient-calculation}
+
+در بخش~\ref{cmp:sec:ch3-training-losses}، تابع هدف
+آموزش سیاست و مشتق توابع زیان تک‌نمونه‌ای نسبت به
+ورودی‌های مستقیم آن‌ها معرفی شدند. در این بخش،
+با استفاده از قاعدهٔ زنجیره‌ای مشتق‌گیری، گرادیان
+تابع هدف نسبت به پارامترهای قابل‌آموزش سیاست
+انتخاب ویژگی را محاسبه می‌کنیم. چارچوب عمومی انتشار مشتق‌ها در جهت معکوس قاعدهٔ زنجیره‌ای در \cite{BaydinEtAl2018AutomaticDifferentiation} بررسی شده است؛ در این بخش روابط ویژهٔ ساختار پیشنهادی پژوهش را استخراج می‌کنیم.
+
+از آنجا که بازنمایی نمونه‌ها و مراکز طبقه‌ها
+(بخش~\ref{cmp:sec:ch3-neighborhood-to-label-prediction})
+هر دو به سیاست انتخاب ویژگی وابسته‌اند،
+محاسبهٔ گرادیان تنها به اثر مستقیم تغییر
+بازنمایی هر نمونه بر زیان آن محدود نمی‌شود؛
+بلکه اثر غیرمستقیم این تغییر از مسیر مراکز
+طبقه‌ها نیز باید در نظر گرفته شود.
+شکل~\ref{cmp:fig:ch3-gradient-flow} نمایی کلی
+از مسیر انتشار مشتق‌ها را نشان می‌دهد.
+
+ابتدا مشتق تابع هدف نسبت به ناهمانندی‌ها یا
+منفی شباهت‌های میان بازنمایی‌ها و مراکز
+محاسبه می‌شود. سپس مشتق‌ها به مراکز و
+بازنمایی‌ها منتقل می‌شوند و از آنجا، با تکیه
+بر روابط محاسبهٔ دقیق امید گشت تصادفی
+(بخش~\ref{cmp:sec:ch3-exact-walk-calculation})،
+به توزیع آغاز گشت و احتمال‌های انتقال، و
+در نهایت به احتمال‌های انتخاب ویژگی و
+پارامترهای سیاست
+(بخش~\ref{cmp:sec:ch3-feature-selection-policy})
+انتشار می‌یابند.
+
+در این محاسبات، گراف مرجع، وزن‌های انتقال
+عمودی، ماسک‌ها، برچسب‌ها، وزن طبقه‌ها و
+پارامترهای تعیین‌کنندهٔ طول گشت ثابت در نظر
+گرفته می‌شوند. در ادامه صورت سقف‌دار گشت
+با افق $H$ را در نظر می‌گیریم.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\centering
+\resizebox{0.84\linewidth}{!}{%
+\begin{tikzpicture}[
+    x=1cm,y=1cm,
+    stage/.style={draw=black!55,fill=black!4,rounded corners=3pt,
+        minimum width=4.8cm,minimum height=0.95cm,
+        inner sep=4pt,font=\small,align=center},
+    mainstage/.style={stage,draw=teal!75!black,fill=teal!7},
+    dep/.style={->,>=latex,draw=black!65,line width=0.7pt},
+    centerdep/.style={dep,dashed,draw=teal!75!black}
+]
+    \node[mainstage] (loss) at (0,0)
+        {\rl{تابع هدف آموزش}\\$\mathcal L_{\mathrm{tr}}$};
+    \node[stage] (margin) at (0,-1.55)
+        {\rl{حاشیه‌ها و احتمال تخمینی برچسب}};
+    \node[stage] (dist) at (0,-3.05)
+        {\rl{سنجه‌های مقایسه}\\$d_{i,c}^{(\psi)}$};
+    \node[stage] (center) at (5.3,-4.55)
+        {\rl{مراکز طبقه‌ها}\\$\mathcal V_c$};
+    \node[mainstage] (repr) at (0,-6.05)
+        {\rl{بازنمایی نمونه‌ها}\\$\mathscr Y_s$};
+    \node[stage] (walk) at (0,-7.6)
+        {\rl{توزیع آغاز و ماتریس انتقال}\\$\rho_s,\ P_{\mathcal S_s}$};
+    \node[stage] (policy) at (0,-9.15)
+        {\rl{احتمال‌های انتخاب ویژگی}\\$\pi_s(b\mid i,a)$};
+    \node[mainstage] (theta) at (0,-10.7)
+        {\rl{پارامترهای سیاست}\\$\theta$};
+
+    \draw[dep] (loss) -- (margin);
+    \draw[dep] (margin) -- (dist);
+    \draw[dep] (dist) -- node[left,font=\footnotesize]
+        {\rl{مسیر مستقیم}} (repr);
+    \draw[centerdep] (dist.east) -| (center.north);
+    \draw[centerdep] (center.south) |- node[pos=0.75,above,font=\footnotesize]
+        {\rl{مسیر وابسته به مرکز}} (repr.east);
+    \draw[dep] (repr) -- (walk);
+    \draw[dep] (walk) -- (policy);
+    \draw[dep] (policy) -- (theta);
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای کلی انتشار مشتق تابع هدف نسبت به پارامترهای
+سیاست انتخاب ویژگی. پیکان‌ها جهت انتشار مشتق‌ها را نشان
+می‌دهند. مسیر پیوستهٔ میان سنجه‌ها و بازنمایی‌ها اثر مستقیم
+و مسیر خط‌چین اثر غیرمستقیم از طریق مراکز طبقه‌ها را
+نشان می‌دهد؛ سهم هر دو مسیر در بازنمایی‌ها تجمیع می‌شود.}
+\label{cmp:fig:ch3-gradient-flow}
+\end{figure}
+
+خواننده‌ای که تنها به نمای کلی فرایند محاسبهٔ
+گرادیان علاقه‌مند است، می‌تواند با مطالعهٔ
+شکل~\ref{cmp:fig:ch3-gradient-flow} و روند
+ارائه‌شده در زیربخش~\ref{cmp:subsec:ch3-gradient-procedure}،
+از جزئیات فنی مشتق‌گیری در زیربخش‌های میانی
+عبور کند.
+
+\subsection{مشتق زیان نسبت به ناهمانندی‌ها}
+\label{cmp:subsec:ch3-gradient-loss-dissimilarities}
+
+برای نمونهٔ آموزشی $X_i$ و هر مرکز طبقهٔ $c$،
+ناهمانندی $d_{i,c}^{(\psi)}$ مطابق
+رابطه~\eqref{cmp:eq:ch3-general-center-dissimilarity}
+تعریف شده است. در این زیربخش ناهمانندی‌ها را
+متناهی و پارامترهای مقیاس زیان را ثابت در نظر می‌گیریم.
+برای سنجهٔ ثابت $\psi$، از صورت
+کوتاه $d_{i,c}$ استفاده می‌کنیم. با توجه به
+تابع هدف وزن‌دار آموزش در
+رابطه~\eqref{cmp:eq:ch3-training-weighted-loss}،
+حساسیت آن نسبت به این ناهمانندی را تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-gradient-loss-distance-coefficient}
+\boxed{
+g_{i,c}^{(\psi)}
+:=\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial d_{i,c}^{(\psi)}}
+=\frac{\omega_{y_i}}{|D_{y_i}|}
+\frac{\partial\ell_i}{\partial d_{i,c}^{(\psi)}}.
+}
+\end{equation}
+در این مرحله، ناهمانندی‌ها ورودی‌های مستقل
+تابع زیان‌اند. وابستگی آن‌ها به بازنمایی‌ها و
+مراکز در مراحل بعدی مشتق‌گیری لحاظ می‌شود. در صورت استفاده از شباهت،
+روابط زیر با قرار دادن $d_{i,c}=-s(\mathscr Y_i,\mathcal V_c)$
+برقرارند و حساسیت نسبت به خود شباهت با تغییر علامت
+مشتق نسبت به منفی شباهت به دست می‌آید:
+\begin{equation}\label{cmp:eq:ch3-gradient-loss-similarity-coefficient}
+g_{i,c}^{(s)}
+:=\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial s(\mathscr Y_i,\mathcal V_c)}
+=-\left.
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial d_{i,c}}
+\right|_{d_{i,u}=-s(\mathscr Y_i,\mathcal V_u),\ u=1,\ldots,K}.
+\end{equation}
+
+برای زیان‌های مبتنی بر حاشیهٔ تعلق، اندیس نزدیک‌ترین
+مرکز رقیب طبقهٔ $c$ را با $r_i(c)$ نشان می‌دهیم:
+\begin{equation}\label{cmp:eq:ch3-gradient-nearest-rival}
+r_i(c)\in\arg\min_{r\ne c}d_{i,r},
+\end{equation}
+که در صورت تساوی، کوچک‌ترین اندیس انتخاب می‌شود.
+استخراج روابط این زیربخش در
+بخش~\ref{app:ch3-gradient-loss-dissimilarities}
+از پیوست گرادیان آمده است.
+
+\paragraph{زیان لگاریتمی.}
+با استفاده از بردار حاشیه‌های تعلق در
+رابطه~\eqref{cmp:eq:ch3-all-class-margin-vector}
+و مشتق زیان نسبت به حاشیه‌ها در
+رابطه~\eqref{cmp:eq:ch3-training-margin-nll-derivative}،
+در حالت یکتایی نزدیک‌ترین رقیب برای همهٔ طبقه‌ها داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-nll-distance}
+\boxed{
+\frac{\partial\ell_i}{\partial d_{i,r}}
+=\sum_{c=1}^{K}
+\frac{\widehat p_{i,c}^{(\psi,\tau_\psi)}-Y_{ic}}{\tau_\psi}
+\bigl(\mathbf1\{r=r_i(c)\}-\mathbf1\{r=c\}\bigr).
+}
+\end{equation}
+
+\paragraph{زیان سیگموئیدی.}
+با فرض یکتایی نزدیک‌ترین رقیب طبقهٔ واقعی،
+از روابط~\eqref{cmp:eq:ch3-training-true-class-margin}
+و~\eqref{cmp:eq:ch3-training-sigmoid-derivative}
+نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-sigmoid-distance}
+\boxed{
+\frac{\partial\ell_i}{\partial d_{i,r}}
+=-\frac{\ell_i(1-\ell_i)}{\tau_{\mathrm{SG}}}
+\bigl(\mathbf1\{r=r_i(y_i)\}-\mathbf1\{r=y_i\}\bigr).
+}
+\end{equation}
+در این زیان، مشتق موضعی نسبت به ناهمانندی
+تمام مراکز، به‌جز مرکز طبقهٔ واقعی و نزدیک‌ترین
+مرکز رقیب، صفر است.
+
+در صورت تساوی نزدیک‌ترین رقبا، روابط دو زیان پیشین
+برای محاسبهٔ عددی بر اساس رقیب منتخب به کار می‌روند
+و لزوماً بیانگر مشتق معمول تابع نیستند.
+جزئیات در بخش~\ref{app:ch3-gradient-loss-ties}
+پیوست آمده است.
+
+\paragraph{زیان سافت‌پلاس.}
+با استفاده از حاشیهٔ دوتایی در
+رابطه~\eqref{cmp:eq:ch3-training-pairwise-margin}
+و مشتق زیان در
+رابطه~\eqref{cmp:eq:ch3-training-softplus-derivative}
+داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-softplus-distance}
+\boxed{
+\begin{aligned}
+\frac{\partial\ell_i}{\partial d_{i,r}}
+&=\frac{\partial\ell_i}{\partial m_{i,r}^{(\psi)}},
+\qquad r\ne y_i,\\
+\frac{\partial\ell_i}{\partial d_{i,y_i}}
+&=-\sum_{r\ne y_i}
+\frac{\partial\ell_i}{\partial m_{i,r}^{(\psi)}}.
+\end{aligned}}
+\end{equation}
+در این زیان همهٔ طبقه‌های رقیب در محاسبهٔ
+مشتق دخالت دارند و یکتایی نزدیک‌ترین رقیب
+لازم نیست.
+
+\paragraph{خاصیت مشترک مشتق‌ها.}
+هر سه زیان نسبت به افزودن مقداری ثابت به همهٔ
+ناهمانندی‌های یک نمونه ناوردا هستند؛ زیرا حاشیه‌ها
+تغییر نمی‌کنند. مشتق این همانی نسبت به مقدار ثابت
+افزوده‌شده در صفر، در نقاط مشتق‌پذیر، مجموع
+مشتق‌های جزئی را برابر صفر قرار می‌دهد. در قرارداد
+انتخاب شاخه نیز اختلاف دو شاخص در روابط مشتق
+دارای مجموع صفر است. بنابراین در هر دو حالت داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-loss-zero-sum}
+\boxed{
+\sum_{c=1}^{K}\frac{\partial\ell_i}{\partial d_{i,c}}=0,
+\qquad
+\sum_{c=1}^{K}g_{i,c}^{(\psi)}=0.
+}
+\end{equation}
+این رابطه می‌تواند برای بررسی صحت محاسبات
+عددی مشتق‌ها نیز به کار رود. اثبات آن در
+بخش~\ref{app:ch3-gradient-loss-zero-sum} پیوست
+ارائه شده است.
+
+\subsection{مشتق سنجه‌های ناهمانندی و شباهت}
+\label{cmp:subsec:ch3-gradient-measures}
+
+برای توزیع‌های $P,Q$ با مؤلفه‌های اکیداً مثبت،
+مشتق‌های جزئی سنجه‌های معرفی‌شده در
+زیربخش~\ref{cmp:subsec:ch3-decision-dissimilarities}
+را نسبت به هر دو آرگومان محاسبه می‌کنیم.
+در اینجا $\nabla_P$ و $\nabla_Q$ به‌ترتیب
+بردار ستونی مشتق‌های جزئی نسبت به مؤلفه‌های
+آرگومان نخست و دوم سنجه‌اند.
+این مشتق‌ها با در نظر گرفتن مختصات به‌عنوان
+متغیرهای مستقل نوشته می‌شوند؛ اما از آنجا که
+$P,Q\in\Delta_K$، تغییرات مجاز توزیع‌ها
+شرط‌های
+\[
+\sum_{u=1}^{K}\mathrm dP(u)=0,\qquad
+\sum_{u=1}^{K}\mathrm dQ(u)=0
+\]
+را ارضا می‌کنند. در قاعدهٔ زنجیره‌ای، مشتق‌های
+جزئی زیر بر همین تغییرات مجاز اعمال می‌شوند.
+ازاین‌رو افزودن مضرب ثابتی از بردار همه‌یک به هر یک از
+دو گرادیان، در انتشار مشتق روی سیمپلکس بی‌اثر است.
+اثبات روابط و بررسی شرایط اعتبار در
+بخش~\ref{app:ch3-gradient-measures} از پیوست
+محاسبات گرادیان ارائه شده است.
+
+\paragraph{واگرایی کولبک--لایبلر.}
+از رابطه~\eqref{cmp:eq:ch3-KL-definition} داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-kl-partials}
+\boxed{\begin{aligned}
+\frac{\partial d_{\mathrm{KL}}(P,Q)}{\partial P(u)}
+&=\log\frac{P(u)}{Q(u)}+1,\\
+\frac{\partial d_{\mathrm{KL}}(P,Q)}{\partial Q(u)}
+&=-\frac{P(u)}{Q(u)}.
+\end{aligned}}
+\end{equation}
+
+\paragraph{واگرایی جنسن--شنون.}
+از رابطه~\eqref{cmp:eq:ch3-decision-js} نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-js-partials}
+\boxed{\begin{aligned}
+\frac{\partial d_{\mathrm{JS}}(P,Q)}{\partial P(u)}
+&=\frac12\log\frac{2P(u)}{P(u)+Q(u)},\\
+\frac{\partial d_{\mathrm{JS}}(P,Q)}{\partial Q(u)}
+&=\frac12\log\frac{2Q(u)}{P(u)+Q(u)}.
+\end{aligned}}
+\end{equation}
+
+\paragraph{جذر واگرایی و شباهت.}
+در نقاط مشتق‌پذیری واگرایی جنسن--شنون، اگر
+$d_{\mathrm{JS}}(P,Q)>0$ باشد، مطابق
+رابطه~\eqref{cmp:eq:ch3-decision-js-metric}
+برای هر یک از آرگومان‌ها $R\in\{P,Q\}$ داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-sqrt-js-partials}
+\nabla_R d_{\sqrt{\mathrm{JS}}}(P,Q)
+=\frac{\nabla_R d_{\mathrm{JS}}(P,Q)}
+{2\sqrt{d_{\mathrm{JS}}(P,Q)}}.
+\end{equation}
+همچنین با استفاده از تعریف شباهت در
+رابطه~\eqref{cmp:eq:ch3-decision-js-similarity}:
+\begin{equation}\label{cmp:eq:ch3-gradient-js-similarity-partials}
+\nabla_R s(P,Q)=-\frac{1}{\log2}\nabla_R d_{\mathrm{JS}}(P,Q).
+\end{equation}
+در زیان مبتنی بر شباهت، مشتق خود شباهت
+با حساسیت $g_{i,c}^{(s)}$ در
+رابطه~\eqref{cmp:eq:ch3-gradient-loss-similarity-coefficient}
+به کار می‌رود؛ استفاده از منفی شباهت نیز
+با حساسیت نسبت به همان کمیت معادل است.
+
+\paragraph{شرایط اعتبار.}
+متناهی‌بودن سنجه به‌تنهایی مشتق‌پذیری آن را
+تضمین نمی‌کند. اگر تکیه‌گاه هر توزیع در
+همسایگی پارامترهای سیاست ثابت باشد، مؤلفه‌های
+ساختاری صفر تغییر نمی‌کنند و مشتق تنها روی
+مؤلفه‌های متغیر محاسبه می‌شود. در KL لازم است
+تکیه‌گاه $P$ زیرمجموعهٔ تکیه‌گاه $Q$ باشد.
+در JSD تکیه‌گاه‌ها می‌توانند متفاوت باشند؛
+برای یک مؤلفهٔ مثبت در یک آرگومان و صفر ساختاری
+در آرگومان دیگر، تنها مشتق مربوط به مؤلفهٔ
+مثبت لازم است. در تغییر تکیه‌گاه، مشتق متناهی
+لزوماً وجود ندارد. همچنین، در $P=Q$ رابطهٔ
+مشتق جذر JSD قابل استفاده نیست و این متریک
+در حالت کلی در نقطهٔ برابری مشتق‌پذیر نیست.
+جزئیات در بخش~\ref{app:ch3-gradient-measures-boundary}
+پیوست آمده است.
+
+در صورت نیاز می‌توان از هموارسازی مشترک با
+بردار یکنواخت $U=(1/K,\ldots,1/K)$ و پارامتر
+ثابت $0<\eta<1$ استفاده کرد:
+\begin{equation}\label{cmp:eq:ch3-stable-smoothed-representations}
+\boxed{
+\mathscr Y_i^{(\eta)}=(1-\eta)\mathscr Y_i+\eta U,
+\qquad
+\mathcal V_c^{(\eta)}=(1-\eta)\mathcal V_c+\eta U
+=\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr Y_i^{(\eta)}.
+}
+\end{equation}
+مراکز هموارشده همچنان میانگین بازنمایی‌های
+هموارشده‌اند و تمام مؤلفه‌ها حداقل $\eta/K$
+هستند. برای هر سنجهٔ مشتق‌پذیر در ورودی
+هموارشده، مشتق نسبت به هر آرگومان خام برابر
+$(1-\eta)$ برابر مشتق نسبت به آرگومان
+هموارشده است. اثبات و کران KL هموارشده در
+بخش~\ref{app:ch3-gradient-measures-smoothing}
+پیوست ارائه شده است. هموارسازی تابع هدف
+را تغییر می‌دهد و جزء الزامی تعریف مدل نیست؛
+همچنین برابری دو توزیع را از بین نمی‌برد
+و مشکل مشتق جذر JSD در آن نقطه را رفع نمی‌کند.
+
+\subsection{انتقال مشتق به بازنمایی‌ها و مراکز طبقه‌ها}
+\label{cmp:subsec:ch3-gradient-centers-representations}
+
+از آنجا که مراکز مطابق
+رابطه~\eqref{cmp:eq:ch3-class-center}
+از بازنمایی‌های آموزشی محاسبه می‌شوند، هر
+بازنمایی علاوه بر اثر مستقیم بر زیان نمونهٔ خود،
+از مسیر مرکز طبقهٔ خود بر زیان تمام نمونه‌های
+آموزشی، از جمله خود نمونه، نیز اثر می‌گذارد.
+ابتدا مراکز و بازنمایی‌ها را به‌عنوان ورودی‌های
+مستقل تابع هدف در نظر می‌گیریم؛ یعنی هنگام
+مشتق‌گیری نسبت به یک مرکز، بازنمایی‌ها و سایر
+مراکز ثابت‌اند. با استفاده از حساسیت
+رابطه~\eqref{cmp:eq:ch3-gradient-loss-distance-coefficient}
+و مشتق‌های زیربخش~\ref{cmp:subsec:ch3-gradient-measures}،
+برای مرکز طبقهٔ $c$ داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-center-accumulation}
+\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}
+=\sum_{i=1}^{n}g_{i,c}^{(\psi)}
+\nabla_Q d_\psi(\mathscr Y_i,\mathcal V_c).
+\end{equation}
+جمع در این رابطه روی تمام نمونه‌های آموزشی
+است، نه فقط اعضای طبقهٔ $c$.
+اکنون وابستگی مراکز به بازنمایی‌ها را مطابق
+رابطه~\eqref{cmp:eq:ch3-class-center} برقرار
+می‌کنیم. برای بازنمایی نمونهٔ آموزشی $X_s$،
+گرادیان کل را به‌صورت بردار ستونی
+$\mathbf g_s\in\mathbb R^{K\times1}$ می‌نویسیم:
+\begin{equation}\label{cmp:eq:ch3-gradient-representation-total}
+\boxed{\begin{aligned}
+\mathbf g_s
+:=\nabla_{\mathscr Y_s}\mathcal L_{\mathrm{tr}}
+&=\sum_{c=1}^{K}g_{s,c}^{(\psi)}
+\nabla_P d_\psi(\mathscr Y_s,\mathcal V_c)\\
+&\quad+\frac1{|D_{y_s}|}
+\nabla_{\mathcal V_{y_s}}\mathcal L_{\mathrm{tr}}.
+\end{aligned}}
+\end{equation}
+در استفاده از شباهت، می‌توان به جای $d_\psi$
+و $g_{i,c}^{(\psi)}$ به‌ترتیب از خود شباهت و
+حساسیت $g_{i,c}^{(s)}$ در
+رابطه~\eqref{cmp:eq:ch3-gradient-loss-similarity-coefficient}
+استفاده کرد؛ یا به‌طور معادل، منفی شباهت و
+حساسیت نسبت به آن را به کار برد.
+جملهٔ نخست مسیر مستقیم با ثابت فرض کردن مراکز
+و جملهٔ دوم مسیر وابسته به مرکز طبقهٔ واقعی
+است. این رابطه برای سیاست مشترک و سیاست شرطی
+به طبقه یکسان است؛ تفاوت آن‌ها در نحوهٔ
+وابستگی بازنمایی‌ها به پارامترهای سیاست است.
+شرایط اعتبار مشتق‌ها همان شرایط
+زیربخش~\ref{cmp:subsec:ch3-gradient-measures} است.
+در صورت استفاده از هموارسازی مشترک، اگر مشتق‌های
+سنجه نسبت به ورودی‌های هموارشده محاسبه شوند،
+عامل $(1-\eta)$ باید در هر یک از دو مسیر
+دقیقاً یک‌بار لحاظ شود.
+
+از آنجا که سهم وابسته به مرکز برای همهٔ
+اعضای یک طبقه یکسان است، گرادیان هر مرکز
+را یک‌بار محاسبه و در گرادیان بازنمایی‌های
+اعضای آن طبقه بازاستفاده می‌کنیم. برای سنجه‌های
+این پژوهش، محاسبهٔ مشتق یک زوج توزیع هزینهٔ
+$O(K)$ دارد؛ بنابراین هزینهٔ انتقال مشتق از
+ناهمانندی‌ها به مراکز و بازنمایی‌ها، پس از
+محاسبهٔ حساسیت‌ها، $O(nK^2)$ است. این هزینه
+برای شمار ثابت طبقه‌ها نسبت به $n$ خطی است.
+محاسبهٔ سهم زوج‌های نمونه و مرکز قابل موازی‌سازی
+است؛ پس از تجمیع گرادیان مراکز نیز محاسبهٔ
+گرادیان کل هر بازنمایی مستقل انجام می‌شود.
+اثبات روابط و صورت‌های خاص مشتق در
+بخش~\ref{app:ch3-gradient-centers-representations}
+از پیوست محاسبات گرادیان آمده است.
+
+\subsection{مشتق بازنمایی نسبت به احتمال‌های انتقال}
+\label{cmp:subsec:ch3-gradient-exact-walk}
+
+برای هر مبدأ $X_s$، از محاسبهٔ پیش‌رونده در
+رابطه~\eqref{cmp:eq:ch3-matrix-forward-recursion}
+استفاده می‌کنیم. در ادامه داده، برچسب‌ها،
+ماسک‌ها، وزن‌ها و احتمال‌های عمودی و پارامترهای
+$\beta,\lambda,H$ ثابت‌اند؛ در نتیجه ضرایب
+$\alpha_t^{(H)}$ و ماتریس تجمیع
+$\mathsf M_s^{(Y)}$ نیز ثابت‌اند.
+با استفاده از گرادیان کل بازنمایی در
+رابطه~\eqref{cmp:eq:ch3-gradient-representation-total}،
+بردار ستونی حساسیت نسبت به توزیع حالت‌های گام
+$t$ را با $\mathbf g_{s,t}^{(\nu)}$ نشان می‌دهیم:
+\begin{equation}\label{cmp:eq:ch3-gradient-walk-adjoint}
+\boxed{\begin{aligned}
+\mathbf g_{s,t}^{(\nu)}
+&:=\nabla_{\nu_{s,t}}\mathcal L_{\mathrm{tr}}
+\in\mathbb R^{m_s\times1},\quad 1\le t\le H,\\
+\mathbf g_{s,H+1}^{(\nu)}&=0_{m_s\times1},\\
+\mathbf g_{s,t}^{(\nu)}
+&=\alpha_t^{(H)}\mathsf M_s^{(Y)}\mathbf g_s
++P_{\mathcal S_s}\mathbf g_{s,t+1}^{(\nu)},
+\qquad t=H,\ldots,1.
+\end{aligned}}
+\end{equation}
+در این تعریف، مشتق شامل تمام سهم‌های گام $t$
+و گام‌های پس از آن در بازنمایی مبدأ $s$ است؛
+سهم‌های وابسته به مراکز قبلاً در $\mathbf g_s$
+تجمیع شده‌اند. از مقایسه با بازگشت پس‌روندهٔ
+محاسبهٔ بازنمایی در
+رابطه~\eqref{cmp:eq:ch3-matrix-backward-recursion}
+نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-walk-backward-equivalence}
+\boxed{\mathbf g_{s,t}^{(\nu)}=G_{s,t}\mathbf g_s.}
+\end{equation}
+بنابراین برای انتشار مشتق کافی است یک بردار
+ستونی با $m_s$ مؤلفه را به‌جای ماتریسی با
+$m_s$ سطر و $K$ ستون محاسبه کنیم.
+
+سهم گشت مبدأ $s$ در مشتق نسبت به توزیع نخستین
+گام و درایه‌های ماتریس انتقال میانی چنین است:
+\begin{equation}\label{cmp:eq:ch3-gradient-walk-transition}
+\boxed{\begin{aligned}
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial\rho_s(v)}
+&=\mathbf g_{s,1}^{(\nu)}(v),\\
+\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial[P_{\mathcal S_s}]_{u,v}}
+&=\sum_{t=1}^{H-1}\nu_{s,t}(u)
+\mathbf g_{s,t+1}^{(\nu)}(v).
+\end{aligned}}
+\end{equation}
+در این روابط $u,v$ اندیس حالت‌های فضای
+$\mathcal S_s$ هستند. مشتق‌ها نسبت به نسخهٔ
+محلی و مختص مبدأ از توزیع آغاز و ماتریس انتقال،
+با ثابت فرض کردن نسخه‌های سایر مبدأها، محاسبه
+می‌شوند؛ هنوز قیود نرمال‌سازی یا اشتراک
+پارامترهای سیاست اعمال نشده‌اند.
+برای $H=1$ جمع انتقال‌های میانی تهی و صفر است
+و $\mathbf g_{s,1}^{(\nu)}
+=\mathsf M_s^{(Y)}\mathbf g_s$ خواهد بود.
+
+مطابق روابط~\eqref{cmp:eq:ch3-origin-transition-entry}
+و~\eqref{cmp:eq:ch3-block-first-step}، احتمال انتقال
+حاصل ضرب احتمال انتخاب ویژگی در احتمال انتقال
+عمودی است. برای $(X_i,a)\in\mathcal S_s$ و
+$b\in A_{X_i}$، حساسیت نسبت به کاربرد محلی
+احتمال انتخاب ویژگی در گشت مبدأ $s$ چنین است:
+\begin{equation}\label{cmp:eq:ch3-gradient-local-policy-middle}
+\boxed{\begin{aligned}
+g_{s;i,a,b}^{(\pi)}
+&:=\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial\pi_s(b\mid i,a)}\\
+&=\sum_{t=1}^{H-1}\nu_{s,t}(i,a)
+\sum_{j:(X_j,b)\in\mathcal S_s}
+q_b^{(s)}(j\mid i)\mathbf g_{s,t+1}^{(\nu)}(j,b).
+\end{aligned}}
+\end{equation}
+برای نخستین انتخاب، با $b\in A_{X_s}$ داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-local-policy-start}
+\boxed{\begin{aligned}
+g_{s;s,\bot,b}^{(\pi)}
+&:=\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial\pi_s(b\mid s,\bot)}\\
+&=\sum_{j:(X_j,b)\in\mathcal S_s}
+q_b(j\mid s)\mathbf g_{s,1}^{(\nu)}(j,b).
+\end{aligned}}
+\end{equation}
+این حساسیت‌ها پیش از اعمال قید نرمال‌سازی
+سطر سیاست و اشتراک پارامترها محاسبه می‌شوند.
+به این ترتیب نه تشکیل ژاکوبین کامل بازنمایی
+نسبت به احتمال‌ها و نه ذخیرهٔ ماتریس کامل مشتق
+نسبت به درایه‌های انتقال ضروری است.
+
+برای گراف تنک، همین روابط با جایگزینی
+$\widetilde P_{\mathcal S_s}$،
+$\widetilde q_b^{(s)}(j\mid i)$ و
+$\widetilde q_b(j\mid s)$ به‌ترتیب به جای
+ماتریس انتقال، احتمال عمودی میانی و احتمال
+عمودی نخستین گراف کامل برقرارند؛ مطابق
+روابط~\eqref{cmp:eq:ch3-sparse-origin-transition}
+و~\eqref{cmp:eq:ch3-sparse-vertical-transition}.
+در پیاده‌سازی هر دو گراف، مجموعهٔ مقصدهای مجاز
+و احتمال‌های عمودی از همان زیرروال
+\ref{cmp:alg:ch3-vertical-row} به دست می‌آیند.
+در هر گام پس‌رونده، جمع عمودی برای یک زوج
+$(i,b)$ مستقل از ویژگی ورودی $a$ است و می‌توان
+آن را یک‌بار محاسبه و در انتخاب‌های افقی و
+تجمیع حساسیت‌های محلی بازاستفاده کرد.
+بنابراین با حفظ ساختار بخش~\ref{cmp:subsec:ch3-computational-procedures}،
+مرتبهٔ هزینهٔ یک گام پس‌رونده و تجمیع مشتق
+همان مرتبهٔ هزینهٔ یک گام پیش‌رونده است.
+اثبات روابط، شرایط اعتبار و جزئیات ساختاری
+محاسبات در بخش~\ref{app:ch3-gradient-walk}
+از پیوست محاسبات گرادیان آمده‌اند.
+
+\subsection{مشتق احتمال انتخاب ویژگی نسبت به پارامترهای سیاست}
+\label{cmp:subsec:ch3-gradient-policy-parameters}
+
+در زیربخش پیشین، حساسیت تابع هدف آموزش
+نسبت به احتمال‌های انتخاب ویژگی در هر گشت
+به دست آمد. از آنجا که این احتمال‌ها مستقیماً
+پارامترهای قابل‌آموزش سیاست نیستند، در این
+زیربخش مشتق را ابتدا به امتیازهای خام انتخاب
+ویژگی و سپس به پارامترهای تولیدکنندهٔ آن‌ها
+منتقل می‌کنیم.
+
+برای گشت با مبدأ $X_s$، امتیاز خام انتخاب
+ویژگی $b$ در وضعیت $(X_i,a)$ را با
+$z_{s;i,a,b}$ نشان می‌دهیم. این نماد به
+کاربرد موضعی امتیاز خام در گشت مبدأ $s$
+اشاره دارد و لزوماً معرف پارامتری مستقل نیست.
+مطابق رابطه~\eqref{cmp:eq:ch3-fixed-policy-softmax}،
+احتمال انتخاب ویژگی از نرمال‌سازی با بیشینهٔ
+هموار روی مجموعهٔ ویژگی‌های مجاز نمونهٔ جاری
+حاصل می‌شود:
+\[
+\pi_s(b\mid i,a)=
+\frac{\exp(z_{s;i,a,b})}
+{\sum_{u\in A_{X_i}}\exp(z_{s;i,a,u})}.
+\]
+با ثابت‌بودن مجموعهٔ ویژگی‌های مجاز و
+متناهی‌بودن امتیازهای خام، برای
+$b,u\in A_{X_i}$ داریم:
+\begin{equation}\label{cmp:eq:ch3-gradient-masked-softmax}
+\frac{\partial\pi_s(b\mid i,a)}
+{\partial z_{s;i,a,u}}
+=\pi_s(b\mid i,a)
+\bigl(\mathbf1\{b=u\}-\pi_s(u\mid i,a)\bigr).
+\end{equation}
+با استفاده از حساسیت‌های
+روابط~\eqref{cmp:eq:ch3-gradient-local-policy-middle}
+و~\eqref{cmp:eq:ch3-gradient-local-policy-start}،
+از قاعدهٔ زنجیره‌ای نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-local-score}
+\boxed{\begin{aligned}
+g_{s;i,a,u}^{(z)}
+&:=\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial z_{s;i,a,u}}\\
+&=\pi_s(u\mid i,a)\Bigg[
+g_{s;i,a,u}^{(\pi)}\\
+&\qquad-\sum_{b\in A_{X_i}}
+\pi_s(b\mid i,a)g_{s;i,a,b}^{(\pi)}
+\Bigg].
+\end{aligned}}
+\end{equation}
+این مشتق نسبت به کاربرد موضعی امتیاز خام،
+پیش از تجمیع سهم پارامترهای مشترک، محاسبه
+می‌شود. رابطه برای نخستین انتخاب ویژگی
+نیز با قرار دادن $i=s$ و $a=\bot$ برقرار است.
+امتیازهای ویژگی‌های نامجاز در نرمال‌سازی
+شرکت نمی‌کنند؛ بنابراین سهم مشتق نسبت به
+آن‌ها در کاربرد موضعی همان سطر صفر است.
+
+همچنین از رابطهٔ بالا نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-local-score-zero-sum}
+\boxed{\sum_{u\in A_{X_i}}g_{s;i,a,u}^{(z)}=0.}
+\end{equation}
+این خاصیت با ناوردایی نرمال‌سازی با بیشینهٔ
+هموار نسبت به افزودن یک ثابت مشترک به
+امتیازهای خام هر سطر سازگار است. اگر مجموعهٔ
+ویژگی‌های مجاز تنها یک عضو داشته باشد،
+احتمال انتخاب آن ویژگی برابر یک و حساسیت
+نسبت به امتیاز خام آن صفر خواهد بود.
+
+\paragraph{انتقال مشتق به پارامترهای سیاست.}
+با توجه به امکان اشتراک پارامترها میان
+امتیازهای خام، نمونه‌ها و گشت‌های مختلف،
+گرادیان تابع هدف نسبت به پارامترهای
+قابل‌آموزش سیاست از تجمیع تمام کاربردهای
+آن‌ها حاصل می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-parameter-chain}
+\boxed{\begin{aligned}
+\nabla_\theta\mathcal L_{\mathrm{tr}}
+=\sum_{s=1}^{n}\Bigg[
+&\sum_{b\in A_{X_s}}g_{s;s,\bot,b}^{(z)}
+\nabla_\theta z_{s;s,\bot,b}\\
+&+\sum_{\substack{1\le i\le n\\i\ne s}}
+\sum_{a\in A_{X_i}}\sum_{b\in A_{X_i}}
+g_{s;i,a,b}^{(z)}\nabla_\theta z_{s;i,a,b}
+\Bigg].
+\end{aligned}}
+\end{equation}
+در خانواده‌هایی که امتیازهای خام مستقیماً
+پارامترهای قابل‌آموزش سیاست هستند،
+محاسبهٔ رابطهٔ بالا به تجمیع حساسیت
+کاربردهای مختلف هر پارامتر محدود می‌شود.
+نحوهٔ این تجمیع به ساختار اشتراک پارامترها
+در خانوادهٔ سیاست بستگی دارد.
+
+اشتراک پارامترهای سطر آغاز و سطرهای انتقال
+میانی می‌تواند مستقل از یکدیگر تعیین شود.
+برای مثال، در سیاست گره--طبقه می‌توان
+امتیازهای انتقال میانی را وابسته به گره
+جاری تعریف کرد، درحالی‌که امتیازهای آغاز
+میان تمام نمونه‌های متعلق به یک طبقه
+مشترک باشند. در این حالت، تعیین امتیازهای
+آغاز برای نمونهٔ جدید به درون‌یابی نیاز
+ندارد و نرمال‌سازی روی ماسک همان نمونه انجام
+می‌شود؛ مطابق قرارداد سیاست آغاز در
+زیربخش~\ref{cmp:subsec:ch3-out-of-graph-policy}
+و تعریف خانواده‌های سیاست در
+زیربخش‌های~\ref{cmp:subsec:ch3-node-policy-families}
+و~\ref{cmp:subsec:ch3-shared-matrix-policy}.
+
+در خانوادهٔ ماتریس توابع پارامتری، مشتق
+امتیازهای خام نسبت به پارامترهای قابل‌آموزش
+از مشتق توابع تولیدکنندهٔ امتیاز به دست
+می‌آید. مطابق
+رابطه~\eqref{cmp:eq:ch3-parametric-feature-score}
+برای انتقال‌های میانی داریم:
+\[
+\nabla_\theta z_{s;i,a,b}
+=\nabla_\theta F_{c_s,a,b}
+\bigl(a(X_i),b(X_i);\Theta\bigr).
+\]
+برای نخستین انتخاب نیز مطابق
+رابطه~\eqref{cmp:eq:ch3-parametric-start-score}:
+\[
+\nabla_\theta z_{s;s,\bot,b}
+=\nabla_\theta F_{c_s,b}
+\bigl(b(X_s);\Theta\bigr).
+\]
+در اینجا $\theta$ نمایندهٔ پارامترهای
+قابل‌آموزش سیاست است که در خانوادهٔ
+پارامتری از مؤلفه‌های قابل‌آموزش $\Theta$
+تشکیل می‌شود. توابع تولیدکنندهٔ امتیاز
+می‌توانند ساختارهای خطی یا غیرخطی، از جمله
+شبکه‌های عصبی، داشته باشند. ساختار درونی
+این توابع تنها نحوهٔ محاسبهٔ مشتق امتیازهای
+خام نسبت به پارامترهایشان را تعیین می‌کند
+و روابط استخراج‌شده برای انتقال مشتق از
+تابع هدف تا امتیازهای خام مستقل از انتخاب
+این ساختارند؛ مشروط به اعتبار مشتق‌ها در
+نقطهٔ مورد بررسی.
+
+در سیاست‌های شرطی به طبقه، با توجه به
+قرارداد آموزش $c_s=y_s$، سهم هر گشت به
+پارامترهای سیاست برگزیدهٔ همان مبدأ منتقل
+می‌شود. این امر مانع انتقال اثر غیرمستقیم
+زیان سایر طبقه‌ها از مسیر مراکز نیست؛
+زیرا این اثر پیش‌تر در گرادیان بازنمایی‌ها
+در رابطه~\eqref{cmp:eq:ch3-gradient-representation-total}
+لحاظ شده است. برای سیاست یکنواخت،
+پارامتر قابل‌آموزشی وجود ندارد.
+
+در بخش~\ref{app:ch3-gradient-policy-parameters}
+از پیوست محاسبات گرادیان، روابط این زیربخش اثبات
+و صورت‌های خاص تجمیع گرادیان برای خانواده‌های مختلف
+سیاست ارائه شده‌اند.
+
+\subsection{زیرروال‌ها و روند محاسبهٔ گرادیان}
+\label{cmp:subsec:ch3-gradient-procedure}
+
+برای محاسبهٔ یک گرادیان تمام‌دسته‌ای، پارامترهای
+سیاست در تمام مراحل ثابت نگه داشته می‌شوند.
+گراف و ضرایب گشت از زیرروال‌های
+بخش~\ref{cmp:subsec:ch3-computational-procedures}
+و مراکز از زیرروال
+\ref{cmp:alg:ch3-build-centers} به دست می‌آیند.
+در اینجا فقط زیرروال‌های لازم برای انتشار
+مشتق و اتصال آن‌ها به محاسبات پیش‌رونده را
+معرفی می‌کنیم. هر محاسبهٔ مربوط به یک مبدأ
+با عضو برگزیدهٔ خانوادهٔ سیاست مطابق
+$c_s=y_s$ در آموزش انجام می‌شود؛ در خانوادهٔ
+مستقل از طبقه همان سیاست مشترک به کار می‌رود.
+
+\paragraph{محاسبهٔ پیش‌رونده و تاریخچهٔ گشت.}
+برای انتشار مشتق، به توزیع‌های گام‌های گشت
+نیاز داریم. زیرروال
+\ref{cmp:alg:ch3-gradient-forward-trace}
+از همان زیرروال‌های تشکیل توزیع آغاز و
+انتشار یک گام در بخش
+~\ref{cmp:subsec:ch3-computational-procedures}
+استفاده می‌کند. برخلاف روند
+\ref{cmp:alg:ch3-exact-walk-expectation}،
+در اینجا فقط بازنمایی برچسبی لازم است؛
+ازاین‌رو مستقیماً از ماتریس تجمیع برچسب
+در رابطه~\eqref{cmp:eq:ch3-state-aggregation-matrices}
+استفاده می‌کنیم و بردار نمونه‌ای $h_s$ را
+نمی‌سازیم. تاریخچه را می‌توان در مرحلهٔ
+پیش‌رونده نگه داشت یا پیش از انتشار مشتق
+با همان سیاست دوباره محاسبه کرد.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{ForwardTrace}$: بازنمایی برچسبی و توزیع‌های گام‌ها}
+\label{cmp:alg:ch3-gradient-forward-trace}
+\begin{algorithmic}[1]
+\REQUIRE مبدأ $s$؛ سیاست برگزیدهٔ $\pi_s$؛ مرجع $D,Y$؛
+$\boldsymbol\alpha^{(H)},N,\widetilde q$
+\ENSURE $\mathscr Y_s$ و $(\nu_{s,t})_{t=1}^{H}$ یا وضعیت نامعتبر
+\STATE $\mathcal C_s\gets\varnothing$
+\STATE $\nu_{s,1}\gets\operatorname{FirstState}(s;\pi_s,D,N,\widetilde q)$
+\IF{توزیع آغاز نامعتبر است}
+    \STATE \textbf{بازگردان} $\bot$
+\ENDIF
+\STATE $\mathscr Y_s\gets0_{1\times K}$
+\FOR{$t=1,\ldots,H$}
+    \FORALL{$(X_j,b)\in\operatorname{supp}(\nu_{s,t})$}
+        \STATE $\mathscr Y_s[y_j]\gets\mathscr Y_s[y_j]
+        +\alpha_t^{(H)}\nu_{s,t}(j,b)$
+    \ENDFOR
+    \IF{$t<H$}
+        \STATE $\nu_{s,t+1}\gets
+        \operatorname{Advance}(\nu_{s,t},s,\pi_s,N,\widetilde q,\mathcal C_s)$
+        با اجرای تنک
+    \ENDIF
+\ENDFOR
+\STATE \textbf{بازگردان} $(\mathscr Y_s,(\nu_{s,t})_{t=1}^{H})$
+\end{algorithmic}
+\end{algorithm}
+
+در اجرای تنک زیرروال
+\ref{cmp:alg:ch3-advance-walk-state}،
+توزیع خروجی به‌صورت نگاشت تهی با مقدار
+پیش‌فرض صفر مقداردهی می‌شود و تنها گره‌هایی
+پیمایش می‌شوند که دست‌کم یک حالت دارای
+جرم مثبت در توزیع ورودی دارند. در جمع
+افقی فقط حالت‌های دارای جرم مثبت همان
+گره مشارکت می‌کنند و انتشار عمودی فقط
+برای سهم‌های مثبت انجام می‌شود.
+این تغییر، حذف جمله‌های صفر از همان
+روابط است و قانون انتقال را تغییر نمی‌دهد.
+در ادامه، تکیه‌گاه‌ها به معنای تکیه‌گاه
+ریاضی‌اند و حذف جرم کوچکِ مثبت مجاز نیست.
+
+\paragraph{زیان و حساسیت ناهمانندی‌ها.}
+زیرروال~\ref{cmp:alg:ch3-gradient-loss-sensitivity}
+مقدار زیان و حساسیت‌های وزن‌دار آن را
+برای یک نمونه محاسبه می‌کند. برای یکسان‌سازی
+دو قرارداد ناهمانندی و شباهت، در این
+زیربخش به‌طور محلی $d(P,Q)=d_\psi(P,Q)$
+برای ناهمانندی و $d(P,Q)=-s(P,Q)$ برای
+شباهت در نظر گرفته می‌شود و
+$d_{i,c}=d(\mathscr Y_i,\mathcal V_c)$ است.
+صورت کوتاه $g_{i,c}$ در شبه‌کدها حساسیت
+نسبت به همین کمیت ورودی است؛ در حالت
+ناهمانندی همان $g_{i,c}^{(\psi)}$ و در
+حالت شباهت برابر $-g_{i,c}^{(s)}$ است.
+در زیرروال بعدی نیز مشتق همان کمیت به کار
+می‌رود. برای زیان لگاریتمی از احتمال تخمینی
+مبتنی بر حاشیه بدون تثبیت نرم استفاده
+می‌کنیم. در زیان‌های دارای کمینه، کوچک‌ترین
+اندیس رقیب فعال به‌عنوان قرارداد ثابت
+انتخاب شاخه به کار می‌رود؛ مطابق
+بخش~\ref{app:ch3-gradient-loss-ties}.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{LossSensitivity}$: زیان و مشتق نسبت به ناهمانندی‌ها}
+\label{cmp:alg:ch3-gradient-loss-sensitivity}
+\begin{algorithmic}[1]
+\REQUIRE $(d_{i,c})_{c=1}^{K}$؛ $y_i,\Omega,(|D_c|)_{c=1}^{K}$؛
+نوع زیان و پارامتر مقیاس متناظر
+\ENSURE $\ell_i$ و $(g_{i,c})_{c=1}^{K}$ نسبت به کمیت ورودی یا $\bot$
+\IF{یکی از ناهمانندی‌ها نامتناهی یا نامعتبر است}
+    \STATE \textbf{بازگردان} $\bot$
+\ENDIF
+\IF{زیان لگاریتمی}
+    \STATE محاسبهٔ $r_i(c)$ و $\gamma_{i,c}^{(\psi)}$ برای همهٔ $c$
+    \STATE $\widehat{\boldsymbol p}_i\gets
+    \operatorname{MarginProbabilities}(\boldsymbol\gamma_i,\tau_\psi,\bot)$
+    \STATE محاسبهٔ $\ell_i$ از رابطه~\eqref{cmp:eq:ch3-training-margin-nll}
+    \STATE محاسبهٔ مشتق‌ها از رابطه~\eqref{cmp:eq:ch3-gradient-nll-distance}
+\ELSIF{زیان سیگموئیدی}
+    \STATE محاسبهٔ $r_i(y_i)$ و $\gamma_{i,y_i}^{(\psi)}$
+    \STATE محاسبهٔ $\ell_i$ و مشتق‌ها از روابط
+    ~\eqref{cmp:eq:ch3-training-sigmoid-sample}
+    و~\eqref{cmp:eq:ch3-gradient-sigmoid-distance}
+\ELSE
+    \STATE محاسبهٔ $m_{i,r}^{(\psi)}$ برای $r\ne y_i$
+    \STATE محاسبهٔ $\ell_i$ و مشتق‌ها از روابط
+    ~\eqref{cmp:eq:ch3-training-softplus-sample}
+    و~\eqref{cmp:eq:ch3-gradient-softplus-distance}
+\ENDIF
+\STATE اعمال وزن $\omega_{y_i}/|D_{y_i}|$ به مشتق‌ها طبق
+رابطه~\eqref{cmp:eq:ch3-gradient-loss-distance-coefficient}
+\STATE \textbf{بازگردان} $(\ell_i,(g_{i,c})_{c=1}^{K})$
+\end{algorithmic}
+\end{algorithm}
+
+محاسبهٔ کمینه‌ها و اندیس رقبا در زیان
+لگاریتمی با یافتن دو اندیس متمایز دارای
+کمترین ناهمانندی، با ترتیب ثابت در تساوی،
+در یک پیمایش ممکن است. سهم هر حاشیه نیز
+تنها به دو مؤلفهٔ بردار مشتق افزوده می‌شود؛
+نیازی به تشکیل ژاکوبین حاشیه‌ها نیست.
+در محاسبهٔ زیان لگاریتمی و سافت‌پلاس
+از صورت پایدار لگاریتم مجموع نمایی
+استفاده می‌شود و زیان لگاریتمی از لگاریتم
+احتمالِ گرد‌شده به صفر محاسبه نمی‌شود.
+
+\paragraph{انتقال مشتق از سنجه‌ها به بازنمایی‌ها.}
+زیرروال~\ref{cmp:alg:ch3-gradient-representations}
+از روابط زیربخش‌های
+~\ref{cmp:subsec:ch3-gradient-loss-dissimilarities}
+تا~\ref{cmp:subsec:ch3-gradient-centers-representations}
+استفاده می‌کند. برای هر زوج نمونه و مرکز،
+هر دو مشتق سنجه در یک پیمایش محاسبه
+می‌شوند. ابتدا سهم‌های مستقیم بازنمایی‌ها
+و سهم مراکز تجمیع می‌شوند و سپس سهم
+مرکز طبقهٔ واقعی هر نمونه به گرادیان
+مستقیم آن افزوده می‌شود.
+
+در صورت انتخاب هموارسازی، کمیت $d$ و مشتق
+آن به‌عنوان تابع مرکب از نگاشت
+رابطه~\eqref{cmp:eq:ch3-stable-smoothed-representations}
+و سنجهٔ منتخب محاسبه می‌شوند؛ بنابراین
+عامل $(1-\eta)$ در مشتق‌های نسبت به ورودی
+خام منظور شده است و در تجمیع مراکز
+دوباره اعمال نمی‌شود. برای تکیه‌گاه ثابت،
+مؤلفه‌های ساختاری صفر از مشتق‌گیری حذف
+می‌شوند. اگر مشتق معتبر در قرارداد انتخابی
+در دسترس نباشد، از جمله برای جذر JSD
+در نقطهٔ برابری بدون قرارداد مشتق جداگانه،
+روند وضعیت نامعتبر بازمی‌گرداند؛ این
+قرارداد محافظه‌کارانه به معنای ادعای
+نامشتق‌پذیری هر تابع مرکب در آن نقطه نیست.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{RepresentationGradient}$: انتشار مشتق سنجه‌ها}
+\label{cmp:alg:ch3-gradient-representations}
+\begin{algorithmic}[1]
+\REQUIRE $\mathscr Y,\mathcal V,Y,\Omega$؛ سنجه و قرارداد هموارسازی؛
+نوع زیان و پارامتر مقیاس
+\ENSURE $\mathcal L_{\mathrm{tr}},(\mathbf g_s)_{s=1}^{n}$ یا $\bot$
+\STATE $\mathcal L_{\mathrm{tr}}\gets0$؛
+$\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}\gets0_{K\times1}$
+برای همهٔ $c$
+\FOR{$i=1,\ldots,n$}
+    \STATE محاسبهٔ $(d_{i,c})_{c=1}^{K}$ با سنجهٔ منتخب
+    \STATE $(\ell_i,(g_{i,c})_c)\gets
+    \operatorname{LossSensitivity}((d_{i,c})_c,y_i,\Omega,(|D_c|)_c;\text{نوع زیان و مقیاس})$
+    \IF{خروجی نامعتبر است}
+        \STATE \textbf{بازگردان} $\bot$
+    \ENDIF
+    \STATE $\mathcal L_{\mathrm{tr}}\gets
+    \mathcal L_{\mathrm{tr}}+\omega_{y_i}\ell_i/|D_{y_i}|$
+    \STATE $\mathbf g_i\gets0_{K\times1}$
+    \FOR{$c=1,\ldots,K$}
+        \STATE محاسبهٔ مشتق‌های $\nabla_Pd,\nabla_Qd$
+        در $(\mathscr Y_i,\mathcal V_c)$ طبق قرارداد سنجه
+        \IF{مشتق موردنیاز نامعتبر است}
+            \STATE \textbf{بازگردان} $\bot$
+        \ENDIF
+        \STATE $\mathbf g_i\gets\mathbf g_i+g_{i,c}\nabla_Pd$
+        \STATE $\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}\gets
+        \nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}
+        +g_{i,c}\nabla_Qd$
+    \ENDFOR
+\ENDFOR
+\FOR{$i=1,\ldots,n$}
+    \STATE $\mathbf g_i\gets\mathbf g_i+
+    |D_{y_i}|^{-1}\nabla_{\mathcal V_{y_i}}\mathcal L_{\mathrm{tr}}$
+\ENDFOR
+\STATE \textbf{بازگردان} $(\mathcal L_{\mathrm{tr}},(\mathbf g_i)_{i=1}^{n})$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{انتشار پس‌رونده در گشت.}
+در زیرروال~\ref{cmp:alg:ch3-gradient-walk-backward}
+تنها حالت‌های دارای جرم مثبت در هر گام
+نگهداری می‌شوند. در گام آخر حساسیت از
+سهم مستقیم بازنمایی به دست می‌آید.
+برای گام‌های دیگر، جمع عمودی یک‌بار
+برای هر زوج $(i,b)$ محاسبه می‌شود و
+هم در بازگشت حساسیت و هم در تجمیع
+حساسیت احتمال انتخاب ویژگی استفاده
+می‌شود؛ مطابق
+بخش~\ref{app:ch3-gradient-walk-sparse}.
+نماد $v_b$ در شبه‌کد تنها مقدار موقت
+جمع عمودی برای گره جاری است.
+با فرض امتیازهای متناهی، هر مقصد
+عمودی با وزن مثبت از حالت فعال،
+در تکیه‌گاه گام بعد قرار دارد؛ بنابراین
+این محدودسازی برای مشتق سیاست نیز دقیق
+است. حساسیت‌های موضعی انباشته‌نشده
+مقدار صفر دارند.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{WalkBackward}$: حساسیت احتمال‌های انتخاب ویژگی}
+\label{cmp:alg:ch3-gradient-walk-backward}
+\begin{algorithmic}[1]
+\REQUIRE $s,\pi_s,\mathbf g_s,(\nu_{s,t})_{t=1}^{H}$؛
+$Y,\boldsymbol\alpha^{(H)},N,\widetilde q$
+\ENSURE حساسیت‌های تنک $g_{s;i,a,b}^{(\pi)}$ و $g_{s;s,\bot,b}^{(\pi)}$
+\STATE $\mathcal C_s\gets\varnothing$؛ حساسیت‌های موضعی $\gets$ نگاشت تهی
+\FORALL{$(X_i,a)\in\operatorname{supp}(\nu_{s,H})$}
+    \STATE $\mathbf g_{s,H}^{(\nu)}(i,a)\gets\alpha_H^{(H)}\mathbf g_s[y_i]$
+\ENDFOR
+\FOR{$t=H-1,\ldots,1$}
+    \STATE گروه‌بندی حالت‌های $\operatorname{supp}(\nu_{s,t})$ برحسب اندیس نمونه
+    \FORALL{$i$ دارای حالت فعال در $\operatorname{supp}(\nu_{s,t})$}
+        \FORALL{$b\in A_{X_i}$}
+            \STATE $(\mathcal J,p)\gets
+            \operatorname{VerticalRow}(i,b,s;N,\widetilde q,\mathcal C_s)$
+            \STATE $v_b\gets\sum_{X_j\in\mathcal J}p(j)
+            \mathbf g_{s,t+1}^{(\nu)}(j,b)$
+        \ENDFOR
+        \FORALL{$a$ با $(X_i,a)\in\operatorname{supp}(\nu_{s,t})$}
+            \STATE $\mathbf g_{s,t}^{(\nu)}(i,a)\gets
+            \alpha_t^{(H)}\mathbf g_s[y_i]+\sum_{b\in A_{X_i}}\pi_s(b\mid i,a)v_b$
+            \FORALL{$b\in A_{X_i}$}
+                \STATE $g_{s;i,a,b}^{(\pi)}\gets
+                g_{s;i,a,b}^{(\pi)}+\nu_{s,t}(i,a)v_b$
+            \ENDFOR
+        \ENDFOR
+    \ENDFOR
+\ENDFOR
+\FORALL{$b\in A_{X_s}$}
+    \STATE $g_{s;s,\bot,b}^{(\pi)}\gets
+    \sum_{X_j\in N_b^{(\Delta)}(s)}\widetilde q_b(j\mid s)
+    \mathbf g_{s,1}^{(\nu)}(j,b)$
+\ENDFOR
+\STATE \textbf{بازگردان} حساسیت‌های موضعی
+\end{algorithmic}
+\end{algorithm}
+
+در این زیرروال جمله‌های مربوط به احتمال
+عمودی صفر در جمع‌ها حذف می‌شوند. گروه‌بندی
+حالت‌های فعال، همانند زیرروال
+\ref{cmp:alg:ch3-advance-walk-state}،
+با یک پیمایش تکیه‌گاه انجام می‌شود تا برای
+هر گره نیازی به پیمایش دوبارهٔ تکیه‌گاه نباشد.
+حساسیت هر گام در نگاشتی تنک با مقدار
+پیش‌فرض صفر نگهداری می‌شود؛ تنها
+حساسیت جاری و بعدی باید در حافظه باقی
+بمانند. اگر $H=1$ باشد، حلقهٔ انتقال‌های
+میانی اجرا نمی‌شود و فقط سهم نخستین
+انتخاب محاسبه می‌شود.
+
+\paragraph{تجمیع حساسیت پارامترهای سیاست.}
+زیرروال~\ref{cmp:alg:ch3-gradient-policy-pullback}
+حساسیت هر سطر احتمال را مطابق
+رابطه~\eqref{cmp:eq:ch3-gradient-local-score}
+به حساسیت امتیاز خام تبدیل می‌کند.
+سپس سهم هر کاربرد را مطابق
+رابطه~\eqref{cmp:eq:ch3-gradient-parameter-chain}
+به پارامترهای مربوط می‌افزاید.
+در شبه‌کدها $g^{(\pi)}$ صورت کوتاه
+مجموعهٔ حساسیت‌های موضعی مربوط به مبدأ
+جاری است و درایه‌های ذخیره‌نشده صفرند.
+در خانواده‌های امتیاز آزاد، این کار
+افزودن به درایهٔ متناظر پارامتر است؛
+در خانوادهٔ توابع پارامتری، انتشار
+مشتق خروجی توابع با ضرایب حساسیت
+امتیازها انجام می‌شود. در هر دو حالت
+قاعدهٔ اشتراک پارامترها مطابق
+بخش~\ref{app:ch3-gradient-policy-parameters}
+است. خروجی را می‌توان مستقیماً در
+گرادیان مشترک یا در انبارهٔ محلی
+سهم‌ها تجمیع کرد؛ در اجرای ترتیبی
+بردار کامل گرادیان برای هر مبدأ
+دوباره مقداردهی اولیه نمی‌شود.
+
+\begin{algorithm}[!htbp]
+\caption{زیرروال $\operatorname{PolicyPullback}$: انباشت مشتق پارامترهای سیاست}
+\label{cmp:alg:ch3-gradient-policy-pullback}
+\begin{algorithmic}[1]
+\REQUIRE $s,\theta,\pi_s$؛ حساسیت‌های موضعی $g^{(\pi)}$؛
+انبارهٔ گرادیان پارامترها (قابل به‌روزرسانی)
+\ENSURE انبارهٔ به‌روزشده یا $\bot$
+\FORALL{سطرهای آغاز و میانی دارای حساسیت موضعی ذخیره‌شده}
+    \STATE برای سطر آغاز $i=s,a=\bot$؛ وگرنه اندیس همان سطر
+    \STATE $v\gets\sum_{b\in A_{X_i}}\pi_s(b\mid i,a)g_{s;i,a,b}^{(\pi)}$
+    \FORALL{$u\in A_{X_i}$}
+        \STATE $g_{s;i,a,u}^{(z)}\gets
+        \pi_s(u\mid i,a)(g_{s;i,a,u}^{(\pi)}-v)$
+        \IF{$g_{s;i,a,u}^{(z)}\ne0$}
+            \STATE افزودن سهم $g_{s;i,a,u}^{(z)}\nabla_\theta z_{s;i,a,u}$
+            به انباره طبق ساختار پارامترها
+        \ENDIF
+    \ENDFOR
+\ENDFOR
+\STATE در صورت نامعتبر بودن مشتق موردنیاز، بازگردان $\bot$
+\STATE \textbf{بازگردان} انباره
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{روند یکپارچهٔ محاسبهٔ گرادیان.}
+روند~\ref{cmp:alg:ch3-gradient-full-batch}
+تمام مراحل را برای پارامتر ثابت $\theta$
+ترکیب می‌کند. ورودی‌های ثابت شامل داده،
+برچسب‌ها، گراف آماده، ضرایب طول گشت،
+قرارداد سنجه و هموارسازی و تابع زیان‌اند.
+مراکز و تمام حساسیت‌ها از همان مقدار
+پارامترها محاسبه می‌شوند. در اجرای
+توزیع‌شده، انباره‌های محلی پارامترها
+در پایان جمع می‌شوند؛ هیچ واحدی پیش
+از تکمیل گرادیان تمام‌دسته‌ای سیاست را
+به‌روزرسانی نمی‌کند.
+
+\begin{algorithm}[!htbp]
+\caption{روند $\operatorname{FullBatchGradient}$: محاسبهٔ گرادیان تمام‌دسته‌ای}
+\label{cmp:alg:ch3-gradient-full-batch}
+\begin{algorithmic}[1]
+\REQUIRE $\theta$ و خانوادهٔ سیاست؛ $D,Y,\Omega$؛
+گراف آماده $N,\widetilde q$؛ $\boldsymbol\alpha^{(H)}$؛
+سنجه، قرارداد هموارسازی، زیان و پارامتر مقیاس
+\ENSURE $\mathcal L_{\mathrm{tr}},\mathscr Y,\mathcal V,
+\nabla_\theta\mathcal L_{\mathrm{tr}}$ یا $\bot$
+\STATE آماده‌سازی و نگهداری احتمال‌های سطرهای مجاز سیاست
+برای $\theta$ ثابت، یک‌بار برای هر عضو موردنیاز خانواده
+\STATE در صورت نامعتبر بودن سیاست، بازگردان $\bot$
+\FOR{$s=1,\ldots,n$}
+    \STATE انتخاب عضو برگزیدهٔ سیاست آمادهٔ $\pi_s$ با $c_s=y_s$
+    \STATE $(\mathscr Y_s,(\nu_{s,t})_{t=1}^{H})\gets
+    \operatorname{ForwardTrace}(s;\pi_s,D,Y,\boldsymbol\alpha^{(H)},N,\widetilde q)$
+    \STATE در صورت خروجی نامعتبر، بازگردان $\bot$
+    \STATE نگهداری تاریخچه یا آزادسازی آن برای محاسبهٔ دوباره
+\ENDFOR
+\STATE $\mathcal V\gets\operatorname{BuildCenters}(\mathscr Y,Y)$
+\STATE $(\mathcal L_{\mathrm{tr}},(\mathbf g_s)_s)\gets
+\operatorname{RepresentationGradient}(\mathscr Y,\mathcal V,Y,\Omega;\text{قرارداد زیان و سنجه})$
+\STATE در صورت خروجی نامعتبر، بازگردان $\bot$
+\STATE $\nabla_\theta\mathcal L_{\mathrm{tr}}\gets0$ با ابعاد پارامترهای سیاست
+\FOR{$s=1,\ldots,n$}
+    \STATE دسترسی به همان عضو آمادهٔ سیاست $\pi_s$ با $c_s=y_s$
+    \STATE دریافت تاریخچهٔ ذخیره‌شده یا محاسبهٔ دوباره با $\operatorname{ForwardTrace}$
+    \STATE در صورت خروجی نامعتبر، بازگردان $\bot$
+    \STATE $g^{(\pi)}\gets
+    \operatorname{WalkBackward}(s,\pi_s,\mathbf g_s,(\nu_{s,t})_t;
+    Y,\boldsymbol\alpha^{(H)},N,\widetilde q)$
+    \STATE $\nabla_\theta\mathcal L_{\mathrm{tr}}\gets
+    \operatorname{PolicyPullback}(s,\theta,\pi_s,g^{(\pi)};
+    \nabla_\theta\mathcal L_{\mathrm{tr}})$
+    \STATE در صورت خروجی نامعتبر، بازگردان $\bot$
+\ENDFOR
+\STATE \textbf{بازگردان} $(\mathcal L_{\mathrm{tr}},\mathscr Y,\mathcal V,
+\nabla_\theta\mathcal L_{\mathrm{tr}})$
+\end{algorithmic}
+\end{algorithm}
+
+روند بالا برای گراف تنک نوشته شده است؛
+با جایگزینی فهرست‌ها و احتمال‌های عمودی
+گراف کامل، همان محاسبات برقرارند.
+احتمال‌های سطرهای مجاز سیاست، مطابق قرارداد
+بخش~\ref{cmp:subsec:ch3-computational-procedures}،
+برای مقدار ثابت $\theta$ تنها یک‌بار آماده
+می‌شوند و در هر دو مرحلهٔ پیش‌رونده و
+پس‌رونده و در محاسبهٔ دوبارهٔ تاریخچه‌ها
+بازاستفاده می‌شوند. انتخاب سیاست مبدأ صرفاً
+دسترسی به عضو متناظر خانواده است. در خانوادهٔ
+توابع پارامتری، ارزیابی امتیازهای خام و
+نرمال‌سازی آن‌ها با انتشار مشتق به پارامترهای
+توابع متفاوت است: می‌توان حساسیت‌های امتیازهای
+مشترک را پیش از مشتق‌گیری از تابع تولیدکننده
+تجمیع کرد و اطلاعات میانی لازم برای مشتق‌گیری
+را نگه داشت یا با همان پارامترها دوباره محاسبه
+کرد. هزینهٔ این انتخاب به ساختار توابع وابسته است.
+پس از تغییر $\theta$، احتمال‌های وابسته به
+پارامتر باید دوباره ارزیابی شوند.
+گرادیان خروجی ورودی روند به‌روزرسانی
+پارامترهاست، نه خود تغییر پارامترها.
+در ادامه هزینهٔ محاسباتی همین روند را تحلیل می‌کنیم.
+
+\paragraph{تحلیل هزینهٔ محاسباتی روند گرادیان.}
+در ادامه، شمار کل عملیات محاسبهٔ یک گرادیان
+تمام‌دسته‌ای و حجم حافظهٔ موردنیاز آن را بررسی
+می‌کنیم. حجم حافظه را با $M_{\mathrm{mem}}$ نشان می‌دهیم.
+هزینهٔ آماده‌سازی گراف مرجع و ساخت فهرست‌های
+همسایگی، مطابق بخش~\ref{cmp:sec:ch3-exact-walk-calculation}،
+جدا از هزینهٔ هر بار محاسبهٔ گرادیان است.
+ابتدا هزینهٔ اجرای ترتیبی را بررسی می‌کنیم.
+
+\paragraph{شمار پارامترهای قابل‌آموزش.}
+با بردارسازی پارامترهای سیاست، مطابق رابطه~
+\eqref{cmp:eq:ch3-trainable-parameter-count}،
+بردار گرادیان تابع هدف نیز در فضای
+$\mathbb R^{|\theta|}$ قرار می‌گیرد.
+در خانواده‌های امتیاز آزاد، در صورت اختصاص
+پارامتر مستقل به تمام درایه‌های آرایهٔ خام،
+شمار پارامترها از ابعاد
+روابط~\eqref{cmp:eq:ch3-policy-family-shapes}
+و~\eqref{cmp:eq:ch3-fixed-policy-matrix}
+به دست می‌آید:
+\begin{table}[!htbp]
+\centering
+\caption{شمار پارامترهای اسکالر خام در خانواده‌های سیاست انتخاب ویژگی.}
+\label{cmp:tab:ch3-trainable-parameter-count}
+\begin{tabular}{p{0.57\linewidth}c}
+\hline
+خانوادهٔ سیاست & $|\theta|$\\
+\hline
+یکنواخت ثابت & $0$\\
+ثابت مشترک & $d(d+1)$\\
+ثابت شرطی به طبقه & $Kd(d+1)$\\
+گره‌محور & $nd(d+1)$\\
+گره--طبقه & $Knd(d+1)$\\
+گره‌محور با سطر آغاز مشترک & $nd^2+d$\\
+گره--طبقه با سطر آغاز مشترک در هر طبقه & $Knd^2+Kd$\\
+ماتریس توابع پارامتری & وابسته به ساختار $\Theta$\\
+\hline
+\end{tabular}
+\end{table}
+دو حالت اشتراک مستقل سطر آغاز مطابق
+زیربخش~\ref{cmp:subsec:ch3-gradient-policy-parameters}
+در جدول~\ref{cmp:tab:ch3-trainable-parameter-count}
+آمده‌اند. این شمار، تعداد درایه‌های خام
+قابل‌تنظیم در پارامترسازی کامل است، نه
+تعداد درجات آزادی مؤثر. ماسک‌ها، سطرهای
+استفاده‌نشده و ناوردایی‌های سیاست ممکن است
+باعث صفر بودن بعضی مؤلفه‌های گرادیان یا
+وجود جهت‌های بی‌اثر شوند. اگر این درایه‌ها
+از پارامترسازی حذف شوند یا پارامترها به
+شکل دیگری به اشتراک گذاشته شوند، $|\theta|$ شمار
+واقعی مؤلفه‌های مستقلِ ذخیره‌شده و قابل‌تنظیم
+است. برای سیاست یکنواخت نیازی به
+محاسبهٔ گرادیان آموزش نیست.
+
+\paragraph{شمار عملیات انتشار گشت و مشتق.}
+در گراف تنک، اگر در هر گام تمام حالت‌های
+مجاز مبدأ پیمایش شوند، با استفاده از کران
+رابطه~\eqref{cmp:eq:ch3-sparse-step-cost}
+و بازگشت مشتق در
+رابطه~\eqref{cmp:eq:ch3-gradient-walk-adjoint}،
+هزینهٔ انتشار پیش‌رونده و پس‌رونده برای
+تمام مبدأها از مرتبهٔ
+$O(Hn^2(d^2+\Delta d))$ است. تشکیل مراکز
+و انتقال مشتق سنجه‌ها به بازنمایی‌ها نیز
+مطابق زیربخش~\ref{cmp:subsec:ch3-gradient-centers-representations}
+در مجموع $O(nK^2)$ عملیات دارد. این کران‌ها
+با فرض دسترسی به سطرهای عمودی و احتمال‌های
+سیاست و بدون هزینهٔ مشتق‌گیری از ساختار
+درونی توابع امتیاز بیان شده‌اند.
+
+این کران درجه‌دوم الزاماً بهترین کران
+برای گشت سقف‌دار روی گراف تنک نیست.
+در گام $t$، تنها حالت‌های متعلق به
+$\operatorname{supp}(\nu_{s,t})$ در
+محاسبهٔ بازنمایی و انتشار به گام بعد
+مشارکت دارند. نخستین گام حداکثر
+$d_s\Delta$ حالت و هر حالت در گام بعد
+حداکثر $d\Delta$ مقصد دارد. بنابراین:
+\begin{equation}\label{cmp:eq:ch3-gradient-reachable-bound}
+\bigl|\operatorname{supp}(\nu_{s,t})\bigr|
+\le\min\{m_s,(d\Delta)^t\},
+\qquad 1\le t\le H.
+\end{equation}
+در قرارداد امتیازهای متناهی و ماسک‌ها و
+وزن‌های عمودی ثابت، تمام انتقال‌های مجاز
+با وزن عمودی مثبت، احتمال مثبت دارند.
+ازاین‌رو برای محاسبهٔ دقیق مشتق نیز کافی است
+حساسیت گام $t$ را تنها در حالت‌های
+دست‌یافتنی همان گام محاسبه کنیم؛ هر مقصد
+مجاز با احتمال مثبت از این حالت‌ها در
+تکیه‌گاه گام بعد قرار دارد. این نتیجه
+مستقیماً با بازگشت
+رابطه~\eqref{cmp:eq:ch3-gradient-walk-adjoint}
+و حساسیت‌های موضعی
+رابطه~\eqref{cmp:eq:ch3-gradient-local-policy-middle}
+سازگار است. در نخستین گام نیز همهٔ مقصدهای
+مجاز نخستین انتخاب در تکیه‌گاه $\rho_s$
+قرار دارند. به این ترتیب، هیچ مسیر دارای
+جرم مثبت حذف نمی‌شود و تقریب تازه‌ای نسبت
+به گراف تنک و افق انتخاب‌شده وارد نمی‌شود.
+
+با پیمایش مستقیم مقصدهای مجاز حالت‌های
+فعال، هزینهٔ کل انتشار و محاسبهٔ حساسیت‌های
+موضعی در یک مبدأ حداکثر از مرتبهٔ
+\[
+O\left(K+H+d\Delta+
+d\Delta\sum_{t=1}^{H}
+\min\{m_s,(d\Delta)^t\}\right)
+\]
+است. این کران برای اجرای مبتنی بر تکیه‌گاه
+تنک و با دسترسی ثابت یا سرشکن ثابت به
+درایه‌های محلی است؛ نباید در هر گام آرایه‌ای
+به اندازهٔ تمام فضای حالت مقداردهی اولیه
+یا پیمایش شود. در پیاده‌سازی می‌توان از
+تجمیع دومرحله‌ای بخش‌های پیشین نیز استفاده
+کرد. اگر $H,d,\Delta,K$ ثابت و مستقل از $n$
+باشند، کران فوق نسبت به $n$ برای هر مبدأ
+ثابت است و هزینهٔ انتشار گشت‌ها، حساسیت‌های
+موضعی و محاسبات مراکز برای تمام مبدأها به
+$O(n)$ می‌رسد. وابستگی این کران به افق
+و سقف درجه ممکن است بزرگ باشد؛ در گراف
+کامل یا افق‌های رشدکننده با $n$، نتیجهٔ خطی
+به‌طور کلی تضمین نمی‌شود.
+
+\paragraph{تجمیع پارامترها و هزینهٔ کل گرادیان.}
+طبق رابطه~\eqref{cmp:eq:ch3-gradient-parameter-chain}،
+حساسیت هر کاربرد موضعی امتیاز باید به پارامترهای
+تولیدکنندهٔ آن منتقل شود. در خانواده‌های
+امتیاز آزاد، این مرحله با افزودن سهم هر
+کاربرد به درایهٔ پارامتر متناظر انجام می‌شود.
+آماده‌سازی احتمال‌ها برای هر عضو خانواده
+با پیمایش سطرهای مجاز از مرتبهٔ
+$O(\sum_{i=1}^{n}d_i(d_i+1))$ است؛ برای
+$K$ عضو، این کران در $K$ ضرب می‌شود.
+در نتیجه با $d,K$ ثابت این هزینه نسبت به
+$n$ خطی است و در کران زیر جذب می‌شود.
+در اجرای ترتیبی می‌توان یک بردار گرادیان
+$|\theta|$ مؤلفه‌ای را تنها یک‌بار مقداردهی اولیه کرد
+و سهم‌ها را مستقیماً در آن انباشت؛ بنابراین
+در حالت کران‌های ثابت پیشین، هزینهٔ کل
+محاسبهٔ گرادیان این خانواده‌ها
+\begin{equation}\label{cmp:eq:ch3-gradient-linear-work}
+O(n+|\theta|)
+\end{equation}
+است. این نتیجه به شرط استفاده از انتشار
+تنک مبتنی بر حالت‌های دست‌یافتنی و دسترسی
+مستقیم به پارامترهای امتیاز آزاد برقرار است.
+برای خانوادهٔ ماتریس توابع پارامتری، هزینهٔ
+ارزیابی توابع و انتشار مشتق در ساختار درونی
+آن‌ها نیز باید افزوده شود؛ شمار پارامترها
+به‌تنهایی تعیین‌کنندهٔ این هزینه نیست.
+
+\paragraph{حافظهٔ اجرای ترتیبی.}
+نگهداری همهٔ بازنمایی‌ها و گرادیان‌های آن‌ها
+به حافظه‌ای از مرتبهٔ $O(nK)$ نیاز دارد.
+حافظهٔ مراکز و گرادیان‌های آن‌ها نیز از مرتبهٔ
+$O(K^2)$ است. نگهداری توزیع‌های گام‌های یک
+مبدأ در پیمایش کامل $O(Hm_s)$ حافظه دارد؛
+در پیمایش مبتنی بر تکیه‌گاه، این هزینه به
+$O(\sum_{t=1}^{H}|\operatorname{supp}(\nu_{s,t})|)$
+کاهش می‌یابد. مطابق بخش
+~\ref{app:ch3-gradient-walk-sparse}،
+برای انتشار پس‌رونده تنها حساسیت جاری و بعدی
+لازم است. با محاسبهٔ دوبارهٔ توزیع‌های پیش‌رونده
+پس از تجمیع مراکز، نیازی به نگهداری تاریخچهٔ
+تمام مبدأها تا آغاز مرحلهٔ پس‌رونده نیست.
+حافظهٔ پارامترها و گرادیان کامل متناسب با $|\theta|$
+است. در اجرای ترتیبی با محاسبهٔ دوبارهٔ
+تاریخچه‌ها، حافظهٔ موقت سطرهای عمودی اصلاح‌شده
+برای تنها یک مبدأ حداکثر $O(\Delta m_s)$ است
+و در کران $O(\Delta m)$ ساختار عمودی جذب می‌شود.
+حساسیت‌های موضعی یک مبدأ فقط برای سطرهای فعال
+انباشته می‌شوند: هر حالت فعال در گام‌های میانی
+حداکثر $d$ مؤلفهٔ حساسیت و نخستین انتخاب
+حداکثر $d_s$ مؤلفه دارد. بنابراین حافظهٔ این
+حساسیت‌ها به‌علاوهٔ تاریخچه و دو بردار حساسیت
+گام‌های متوالی، حداکثر از مرتبهٔ
+$O(d_s+(d+1)\sum_{t=1}^{H}|\operatorname{supp}(\nu_{s,t})|)$
+است. پس با بازاستفاده از حافظهٔ کاری مبدأها،
+نگهداری هم‌زمان احتمال‌های هر $K$ عضو خانوادهٔ
+طبقه‌محور، و با استفاده از تحلیل حافظهٔ
+بخش~\ref{cmp:sec:ch3-exact-walk-calculation}،
+کران یکپارچهٔ حافظهٔ ترتیبی برای ساختار گراف،
+پارامترها و محاسبهٔ گرادیان به‌صورت زیر است:
+\begin{equation}\label{cmp:eq:ch3-gradient-sequential-memory}
+\boxed{\begin{aligned}
+M_{\mathrm{mem}}=O\Bigg(&\Delta m+H+|\theta|+nK+K^2\\
+&+K\sum_{i=1}^{n}d_i(d_i+1)\\
+&+(d+1)\max_{1\le s\le n}
+\sum_{t=1}^{H}|\operatorname{supp}(\nu_{s,t})|\Bigg).
+\end{aligned}}
+\end{equation}
+در خانوادهٔ مستقل از طبقه، ضریب $K$ در
+جملهٔ احتمال‌های ذخیره‌شده با یک جایگزین
+می‌شود. هزینهٔ نگهداری خود داده‌های مرجع
+و حافظهٔ میانی ارزیابی و مشتق توابع پارامتری
+در این کران منظور نشده است و در صورت نیاز
+جداگانه افزوده می‌شود. این کران برای امتیازهای
+آزاد و $H,d,\Delta,K$ ثابت به
+$O(n+|\theta|)$ فروکاسته می‌شود. در مقابل،
+اگر تاریخچهٔ همهٔ مبدأها ذخیره شود، جملهٔ
+مربوط به تاریخچه به مجموع اندازهٔ
+تکیه‌گاه‌ها روی همهٔ مبدأها و گام‌ها وابسته
+خواهد بود؛ حساسیت‌های موضعی همچنان می‌توانند
+برای یک مبدأ در هر نوبت انباشته شوند.
+کران‌های این زیربخش مربوط به یک محاسبهٔ
+گرادیان‌اند، نه شمار گام‌های لازم برای
+همگرایی آموزش. هزینهٔ
+به‌روزرسانی متراکم پارامترها در بهینه‌سازهای
+مؤلفه‌ای مانند آدام \cite{KingmaBa2015Adam} نیز جداگانه $O(|\theta|)$ عملیات است.
+
+\subsection{جمع‌بندی اجرای موازی و توزیع‌شده}
+\label{cmp:subsec:ch3-gradient-complexity}
+
+در زیربخش پیشین دو ویژگی محاسباتی روش مشخص شد:
+محدودسازی دقیق محاسبات هر گام به حالت‌های دست‌یافتنی،
+مطابق رابطه~\eqref{cmp:eq:ch3-gradient-reachable-bound}،
+و امکان بازاستفاده از محاسبات در روند گرادیان.
+برای افق، درجهٔ گراف و شمار ویژگی‌ها و طبقه‌های ثابت،
+این محدودسازی کران شمار عملیات انتشار گشت‌ها را
+از درجه‌دوم به خطی نسبت به شمار نمونه‌ها کاهش می‌دهد.
+رابطه~\eqref{cmp:eq:ch3-gradient-linear-work}
+کران کل عملیات را در خانواده‌های امتیاز آزاد بیان
+می‌کند. مستقل از این کاهش شمار عملیات، می‌توان
+با اجرای هم‌زمان محاسبات، زمان اجرای روند را نیز
+کاهش داد.
+
+ظرفیت پردازش موازی (\lr{Parallel Capacity})
+را با $\mathrm{PC}$ نشان می‌دهیم؛ در تحلیل تقسیم
+مبدأها، این کمیت شمار واحدهای پردازشی است که
+می‌توانند وظایف مستقل را هم‌زمان اجرا کنند، نه
+لزوماً شمار ماشین‌ها. زمان محاسبات با این ظرفیت
+را با $T_{\mathrm{PC}}$ نشان می‌دهیم.
+برای کران‌های تقسیم مبدأها فرض می‌کنیم
+$1\le\mathrm{PC}\le n$.
+اجرای موازی می‌تواند در یک سامانه با حافظهٔ
+مشترک یا میان چند سامانه با حافظه‌های مستقل
+انجام شود؛ در حالت دوم، اجرای توزیع‌شده
+علاوه بر محاسبات، به تبادل داده میان سامانه‌ها
+نیاز دارد.
+
+\paragraph{موازی‌سازی محاسبات.}
+در محاسبهٔ گرادیان، پارامترهای سیاست ثابت‌اند.
+آماده‌سازی احتمال‌های سطرهای سیاست قابل تقسیم
+میان واحدهای پردازشی است و هر سطر آماده‌شده
+در گشت‌های موردنیاز بازاستفاده می‌شود.
+با تقسیم مبدأها میان واحدها، بازنمایی‌ها مستقل
+از هم محاسبه می‌شوند. هر واحد مجموع بازنمایی‌ها
+را به تفکیک طبقه تشکیل می‌دهد و با تجمیع این
+مجموع‌ها، مراکز طبقه‌ها مطابق
+رابطه~\eqref{cmp:eq:ch3-class-center} به دست می‌آیند.
+سپس مشتق‌های موضعی سنجه‌ها و سهم‌های گرادیان
+مراکز محاسبه و تجمیع می‌شوند. پس از دسترسی
+به گرادیان مراکز، محاسبهٔ گرادیان هر بازنمایی،
+انتشار پس‌روندهٔ گشت و حساسیت‌های امتیاز برای
+مبدأها مستقل است. در پایان، سهم‌های گرادیان
+پارامترها و مقدار زیان کل تجمیع می‌شوند.
+هیچ واحدی پیش از تکمیل گرادیان تمام‌دسته‌ای
+پارامترهای سیاست را به‌روزرسانی نمی‌کند.
+
+درون هر مبدأ نیز، محاسبهٔ جمع‌های افقی و عمودی
+در هر گام پیش‌رونده و پس‌رونده، و محاسبهٔ سهم‌های
+زوج‌های بازنمایی و مرکز، قابلیت اجرای موازی
+دارند. برای انتشار گشت، ترتیب وابستگی گام‌ها
+باید حفظ شود؛ سهم‌های دارای مقصد مشترک نیز
+باید به‌درستی جمع شوند. بنابراین تقسیم کار میان
+مبدأها تنها سطح ممکن موازی‌سازی نیست، ولی
+کران‌های زیر برای همین سطح بیان می‌شوند.
+
+\paragraph{زمان محاسبات در اجرای موازی با حافظهٔ مشترک.}
+در این معماری، ساختار گراف و احتمال‌های آمادهٔ
+سیاست می‌توانند میان واحدهای پردازشی مشترک
+باشند و نیازی به تکثیر آن‌ها برای هر واحد نیست.
+مجموعهٔ مبدأها و حافظهٔ کاری گشت‌ها میان واحدها
+تقسیم می‌شود و تجمیع سهم‌ها با عملیات کاهش
+موازی روی حافظهٔ مشترک انجام می‌گیرد.
+
+برای پیمایش کامل فضای حالت در هر مبدأ
+و تقسیم متوازن مبدأها، هزینهٔ محاسبات
+محلی هر واحد، پیش از تجمیع‌های سراسری،
+با کران
+\[
+O\left(\left\lceil\frac{n}{\mathrm{PC}}\right\rceil
+\bigl[Hn(d^2+\Delta d)+K^2\bigr]\right)
+\]
+بیان می‌شود. در اجرای مبتنی بر تکیه‌گاه
+و تحت فرض ثابت‌بودن $H,d,\Delta,K$،
+هزینهٔ محلی انتشار و سنجه‌ها از مرتبهٔ
+$O(\lceil n/\mathrm{PC}\rceil)$ است.
+در خانواده‌های امتیاز آزاد، هزینهٔ آماده‌سازی
+احتمال‌ها نیز با تقسیم متوازن سطرها در همین
+کران جذب می‌شود. هزینهٔ ارزیابی و مشتق توابع
+پارامتری جداگانه لحاظ می‌شود.
+
+در یک اجرای نمونه با تجمیع درختی دودویی،
+فرض کنیم هر واحد یک آرایهٔ $K\times K$
+از سهم مراکز و گرادیان‌های آن‌ها، در مراحل
+متناظر، و یک بردار متراکم $|\theta|$
+مؤلفه‌ای از گرادیان پارامترها نگه دارد.
+با پردازش ترتیبی مؤلفه‌های هر آرایه در
+هر واحد، عمق درخت از مرتبهٔ
+$\log\mathrm{PC}$ و هزینهٔ محاسباتی
+تجمیع و در دسترس قرار دادن نتیجه از مرتبهٔ
+$O((K^2+|\theta|)\log\mathrm{PC})$ در مسیر
+بحرانی است. با احتساب مقداردهی اولیهٔ
+بردارها، برای امتیازهای آزاد و حالت
+تکیه‌گاه با کران‌های ثابت، نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-gradient-parallel-dense}
+T_{\mathrm{PC}}=
+O\left(
+\left\lceil\frac{n}{\mathrm{PC}}\right\rceil+
+(K^2+|\theta|)(1+\log\mathrm{PC})
+\right).
+\end{equation}
+این کران مربوط به مدل محاسباتی ایدئال با
+دسترسی به داده‌های مشترک و تقسیم متوازن وظایف
+است؛ محدودیت پهنای باند حافظه، رقابت بر سر
+دسترسی به آن و سربار همگام‌سازی در آن لحاظ
+نشده‌اند. همچنین شمار عملیات این اجرای متراکم
+به دلیل مقداردهی اولیه و تجمیع بردارهای محلی،
+دارای جملهٔ اضافی
+$O((K^2+|\theta|)\mathrm{PC})$ است.
+
+\paragraph{حافظه و ظرفیت پردازش موازی.}
+رابطه~\eqref{cmp:eq:ch3-gradient-sequential-memory}
+مبنای تحلیل حافظه است. در اجرای حافظهٔ مشترک،
+با نگهداری یک نسخه از ساختار گراف، پارامترها
+و احتمال‌های سیاست، جمله‌های مربوط به این
+ساختارها به تعداد واحدهای پردازشی ضرب نمی‌شوند.
+در مقابل، اگر هر واحد تاریخچهٔ یک مبدأ را
+در هر نوبت بازسازی کند، حافظهٔ کاری مبدأها
+با شمار گشت‌های هم‌زمان افزایش می‌یابد.
+سطرهای عمودی اصلاح‌شده و حساسیت‌های موضعی
+هر گشت نیز جزو همین حافظهٔ کاری‌اند.
+برای افق و درجهٔ ثابت، نگهداری این سطرها
+فقط برای حالت‌های فعال، حافظهٔ کاری هر
+مبدأ را مستقل از $n$ کراندار می‌کند.
+در اجرای متراکم با انباره‌های مستقل، حافظهٔ
+سهم‌های مراکز و گرادیان پارامترها از مرتبهٔ
+$O((K^2+|\theta|)\mathrm{PC})$ است.
+بنابراین، با فرض $H,d,\Delta,K$ ثابت و
+امتیازهای آزاد، در معماری حافظهٔ مشترک
+توصیف‌شده و با بازسازی تاریخچه‌ها، کران
+حافظهٔ کل (جدا از خود داده‌های مرجع) برابر است با:
+\[
+M_{\mathrm{mem}}=
+O\bigl(n+|\theta|+(K^2+|\theta|)\mathrm{PC}\bigr).
+\]
+در این اجرا، افزایش ظرفیت پردازش موازی
+نیازمند تأمین حافظهٔ کاری و پهنای باند
+متناسب با محاسبات هم‌زمان است.
+
+\paragraph{اجرای توزیع‌شده و حجم ارتباطات.}
+در اجرای توزیع‌شده، مبدأها میان چند سامانه
+با حافظه‌های مستقل تقسیم می‌شوند؛ هر سامانه
+می‌تواند درون خود نیز از چند واحد پردازشی
+استفاده کند. ساختار گراف، داده‌های موردنیاز
+و پارامترهای سیاست می‌توانند تکثیر یا میان
+سامانه‌ها تقسیم شوند. تقسیم مبدأها به‌تنهایی
+محلی‌بودن همهٔ مقصدهای گشت را تضمین نمی‌کند.
+در گراف تقسیم‌شده، دسترسی به سطرهای دوردست
+و احتمال‌های متناظر مستلزم تبادل داده است. تکثیر این ساختارها دسترسی محلی را ممکن
+می‌کند، اما حافظهٔ کل را افزایش می‌دهد.
+
+سه مرحلهٔ تجمیع مراکز، گرادیان مراکز و
+گرادیان پارامترها در این معماری به ارتباط
+میان سامانه‌ها نیاز دارند. حجم ارتباطات را
+با $C_{\mathrm{comm}}$ نشان می‌دهیم.
+برای نمونه، اگر هر یک از $\mathrm{PC}$ واحد
+در سامانه‌ای مستقل باشد و تجمیع و توزیع
+آرایه‌های متراکم به‌صورت درختی انجام شود،
+حجم ارتباطات این تجمیع‌ها برحسب شمار کل
+مؤلفه‌های اسکالر ارسال‌شده از مرتبهٔ
+\[
+C_{\mathrm{comm}}=
+O((K^2+|\theta|)\mathrm{PC})
+\]
+است. این کران شامل توزیع اولیهٔ داده و گراف،
+دریافت سطرهای دوردست، یا سایر ارتباطات لازم
+برای اجرای خاص نیست. رابطهٔ
+\eqref{cmp:eq:ch3-gradient-parallel-dense}
+تنها بخش محاسباتی زمان این اجرا را، تحت
+همان فرض‌های تقسیم کار و دسترسی به داده،
+توصیف می‌کند؛ زمان واقعی به هزینه و تأخیر
+ارتباطات و همگام‌سازی نیز وابسته است.
+حافظهٔ کل نیز باید نسخه‌های تکثیرشدهٔ گراف،
+پارامترها، احتمال‌های سیاست و داده‌ها را
+شامل شود و لزوماً با کران حافظهٔ مشترک
+یکسان نیست.
+
+در خانواده‌های گره‌محور ممکن است $|\theta|$ خود
+با $n$ رشد کند. در این حالت، ساخت یک بردار
+متراکم $|\theta|$ مؤلفه‌ای برای هر واحد
+الزاماً مناسب نیست. در حافظهٔ مشترک می‌توان
+سهم‌های محلی را با اندیس پارامتر انباشت
+و با جمع کنترل‌شده در انبارهٔ مشترک تجمیع کرد؛
+در اجرای توزیع‌شده نیز می‌توان آن‌ها را به
+سامانهٔ نگهدارندهٔ همان پارامتر منتقل کرد.
+در هر دو حالت لازم نیست برای تمام ترکیب‌های
+واحد پردازشی و پارامتر درایه‌ای ذخیره شود.
+هزینهٔ تجمیع به شمار سهم‌های تولیدشده،
+الگوی اشتراک پارامترها و توازن بار، و در
+معماری توزیع‌شده به شبکهٔ ارتباطی نیز
+وابسته است. صرف تنک‌بودن سهم‌ها تضمین‌کنندهٔ
+کران زمانی لگاریتمی نیست.
+
+\paragraph{جمع‌بندی.}
+برای سیاست‌های ثابت ماتریسی با $|\theta|$ ثابت
+و سایر کران‌های ثابت، رابطه
+\eqref{cmp:eq:ch3-gradient-parallel-dense}
+با $\mathrm{PC}$ متناسب با $n$،
+زمان محاسباتی $O(\log n)$ را در مدل
+ایدئال نتیجه می‌دهد، درحالی‌که شمار
+عملیات کل همچنان دست‌کم خطی است اگر
+بازنمایی‌های تمام نمونه‌ها محاسبه شوند.
+این نتیجه به اجرای توزیع‌شده با هزینهٔ
+ارتباطی واقعی یا خانواده‌های دارای
+$|\theta|$ رشدکننده تعمیم خودکار ندارد.
+بنابراین کاهش شمار عملیات از طریق
+محدودسازی دقیق فضای محاسبات در هر گام،
+کاهش زمان از طریق موازی‌سازی، و توزیع
+بار پردازش و حافظه میان سامانه‌ها، سه
+امکان متمایز و مکمل برای اجرای روند
+گرادیان‌اند؛ انتخاب معماری اجرا قانون
+گشت و تابع هدف را تغییر نمی‌دهد.
+

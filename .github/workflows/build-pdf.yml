@@ -1,0 +1,35 @@
+name: Build thesis PDF (Chapter 3)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-arabic texlive-latex-extra texlive-fonts-recommended \
+            texlive-pictures texlive-science texlive-bibtex-extra texlive-lang-other \
+            fonts-dejavu-core poppler-utils xindy
+      - name: Compile PDF
+        run: bash build.sh
+      - name: Upload PDF and compilation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: IMC-Thesis-PDF
+          path: |
+            build/main.pdf
+            build/main.log
+            build/xelatex-pass*.log
+            build/bibtex.log
+            build/makeglossaries.log

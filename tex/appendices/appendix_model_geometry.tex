@@ -1,0 +1,1545 @@
+% !TeX root=../../main.tex
+\chapter{هندسهٔ بازنمایی‌ها و مراکز}
+\label{app:model-geometry}
+
+در این پیوست، ابتدا انتخاب مرکز حسابی در زیربخش~\ref{cmp:subsec:ch3-class-centers}
+را از دید درست‌نمایی بررسی می‌کنیم. سپس روابط تراکم و پوشش
+در بخش~\ref{cmp:sec:ch3-quality-criteria} و نتایج مربوط به تمایز مراکز
+و هندسهٔ تصمیم در بخش~\ref{cmp:sec:ch3-interclass-geometry} را اثبات می‌کنیم.
+تعریف سنجه‌ها و خواص عمومی آن‌ها در پیوست~\ref{app:probability-dissimilarity}
+آمده است. در سراسر این پیوست، بازنمایی‌ها در محاسبهٔ معیارها ثابت‌اند و لگاریتم‌ها طبیعی‌اند.
+
+\section{درست‌نمایی مدل مشترک و هزینهٔ تجمیع}
+\label{app:ch3-mixture-likelihood}
+
+برای بررسی تعبیر آماری رابطهٔ~\eqref{cmp:eq:ch3-mixture-likelihood-optimum}،
+در هر گروه $r=1,\ldots,g$، تعداد $n_r$ مشاهدهٔ $Z_{r,1},\ldots,Z_{r,n_r}$ با توزیع $P_r$
+را در نظر می‌گیریم. فرض می‌کنیم همهٔ مشاهدات مستقل‌اند،
+$n=\sum_r n_r$ و با میل $n$ به بی‌نهایت، $n_r/n\to\eta_r$.
+درست‌نمایی مشاهدات با توزیع اختصاصی هر گروه و با مدل مشترک $Q$ برابر است با
+\[
+L_n^\star=\prod_{r=1}^g\prod_{t=1}^{n_r}P_r(Z_{r,t}),
+\qquad
+L_n(Q)=\prod_{r=1}^g\prod_{t=1}^{n_r}Q(Z_{r,t}).
+\]
+فرض کنیم $Q$ روی تکیه‌گاه همهٔ گروه‌های مشاهده‌شده مثبت باشد.
+برای هر گروه با $\eta_r>0$، از حد تک‌گروهی
+در رابطهٔ~\eqref{eq:app-pd-kl-likelihood-limit} استفاده می‌کنیم.
+در گروه‌های با وزن حدی صفر نیز لگاریتم نسبت درست‌نمایی هر مشاهده روی
+تکیه‌گاه متناهی کراندار است و سهم گروه به صفر میل می‌کند.
+پس تقریباً حتماً
+\begin{equation}\label{eq:app-ch3-mixture-log-likelihood-ratio}
+\lim_{n\to\infty}\frac1n\log\frac{L_n^\star}{L_n(Q)}
+=\sum_{r:\eta_r>0}\eta_r d_{\mathrm{KL}}(P_r,Q).
+\end{equation}
+اگر $Q$ روی مؤلفه‌ای با جرم مثبت در مخلوط $\overline P$ صفر باشد،
+تقریباً حتماً آن مؤلفه سرانجام مشاهده می‌شود و حد برابر $+\infty$ است.
+حتی یک مشاهدهٔ خارج از تکیه‌گاه $Q$ در گروهی با وزن حدی صفر
+نیز می‌تواند درست‌نمایی مشترک را صفر کند. به همین دلیل فرض تکیه‌گاه
+در استدلال نمونه‌ای همهٔ گروه‌های مشاهده‌شده را در بر می‌گیرد.
+
+طبق رابطهٔ~\eqref{eq:app-ch3-mixture-MLE-proof}، کمترین هزینهٔ
+لگاریتمی مورد انتظار مدل مشترک $H(\overline P)$ است.
+با انتخاب مدل اختصاصی در هر گروه، این هزینه به $\sum_r\eta_rH(P_r)$
+می‌رسد. از هویت آنتروپی مخلوط~\eqref{eq:app-ch3-mixture-entropy} داریم
+\begin{equation}\label{eq:app-ch3-NLL-compression-gap}
+\begin{aligned}
+\operatorname{NLL}_{\min}^{\mathrm{shared}}
+-\operatorname{NLL}_{\min}^{\mathrm{individual}}
+&=H(\overline P)-\sum_r\eta_rH(P_r)\\
+&=\sum_{r:\eta_r>0}\eta_rd_{\mathrm{KL}}(P_r,\overline P)
+\ge0.
+\end{aligned}
+\end{equation}
+اختلاف هزینه دقیقاً هنگامی صفر است که همهٔ گروه‌های دارای وزن مثبت
+توزیع یکسانی داشته باشند.
+
+\subsection{مرکز حسابی و توزیع برچسب همسایگی}
+برای طبقهٔ $c$، گروه‌ها را اعضای $D_c$ و وزن هر گروه را $1/|D_c|$
+می‌گیریم. در این صورت مخلوط همان مرکز حسابی $\mathcal V_c$ است.
+با جایگذاری در تجزیهٔ مخلوط~\eqref{eq:app-ch3-mixture-KL-general}
+و استفاده از تعریف $R_c$ در زیربخش~\ref{cmp:subsec:ch3-compactness-KL}، داریم
+\begin{equation}\label{cmp:eq:ch3-KL-decomposition}
+\frac{1}{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
+=R_c+d_{\mathrm{KL}}(\mathcal V_c,Q).
+\end{equation}
+تکیه‌گاه مرکز اجتماع تکیه‌گاه‌های اعضاست. بنابراین $R_c$ متناهی است
+و اگر $Q$ روی بخشی از این اجتماع صفر باشد، دو سوی رابطه نامتناهی‌اند.
+از شرط تساوی در نامساوی اطلاعات، تنها $Q=\mathcal V_c$ هزینه را کمینه می‌کند.
+
+برای مشاهدهٔ اثر این انتخاب بر یک نمونه، $Z_{i,t}$ را برچسب مشاهده‌شده
+در تکرار مستقل شمارهٔ $t$ از گشت کامل با مبدأ $X_i\in D_c$ بگیرید.
+از رابطهٔ~\eqref{eq:app-ch3-mixture-log-likelihood-ratio} برای یک گروه،
+تقریباً حتماً داریم
+\begin{equation}\label{cmp:eq:ch3-outlier-kl-likelihood-decomposition}
+\lim_{T\to\infty}\frac1T\sum_{t=1}^T
+\log\frac{\mathscr Y_i(Z_{i,t})}{\mathcal V_c(Z_{i,t})}
+=d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
+\end{equation}
+استقلال تکرارهای گشت کافی است و به استقلال گام‌های درون گشت نیازی نداریم.
+این هزینه به مدل‌سازی برچسب مقصد مربوط است و با زیان پیش‌بینی
+برچسب مبدأ تفاوت دارد.
+
+\paragraph{قرارداد محاسبهٔ عددی.}
+در محاسبهٔ دقیق، مؤلفه‌های دارای جرم صفر در توزیع نخست سهمی ندارند.
+جایگزینی احتمال‌های کوچک با یک کران پایین مثبت، می‌تواند مقدار واگرایی را
+تغییر دهد. تضمین متناهی بودن واگرایی نسبت به مرکز خود طبقه
+برای مرکز رقیب لزوماً برقرار نیست.
+
+\section{هزینهٔ تجمیع و کران‌های تراکم درون‌طبقه‌ای}
+\label{app:ch3-entropy-mixture}
+\label{cmp:sec:ch3-quality-criteria-theory}
+با انتخاب بازنمایی‌های یک طبقه با وزن‌های برابر در هویت آنتروپی
+مخلوط~\eqref{eq:app-ch3-mixture-entropy} از پیوست~\ref{app:probability-dissimilarity}،
+رابطهٔ~\eqref{cmp:eq:ch3-R-entropy} حاصل می‌شود.
+با میانگین‌گیری روی طبقه‌ها داریم
+\begin{equation}\label{cmp:eq:ch3-R-average-entropy}
+\boxed{R=\sum_{c=1}^{K}\omega_c H(\mathcal V_c)
+-\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}H(\mathscr Y_i).}
+\end{equation}
+با اعمال همان هویت مخلوط به مراکز و وزن‌های $\omega_c$ نیز
+رابطهٔ~\eqref{cmp:eq:ch3-I-entropy} حاصل می‌شود.
+برای مثال، دو بازنمایی $(1,0)$ و $(0,1)$ همان مرکز دو بازنمایی
+یکسان $(1/2,1/2)$ را دارند، اما هزینهٔ تجمیع در حالت نخست
+$\log 2$ و در حالت دوم صفر است.
+
+\subsection{کران‌های هزینهٔ تجمیع و شرایط تساوی}
+\label{app:ch3-compactness-entropy-relations}
+از نامنفی بودن واگرایی و آنتروپی و کران آنتروپی روی $K$ برچسب داریم
+\begin{equation}\label{cmp:eq:ch3-R-KL-bounds}
+\boxed{
+0\le R_c
+=H(\mathcal V_c)
+-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i)
+\le H(\mathcal V_c)\le\log K.
+}
+\end{equation}
+برابری $R_c=0$، به دلیل برابربودن
+وزن‌های همه اعضای طبقه و شرط تساوی KL،
+دقیقاً معادل برابر بودن تمام
+$\mathscr Y_i$ها با $\mathcal V_c$ است.
+برای تساوی $R_c=\log K$ باید هم
+$H(\mathcal V_c)=\log K$ و هم
+$H(\mathscr Y_i)=0$ برای تک‌تک اعضا
+برقرار باشد. شرط اول دقیقاً به معنای
+یکنواخت‌بودن مرکز روی همه $K$ برچسب است
+و شرط دوم به معنای یک‌داغ بودن تمام
+توزیع‌های عضو. بنابراین فراوانی
+بردارهای یک‌داغِ متناظر با هر برچسب
+باید برابر باشد؛ اگر اعضا وزن یکسان
+داشته باشند، برای تساوی دقیق
+$|D_c|$ باید مضربی از $K$ باشد.
+پس $\log K$ کرانی تیز در حالت کلی است،
+ولی برای هر اندازه نمونه دلخواه لزوماً
+به‌دست نمی‌آید.
+
+از سوی دیگر، برای هر مؤلفه با
+$\mathscr Y_i(u)>0$ داریم
+$\mathcal V_c(u)\ge
+\mathscr Y_i(u)/|D_c|$.
+پس $\mathscr Y_i(u)/\mathcal V_c(u)
+\le |D_c|$ و در نتیجه
+\[
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
+\le\log|D_c|.
+\]
+بنابراین در اندازه نمونه ثابت، کران
+دقیق‌تر زیر نیز برقرار است:
+\begin{equation}\label{eq:app-ch3-R-sample-bound}
+\boxed{
+0\le R_c\le\log\min\{K,|D_c|\}.
+}
+\end{equation}
+تساوی $R_c=\log |D_c|$ دقیقاً هنگامی برقرار است که تکیه‌گاه‌های
+بازنمایی‌های اعضا دوبه‌دو مجزا باشند. در واقع، برای رسیدن به این
+مقدار باید برای هر $i$ و هر $u$ با $\mathscr Y_i(u)>0$،
+نسبت $\mathscr Y_i(u)/\mathcal V_c(u)$ برابر $|D_c|$ باشد.
+از تعریف میانگین، این شرط معادل صفر بودن جرم همهٔ اعضای دیگر
+روی همان مؤلفه است. بنابراین برای $|D_c|\le K$ با انتخاب
+رأس‌های متمایز سیمپلکس می‌توان به این کران رسید.
+این ساخت در فضای توزیع‌هاست و به دست‌یافتنی بودن رأس‌ها
+برای یک گراف مشخص نیازی ندارد.
+برای $R=\sum_c\omega_cR_c$، به شرط
+$\omega_c\ge0$ و $\sum_c\omega_c=1$،
+میانگین‌گیری از کران‌ها نتیجه می‌دهد:
+\begin{equation}\label{cmp:eq:ch3-R-weighted-bounds}
+0\le R\le\sum_{c=1}^K\omega_c\log\min\{K,|D_c|\}\le\log K.
+\end{equation}
+تساوی $R=\log K$ دقیقاً وقتی رخ می‌دهد که برای هر طبقه با وزن مثبت
+$R_c=\log K$ باشد.
+
+\subsection{رابطهٔ تراکم جنسن--شنون با هزینهٔ تجمیع}
+\paragraph{میانگین بازنمایی و مرکز.}
+برای هر عضو طبقه، میانگین جفتی بازنمایی و مرکز را تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-R-JS-midpoint-distributions}
+\boxed{
+\mathscr B_{c,i}
+=\frac{\mathscr Y_i+\mathcal V_c}{2},
+\quad X_i\in D_c,
+\qquad
+\overline{\mathscr B}_c
+=\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr B_{c,i}
+=\mathcal V_c.
+}
+\end{equation}
+برابری میانگین این توزیع‌ها با مرکز از خطی‌بودن
+میانگین حاصل می‌شود. این توزیع‌های مصنوعی تنها
+برای تحلیل معیار به کار می‌روند و به معنای
+افزودن نمونه یا اجرای گشت تازه نیستند.
+با اعمال رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} به این میانگین‌ها داریم
+\begin{equation}\label{cmp:eq:ch3-R-midpoint-KL}
+\boxed{
+\begin{aligned}
+R_{B,c}
+&:=\frac1{|D_c|}\sum_{X_i\in D_c}
+d_{\mathrm{KL}}(\mathscr B_{c,i},\mathcal V_c)\\
+&=H(\mathcal V_c)
+-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr B_{c,i}).
+\end{aligned}}
+\end{equation}
+در رابطهٔ~\eqref{eq:app-pd-js-reference} از پیوست~\ref{app:probability-dissimilarity}،
+$P=\mathscr Y_i$ و $Q=S=\mathcal V_c$ می‌گذاریم.
+چون واگرایی مرکز از خودش صفر است، از دو جملهٔ سمت چپ تنها
+$\tfrac12 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)$ باقی می‌ماند.
+با میانگین‌گیری نخست روی اعضا و سپس روی طبقه‌ها به دست می‌آید
+\begin{equation}\label{cmp:eq:ch3-R-JS-KL-midpoint-identity}
+\boxed{
+R_{c,\mathrm{JS}}
+=\frac12R_c-R_{B,c},
+\qquad
+R_{\mathrm{JS}}
+=\frac12R-\sum_{c=1}^{K}\omega_cR_{B,c}.
+}
+\end{equation} چون هر دو
+$R_{c,\mathrm{JS}}$ و $R_{B,c}$
+به‌عنوان میانگین واگرایی نامنفی‌اند،
+\[
+0\le R_{B,c}\le\frac12R_c,\qquad
+0\le R_{c,\mathrm{JS}}\le\frac12R_c
+\]
+برقرار است.
+تمام این روابط با قراردادهای حدی
+آنتروپی و KL در مؤلفه‌های صفر
+هم معتبرند؛ زیرا تکیه‌گاه هر
+$\mathscr B_{c,i}$ و $\mathscr Y_i$
+زیرمجموعه تکیه‌گاه $\mathcal V_c$
+است.
+
+
+\paragraph{میانگین بازنمایی‌های دو عضو.}
+با $n_c=|D_c|$، همهٔ زوج‌های مرتب، شامل زوج‌های
+خودی، را در نظر می‌گیریم:
+\begin{equation}\label{cmp:eq:ch3-R-JS-pairwise-distributions}
+\boxed{
+\mathscr B_{c,ij}^{\mathrm{pair}}
+=\frac{\mathscr Y_i+\mathscr Y_j}{2},
+\qquad
+\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
+\mathscr B_{c,ij}^{\mathrm{pair}}
+=\mathcal V_c.
+}
+\end{equation}
+برابری میانگین از تکرار هر عضو به تعداد $n_c$
+در هر جایگاه زوج حاصل می‌شود. هزینهٔ تجمیع
+میانگین‌های زوجی و صورت زوجی JS عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-R-JS-pairwise-definitions}
+\boxed{
+\begin{aligned}
+R_{B,c}^{\mathrm{pair}}
+&=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
+d_{\mathrm{KL}}\!
+\left(\mathscr B_{c,ij}^{\mathrm{pair}},\mathcal V_c\right),\\
+R_{c,\mathrm{JS}}^{\mathrm{pair}}
+&=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
+d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j).
+\end{aligned}}
+\end{equation}
+پس با اعمال هویت آنتروپی مخلوط
+\eqref{eq:app-ch3-mixture-entropy}:
+\begin{equation}\label{eq:app-ch3-RB-pairwise-entropy}
+R_{B,c}^{\mathrm{pair}}
+=H(\mathcal V_c)
+-\frac1{n_c^2}\sum_{X_i,X_j\in D_c}
+H(\mathscr B_{c,ij}^{\mathrm{pair}}).
+\end{equation}
+این بار در رابطهٔ~\eqref{eq:app-pd-js-reference}،
+$P=\mathscr Y_i$، $Q=\mathscr Y_j$ و $S=\mathcal V_c$ می‌گذاریم.
+در میانگین‌گیری روی همهٔ زوج‌های مرتب، هر عضو به تعداد برابر
+در هر دو جایگاه ظاهر می‌شود. ازاین‌رو هر یک از دو واگرایی سمت چپ
+پس از میانگین‌گیری با ضریب $\tfrac12$ سهمی برابر $R_c/2$ دارد.
+پس
+\begin{equation}\label{cmp:eq:ch3-R-JS-pairwise-entropy-identity}
+\boxed{
+R_{c,\mathrm{JS}}^{\mathrm{pair}}
+=R_c-R_{B,c}^{\mathrm{pair}}.
+}
+\end{equation}
+از نامنفی بودن دو میانگین واگرایی
+نیز $0\le R_{c,\mathrm{JS}}^{\mathrm{pair}}
+\le R_c$ نتیجه می‌شود.
+
+توجه کنیم تعریف بالا بر اساس
+$1/n_c^2$ و \emph{تمام زوج‌های مرتب}
+است. اگر برای $n_c>1$ صرفاً زوج‌های
+\emph{بدون تکرار و با اندیس‌های متمایز}
+$i<j$ را با وزن برابر میانگین بگیریم،
+به دلیل $d_{\mathrm{JS}}(P,P)=0$،
+به‌جای آن مقدار
+\[
+\frac{1}{\binom{n_c}{2}}
+\sum_{\substack{X_i,X_j\in D_c\\i<j}}
+d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)
+=\frac{n_c}{n_c-1}
+R_{c,\mathrm{JS}}^{\mathrm{pair}}
+\]
+به‌دست می‌آید. بنابراین در
+به‌کارگیری هویت~\eqref{cmp:eq:ch3-R-JS-pairwise-entropy-identity}
+باید قرارداد وزن‌دهی زوج‌ها
+حفظ شود.
+
+\section{تجزیهٔ واگرایی زوجی کولبک--لایبلر و صورت معکوس اصلاح‌شده}
+\label{app:geometry-KL-pair-mask}
+
+در این بخش، روابط~\eqref{cmp:eq:ch3-KL-pair-decomposition}
+تا~\eqref{cmp:eq:ch3-KL-mask-corrected-pair} را برای
+طبقهٔ غیرتهی $D_c$ و مرکز حسابی آن بررسی می‌کنیم.
+همهٔ لگاریتم‌ها طبیعی‌اند.
+
+\subsection{تجزیهٔ زوجی و شرط متناهی بودن}
+برای هر $X_j\in D_c$، اگر تکیه‌گاه مرکز در تکیه‌گاه
+$\mathscr Y_j$ قرار گیرد، از هویت مدل‌سازی مشترک
+رابطه~\eqref{cmp:eq:ch3-KL-decomposition} نتیجه می‌شود:
+\[
+\frac1{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,\mathscr Y_j)
+=R_c+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_j).
+\]
+در غیر این صورت، چون
+$\operatorname{supp}(\mathcal V_c)
+=\bigcup_{X_i\in D_c}\operatorname{supp}(\mathscr Y_i)$،
+حداقل یکی از جمله‌های سمت چپ و جملهٔ معکوس سمت راست
+نامتناهی است. پس این رابطه در اعداد حقیقی تعمیم‌یافتهٔ
+نامنفی نیز برقرار می‌ماند. میانگین‌گیری نسبت به $j$
+رابطه~\eqref{cmp:eq:ch3-KL-pair-decomposition} را به دست
+می‌دهد. از طرفی $R_c$ متناهی است و شرط لازم و کافی
+متناهی بودن صورت معکوس و زوجی، یکسان بودن تکیه‌گاه
+تمام بازنمایی‌های طبقه است.
+
+\subsection{تجزیهٔ واگرایی و آنتروپی روی تکیه‌گاه}
+با نمادگذاری روابط~\eqref{cmp:eq:ch3-KL-mask-support}
+تا~\eqref{cmp:eq:ch3-KL-mask-conditional}،
+$p=p_{c,i}^{\mathrm{out}}$ را جرم مرکز در خارج از تکیه‌گاه نمونه می‌گیریم.
+از $\mathcal V_c(u)\ge\mathscr Y_i(u)/|D_c|$ داریم $1-p\ge1/|D_c|$.
+پس توزیع شرطی مرکز روی $\mathcal U_i$ همواره تعریف می‌شود
+و تکیه‌گاه آن دقیقاً $\mathcal U_i$ است. برای $p>0$ داریم
+\begin{equation}\label{cmp:eq:ch3-KL-mask-mixture}
+\mathcal V_c=(1-p_{c,i}^{\mathrm{out}})\mathcal V_{c\mid\mathcal U_i}
++p_{c,i}^{\mathrm{out}}\mathcal V_{c\mid\mathcal U_i^{\complement}}.
+\end{equation}
+در حالت $p=0$ جملهٔ دوم را حذف می‌کنیم.
+در ادامه،
+$h_{\mathrm b}(p)=-p\log p-(1-p)\log(1-p)$
+آنتروپی دودویی است. با فرض $0<p<1$، تجزیهٔ دقیق
+واگرایی معکوس عبارت است از:
+\begin{equation}\label{cmp:eq:ch3-KL-mask-reverse-decomposition}
+\begin{aligned}
+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i)
+={}&(1-p)d_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i},\mathscr Y_i)\\
+&+pd_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i^{\complement}},\mathscr Y_i)
+-h_{\mathrm b}(p).
+\end{aligned}
+\end{equation}
+جملهٔ نخست متناهی است، اما جملهٔ دوم به سبب مجزا بودن
+تکیه‌گاه‌ها نامتناهی است. برای ساخت یک معیار اصلاح‌شده،
+جملهٔ نامتناهی را با سهم آنتروپی مرکز که پس از
+محدودسازی آن به تکیه‌گاه نمونه باقی نمی‌ماند،
+جایگزین می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-KL-mask-entropy-replacement}
+\begin{aligned}
+H(\mathcal V_c)-(1-p)H(\mathcal V_{c\mid\mathcal U_i})
+&=pH(\mathcal V_{c\mid\mathcal U_i^{\complement}})
++h_{\mathrm b}(p).
+\end{aligned}
+\end{equation}
+برای $p>0$، با تفکیک مجموع تعریف KL روی دو بخش
+فضای برچسب‌ها، جملهٔ متناهیِ مربوط به $\mathcal U_i$
+برابر است با
+\[
+\begin{aligned}
+\sum_{u\in\mathcal U_i}\mathcal V_c(u)
+\log\frac{\mathcal V_c(u)}{\mathscr Y_i(u)}
+={}&(1-p)d_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i},\mathscr Y_i)\\
+&+(1-p)\log(1-p).
+\end{aligned}
+\]
+برای بخش مکمل، رابطهٔ متناظر در معنای تعمیم‌یافته
+برابر $pd_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i^{\complement}},\mathscr Y_i)+p\log p$ است و مقدار آن نامتناهی
+خواهد بود. جمع دو بخش، تجزیهٔ
+رابطه~\eqref{cmp:eq:ch3-KL-mask-reverse-decomposition}
+را نتیجه می‌دهد.
+
+در رابطهٔ~\eqref{eq:app-pd-entropy-partition}، $P=\mathcal V_c$ و
+$A=\mathcal U_i$ می‌گذاریم. با انتقال سهم تکیه‌گاه نمونه به سمت چپ،
+رابطهٔ~\eqref{cmp:eq:ch3-KL-mask-entropy-replacement} به دست می‌آید.
+در قرارداد جایگزینی جملهٔ نامتناهی
+با سهم آنتروپی حذف‌شده، دو جملهٔ $h_{\mathrm b}(p)$
+با علامت‌های مخالف حذف می‌شوند و تعریف
+رابطه~\eqref{cmp:eq:ch3-KL-mask-corrected-dissimilarity}
+به دست می‌آید. این حذف جبری به معنای برابری معیار
+اصلاح‌شده با KL نامتناهی نیست.
+
+\subsection{خواص و حالت‌های مرزی معیار اصلاح‌شده}
+هر دو جملهٔ معیار اصلاح‌شده نامنفی و متناهی‌اند:
+در جملهٔ نخست، تکیه‌گاه‌ها یکسان و فضای برچسب‌ها
+متناهی است؛ در جملهٔ دوم نیز آنتروپی شرطی متناهی
+است. اگر $p=0$ باشد، توزیع شرطی روی تکیه‌گاه با
+خود مرکز برابر است و معیار به KL معکوس دقیق
+بازمی‌گردد.
+
+اگر $p>0$ باشد، صورت اصلاح‌شده دقیقاً هنگامی صفر
+می‌شود که توزیع شرطی مرکز روی تکیه‌گاه با بازنمایی
+نمونه یکسان باشد و توزیع شرطی مرکز روی مکمل، روی
+یک مؤلفه متمرکز باشد. بنابراین این صورت به‌تنهایی
+خاصیت تشخیص برابری دو توزیع را ندارد. تعداد مؤلفه‌های
+صفر نمونه تعیین‌کنندهٔ مستقیم جملهٔ دوم نیست؛
+تعداد مؤلفه‌های دارای جرم مثبت مرکز روی مکمل و
+نحوهٔ توزیع جرم میان آن‌ها تعیین‌کننده است.
+
+برای نمونه، بازنمایی $(0.6,0.4,0,0)$ را در نظر
+می‌گیریم. در مقایسه با مرکز $(0.3,0.2,0.5,0)$،
+معیار معکوس اصلاح‌شده صفر است؛ اما در مقایسه با
+مرکز $(0.3,0.2,0.25,0.25)$ مقدار آن $\tfrac12\log2$
+است. در هر دو حالت جرم خارج از تکیه‌گاه برابر
+$\tfrac12$ و توزیع شرطی روی تکیه‌گاه با بازنمایی
+نمونه یکسان است. اختلاف دو مقدار فقط از پراکندگی
+جرم حذف‌شده ناشی می‌شود.
+
+برای بازنمایی قطعی $\mathscr Y_i=e_j$، توزیع شرطی
+مرکز روی $\mathcal U_i=\{j\}$ نیز برابر $e_j$ است؛
+در نتیجه، با قرارداد جملهٔ صفر برای جرم صفر:
+\begin{equation}\label{eq:app-geometry-KL-mask-onehot}
+\widetilde d_{\mathrm{KL}}(\mathcal V_c,e_j)
+=(1-\mathcal V_c(j))H(\mathcal V_{c\mid\{j\}^{\complement}}).
+\end{equation}
+برچسب $j$ در این رابطه لزوماً برچسب واقعی طبقهٔ
+$c$ نیست. در حالت دودویی، بخش مکمل حداکثر یک
+مؤلفه دارد و سهم آنتروپی آن همواره صفر است.
+
+از سوی دیگر، در جهت مستقیم، با استفاده از
+$\mathscr Y_i(u)=0$ خارج از $\mathcal U_i$،
+هویت زیر برقرار است:
+\begin{equation}\label{eq:app-geometry-KL-forward-mask}
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
+=d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_{c\mid\mathcal U_i})
+-\log(1-p).
+\end{equation}
+پس اثر جرم حذف‌شده در KL مستقیم باقی می‌ماند،
+حتی اگر آنتروپی شرطی مکمل صفر باشد.
+
+در نهایت، از نامنفی بودن صورت اصلاح‌شده و $R_c$
+داریم $\widetilde R_{c,\mathrm{KL}}^{\mathrm{pair}}\ge R_c\ge0$.
+اگر مقدار معیار زوجی اصلاح‌شده صفر باشد، باید
+$R_c=0$ باشد؛ از شرط تساوی KL نتیجه می‌شود تمام
+بازنمایی‌های طبقه با مرکز و در نتیجه با یکدیگر
+برابرند. عکس آن نیز بدیهی است. در صورت یکسان بودن
+تکیه‌گاه‌ها، برای تمام اعضا $p=0$ و در نتیجه
+$\widetilde R_c^{\mathrm{rev}}=R_c^{\mathrm{rev}}$؛
+با رابطه~\eqref{cmp:eq:ch3-KL-pair-decomposition}،
+معیار زوجی اصلاح‌شده دقیقاً به معیار زوجی اصلی
+بازمی‌گردد. این خواص نظری به‌خودی‌خود دلالتی بر
+برتری تجربی معیار اصلاح‌شده ندارند.
+
+\paragraph{نبود کران بالای یکنواخت و ناپیوستگی در تغییر تکیه‌گاه.}
+متناهی‌بودن معیار اصلاح‌شده برای هر مجموعهٔ ثابت
+از بازنمایی‌ها، به معنای کران‌داری یکنواخت آن بر
+فضای بازنمایی‌های ممکن نیست. برای اثبات، دو عضو
+یک طبقه در حالت $K=2$ را به صورت
+\[
+P_\varepsilon=(1-\varepsilon,\varepsilon),
+\quad Q=(0,1),
+\qquad 0\le\varepsilon<1
+\]
+در نظر می‌گیریم. مرکز حسابی آن‌ها برابر است با
+\[
+\mathcal V_c(\varepsilon)=
+\left(\frac{1-\varepsilon}{2},\frac{1+\varepsilon}{2}\right).
+\]
+برای $0<\varepsilon<1$، تکیه‌گاه $P_\varepsilon$
+کامل است؛ بنابراین مطابق
+رابطه~\eqref{cmp:eq:ch3-KL-mask-corrected-dissimilarity}،
+\[
+\begin{aligned}
+\widetilde d_{\mathrm{KL}}(\mathcal V_c(\varepsilon),P_\varepsilon)
+&=d_{\mathrm{KL}}(\mathcal V_c(\varepsilon),P_\varepsilon)\\
+&=\frac{1-\varepsilon}{2}\log\frac12
++\frac{1+\varepsilon}{2}\log\frac{1+\varepsilon}{2\varepsilon}
+\xrightarrow[\varepsilon\to0^+]{}+\infty.
+\end{aligned}
+\]
+اما در $\varepsilon=0$، هر دو توزیع شرطی مرکز
+نسبت به تکیه‌گاه و مکمل $P_0$ یک‌داغ‌اند و
+\[
+\widetilde d_{\mathrm{KL}}\bigl((1/2,1/2),(1,0)\bigr)=0.
+\]
+برای عضو دوم $Q$ نیز معیار معکوس اصلاح‌شده در تمام
+این مثال صفر است، زیرا $Q$ یک‌داغ و فضای برچسب‌ها
+دودویی است. پس $\widetilde R_c^{\mathrm{rev}}$
+برای $\varepsilon\to0^+$ به بی‌نهایت میل می‌کند،
+ولی در $\varepsilon=0$ صفر است. از پیوستگی
+$R_c$ (به‌واسطهٔ هویت آنتروپی
+\eqref{cmp:eq:ch3-R-entropy}) و رابطه~
+\eqref{cmp:eq:ch3-KL-mask-corrected-pair} نتیجه می‌شود
+که معیار زوجی اصلاح‌شده نیز در این حد به
+بی‌نهایت میل می‌کند، درحالی‌که مقدار آن در نقطهٔ
+مرزی $\log2$ است. بنابراین هر دو معیار فاقد
+کران بالای یکنواخت‌اند و در مرز تغییر تکیه‌گاه
+لزوماً پیوسته نیستند. این محدودیت باید در تفسیر
+مقادیر و در کاربرد احتمالی آن‌ها به‌عنوان تابع هدف
+به‌ویژه نزدیک مؤلفه‌های صفر لحاظ شود.
+
+\section{هندسهٔ تراکم مرکزی و زوجی جنسن--شنون}
+\label{app:geometry-js-hilbert-dispersion}
+
+برای طبقهٔ غیرتهی $D_c$، با استفاده از نمایش هیلبرتی
+متریک جذر جنسن--شنون، $x_i=\Phi(\mathscr Y_i)$ و
+میانگین $\overline{\Phi}_c$ تعریف‌شده در
+رابطه~\eqref{cmp:eq:ch3-js-hilbert-mean} را در نظر می‌گیریم. برای هر $z\in\mathcal H$، با بسط
+مربع هنجار و استفاده از
+$\sum_{X_i\in D_c}(x_i-\overline{\Phi}_c)=0$ داریم:
+\[
+\frac1{|D_c|}\sum_{X_i\in D_c}\|x_i-z\|_{\mathcal H}^{2}
+=\frac1{|D_c|}\sum_{X_i\in D_c}\|x_i-\overline{\Phi}_c\|_{\mathcal H}^{2}
++\|\overline{\Phi}_c-z\|_{\mathcal H}^{2}.
+\]
+به همین ترتیب، با بسط مربع فاصلهٔ زوج‌ها حول
+$\overline{\Phi}_c$ و حذف جمله‌های متقاطع داریم:
+\[
+R_{c,\mathrm{JS}}^{\mathrm{pair}}
+=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}\|x_i-x_j\|_{\mathcal H}^{2}
+=\frac2{|D_c|}\sum_{X_i\in D_c}\|x_i-\overline{\Phi}_c\|_{\mathcal H}^{2}.
+\]
+با قرار دادن $z=\Phi(\mathcal V_c)$ در هویت نخست
+و جایگذاری هویت دوم، نتیجه می‌شود:
+\[
+R_{c,\mathrm{JS}}=\frac12R_{c,\mathrm{JS}}^{\mathrm{pair}}
++\|\Phi(\mathcal V_c)-\overline{\Phi}_c\|_{\mathcal H}^{2},
+\]
+که همان رابطه~\eqref{cmp:eq:ch3-js-hilbert-dispersion-decomposition} است.
+در رابطهٔ اخیر، جملهٔ دوم مربع فاصلهٔ میانگین حسابی نگاشت توزیع‌ها
+از نگاشت میانگین حسابی توزیع‌ها در فضای هیلبرت است.
+$\overline{\Phi}_c$ کمینه‌کنندهٔ یکتای میانگین مربع
+فاصله در کل فضای هیلبرت است، اما لزوماً در تصویر
+سیمپلکس تحت $\Phi$ قرار ندارد.
+
+اگر مرکز به‌جای کل فضای هیلبرت به فضای توزیع‌های
+احتمال محدود باشد، با قرار دادن $z=\Phi(Q)$ برای
+هر $Q\in\Delta_K$ در همان هویت، داریم:
+\[
+\frac1{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)
+=\frac12 R_{c,\mathrm{JS}}^{\mathrm{pair}}
++\|\Phi(Q)-\overline{\Phi}_c\|_{\mathcal H}^{2}.
+\]
+از آنجا که جملهٔ نخست مستقل از $Q$ است، نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-js-optimal-center-projection}
+\boxed{\begin{aligned}
+&\underset{Q\in\Delta_K}{\arg\min}\;
+\frac1{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)\\
+&\qquad=\underset{Q\in\Delta_K}{\arg\min}\;
+\|\Phi(Q)-\overline{\Phi}_c\|_{\mathcal H}^{2}.
+\end{aligned}}
+\end{equation}
+بنابراین تعیین مرکز بهینه برای میانگین واگرایی
+جنسن--شنون معادل یافتن نزدیک‌ترین نقطه از تصویر
+سیمپلکس $\Phi(\Delta_K)$ به میانگین حسابی تصاویر
+است. به‌دلیل فشردگی $\Delta_K$ و پیوستگی نگاشت
+$\Phi$ (که از رابطهٔ ایزومتری و پیوستگی JSD حاصل
+می‌شود)، چنین نقطه‌ای وجود دارد. این مسئله با
+کمینه‌سازی میانگین خود فاصلهٔ جذر جنسن--شنون، که
+مسئلهٔ میانهٔ هندسی مقید به تصویر سیمپلکس است، و
+با کمینه‌سازی بیشترین فاصله، که مسئلهٔ پوشش است،
+تفاوت دارد. در نتیجه مفهوم مرکز بهینه به تابع هدف
+و فضای مجاز انتخاب مرکز وابسته است؛ این بحث تغییری
+در قرارداد مرکز حسابی اصلی مدل ایجاد نمی‌کند.
+
+نامنفی بودن جملهٔ دوم نشان می‌دهد
+$R_{c,\mathrm{JS}}^{\mathrm{pair}}\le 2R_{c,\mathrm{JS}}$؛
+تساوی دقیقاً هنگامی برقرار است که
+$\Phi(\mathcal V_c)=\overline{\Phi}_c$.
+از آنجا که همهٔ تصاویر روی کره‌ای با شعاع ثابت قرار دارند،
+این تساوی تنها وقتی ممکن است که همهٔ تصاویر یکسان باشند.
+در واقع، با قرار دادن $z=0$ در هویت نخست، میانگین مربع
+فاصله‌ها از $\overline{\Phi}_c$ برابر
+$\log 2/2-\|\overline{\Phi}_c\|_{\mathcal H}^2$ است.
+اگر میانگین نیز روی کره باشد، این مقدار صفر است و از یک‌به‌یک
+بودن $\Phi$، همهٔ بازنمایی‌ها برابرند. عکس آن نیز مستقیم است.
+از رابطه~\eqref{cmp:eq:ch3-R-JS-KL-midpoint-identity}
+و نامنفی بودن $R_{B,c}$ نیز نتیجه می‌شود
+$2R_{c,\mathrm{JS}}=R_c-2R_{B,c}\le R_c$.
+تساوی در نامساوی دوم دقیقاً هنگامی برقرار است که
+$R_{B,c}=0$، یعنی برای همهٔ اعضای طبقه
+$\mathscr B_{c,i}=\mathcal V_c$ و در نتیجه
+$\mathscr Y_i=\mathcal V_c$.
+با توجه به $R_c=R_{c,\mathrm{KL}}$،
+زنجیرهٔ رابطه~\eqref{cmp:eq:ch3-js-compactness-chain}
+ثابت می‌شود.
+
+\paragraph{فاصله‌های متریک.}
+روابط~\eqref{cmp:eq:ch3-js-central-distance-variance}
+و~\eqref{cmp:eq:ch3-js-pair-distance-variance}
+از هویت $\operatorname{Var}(D)=\mathbb E[D^2]-(\mathbb E[D])^2$
+برای انتخاب یکنواخت یک عضو یا یک زوج مرتب، شامل زوج‌های خودی، حاصل می‌شوند.
+از نامساوی مثلثی متریک جذر جنسن--شنون برای هر
+$X_i,X_j\in D_c$ داریم:
+\[
+d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j)
+\le d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)
++d_{\sqrt{\mathrm{JS}}}(\mathscr Y_j,\mathcal V_c).
+\]
+با میانگین‌گیری روی همهٔ زوج‌های مرتب، هر یک از دو
+جملهٔ سمت راست به $R_{c,\sqrt{\mathrm{JS}}}$ تبدیل
+می‌شود و رابطه~\eqref{cmp:eq:ch3-js-root-pair-inequality}
+به دست می‌آید.
+
+\paragraph{تعبیر شباهتی معیارهای تجمیع‌شده.}
+با میانگین‌گیری از
+رابطه~\eqref{cmp:eq:ch3-js-compactness-distance-similarity}
+روی اعضای یک طبقه یا همهٔ زوج‌های مرتب، به‌ترتیب
+روابط~\eqref{cmp:eq:ch3-js-central-similarity}
+و~\eqref{cmp:eq:ch3-js-pair-similarity} به دست می‌آیند.
+با تعریف میانگین وزن‌دار شباهت درون‌طبقه‌ای
+\[
+\overline s_{\mathrm{in}}=
+\sum_{c=1}^K\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}s(\mathscr Y_i,\mathcal V_c),
+\]
+داریم:
+\begin{equation}\label{cmp:eq:ch3-R-JS-similarity-interpretation}
+\begin{aligned}
+R_{\mathrm{JS}}&=\log2\,(1-\overline s_{\mathrm{in}}),\\
+R_{\sqrt{\mathrm{JS}}}&=\sqrt{\log2}
+\sum_{c=1}^K\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}\sqrt{1-s(\mathscr Y_i,\mathcal V_c)}.
+\end{aligned}
+\end{equation}
+بنابراین، میانگین شباهت نرمال‌شده و میانگین JSD
+اطلاعات یکسانی ارائه می‌کنند؛ اما میانگین خود فاصلهٔ
+متریک به‌طور کلی از میانگین شباهت به‌تنهایی به دست
+نمی‌آید.
+
+اگر $D$ فاصلهٔ جذر جنسن--شنون تا مرکز طبقه باشد و هر عضو
+با احتمال $\omega_c/|D_c|$ انتخاب شود، از
+$(\mathbb E[D])^2\le\mathbb E[D^2]$ و $D^2\le\sqrt{\log2}\,D$ داریم
+\[
+\bigl(R_{\sqrt{\mathrm{JS}}}\bigr)^2
+\le R_{\mathrm{JS}}
+\le \sqrt{\log2}\,R_{\sqrt{\mathrm{JS}}}.
+\]
+هیچ‌یک از این معیارها به‌تنهایی جدایی طبقه‌ها را تضمین نمی‌کند.
+برای هر توزیع ثابت $q$ داریم
+\begin{equation}\label{cmp:eq:ch3-R-collapse}
+\mathscr Y_i=q\quad(\forall i)
+\quad\Longrightarrow\quad
+\mathcal V_1=\cdots=\mathcal V_K=q
+\quad\Longrightarrow\quad
+R_{\mathrm{KL}}=R_{\mathrm{JS}}=R_{\sqrt{\mathrm{JS}}}=0.
+\end{equation}
+
+\section{ناحیهٔ کمینهٔ پوشانندهٔ کولبک--لایبلر و شعاع اطلاعاتی}
+\label{app:geometry-kl-information-radius}
+مسئلهٔ پوشش کامل رابطه~\eqref{cmp:eq:ch3-kl-enclosing-region}
+و صورت آن برای هر زیرمجموعهٔ ثابت، حالت متناهی
+قضیهٔ شعاع اطلاعاتی و ظرفیت کانال است
+(قضیهٔ ۱۳.۱.۱، بخش ۱۳.۱ از \cite{CoverThomas2006}).
+برای مجموعهٔ ناتهی $D'_c$، سیمپلکس وزن‌ها
+$\Delta(D'_c)=\{w:w_i\ge0,\ \sum_{X_i\in D'_c}w_i=1\}$
+و توزیع مخلوط $Q_w=\sum_{X_i\in D'_c}w_i\mathscr Y_i$
+را در نظر می‌گیریم. در جمع‌های وزن‌دار، اعضای با وزن
+صفر کنار گذاشته می‌شوند. با استفاده از هویت تجزیهٔ KL
+برای مخلوط‌ها، داریم:
+\[
+\sum_{X_i\in D'_c}w_id_{\mathrm{KL}}(\mathscr Y_i,Q)
+=J(w)+d_{\mathrm{KL}}(Q_w,Q),
+\quad
+J(w)=H(Q_w)-\sum_{X_i\in D'_c}w_iH(\mathscr Y_i).
+\]
+تابع $J$ پیوسته و مقعر است و روی سیمپلکس فشردهٔ
+وزن‌ها بیشینه دارد. برای هر بیشینه‌کنندهٔ $w^*$،
+تکیه‌گاه $Q_{w^*}$ اجتماع تکیه‌گاه بازنمایی‌های
+منتخب است؛ زیرا در غیر این صورت افزودن وزن مثبت
+کوچک به عضوی با جرم خارج از تکیه‌گاه، مشتق راست
+آنتروپی مخلوط و در نتیجه مشتق راست $J$ را به
+$+\infty$ می‌رساند و با بهینگی ناسازگار است.
+مشتق راست $J((1-t)w^*+t e_i)$ در $t=0$، که
+$e_i$ در اینجا بردار یکه در فضای وزن‌هاست، برابر
+$d_{\mathrm{KL}}(\mathscr Y_i,Q_{w^*})-J(w^*)$
+است. از بهینگی نتیجه می‌شود که این مقدار برای
+تمام اعضا نامثبت است. چون میانگین وزن‌دار این
+واگرایی‌ها برابر $J(w^*)$ است، برای اعضای با
+$w_i^*>0$ تساوی برقرار است.
+
+از سوی دیگر، برای هر $Q\in\Delta_K$،
+\[
+\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
+\ge J(w^*)+d_{\mathrm{KL}}(Q_{w^*},Q)
+\ge J(w^*).
+\]
+در $Q=Q_{w^*}$، کران بالا حاصل از شرط بهینگی
+با این کران پایین برابر می‌شود. بنابراین:
+\begin{equation}\label{cmp:eq:ch3-kl-information-radius-dual}
+\boxed{\begin{aligned}
+\min_{Q\in\Delta_K}\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
+&=\max_{w\in\Delta(D'_c)}
+\left[H(Q_w)-\sum_{X_i\in D'_c}w_iH(\mathscr Y_i)\right],\\
+\underset{Q\in\Delta_K}{\arg\min}\;
+\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
+&=\{Q_{w^*}\}.
+\end{aligned}}
+\end{equation}
+نامنفی بودن KL و شرط تساوی آن در کران پایین،
+یکتایی مرکز را ثابت می‌کند، هرچند وزن‌های بهینه
+لزوماً یکتا نیستند. تمام اعضای دارای وزن بهینهٔ
+مثبت، آستانهٔ پوشش را با تساوی محقق می‌کنند.
+متناهی بودن شعاع نیز از متناهی بودن آنتروپی
+مخلوط یا از انتخاب مرکز حسابی اعضای منتخب حاصل
+می‌شود.
+
+اگر شناسهٔ عضو ورودی کانال با توزیع $w$ و
+برچسب همسایگی خروجی کانال با توزیع شرطی
+$\mathscr Y_i$ باشد، $J(w)$ همان اطلاعات متقابل
+ورودی و خروجی است. ازاین‌رو بیشینهٔ $J(w)$
+ظرفیت کانال متناظر بر حسب نَت به‌ازای هر استفاده
+از کانال است. این ظرفیت برای بازنمایی‌های ثابت
+محاسبه می‌شود و با معیار اطلاعات متقابل میان
+طبقهٔ مبدأ و برچسب همسایگی یکی نیست.
+
+\paragraph{حالت خاص دو بازنمایی.}
+برای دو توزیع متمایز $P,Q$، مخلوط
+$M_a=aP+(1-a)Q$، با $0<a<1$، را در نظر بگیرید.
+صورت دوورودی $J(w)$ همان جنسن--شنون وزن‌دار است:
+\[
+J_a=H(M_a)-aH(P)-(1-a)H(Q).
+\]
+مشتق نخست و دوم آن عبارت‌اند از:
+\[
+\begin{aligned}
+J_a'&=d_{\mathrm{KL}}(P,M_a)-d_{\mathrm{KL}}(Q,M_a),\\
+J_a''&=-\sum_{u:P(u)+Q(u)>0}
+\frac{(P(u)-Q(u))^2}{M_a(u)}<0.
+\end{aligned}
+\]
+چون $J_0=J_1=0$ و $J_a>0$ در بازهٔ باز،
+بیشینه‌کنندهٔ یکتای $a^*\in(0,1)$ وجود دارد و
+در آن دو واگرایی برابرند. بنا بر رابطه~
+\eqref{cmp:eq:ch3-kl-information-radius-dual}،
+$M_{a^*}$ مرکز یکتای کمینهٔ پوشانندهٔ دو توزیع
+در کل سیمپلکس است. واگرایی معمول جنسن--شنون
+از انتخاب $a=1/2$ به دست می‌آید، نه لزوماً از
+وزن بهینهٔ $a^*$.
+
+\section{توپ کمینهٔ پوشاننده در فضای هیلبرت و خواص هندسی آن}
+\label{app:ch3-js-enclosing-balls}
+در زیربخش~\ref{cmp:subsec:ch3-minimum-enclosing-ball}
+از نگاشت ایزومتریک
+$\Phi:\Delta_K\to\mathcal H$
+و تصاویر
+$x_i=\Phi(\mathscr Y_i)$
+برای صورت‌بندی توپ‌های پوشاننده استفاده شد.
+در اینجا، وجود و یکتایی مرکز برای مجموعه‌ای ثابت،
+دوگان دقیق مسئله، خواص نقاط مرزی و محاسبهٔ
+فاصله‌ها از ناهمانندی‌های زوجی جنسن--شنون را
+بررسی می‌کنیم. سیاست و بازنمایی‌ها ثابت‌اند.
+این نتایج برای هر مجموعهٔ ثابت از اعضا برقرارند،
+نه برای یکتایی جواب مسئلهٔ انتخاب آزاد زیرمجموعه.
+
+\paragraph{وجود و یکتایی مرکز و دوگان مسئله.}
+برای مجموعهٔ متناهی و ناتهی شناسه‌های منتخب
+$S$ (نماد محلی)، شعاع کمینهٔ پوشاننده را در این
+پیوست با $R(S)$ و مرکز آن را با
+$\zeta^{\mathrm{opt}}(S)$ نشان می‌دهیم. تابع
+$f(\zeta)=\max_{i\in S}
+\|x_i-\zeta\|_{\mathcal H}^2$
+را در نظر بگیریم.
+اگر $L$ پوش آفین نقاط $x_i$ باشد،
+فرافکنی هر $\zeta$ بر $L$
+فاصله‌اش تا تمام $x_i$ را
+افزایش نمی‌دهد؛ در نتیجه
+می‌توان مینیمم را در فضای
+متناهی‌بعدی $L$ جست.
+تابع $f$ پیوسته و همگرا به
+بی‌نهایت در خارج از مجموعه‌های کراندار
+است؛ بنابراین کمینه دارد.
+چون هر تابع
+$\|x_i-\zeta\|^2-\|\zeta\|^2$
+نسبت به $\zeta$ آفین است،
+$f(\zeta)-\|\zeta\|^2$
+نیز محدب است؛ پس $f$
+اکیداً محدب و مرکز کمینه یکتاست.
+
+به‌جای کمینه‌سازی مستقیم، متغیر
+$t$ را برای مربع شعاع به کار
+می‌گیریم:
+\[
+\min_{\zeta,t}\ t,\qquad
+\|x_i-\zeta\|^2-t\le0
+\quad(i\in S).
+\]
+برای $t$ به‌اندازه کافی بزرگ،
+تمام قیدها اکیداً برقرارند
+و شرط اسلیتر برقرار است.
+پس در پوش آفین متناهی‌بعدی، دوگانگی قوی برقرار است~\cite[5.2.3]{BoydVandenberghe2004ConvexOptimization}.
+ضرب‌کننده‌های لاگرانژ را با
+$w_i\ge0$ نشان می‌دهیم:
+\begin{equation}\label{eq:app-ch3-js-meb-lagrangian}
+\begin{aligned}
+\mathcal L(\zeta,t,w)
+&=t+\sum_{i\in S}w_i
+(\|x_i-\zeta\|^2-t),\\
+\inf_t\mathcal L>-\infty
+&\Longleftrightarrow
+\sum_{i\in S}w_i=1.
+\end{aligned}
+\end{equation}
+با شرط $\sum_iw_i=1$،
+بهینه‌سازی داخلی نسبت به مرکز،
+در $\zeta=\sum_iw_ix_i$ به دست
+می‌آید و مقدار آن برابر است با
+\begin{equation}\label{eq:app-ch3-js-meb-dual-proof}
+\begin{aligned}
+\inf_{\zeta}\sum_{i\in S}
+w_i\|x_i-\zeta\|^2
+&=\sum_{i\in S}w_i\|x_i\|^2
+-\left\|\sum_{i\in S}w_ix_i\right\|^2\\
+&=\frac12\sum_{i,j\in S}
+w_iw_j\|x_i-x_j\|^2\\
+&=\frac12\sum_{i,j\in S}
+w_iw_jd_{\mathrm{JS}}
+(\mathscr Y_i,\mathscr Y_j).
+\end{aligned}
+\end{equation}
+در نتیجه، بیشینهٔ عبارت بالا روی سیمپلکس وزن‌ها
+برابر مربع شعاع کمینه است و مرکز بهینه از
+میانگین وزن‌دار تصاویر به دست می‌آید. برای پوشش
+کامل طبقه، این نتیجه همان رابطه~
+\eqref{cmp:eq:ch3-hilbert-full-coverage-dual}
+است. تابع هدف دوگان
+به‌دلیل صورت
+$\sum_iw_i\|x_i\|^2-
+\|\sum_iw_ix_i\|^2$
+روی سیمپلکس وزن‌ها
+مقعر است. همچنین از شرط مکملی کاروش--کون--تاکر~\cite[5.5.3]{BoydVandenberghe2004ConvexOptimization} نتیجه می‌شود
+\begin{equation}\label{eq:app-ch3-js-meb-support-kkt}
+w_i^{\mathrm{opt}}>0
+\quad\Longrightarrow\quad
+\|x_i-\zeta^{\mathrm{opt}}(S)\|_{\mathcal H}
+=R(S).
+\end{equation}
+عکس این گزاره لازم نیست:
+ممکن است نمونه روی مرز باشد
+ولی در یک جواب دوگان وزن صفر بگیرد.
+نکته قوی‌تر این است که اگر
+برای نمونه $i$، به شرط ناتهی‌ماندن مجموعه پس از حذف،
+\emph{یک} جواب بهینهٔ دوگان با
+$w_i^{\mathrm{opt}}=0$ وجود داشته باشد،
+همان وزن‌ها پس از کنارگذاشتن
+$i$ نیز شدنی‌اند و
+همان مقدار بهینه دوگان را
+می‌دهند. از طرف دیگر، توپ
+پیشین برای مجموعه کوچک‌تر
+شدنی است؛ بنابراین شعاع
+\emph{دقیقاً ثابت می‌ماند} و
+به‌علت یکتایی مرکز،
+مرکز هم تغییر نمی‌کند.
+به‌ویژه هر نقطه
+\emph{اکیداً داخلی} توپ،
+به‌کمک شرط مکملی وزن
+صفر دارد و کنارگذاری
+تک‌نفره‌اش هیچ تغییری در
+توپ ایجاد نمی‌کند.
+بنابراین برای تغییر توپ از طریق کنارگذاری یک عضو،
+نقطهٔ مرزی بودن شرط لازم است، اما شرط کافی نیست.
+
+تعداد نقاط پشتیبان به سه محدود نمی‌شود. برای مثال، تصاویر
+$K$ رأس سیمپلکس را در نظر بگیرید. واگرایی دو رأس متمایز $\log 2$
+است. بنابراین تابع هدف دوگان برابر
+$\tfrac{\log 2}{2}(1-\sum_i w_i^2)$ است و تنها برای
+$w_i=1/K$ به بیشینه می‌رسد. پس در این مثال همهٔ $K$ رأس
+وزن مثبت دارند.
+
+\paragraph{محاسبه با ماتریس ناهمانندی‌های زوجی.}
+از رابطه
+\eqref{cmp:eq:ch3-js-Hilbert-cosine}
+و تعریف $\Psi_{ij}=d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)$ نتیجه می‌شود
+\begin{equation}\label{eq:app-ch3-js-meb-gram}
+G_{ij}
+:=\langle x_i,x_j\rangle_{\mathcal H}
+=\frac{\log2-\Psi_{ij}}{2}.
+\end{equation}
+بنابراین نه‌تنها شعاع،
+بلکه فاصله میان مراکز توپ‌های
+دو طبقه نیز از همین ماتریس
+قابل محاسبه است. وزن‌های دوگان
+هر دو طبقه را روی اجتماع
+دو مجموعهٔ اندیس‌ها با صفر گسترش
+می‌دهیم و اختلاف آن‌ها را
+$a_i=w_i^{(c)}-w_i^{(r)}$
+می‌گذاریم. چون
+$\sum_ia_i=0$، داریم:
+\begin{equation}\label{eq:app-ch3-js-meb-center-distance}
+\boxed{
+\begin{aligned}
+\|\zeta_c-\zeta_r\|_{\mathcal H}^2
+&=\sum_{i,j}a_i a_jG_{ij}\\
+&=-\frac12\sum_{i,j}a_i a_j
+d_{\mathrm{JS}}
+(\mathscr Y_i,\mathscr Y_j).
+\end{aligned}}
+\end{equation}
+با قرار دادن بردار یکهٔ متناظر با $i$ به‌جای وزن‌های مرکز نخست،
+برای محاسبهٔ فاصلهٔ یک نمونه
+از مرکز توپ رقیب نیز،
+اگر $w^{(r)}$ وزن‌های آن
+طبقه باشد، هویت زیر برقرار است:
+\begin{equation}\label{eq:app-ch3-js-meb-point-to-center}
+\begin{aligned}
+\|x_i-\zeta_r\|_{\mathcal H}^2
+={}&\sum_{j\in S_r}
+w_j^{(r)}d_{\mathrm{JS}}
+(\mathscr Y_i,\mathscr Y_j)\\
+&-\frac12\sum_{j,k\in S_r}
+w_j^{(r)}w_k^{(r)}
+d_{\mathrm{JS}}
+(\mathscr Y_j,\mathscr Y_k).
+\end{aligned}
+\end{equation}
+بنابراین با مقایسهٔ این فاصله با شعاع توپ،
+عضویت تصویر نمونه در توپ رقیب نیز بدون محاسبهٔ
+صریح نگاشت بی‌نهایت‌بعدی تعیین می‌شود.
+
+\paragraph{خواص کنارگذاری و حد تضمین‌ها.}
+اگر $S'\subseteq S$ و $S'\ne\varnothing$،
+برای هر مرکز دلخواه
+$\max_{i\in S'}\|x_i-\zeta\|
+\le\max_{i\in S}\|x_i-\zeta\|$؛
+ازاین‌رو
+\begin{equation}\label{eq:app-ch3-js-meb-removal-monotonicity}
+R(S')\le R(S).
+\end{equation}
+بااین‌حال مرکز بهینه ممکن است جابه‌جا شود؛
+پس با وجود کاهش شعاع یک توپ، فاصلهٔ میان
+دو توپ لزوماً افزایش نمی‌یابد. برای دو توپ
+بستهٔ هیلبرتی با مراکز $\zeta_c,\zeta_r$
+و شعاع‌های $R(S_c),R(S_r)$، شرط
+\[
+\|\zeta_c-\zeta_r\|_{\mathcal H}>R(S_c)+R(S_r)
+\]
+دقیقاً معادل تهی‌بودن اشتراک است. در حالت تساوی،
+توپ‌ها دست‌کم یک نقطهٔ مشترک روی مرز دارند.
+
+\section{کران‌ها و مقایسهٔ معیارهای انطباق مراکز}
+\label{app:ch3-assignment-comparisons}
+با قرارداد زیربخش~\ref{cmp:subsec:ch3-trace-criteria}، برای معیارهای
+خطی و لگاریتمی داریم
+\begin{equation}\label{cmp:eq:ch3-four-criteria-comparison}
+\boxed{
+\begin{gathered}
+T(\mathcal V)\le BT(\mathcal V),\qquad
+BTNL(\mathcal V)\le TNL(\mathcal V),\\
+TNL(\mathcal V)\ge-\log T(\mathcal V),\qquad
+BTNL(\mathcal V)\ge-\log BT(\mathcal V).
+\end{gathered}}
+\end{equation}
+
+\subsection{اثبات کران پایین معیار BT}
+\label{app:ch3-BT-bound-proof}
+مجموعهٔ جایگشت‌های $K$ طبقه را با $\mathfrak{S}_K$ نشان می‌دهیم و برای هر $\sigma\in \mathfrak{S}_K$ می‌نویسیم:
+\begin{equation}\label{eq:app-ch3-BT-score}
+t_\sigma=\sum_{c=1}^{K}\omega_c\mathcal V_{c,\sigma(c)}.
+\end{equation}
+برای یک سطر ثابت $c$، هر ستون $d$ دقیقاً در $(K-1)!$ جایگشت در جایگاه $\sigma(c)$ قرار می‌گیرد. ازآنجاکه $\sum_d\mathcal V_{cd}=1$، میانگین امتیاز روی تمام جایگشت‌ها برابر است با:
+\begin{equation}\label{eq:app-ch3-BT-average}
+\begin{aligned}
+\frac{1}{K!}\sum_{\sigma\in \mathfrak{S}_K}t_\sigma
+&=\frac{1}{K!}\sum_{c=1}^{K}\omega_c
+\sum_{\sigma\in \mathfrak{S}_K}\mathcal V_{c,\sigma(c)}\\
+&=\frac{(K-1)!}{K!}\sum_{c=1}^{K}\omega_c
+\sum_{d=1}^{K}\mathcal V_{cd}\\
+&=\frac{1}{K}\sum_{c=1}^{K}\omega_c=\frac{1}{K}.
+\end{aligned}
+\end{equation}
+پس بیشینهٔ اعداد $t_\sigma$ کمتر از میانگین آن‌ها نیست و نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-BT-lower}
+BT(\mathcal V)=\max_{\sigma}t_\sigma\ge\frac1K.
+\end{equation}
+این کران برای وزن‌های برابر $\omega_c=1/K$ و نیز برای وزن‌های نامساوی، به شرط نامنفی و نرمال‌شده بودن وزن‌ها، برقرار است. از سوی دیگر، چون $\mathcal V_{cd}\le1$، هر $t_\sigma\le1$ و بنابراین $BT\le1$.
+تساوی $BT=1/K$ دقیقاً هنگامی رخ می‌دهد که همهٔ جایگشت‌ها امتیاز
+یکسان داشته باشند، زیرا در این حالت بیشینه و میانگین برابرند.
+برای مثال، اگر همهٔ سطرها یکنواخت باشند، هر جایگشت این امتیاز را دارد.
+
+\subsection{مقایسهٔ معیارهای خطی و لگاریتمی}
+\label{app:ch3-four-criteria-comparison}
+برای هر جایگشت $\sigma$، هزینهٔ لگاریتمی متناظر را با
+$L_\sigma=-\sum_c\omega_c\log\mathcal V_{c,\sigma(c)}$ نشان می‌دهیم.
+با فرض $\omega_c>0$ و قرارداد $-\log0=+\infty$، از تقعر لگاریتم و نامساوی ینسن نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-Jensen-sigma}
+L_\sigma\ge-\log t_\sigma.
+\end{equation}
+برای جایگشت همانی، این رابطه به $TNL(\mathcal V)\ge-\log T(\mathcal V)$ تبدیل می‌شود. در حالت جایگشتی، کمینه‌گیری از دو سوی نامساوی و نزولی بودن $-\log$ نشان می‌دهد:
+\begin{equation}\label{eq:app-ch3-Jensen-BTNL}
+\begin{aligned}
+BTNL(\mathcal V)
+&=\min_\sigma L_\sigma\\
+&\ge\min_\sigma[-\log t_\sigma]
+=-\log\max_\sigma t_\sigma\\
+&=-\log BT(\mathcal V).
+\end{aligned}
+\end{equation}
+دو نامساوی دیگر در رابطهٔ~\eqref{cmp:eq:ch3-four-criteria-comparison}
+از مجاز بودن جایگشت همانی به دست می‌آیند. در هر کدام، تساوی معادل
+بهینه بودن جایگشت همانی برای همان معیار است.
+با شرط مثبت بودن همهٔ وزن‌ها، $T=1$ و $TNL=0$ هر دو دقیقاً در $\mathcal V=I_K$ محقق می‌شوند. همچنین $BT=1$ و $BTNL=0$ هر دو دقیقاً برای ماتریس‌های جایگشتی رخ می‌دهند. برای اثبات گزاره آخر، اگر $BTNL=0$ باشد باید در یک جایگشت $\sigma$ تمام عبارت‌های نامنفی $-\omega_c\log\mathcal V_{c,\sigma(c)}$ صفر شوند؛ پس هر درایه انتخاب‌شده یک است و با نرمال بودن سطرها، $\mathcal V$ ماتریس جایگشتی خواهد بود. نتیجه معکوس نیز از تعریف معیار به‌دست می‌آید.
+
+
+برای تساوی متناهی ینسن با وزن‌های مثبت، همهٔ احتمال‌های
+منتخب باید یکسان باشند. برای $BTNL=-\log BT$،
+وجود جایگشت بیشینه‌کنندهٔ $BT$ که همهٔ احتمال‌های
+منتخب آن برابر باشند، لازم و کافی است: اگر چنین
+جایگشتی وجود داشته باشد، هزینهٔ آن به کران پایین
+می‌رسد؛ برعکس، جایگشت کمینه‌کنندهٔ $BTNL$ در
+حالت تساوی باید هم در نامساوی ینسن و هم در
+مقایسهٔ امتیاز خطی با $BT$ تساوی داشته باشد.
+
+\section{کران‌ها و حالت‌های تساوی معیار اطلاعات متقابل}
+\label{app:ch3-I-bounds-proof}
+فرض کنیم $C_0$ طبقه آغازین با توزیع $\Omega$ و $C_\xi$ برچسب مشاهده‌شده با توزیع شرطی $\mathcal V$ باشد. برای اثبات هویت~\eqref{cmp:eq:ch3-I-conditional} از توزیع مشترک در رابطه~\eqref{cmp:eq:ch3-center-channel-joint-distribution} استفاده می‌کنیم. برای هر $d$ با $\overline{\mathcal V}(d)>0$، از قاعده احتمال شرطی داریم:
+\[
+\mathrm P(C_0=c\mid C_\xi=d)
+=\frac{\omega_c\mathcal V_{cd}}{\overline{\mathcal V}(d)}.
+\]
+با جایگذاری در تعریف آنتروپی شرطی و باز کردن لگاریتم، نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-I-conditional-proof}
+\begin{aligned}
+H(C_0\mid C_\xi)
+&=-\sum_{c=1}^{K}\sum_{d=1}^{K}
+\omega_c\mathcal V_{cd}
+\log\frac{\omega_c\mathcal V_{cd}}{\overline{\mathcal V}(d)}\\
+&=-\sum_{c=1}^{K}\omega_c\log\omega_c
+-\sum_{c=1}^{K}\sum_{d=1}^{K}
+\omega_c\mathcal V_{cd}
+\log\frac{\mathcal V_{cd}}{\overline{\mathcal V}(d)}\\
+&=H(\Omega)-I(\mathcal V).
+\end{aligned}
+\end{equation}
+در تساوی دوم از $\sum_{d=1}^{K}\mathcal V_{cd}=1$ استفاده کرده‌ایم و درایه‌های با احتمال صفر طبق قرارداد رایج در آنتروپی و واگرایی KL سهمی در جمع ندارند. با جابه‌جا کردن دو طرف، دقیقاً رابطه~\eqref{cmp:eq:ch3-I-conditional} به‌دست می‌آید.
+
+از نامنفی بودن آنتروپی شرطی و اطلاعات متقابل، به‌ترتیب $I(\mathcal V)\le H(\Omega)$ و $I(\mathcal V)\ge0$ نتیجه می‌شود. همچنین آنتروپی توزیع احتمال روی $K$ طبقه از $\log K$ بیشتر نیست؛ بنابراین کران‌های رابطه~\eqref{cmp:eq:ch3-I-bounds} اثبات می‌شوند.
+تساوی $I=0$ دقیقاً زمانی رخ می‌دهد که $C_0$ و $C_\xi$ مستقل باشند؛ با فرض مثبت بودن وزن‌های طبقه‌ها، این شرط معادل یکسان بودن تمام سطرهای $\mathcal V$ با توزیع حاشیه‌ای $\overline{\mathcal V}$ است.
+
+برابری $I=H(\Omega)$ نیز معادل $H(C_0\mid C_\xi)=0$ است؛ یعنی هر برچسب مشاهده‌شده با احتمال مثبت، طبقه آغازین را به‌طور یکتا مشخص کند. در نتیجه، تکیه‌گاه سطرهای دارای وزن مثبت ماتریس $\mathcal V$ باید دوبه‌دو مجزا باشند. اگر همه $K$ وزن طبقه مثبت باشند و فضای برچسب مشاهده‌شده نیز دقیقاً $K$ عضو داشته باشد، هر یک از $K$ سطر باید دست‌کم یک مؤلفه مثبت داشته باشد؛ مجزا بودن تکیه‌گاه‌ها با وجود تنها $K$ ستون، هر سطر را به یک بردار یکه روی ستونی متمایز مجبور می‌کند. بنابراین $\mathcal V$ باید ماتریس جایگشتی باشد. عکس آن نیز از تعیین‌پذیری طبقه مبدأ با دانستن برچسب مشاهده‌شده نتیجه می‌شود.
+
+\paragraph{ارتباط اطلاعات متقابل با $T$ و $BT$.}
+توزیع مشترک طبقه آغازین و برچسب مشاهده‌شده را با
+$p(c,d)=\omega_c\mathcal V_{cd}$ و حاصل‌ضرب حاشیه‌های آن‌ها را با
+$q(c,d)=\omega_c\overline{\mathcal V}(d)$ نشان می‌دهیم. طبق تعریف اطلاعات متقابل در رابطه~\eqref{cmp:eq:ch3-center-channel-mutual-information}، داریم $d_{\mathrm{KL}}(p,q)=I(\mathcal V)$. برای هر جایگشت $\sigma\in \mathfrak{S}_K$، نگاشت دودویی
+$z_\sigma(c,d)=\mathbf 1_{\{d=\sigma(c)\}}$ را در نظر می‌گیریم. با اعمال این نگاشت به هر دو توزیع، احتمال رخداد مقدار یک به‌ترتیب برابر می‌شود با:
+\begin{equation}\label{eq:app-ch3-I-BT-Bernoulli-params}
+\begin{aligned}
+\mathrm P_p(z_\sigma=1)
+&=\sum_{c=1}^{K}p(c,\sigma(c))
+=\sum_{c=1}^{K}\omega_c\mathcal V_{c,\sigma(c)}
+=t_\sigma,\\
+\mathrm P_q(z_\sigma=1)
+&=\sum_{c=1}^{K}q(c,\sigma(c))
+=\sum_{c=1}^{K}\omega_c\overline{\mathcal V}(\sigma(c))
+=q_\sigma.
+\end{aligned}
+\end{equation}
+از نامساوی پردازش داده‌ها برای واگرایی کولبک--لایبلر~\cite{CoverThomas2006}
+با اعمال نگاشت $z_\sigma$ به هر دو توزیع نتیجه می‌شود
+\begin{equation}\label{eq:app-ch3-I-BT-data-processing}
+I(\mathcal V)=d_{\mathrm{KL}}(p,q)
+\ge d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}(t_\sigma),\operatorname{Bern}(q_\sigma)\right).
+\end{equation}
+در اینجا $\operatorname{Bern}(p)$ توزیع برنولی با احتمال موفقیت $p$ است.
+برای جایگشت همانی، $t_\sigma=T(\mathcal V)$ و در نتیجه
+\begin{equation}\label{cmp:eq:ch3-I-vs-T}
+\boxed{
+I(\mathcal V)\ge
+d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}\bigl(T(\mathcal V)\bigr),\operatorname{Bern}(q)
+\right),\qquad
+q=\sum_{c=1}^{K}\omega_c\overline{\mathcal V}(c).
+}
+\end{equation}
+حال فرض کنیم وزن طبقه‌ها برابر و $\omega_c=1/K$ باشد. برای هر جایگشت $\sigma$ داریم:
+\begin{equation}\label{eq:app-ch3-I-BT-uniform}
+q_\sigma=\frac1K\sum_{c=1}^{K}\overline{\mathcal V}(\sigma(c))
+=\frac1K\sum_{d=1}^{K}\overline{\mathcal V}(d)
+=\frac1K.
+\end{equation}
+چون تعداد جایگشت‌ها محدود است، جایگشت $\sigma^\star$ وجود دارد که
+$t_{\sigma^\star}=\max_\sigma t_\sigma=BT(\mathcal V)$ باشد.
+با جایگذاری در رابطهٔ~\eqref{eq:app-ch3-I-BT-data-processing} داریم
+\begin{equation}\label{cmp:eq:ch3-I-vs-BT}
+\boxed{
+I(\mathcal V)\ge
+d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}\bigl(BT(\mathcal V)\bigr),\operatorname{Bern}(1/K)
+\right),\qquad \omega_c=\frac{1}{K}.
+}
+\end{equation}
+برای بررسی وابستگی این کران به مقدار $BT$، تابع زیر را برای $K\ge2$ تعریف می‌کنیم:
+\begin{equation}\label{eq:app-ch3-I-BT-monotonicity}
+\begin{aligned}
+\phi_K(x)
+&=d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}(x),\operatorname{Bern}(1/K)\right)\\
+&=x\log(Kx)
++(1-x)\log\frac{K(1-x)}{K-1},\\
+\phi_K'(x)
+&=\log\frac{(K-1)x}{1-x},
+\qquad \frac1K<x<1.
+\end{aligned}
+\end{equation}
+برای $1/K<x<1$، عبارت داخل لگاریتم بزرگ‌تر از یک است؛ پس $\phi_K'(x)>0$. با پیوستگی تابع در نقاط انتهایی، $\phi_K$ روی $[1/K,1]$ اکیداً صعودی است. همچنین $\phi_K(1/K)=0$ و $\phi_K(1)=\log K$. بنابراین هر افزایش در مقدار $BT$، کران پایین عددیِ $\phi_K(BT)$ برای $I$ را افزایش می‌دهد، اما لزوماً افزایش خود $I$ را تضمین نمی‌کند.
+
+برای وزن‌های غیریکنواخت، رابطه~\eqref{eq:app-ch3-I-BT-data-processing} همچنان معتبر است؛ بااین‌حال، $q_\sigma$ عموماً به $\sigma$ و $\mathcal V$ وابسته می‌ماند و نتیجه صعودیِ بالا بر اساس مقدار $BT$ به‌تنهایی به همان صورت برقرار نیست.
+
+\paragraph{خطای تشخیص طبقهٔ مبدأ از برچسب مقصد.}
+اگر $\widehat C_0$ تنها از روی $C_\xi$ تعیین شود و
+$P_e=\Pr(\widehat C_0\ne C_0)$، نامساوی فانو~\cite{CoverThomas2006}
+برای $K\ge2$ نتیجه می‌دهد
+\begin{equation}\label{cmp:eq:ch3-I-Fano}
+\boxed{H(\Omega)-I(\mathcal V)
+=H(C_0\mid C_\xi)
+\le h_{\mathrm b}(P_e)+P_e\log(K-1).}
+\end{equation}
+در این رابطه $h_{\mathrm b}$ آنتروپی دودویی است. این کران به خطای
+تشخیص از یک برچسب تصادفی مربوط است و مستقیماً به تصمیم‌گیری
+با استفاده از کل بردار بازنمایی تعمیم نمی‌یابد.
+
+\section{تعبیر کانالی تجزیهٔ تراکم و تمایز اطلاعاتی}
+\label{app:geometry-R-I-channel}
+در زیربخش~\ref{cmp:subsec:ch3-information-separation}،
+تجزیهٔ اطلاعات درون‌طبقه‌ای و میان‌طبقه‌ای با
+قاعدهٔ زنجیره‌ای اطلاعات متقابل به دست آمد.
+در اینجا همان نتیجه را مستقیماً از توزیع مشترک
+اندیس نمونهٔ مبدأ و برچسب همسایگی و هویت
+عمومی تجزیهٔ KL استنتاج می‌کنیم.
+
+با قرارداد انتخاب مبدأ در متن اصلی،
+$C_0=y_{J_0}$ و $C_\xi=y_{J_\xi}$ هستند.
+برای $X_i\in D_c$ داریم:
+\[
+\mathrm P(J_0=i)=\frac{\omega_c}{|D_c|},
+\qquad
+\mathrm P(J_0=i,C_\xi=d)
+=\frac{\omega_c}{|D_c|}\mathscr Y_i(d).
+\]
+توزیع حاشیه‌ای $C_\xi$ برابر
+$\overline{\mathcal V}$ است. بنابراین، از تعریف
+اطلاعات متقابل \cite{CoverThomas2006} نتیجه می‌شود:
+\[
+\begin{aligned}
+\mathcal I(J_0;C_\xi)
+&=\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}
+d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})\\
+&=\sum_{c=1}^{K}\omega_c\left[
+\frac{1}{|D_c|}\sum_{X_i\in D_c}
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
++d_{\mathrm{KL}}(\mathcal V_c,\overline{\mathcal V})
+\right]\\
+&=R+I(\mathcal V).
+\end{aligned}
+\]
+تساوی دوم از هویت عمومی
+\eqref{eq:app-ch3-mixture-KL-general}
+با وزن‌های یکنواخت اعضای هر طبقه و انتخاب
+توزیع مرجع $Q=\overline{\mathcal V}$ حاصل
+می‌شود. این استدلال، تعبیر اطلاعاتی
+رابطه~\eqref{cmp:eq:ch3-R-I-decomposition}
+و اثبات دیگری برای
+رابطه~\eqref{cmp:eq:ch3-interclass-intraclass-information-chain}
+فراهم می‌کند.
+
+در این آزمایش، توزیع ورودی از پیش تعیین شده
+است. در مقابل، در شعاع اطلاعاتی
+بخش~\ref{app:geometry-kl-information-radius}
+توزیع ورودی بر اعضای منتخب بهینه می‌شود.
+این بهینه‌سازی در تعریف $R_c$
+یا $I$ وجود ندارد.
+
+\subsection{مثالی برای تیزی کران بالای اطلاعات کانال}
+\label{app:geometry-R-I-sharpness}
+برای نشان دادن تیزی کران عمومی در
+رابطه~\eqref{cmp:eq:ch3-total-information-bound}،
+ابتدا توجه می‌کنیم که برای هر $K$، با وزن‌های
+یکنواخت و قرار دادن تمام بازنمایی‌های هر طبقه
+روی رأسی متمایز از سیمپلکس، داریم
+$I(\mathcal V)=\log K$ و $R=0$.
+اما تحقق کران بالا لزوماً به وزن‌های یکنواخت
+یا صفر بودن $R$ محدود نمی‌شود.
+
+برای نمونه، دو طبقه با $|D_1|=2$ و $|D_2|=6$
+و وزن‌های $\Omega=(1/4,3/4)$ را در نظر
+می‌گیریم. بازنمایی هر دو عضو طبقهٔ اول
+$(1,0)$ و بازنمایی دو عضو از طبقهٔ دوم
+$(1,0)$ و چهار عضو دیگر آن $(0,1)$ است.
+بنابراین،
+\[
+\begin{aligned}
+\mathcal V_1&=(1,0),\\
+\mathcal V_2&=(1/3,2/3),\\
+\overline{\mathcal V}
+&=\tfrac14\mathcal V_1+\tfrac34\mathcal V_2
+=(1/2,1/2).
+\end{aligned}
+\]
+احتمال انتخاب هر نمونهٔ مبدأ برابر $1/8$ است؛
+پس $H(J_0)=\log 8$ و
+$H(C_\xi)=\log 2$.
+از آنجا که همهٔ بازنمایی‌ها یک‌داغ‌اند،
+$H(C_\xi\mid J_0)=0$ و در نتیجه
+$\mathcal I(J_0;C_\xi)=\log 2$.
+
+با استفاده از هویت آنتروپی مخلوط و تعریف $R$،
+داریم:
+\[
+\begin{aligned}
+R&=\tfrac34 H\bigl((1/3,2/3)\bigr),\\
+I(\mathcal V)&=\log 2-
+\tfrac34 H\bigl((1/3,2/3)\bigr).
+\end{aligned}
+\]
+هر دو کمیت مثبت‌اند و برای لگاریتم طبیعی،
+به‌ترتیب تقریباً برابر $0.477386$ و $0.215762$
+هستند. بنابراین،
+\[
+I(\mathcal V)+R
+=\mathcal I(J_0;C_\xi)
+=\min\{\log 8,\log 2\}=\log K.
+\]
+این مثال نشان می‌دهد که حتی با وزن‌های
+غیریکنواخت و تراکم درون‌طبقه‌ای غیرصفر،
+کران عمومی می‌تواند محقق شود. این ساخت در
+فضای بازنمایی‌های احتمالی انجام شده است و
+به معنای اثبات دست‌یافتنی بودن آن برای
+گراف یا خانوادهٔ سیاست مشخصی نیست.
+
+\section{حد فاصلهٔ علامت‌دار در هندسهٔ کولبک--لایبلر}
+\label{app:geometry-kl-smoothed-distance}
+برای اثبات رابطه~\eqref{cmp:eq:ch3-kl-limit-distance}
+از زیربخش~\ref{cmp:subsec:ch3-dissimilarity-decision-geometry}،
+دو مرکز متمایز و مجموعه‌های $\mathcal U_0,\mathcal U_+,\mathcal U_-$ تعریف‌شده
+در همان زیربخش را در نظر می‌گیریم. مطابق
+رابطه~\eqref{cmp:eq:ch3-stable-smoothed-representations}،
+برای هر توزیع $Q$، هموارسازی مشترک
+$Q^{(\eta)}=(1-\eta)Q+\eta U$ را به کار می‌بریم.
+به اختصار، بردار عمود هموارشده را با
+$a_\eta=\log\mathcal V_c^{(\eta)}
+-\log\mathcal V_r^{(\eta)}$ نشان می‌دهیم.
+برای هر $0<\eta<1$ این بردار ناصفر است، زیرا
+هموارسازی مشترک یک‌به‌یک است. بنابراین
+\[
+h_{c,r}^{(\mathrm{KL},\eta)}(P)
+=\frac{\langle P^{(\eta)},a_\eta\rangle_2}
+{\|a_\eta\|_2}.
+\]
+برای هر مؤلفه $u$، از تعریف هموارسازی نتیجه می‌شود:
+\[
+a_\eta(u)=
+\begin{cases}
+\log(\mathcal V_c(u)/\mathcal V_r(u))+O(\eta),
+&u\in \mathcal U_0,\\
+\log(1/\eta)+O(1),&u\in \mathcal U_+,\\
+-\log(1/\eta)+O(1),&u\in \mathcal U_-,\\
+0,&u\notin \mathcal U_0\cup \mathcal U_+\cup \mathcal U_-.
+\end{cases}
+\]
+در سطر آخر، هر دو احتمال صفرند و نسبت مؤلفه‌های
+هموارشده دقیقاً یک است. اگر تکیه‌گاه‌ها یکسان باشند،
+$a_\eta$ به بردار اختلاف لگاریتم‌ها روی تکیه‌گاه
+مشترک (با صفر در سایر مؤلفه‌ها) میل می‌کند.
+این بردار به دلیل تمایز مراکز ناصفر است؛ همچنین
+$P^{(\eta)}\to P$. پیوستگی ضرب داخلی و هنجار،
+حالت نخست رابطه~\eqref{cmp:eq:ch3-kl-limit-distance}
+را اثبات می‌کند.
+
+اگر تکیه‌گاه‌ها متفاوت باشند، با تعریف محلی
+$b=\mathbf 1_{\mathcal U_+}-\mathbf 1_{\mathcal U_-}$، که در آن
+$\mathbf 1_S$ بردار شاخص مجموعهٔ مؤلفه‌های $S$ است،
+داریم:
+\[
+a_\eta=\log(1/\eta)b+O(1),
+\qquad \|b\|_2=\sqrt{|\mathcal U_+|+|\mathcal U_-|}>0.
+\]
+با توجه به $P^{(\eta)}=P+O(\eta)$ و
+$\eta\log(1/\eta)\to0$ نتیجه می‌شود:
+\[
+\begin{aligned}
+m_{c,r}^{(\mathrm{KL})}(P^{(\eta)})
+\big|_{\mathcal V_c^{(\eta)},\mathcal V_r^{(\eta)}}
+&=\langle P^{(\eta)},a_\eta\rangle_2\\
+&=\log(1/\eta)\langle P,b\rangle_2+O(1),\\
+\|a_\eta\|_2
+&=\log(1/\eta)\sqrt{|\mathcal U_+|+|\mathcal U_-|}+O(1).
+\end{aligned}
+\]
+با تقسیم صورت و مخرج بر $\log(1/\eta)$، حالت
+دوم رابطه~\eqref{cmp:eq:ch3-kl-limit-distance}
+به دست می‌آید. این حد حتی هنگام تعریف‌نشده بودن
+حاشیهٔ اصلی نیز وجود دارد؛ اما لزوماً علامت
+یا ترتیب حاشیهٔ اصلی را حفظ نمی‌کند.
+در هر دو حالت، بردار عمود نرمال‌شده به برداری
+با هنجار یک میل می‌کند. پس نامساوی کوشی--شوارتس
+کران $|h_{c,r}^{(\mathrm{KL})}(P)|\leq\|P\|_2$
+را نتیجه می‌دهد. اگر مراکز منطبق باشند،
+$a_\eta=0$ برای تمام $\eta$ و فاصلهٔ علامت‌دار
+با این قرارداد تعریف نمی‌شود.
+
+\section{اشتراک ابرصفحه‌ها و نواحی تصمیم روی کرهٔ محیط}
+\label{app:geometry-js-spherical-decision}
+در تکمیل زیربخش~\ref{cmp:subsec:ch3-dissimilarity-decision-geometry}،
+مراکز دوبه‌دو متمایز $\mathcal V_1,\ldots,\mathcal V_K$
+و نمایش هیلبرتی $\Phi$ را در نظر می‌گیریم.
+در این بخش، نمادهای کمکی $v_c=\Phi(\mathcal V_c)$،
+$\mathsf H_{c,r}=\{x\in\mathcal H:
+\langle x,v_c-v_r\rangle_{\mathcal H}=0\}$،
+و $\mathcal H_+$ برای مخروط توابع تقریباً همه‌جا
+نامنفی در $\mathcal H$ به کار می‌روند. مطابق
+رابطه~\eqref{cmp:eq:ch3-js-positive-spherical-image}،
+تمام $v_c$ روی کرهٔ شعاع $\sqrt{\log2/2}$ و در
+$\mathcal H_+$ قرار دارند.
+
+\paragraph{اشتراک همهٔ ابرصفحه‌ها.}
+از هویت $v_c-v_r=(v_c-v_1)-(v_r-v_1)$
+نتیجه می‌شود:
+\[
+\operatorname{span}\{v_c-v_r:c<r\}
+=\operatorname{span}\{v_c-v_1:2\le c\le K\}.
+\]
+بنابراین بعد این فضا حداکثر $K-1$ است و
+\begin{equation}\label{eq:app-ch3-js-hyperplane-intersection}
+\bigcap_{c<r}\mathsf H_{c,r}
+=\bigl(\operatorname{span}\{v_c-v_1:2\le c\le K\}\bigr)^\perp.
+\end{equation}
+در فضای هیلبرت بی‌نهایت‌بعدی این اشتراک
+زیرفضایی با هم‌بعدی متناهی و بعد نامتناهی
+است؛ اما لزوماً بردار نامنفی ناصفر ندارد.
+در مدل سه‌بعدی با سه مرکز متمایز هم‌نرم،
+سه مرکز نمی‌توانند هم‌خط باشند، زیرا یک خط
+حداکثر در دو نقطه کره را قطع می‌کند. پس فضای
+مولد اختلاف‌ها دوبعدی و مکمل متعامد آن
+یک‌بعدی است.
+
+\paragraph{تعداد و اتصال نواحی تعلق قطعی.}
+برای طبقهٔ $c$، ناحیهٔ متناظر در بخش نامنفی
+کرهٔ محیط را به صورت
+\[
+\left\{x\in\mathcal H_+:
+\|x\|_{\mathcal H}=\sqrt{\log2/2},\
+\langle x,v_c-v_r\rangle_{\mathcal H}>0
+\ \forall r\ne c\right\}
+\]
+در نظر می‌گیریم. این ناحیه ناتهی است؛ زیرا
+$v_c$ در آن قرار دارد و برای هر $r\ne c$،
+\[
+\langle v_c,v_c-v_r\rangle_{\mathcal H}
+=\tfrac12\|v_c-v_r\|_{\mathcal H}^2>0.
+\]
+اگر $x,y$ دو نقطه از همین ناحیه باشند، برای
+$t\in[0,1]$، بردار $(1-t)x+ty$ نامنفی است و
+همهٔ نامساوی‌های سخت فوق را ارضا می‌کند.
+به‌ویژه صفر نیست. بنابراین مسیر پیوستهٔ
+\[
+\sqrt{\frac{\log2}{2}}\,
+\frac{(1-t)x+ty}{\|(1-t)x+ty\|_{\mathcal H}},
+\qquad 0\le t\le1,
+\]
+در همان ناحیه قرار دارد. چون $x$ و $y$ نامنفی
+و ناصفرند، ضرب داخلی آن‌ها نامنفی است و در نتیجه
+متقابل قطری نیستند. مسیر فوق همان کمان کوتاه‌تر
+دایرهٔ عظیمه میان دو نقطه است (با پارامترگذاری
+غیر لزوماً یکنواخت). ازاین‌رو هر یک از
+$K$ ناحیهٔ تعلق قطعی، نسبت به ژئودزیک‌های
+سطح کرهٔ محیط محدب و در نتیجه متصل به مسیر است.
+این نواحی دو‌به‌دو جدا هستند و در اجتماع
+نواحی با برندهٔ یکتا، هر یک هم باز و هم بسته
+نسبی است؛ پس دقیقاً $K$ مؤلفهٔ متصل داریم.
+این حکم برای تقاطع کره و مخروط نامنفی است،
+نه لزوماً برای $\Phi(\Delta_K)$.
+
+\paragraph{تفاوت ژئودزیک کروی با مسیرهای تصویر سیمپلکس.}
+\label{app:geometry-js-image-geodesic}
+برای دو توزیع متمایز $P,Q\in\Delta_K$ و
+$0<\lambda<1$، بردار
+\[
+x_\lambda=(1-\lambda)\Phi(P)+\lambda\Phi(Q)
+\]
+را در نظر می‌گیریم. این بردار نامنفی و ناصفر است.
+از یکسان بودن هنجار تصاویر و یک‌به‌یک بودن نگاشت داریم:
+\[
+\|x_\lambda\|_{\mathcal H}^{2}
+=\frac{\log2}{2}
+-\lambda(1-\lambda)
+\|\Phi(P)-\Phi(Q)\|_{\mathcal H}^{2}
+<\frac{\log2}{2}.
+\]
+بنابراین برای بازگرداندن آن به سطح کره باید
+آن را در ضریب
+$\sqrt{\log2/2}/\|x_\lambda\|_{\mathcal H}>1$
+ضرب کنیم. از سوی دیگر، طبق تعریف نگاشت در
+رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map}، برای
+هر توزیع $P$ داریم:
+\[
+\lim_{t\to0^+}\sum_{j=1}^K\Phi(P)_j(t)
+=\frac12\sum_{j=1}^K P(j)=\frac12.
+\]
+این حد برای $x_\lambda$ نیز برابر $1/2$ است؛
+اما پس از نرمال‌سازی روی سطح کره، اکیداً بزرگ‌تر
+از $1/2$ می‌شود. از آنجا که توابع مورد مقایسه
+روی $(0,\infty)$ پیوسته‌اند، برابری آن‌ها در
+فضای هیلبرت به معنای برابری نقطه‌به‌نقطهٔ آن‌ها
+روی این دامنه نیز هست. بنابراین هیچ توزیعی
+نمی‌تواند دارای چنین تصویر نرمال‌شده‌ای باشد.
+پس هیچ نقطهٔ داخلی کمان کوتاه کروی میان تصاویر
+دو توزیع متمایز در تصویر سیمپلکس قرار ندارد.
+این حکم دربارهٔ ژئودزیک سطح کرهٔ محیط است و
+نفی‌کنندهٔ وجود مسیر در خود تصویر سیمپلکس نیست.
+
+\paragraph{غیرفعال شدن کامل مجموعهٔ تساوی.}
+فرض کنیم سه مرکز چنین رابطه‌ای داشته باشند:
+\[
+\mathcal V_b=\alpha\mathcal V_a+
+(1-\alpha)\mathcal V_c,\qquad 0<\alpha<1.
+\]
+برای هر $t>0$، تابع
+$\phi_p(t)=(1-e^{-pt})/(2t)$ نسبت به $p$
+اکیداً مقعر است، زیرا
+\[
+\frac{\partial^2\phi_p(t)}{\partial p^2}
+=-\frac{t}{2}e^{-pt}<0.
+\]
+در نتیجه، مؤلفه‌به‌مؤلفه داریم:
+\[
+v_b\ge \alpha v_a+(1-\alpha)v_c,
+\]
+که در مؤلفه‌هایی که دو توزیع انتهایی متفاوت‌اند
+اکید است. اگر $\mathcal V_a$ و $\mathcal V_c$
+در تمام مؤلفه‌ها متفاوت باشند، برای هر
+$x\in\mathcal H_+\setminus\{0\}$، ضرب داخلی
+با این اختلاف اکیداً مثبت است؛ زیرا اختلاف در
+تمام مؤلفه‌ها و برای هر $t>0$ مثبت است و $x$
+در مجموعه‌ای با اندازهٔ مثبت ناصفر است. پس
+\[
+\langle x,v_b\rangle_{\mathcal H}>
+\alpha\langle x,v_a\rangle_{\mathcal H}
++(1-\alpha)\langle x,v_c\rangle_{\mathcal H}.
+\]
+اگر $x\in\mathsf H_{a,c}$ نیز باشد،
+دو جملهٔ سمت راست پیش از وزن‌دهی برابرند و
+در نتیجه
+\begin{equation}\label{eq:app-ch3-js-inactive-bisector}
+\langle x,v_b\rangle_{\mathcal H}>
+\langle x,v_a\rangle_{\mathcal H}
+=\langle x,v_c\rangle_{\mathcal H}.
+\end{equation}
+از برابری هنجار مراکز، نتیجه می‌شود که هر دو
+مرکز انتهایی از مرکز میانی دورترند؛ بنابراین
+مجموعهٔ تساوی آن دو در سراسر بخش نامنفی کره
+غیرفعال است، حتی اگر مراکز دیگری نیز وجود داشته
+باشند. بدون فرض تفاوت تمام مؤلفه‌ها، نامساوی
+غیرسخت برقرار است و برای اکید بودن کافی است
+$x$ در یکی از مؤلفه‌های متفاوت روی مجموعه‌ای
+با اندازهٔ مثبت ناصفر باشد.
+
+برای مثال، سه مرکز
+\[
+\begin{aligned}
+\mathcal V_1&=(0.6,0.3,0.1),\\
+\mathcal V_2&=(0.4,0.35,0.25),\\
+\mathcal V_3&=(0.2,0.4,0.4)
+\end{aligned}
+\]
+دارای رابطهٔ $\mathcal V_2=(\mathcal V_1+\mathcal V_3)/2$
+هستند و دو مرکز انتهایی در تمام مؤلفه‌ها متفاوت‌اند.
+اگر بردار نامنفی ناصفری در اشتراک سه ابرصفحه
+وجود داشته باشد، سه ضرب داخلی آن با تصاویر
+مراکز برابر خواهند بود که با
+رابطه~\eqref{eq:app-ch3-js-inactive-bisector}
+تناقض دارد. بنابراین
+\[
+\mathsf H_{1,2}\cap\mathsf H_{2,3}\cap
+\mathsf H_{1,3}\cap\mathcal H_+=\{0\}.
+\]
+در مقابل، برای مراکز یک‌داغ $e_1,\ldots,e_K$،
+تصویر توزیع یکنواخت به دلیل تقارن مختصات
+در اشتراک تمام ابرصفحه‌ها و روی سطح نامنفی
+قرار دارد. بنابراین هر دو وضعیت وجود یا نبود
+اشتراک مشترک روی سطح نامنفی امکان‌پذیر است.
+
+\section{اثبات کران هندسی خطای تصمیم}
+\label{app:ch3-js-error-proof}
+خواص متریک جذر جنسن--شنون و نمایش هیلبرتی آن در پیوست~\ref{app:probability-dissimilarity} اثبات شده‌اند. در این بخش از خاصیت متریک‌بودن برای اثبات کران خطای قاعدهٔ نزدیک‌ترین مرکز استفاده می‌کنیم.
+
+در این استدلال، بازنمایی هر نمونه در مقایسه با تمام مراکز ثابت است. یک طبقهٔ واقعی $c$ با جدایی مثبت $\delta_{c,\sqrt{\mathrm{JS}}}>0$ مطابق رابطه~\eqref{cmp:eq:ch3-nearest-center-separation} را در نظر می‌گیریم. طبق نامساوی مثلثی، برای هر رقیب $r\ne c$:
+\[
+\begin{aligned}
+d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_r)
+&\ge d_{\sqrt{\mathrm{JS}}}(\mathcal V_c,\mathcal V_r)
+-d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)\\
+&\ge\delta_{c,\sqrt{\mathrm{JS}}}-d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c).
+\end{aligned}
+\]
+پس اگر $d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)<\delta_{c,\sqrt{\mathrm{JS}}}/2$ باشد، فاصله نمونه از مرکز واقعی از فاصله تمام مراکز رقیب کمتر است و طبقه‌بندی درست خواهد بود. بنابراین برای شاخص خطا می‌توان نوشت:
+\begin{equation}\label{eq:app-ch3-js-error-indicator}
+\mathbf1_{\{\widehat y_i\ne c\}}
+\le\mathbf1_{\{d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)\ge\delta_{c,\sqrt{\mathrm{JS}}}/2\}}
+\le\frac{4\,d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)}
+{\delta_{c,\sqrt{\mathrm{JS}}}^2}.
+\end{equation}
+میانگین‌گیری روی نمونه‌های طبقهٔ $c$ و استفاده از کران بدیهی یک، کران زیر را برای سهم خطا در آن طبقه نتیجه می‌دهد:
+\[
+\frac{1}{|D_c|}
+\sum_{X_i\in D_c}\mathbf1_{\{\widehat y_i\ne c\}}
+\leq\min\left\{1,
+\frac{4R_{c,\mathrm{JS}}}{\delta_{c,\sqrt{\mathrm{JS}}}^{\,2}}\right\}.
+\]
+همچنین از تعریف شباهت:
+\[
+d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
+=\log2\,[1-s(\mathscr Y_i,\mathcal V_c)]
+\]
+و
+\[
+\delta_{c,\sqrt{\mathrm{JS}}}^2
+=\min_{r\ne c}d_{\mathrm{JS}}(\mathcal V_c,\mathcal V_r)
+=\log2\,[1-\max_{r\ne c}s(\mathcal V_c,\mathcal V_r)].
+\]
+با جایگذاری این دو رابطه، عامل $\log2$ در صورت و مخرج کران ساده می‌شود. این استدلال کاملاً به قاعده نزدیک‌ترین مرکز و متریک‌بودن جذر JSD مربوط است؛ هیچ استفاده‌ای از NLL یا نرمال‌سازی با بیشینهٔ هموار ندارد. این کران برای توزیع تجربی نمونه‌های طبقه معتبر است و تضمین تعمیم‌پذیری روی نمونه‌های جدید نیست.
+
+\subsection{پایداری تصمیم در برابر تغییر بازنمایی و مراکز}
+\label{app:ch3-margin-robustness}
+در تعریف حاشیهٔ زوجی~\eqref{cmp:eq:ch3-pairwise-margin}، متریک $d=d_{\sqrt{\mathrm{JS}}}$ را در نظر می‌گیریم. فرض کنیم بازنمایی مشترک $P$ به $P'$ و هر مرکز $\mathcal V_j$ به $\mathcal V'_j$ تغییر کند و
+$d(P,P')\le\varepsilon$ و $d(\mathcal V_j,\mathcal V'_j)\le\varepsilon_j$ باشد.
+از نامساوی مثلثی داریم
+\[
+\bigl|d(P',\mathcal V'_j)-d(P,\mathcal V_j)\bigr|
+\le\varepsilon+\varepsilon_j.
+\]
+با اعمال این رابطه برای مرکز برندهٔ $c$ و هر رقیب $r$ نتیجه می‌شود
+\begin{equation}\label{cmp:eq:ch3-margin-perturbation-bound}
+d(P',\mathcal V'_r)-d(P',\mathcal V'_c)
+\ge m_{c,r}^{(\sqrt{\mathrm{JS}})}(P)-2\varepsilon-\varepsilon_c-\varepsilon_r.
+\end{equation}
+اگر سمت راست برای همهٔ رقبا مثبت باشد، $c$ پس از تغییر نیز یگانه برنده است. این شرط کافی است. چون حاشیهٔ زوجی حداکثر $d(\mathcal V_c,\mathcal V_r)$ است، نزدیک‌شدن مراکز دامنهٔ تغییراتی را که با این کران می‌توان تضمین کرد محدود می‌کند.
+
+\section{کاهش زیان سیگموئیدی و افزایش خطای تصمیم}
+\label{app:ch3-sigmoid-error-example}
+برای بررسی دامنهٔ نتیجهٔ~\eqref{cmp:eq:ch3-margin-sigmoid-error-bound}، دو مشاهدهٔ هم‌وزن با حاشیه‌های تعلق $(0.02,0.02)$ را در نظر می‌گیریم. با $\tau_{\mathrm{SG}}=0.1$، میانگین زیان در رابطهٔ~\eqref{cmp:eq:ch3-training-sigmoid-sample} تقریباً $0.4502$ است و هر دو تصمیم درست‌اند. اگر حاشیه‌ها به $(-0.01,0.30)$ تبدیل شوند، میانگین زیان به
+\[
+\tfrac12\left(\frac{1}{1+e^{-0.1}}+\frac{1}{1+e^3}\right)
+\simeq 0.2862
+\]
+کاهش می‌یابد، اما یکی از دو تصمیم نادرست می‌شود. این مثال در فضای حاشیه‌ها نشان می‌دهد که کاهش کران بالا به‌تنهایی کاهش خطا را تضمین نمی‌کند. تحقق هر دو بردار حاشیه روی یک گراف مشخص به خانوادهٔ سیاست وابسته است.

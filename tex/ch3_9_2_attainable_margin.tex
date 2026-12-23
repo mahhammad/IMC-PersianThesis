@@ -1,0 +1,699 @@
+% Canonical source of subsection 3.9.2; included from chapter3/section3_9/section.tex.
+\subsection{حاشیهٔ امن دست‌یافتنی}
+\label{cmp:subsec:ch3-geometry-relative-margin}
+
+در زیربخش پیشین، مجموعهٔ بازنمایی‌های دست‌یافتنی هر نمونه برای یک سیاست میانی مشخص بررسی شد. اکنون می‌خواهیم بررسی کنیم که پس از تعیین مراکز طبقه‌ها، تا چه اندازه می‌توان بازنمایی‌ها را با اصلاح سیاست آغاز در سمت تعلق به طبقهٔ واقعی از ابرصفحه‌های جداکننده دور کرد، بی‌آنکه موقعیت این مراکز تغییر کند. هدف این تحلیل، سنجش ظرفیت هندسی مدل و تشخیص محدودیت‌های هندسهٔ پایه و سیاست آغاز است، نه تعریف تابع زیان تازه یا ارائهٔ روشی برای آموزش مجدد.
+
+در ادامه، تحلیل برای دادهٔ مرجع، گراف عمودی، پارامترهای گشت و سیاست میانی مشخص انجام می‌شود. در خانوادهٔ طبقه‌محور، مطابق قرارداد زیربخش پیشین، هندسهٔ پایهٔ هر مبدأ آموزشی با سیاست میانی طبقهٔ واقعی همان مبدأ محاسبه می‌شود. آرایش مراکز $\mathcal V=(\mathcal V_c)_{c=1}^K$ از یک سیاست مجاز مرجع حاصل شده است. در سراسر این زیربخش، $\mathcal V$ به همین آرایش مشخص اشاره دارد، حتی هنگامی که قید حفظ مراکز از مسئله برداشته می‌شود. هر مرکز بردار سطری احتمال با مؤلفه‌های اکیداً مثبت است، مراکز دوبه‌دو متمایزند و $K\ge2$. این فرض، برای مثال، طبقهٔ تک‌عضوی را که به دلیل حذف مبدأ در مؤلفهٔ برچسب خود مقدار صفر دارد، از دامنهٔ این تحلیل خارج می‌کند. احتمال‌های آغاز مرجع را $\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}$ می‌نامیم و داریم $\mathcal V_c=|D_c|^{-1}\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}\mathscr Y_{s\mid\bot}$. در خانوادهٔ پارامتری، امکان تغییر مستقل بلوک پارامترهای آغاز بدون تغییر سیاست میانی فرض می‌شود.
+
+این تحلیل به هندسهٔ نزدیک‌ترین مرکز با واگرایی KL در جهت بازنمایی به مرکز محدود است. مطابق رابطهٔ~\eqref{cmp:eq:ch3-kl-linear-margin}، حاشیهٔ دوتایی نسبت به مراکز مشخص، تابعی خطی از بازنمایی است. افزون بر این، حاشیهٔ مبتنی بر KL تفسیر اطلاعاتی مستقیمی به‌صورت امید لگاریتم نسبت احتمال‌های متناظر دو مرکز دارد: این امید اختلاف طول کد ایدئال مورد انتظار برای بازنمایی تحت دو توزیع مرکز را بیان می‌کند، با واحد متناسب با پایهٔ لگاریتم \cite{CoverThomas2006}. این دو ویژگی مبنای تحلیل هندسی و اطلاعاتی حاشیه‌های دست‌یافتنی در ادامه‌اند.
+
+\subsubsection{هندسهٔ حاشیهٔ نسبی}
+\label{cmp:subsubsec:ch3-relative-margin-geometry}
+
+\paragraph{بقای میانگین حاشیه‌های دوتایی.}
+برای $X_s\in D_c$ و طبقهٔ رقیب $r\ne c$، با توجه به اینکه سنجهٔ این زیربخش KL است، حاشیهٔ دوتایی معرفی‌شده در رابطهٔ~\eqref{cmp:eq:ch3-training-pairwise-margin} را به اختصار با $m_{s,r}$ نشان می‌دهیم. با استفاده از بردار ضرایب $a_{c,r}$ در رابطهٔ~\eqref{cmp:eq:ch3-kl-margin-coefficients}، خطی بودن حاشیه در رابطهٔ~\eqref{cmp:eq:ch3-kl-linear-margin} و بازنمایی برحسب احتمال‌های آغاز، داریم
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-linear}
+m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
+=\rho_s B_s^{(H)}a_{c,r}^{\top}
+=\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot} a_{c,r}^{\top}.
+\end{equation}
+بردار $\rho_s$، ماتریس $B_s^{(H)}$، احتمال‌های آغاز $\boldsymbol\pi_{s,\bot}$ و ماتریس نقاط آغاز $\mathscr Y_{s\mid\bot}$ در زیربخش پیشین تعریف شدند. برای سیاست میانی مورد بررسی، $B_s^{(H)}$ و $\mathscr Y_{s\mid\bot}$ مشخص‌اند؛ تنها $\boldsymbol\pi_{s,\bot}$ متغیر مسئله است.
+
+اگر احتمال‌های آغاز جدید همچنان شرط $\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c$ را ارضا کنند، از خطی بودن حاشیه نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-conservation}
+\boxed{
+\frac{1}{|D_c|}\sum_{X_s\in D_c}m_{s,r}
+=\mathcal V_c a_{c,r}^{\top}
+=d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r).
+}
+\end{equation}
+بنابراین با حفظ مراکز، میانگین حاشیه‌های دوتایی نسبت به هر رقیب ثابت می‌ماند. افزایش حاشیهٔ یک عضو بدون کاهش حاشیهٔ دست‌کم یک عضو دیگر نسبت به همان رقیب ممکن نیست؛ بااین‌حال، ممکن است بتوان از طریق بازتوزیع حاشیه‌ها، حاشیهٔ نمونه‌های دارای حاشیهٔ کوچک یا منفی را افزایش داد. این نتیجه دربارهٔ تمام آرایش‌های دقیقاً هم‌مرکز برقرار است.
+
+\paragraph{حاشیهٔ امن نسبی.}
+مطابق رابطهٔ~\eqref{cmp:eq:ch3-kl-signed-distance}، فاصلهٔ علامت‌دار بازنمایی از ابرصفحهٔ تساوی دو مرکز در فضای محیط برابر $h_{c,r}^{(\mathrm{KL})}(\mathscr Y_s)=m_{s,r}/\|a_{c,r}\|_2$ است. برای خود مرکز طبقهٔ $c$ نیز این فاصله برابر $d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)/\|a_{c,r}\|_2$ و اکیداً مثبت است. نسبت این دو فاصله را حاشیهٔ دوتایی نسبی تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-normalized}
+\boxed{
+\widetilde m_{s,r}:=
+\frac{h_{c,r}^{(\mathrm{KL})}(\mathscr Y_s)}
+{h_{c,r}^{(\mathrm{KL})}(\mathcal V_c)}
+=\frac{m_{s,r}}{d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)}.
+}
+\end{equation}
+در پوش آفین سیمپلکس نیز همین نسبت به دست می‌آید؛ چون تغییرات در پوش آفین سیمپلکس مجموع مؤلفه‌های صفر دارند، مؤلفهٔ بردار عمود بر ابرصفحه در راستای بردار همه‌یک در این تغییرات نقشی ندارد. کافی است در محاسبهٔ هر دو فاصله، نرم بردار عمود بر ابرصفحه را با نرم تصویر متعامد آن بر فضای جهت‌های پوش آفین جایگزین کنیم. این تصویر ناصفر است، زیرا ثابت بودن همهٔ مؤلفه‌های $a_{c,r}$ مستلزم برابری دو مرکز نرمال‌شده است. عامل مشترک در نسبت حذف می‌شود. شکل~\ref{cmp:fig:ch3-relative-margin-distance} این تعبیر هندسی را نشان می‌دهد.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.78\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% Equilateral triangle: affine similarity of the three-class simplex.
+% V_c=(.6,.2,.2), V_r=(.2,.6,.2), Y_s=(.4,.2,.4).
+% Boundary p1=p2, so the two signed distances have ratio 1/2.
+\fill[blue!6] (0,0)--(3,0)--(3,5.1961524)--cycle;
+\fill[orange!6] (3,0)--(6,0)--(3,5.1961524)--cycle;
+\draw[black!65] (0,0)--(6,0)--(3,5.1961524)--cycle;
+\draw[black!70,thick] (3,0)--(3,5.1961524);
+\node[below left] at (0,0) {$e_1$};
+\node[below right] at (6,0) {$e_2$};
+\node[above] at (3,5.1961524) {$e_3$};
+\node[anchor=west] at (3.08,3.8) {$\mathsf H_{c,r}^{(\mathrm{KL})}\cap\Delta_3$};
+\draw[blue!75!black,thick,<->] (1.8,1.0392305)--(3,1.0392305)
+ node[midway,below] {$1$};
+\draw[teal!80!black,thick,<->] (2.4,2.078461)--(3,2.078461)
+ node[midway,above] {$\tfrac12$};
+\draw[black!65] (2.9,1.0392305)--(2.9,1.1392305)--(3,1.1392305);
+\draw[black!65] (2.9,2.078461)--(2.9,1.978461)--(3,1.978461);
+\fill[blue!75!black] (1.8,1.0392305) circle (1.8pt);
+\node[anchor=east] at (1.73,1.0392305) {$\mathcal V_c$};
+\fill[teal!80!black] (2.4,2.078461) circle (1.8pt);
+\node[anchor=east] at (2.32,2.078461) {$\mathscr Y_s$};
+\fill[orange!85!black] (4.2,1.0392305) circle (1.8pt);
+\node[anchor=west] at (4.28,1.0392305) {$\mathcal V_r$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{تعبیر هندسی حاشیهٔ دوتایی نسبی در سیمپلکس سه‌طبقه‌ای. برای مراکز فرضی $\mathcal V_c=(0.6,0.2,0.2)$ و $\mathcal V_r=(0.2,0.6,0.2)$، مجموعهٔ تساوی از برابری دو مؤلفهٔ نخست به دست می‌آید. بازنمایی فرضی $\mathscr Y_s=(0.4,0.2,0.4)$ در سمت تعلق به طبقهٔ $c$ قرار دارد. فاصله‌ها بر حسب فاصلهٔ مرکز $\mathcal V_c$ بیان شده‌اند؛ ازاین‌رو حاشیهٔ نسبی نمونه برابر $1/2$ است. شکل حاصل اجرای مدل نیست.}
+\label{cmp:fig:ch3-relative-margin-distance}
+\end{figure}
+
+با حفظ مراکز، از رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-conservation} نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-mean}
+\boxed{\frac1{|D_c|}\sum_{X_s\in D_c}\widetilde m_{s,r}=1.}
+\end{equation}
+مطابق قرارداد حاشیهٔ تعلق در رابطهٔ~\eqref{cmp:eq:ch3-fixed-representation-margin}، حاشیهٔ تعلق نسبی نمونه به طبقهٔ واقعی را به صورت
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-sample-margin}
+\widetilde\gamma_s:=\min_{r\ne y_s}\widetilde m_{s,r}
+\end{equation}
+تعریف می‌کنیم. برای سطح هدف $\widetilde\gamma\in\mathbb R$، قید $\widetilde\gamma_s\ge\widetilde\gamma$ معادل آن است که حاشیهٔ دوتایی نسبی در برابر هر رقیب دست‌کم برابر سطح هدف باشد. اگر $0<\widetilde\gamma\le1$، این قید به معنی قرار گرفتن بازنمایی در سمت تعلق به طبقهٔ واقعی، با فاصله‌ای دست‌کم به اندازهٔ کسری $\widetilde\gamma$ از فاصلهٔ مرکز تا هر ابرصفحه است. برای نمونه، $\widetilde\gamma=0.05$ بیانگر پنج درصد این فاصله است. سطح هدف منفی نیز برای سنجش میزان محدودیت دست‌یابی معنا دارد؛ مقدار بیش از یک برای یک نمونه به‌خودی‌خود ناممکن نیست، اما با حفظ مراکز نمی‌توان آن را برای همهٔ اعضای یک طبقه محقق کرد.
+
+منظور از فاصله، فاصلهٔ علامت‌دار تا ابرصفحهٔ تساوی است، نه لزوماً تا بخش فعال مرز تصمیم چندطبقه‌ای. اگر $\widetilde\gamma_s\ge\widetilde\gamma>0$ برای همهٔ نمونه‌ها برقرار باشد، تمام بازنمایی‌های حاصل از سیاست آغاز مورد بررسی به‌وسیلهٔ قاعدهٔ نزدیک‌ترین مرکز به طبقهٔ واقعی خود منتسب می‌شوند و تساوی رخ نمی‌دهد. این حکم به بازنمایی‌های مورد بررسی مربوط است و به‌تنهایی درستی استنتاج با بازنمایی‌های متفاوت فرضیه‌های طبقه‌ای یا تعمیم به دادهٔ جدید را تضمین نمی‌کند.
+
+\paragraph{ماتریس حاشیه‌های نسبی.}
+برای هر نمونهٔ $X_s\in D_c$، ماتریس ثابت $Q_s\in\mathbb R^{d_s\times(K-1)}$ را با ستون‌های متناظر با رقبا تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-Q}
+[Q_s]_{b,r}
+=\frac{\mathscr Y_{s\mid b}a_{c,r}^{\top}}{d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)},
+\quad b\in A_{X_s},\quad r\ne c,
+\qquad
+\widetilde{\boldsymbol m}_s=\boldsymbol\pi_{s,\bot} Q_s.
+\end{equation}
+در اینجا $\widetilde{\boldsymbol m}_s=(\widetilde m_{s,r})_{r\ne y_s}$ بردار سطری حاشیه‌های نسبی تمام رقباست؛ بنابراین $\widetilde\gamma_s=\min_{r\ne y_s}[\boldsymbol\pi_{s,\bot}Q_s]_r$. ستون‌های $Q_s$ به ترتیب ثابت اندیس رقبا $r\ne c$ و سطرها به ترتیب ویژگی‌های موجود نمونه قرار دارند.
+
+\subsubsection{حاشیهٔ دست‌یافتنی با حفظ مراکز}
+\label{cmp:subsubsec:ch3-centered-attainable-margin}
+
+\paragraph{بیشترین حاشیهٔ امن دست‌یافتنی.}
+اکنون می‌خواهیم بیشترین سطح حاشیهٔ نسبی مشترک را برای تمام نمونه‌ها و رقبا به دست آوریم، بی‌آنکه میانگین بازنمایی‌های هیچ طبقه‌ای تغییر کند. در این زیربخش، خانوادهٔ آزاد سیاست آغاز به این معناست که هر $\boldsymbol\pi_{s,\bot}$ مستقل از سایر مبدأها انتخاب می‌شود، با حفظ سیاست میانی و مراکز مرجع. در قرارداد بسته، این مقدار جواب برنامه‌ریزی خطی زیر است:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-maximin-LP}
+\boxed{\begin{aligned}
+\max_{\{\boldsymbol\pi_{s,\bot}\},\,\widetilde\gamma\in\mathbb R}\quad &\widetilde\gamma\\
+\text{با قیود}\quad&
+[\boldsymbol\pi_{s,\bot} Q_s]_r\ge\widetilde\gamma,\quad X_s\in D_c,\ r\ne c,\\
+&\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c,\quad c=1,\ldots,K,\\
+&\boldsymbol\pi_{s,\bot}\in\Delta_{d_s},\quad s=1,\ldots,n.
+\end{aligned}}
+\end{equation}
+مقدار $\widetilde\gamma$ در این مسئله می‌تواند منفی باشد تا حالت ناممکن بودن اصلاح همهٔ حاشیه‌های منفی نیز با یک مقدار عددی گزارش شود. از آنجا که سیاست مرجع قید حفظ مراکز را ارضا می‌کند، مجموعهٔ احتمال‌های مجاز ناتهی است. این مجموعه زیرمجموعه‌ای بسته از حاصل‌ضرب سیمپلکس‌های فشرده است. از آنجا که حاشیه‌های نسبی توابعی پیوسته از احتمال‌ها هستند و تعداد آن‌ها متناهی است، کمینهٔ آن‌ها نیز تابعی پیوسته است و بر مجموعهٔ فشردهٔ جواب‌های مجاز به بیشینهٔ خود می‌رسد. مطابق رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-mean} مقدار بهینه از یک تجاوز نمی‌کند؛ ازاین‌رو نیازی به افزودن قید مستقل $\widetilde\gamma\le1$ نیست. در ادامه مقدار بهینهٔ این مسئله را با $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}$ نشان می‌دهیم؛ در این خانواده تنها قیود اشتراک احتمال‌های آغاز برداشته شده‌اند و سیاست میانی تغییر نمی‌کند.
+
+اگر $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}>0$ باشد، در قرارداد بسته آرایشی با حاشیهٔ مثبت نسبت به تمام رقبا وجود دارد. اگر $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}=0$ باشد، همهٔ حاشیه‌ها می‌توانند نامنفی شوند، ولی تضمین حذف تساوی ممکن نیست. اگر $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}<0$ باشد، با تثبیت مراکز و سیاست میانی، هیچ انتخاب مجاز آغاز در خانوادهٔ بررسی‌شده نمی‌تواند تمام حاشیه‌های منفی را حذف کند.
+
+شکل~\ref{cmp:fig:ch3-centered-margin-redistribution} بازتوزیع حاشیه‌ها با حفظ دقیق مرکز را در یک مقایسهٔ دوتایی نشان می‌دهد.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% Equilateral triangle: e1=(0,0), e2=(6,0), e3=(3,3sqrt(3)).
+% V_c=(.6,.2,.2), V_r=(.2,.6,.2); relative margin=(p1-p2)/.4.
+% Before: (.35,.45,.2),(.8,.15,.05),(.65,.05,.3),(.6,.15,.25).
+% After: (.55,.25,.2),(.65,.30,.05),(.65,.05,.3),(.55,.20,.25).
+% Both means (.6,.2,.2); minimum pairwise relative margin -.25 -> .75.
+\begin{scope}[xshift=7.4cm]
+\fill[blue!5] (0,0)--(3,0)--(3,5.1961524)--cycle;
+\draw[black!65] (0,0)--(6,0)--(3,5.1961524)--cycle;
+\draw[black!65,thick] (3,0)--(3,5.1961524);
+\node[above] at (3,5.1961524) {$e_3$};
+\node[below left] at (0,0) {$e_1$};
+\node[below right] at (6,0) {$e_2$};
+\node[anchor=west] at (3.1,3.7) {$\mathsf H_{c,r}^{(\mathrm{KL})}$};
+\foreach \x/\y in {1.05/.2598076,1.2/1.5588457,1.65/1.2990381}{\fill[blue!75!black] (\x,\y) circle (2pt);}
+\fill[red!75!black] (3.3,1.0392305) circle (2pt);
+\draw[red!75!black,thick,<->] (3,1.0392305)--(3.3,1.0392305);
+\node[red!75!black,anchor=west] at (3.42,1.0392305) {$-\tfrac14$};
+\draw[black,very thick] (1.7,1.0392305)--(1.9,1.0392305) (1.8,.9392305)--(1.8,1.1392305);
+\node[anchor=west] at (1.93,.85) {$\mathcal V_c$};
+\fill[orange!80!black] (4.2,1.0392305) circle (1.5pt);
+\node[anchor=west] at (4.3,.75) {$\mathcal V_r$};
+\node[align=center] at (3,-.65) {\rl{(الف) پیش از اصلاح}};
+\end{scope}
+\begin{scope}
+\fill[teal!8] (0,0)--(2.1,0)--(2.1,3.6373067)--cycle;
+\draw[black!65] (0,0)--(6,0)--(3,5.1961524)--cycle;
+\draw[black!65,thick] (3,0)--(3,5.1961524);
+\draw[teal!80!black,thick,densely dashed] (2.1,0)--(2.1,3.6373067);
+\node[above] at (3,5.1961524) {$e_3$};
+\node[below left] at (0,0) {$e_1$};
+\node[below right] at (6,0) {$e_2$};
+\node[anchor=west] at (3.1,3.7) {$\mathsf H_{c,r}^{(\mathrm{KL})}$};
+\node[teal!80!black,anchor=south east] at (2.1,3.55) {$\widetilde m_{s,r}=\tfrac34$};
+\foreach \x/\y in {2.1/1.0392305,1.95/.2598076,1.2/1.5588457,1.95/1.2990381}{\fill[teal!80!black] (\x,\y) circle (2pt);}
+\draw[black,very thick] (1.7,1.0392305)--(1.9,1.0392305) (1.8,.9392305)--(1.8,1.1392305);
+\node[anchor=east] at (1.65,.85) {$\mathcal V_c$};
+\fill[orange!80!black] (4.2,1.0392305) circle (1.5pt);
+\node[anchor=west] at (4.3,.75) {$\mathcal V_r$};
+\node[align=center] at (3,-.65) {\rl{(ب) پس از اصلاح}};
+\end{scope}
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{بازتوزیع حاشیه‌های دوتایی چهار بازنمایی فرضی با حفظ دقیق مرکز $\mathcal V_c=(0.6,0.2,0.2)$ در برابر مرکز رقیب $\mathcal V_r=(0.2,0.6,0.2)$. علامت جمع موقعیت مرکز طبقه را نشان می‌دهد. میانگین حاشیه‌های نسبی در هر دو آرایش یک است، اما کمترین حاشیهٔ نسبی از $-1/4$ به $3/4$ می‌رسد. شکل تنها یک مقایسهٔ دوتایی را نمایش می‌دهد؛ دست‌یافتنی بودن این جابه‌جایی‌ها به فضای بازنمایی‌های دست‌یافتنی نمونه‌ها وابسته است. شکل حاصل اجرای مدل نیست.}
+\label{cmp:fig:ch3-centered-margin-redistribution}
+\end{figure}
+
+\paragraph{دست‌یابی به کران بالای یک.}
+اگر $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}=1$ باشد، در یک آرایش بهینه تمام حاشیه‌های دوتایی نسبی دست‌کم یک‌اند. چون میانگین آن‌ها در هر طبقه و در برابر هر رقیب برابر یک است، همهٔ آن‌ها دقیقاً برابر یک خواهند بود:
+\begin{equation}\label{cmp:eq:ch3-centered-unit-relative-margins}
+\widetilde m_{s,r}=1,\qquad X_s\in D_c,\quad r\ne c.
+\end{equation}
+برعکس، وجود چنین آرایش مجاز هم‌مرکزی نیز برای رسیدن به مقدار بهینهٔ یک کافی است. با استفاده از تعریف حاشیهٔ نسبی، در این حالت داریم:
+\begin{equation}\label{cmp:eq:ch3-centered-unit-margin-nullspace}
+(\mathscr Y_s-\mathcal V_c)a_{c,r}^{\top}=0,\qquad r\ne c.
+\end{equation}
+از نرمال بودن بازنمایی و مرکز نیز $(\mathscr Y_s-\mathcal V_c)\mathbf1_K=0$. مطابق تحلیل اشتراک ابرصفحه‌های KL در رابطهٔ~\eqref{cmp:eq:ch3-kl-common-intersection}، فضای تولیدشده توسط بردارهای $a_{c,r}$ برای $r\ne c$، مستقل از انتخاب طبقهٔ $c$ است؛ زیرا با قرارداد $a_{c,c}=0$، هر بردار $a_{i,j}$ را می‌توان به صورت $a_{c,j}-a_{c,i}$ نوشت. بنابراین جهت اختلاف بازنمایی و مرکز، در حالت برابری همهٔ حاشیه‌های نسبی با یک، باید هم در اشتراک ابرصفحه‌های مذکور و هم در فضای جهت‌های پوش آفین سیمپلکس قرار گیرد. اگر شرط
+\begin{equation}\label{cmp:eq:ch3-centered-unit-margin-rank}
+\begin{aligned}
+&\dim\operatorname{span}
+\bigl(\{\mathbf1_K^{\top}\}\cup\{a_{c,r}:r\ne c\}\bigr)=K\\
+&\quad\Longleftrightarrow\quad
+\left(\bigcap_{i<j}\mathsf H_{i,j}^{(\mathrm{KL})}\right)
+\cap\{v\in\mathbb R^K:v\mathbf1_K=0\}=\{0\}
+\end{aligned}
+\end{equation}
+برقرار باشد، تنها بردار اختلاف مجاز از نظر این روابط، بردار صفر است. در این صورت، رسیدن به کران یک مستلزم انطباق بازنمایی هر نمونه با مرکز طبقهٔ واقعی آن است، یعنی $\mathscr Y_s=\mathcal V_{y_s}$ برای همهٔ نمونه‌ها. برعکس، اگر چنین آرایشی دست‌یافتنی باشد، مقدار بهینه برابر یک خواهد بود. این شرط رتبه به کل آرایش مراکز وابسته است و بررسی آن برای یک طبقه کافی است. در صورت برقرار نبودن شرط، ممکن است جهت‌های ناصفری وجود داشته باشند که با وجود تغییر بازنمایی، همهٔ حاشیه‌های آن را ثابت نگه دارند. تحقق چنین تغییرهایی همچنان به چندوجهی‌های دست‌یافتنی نمونه‌ها و قید حفظ مراکز وابسته است.
+
+\paragraph{دوگان مسئلهٔ هم‌مرکز.}
+به هر قید حاشیه وزن نامنفی $w_{s,r}$ و به قید حفظ مجموع بازنمایی‌های طبقهٔ $c$ بردار سطری آزاد $\boldsymbol\mu_c\in\mathbb R^K$ نسبت می‌دهیم. با قرارداد $\boldsymbol w_s=(w_{s,r})_{r\ne y_s}$، $\boldsymbol w=(\boldsymbol w_s)_s$ و $\boldsymbol\mu=(\boldsymbol\mu_c)_{c=1}^K$، صورت دوگان فشرده به شکل
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-centered-dual}
+\begin{aligned}
+\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}=\min_{\boldsymbol w,\boldsymbol\mu}\quad&
+\sum_{c=1}^K |D_c|\mathcal V_c{\boldsymbol\mu_c}^\top\\
+&+\sum_{s=1}^n\max_{b\in A_{X_s}}
+[Q_s\boldsymbol w_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top]_b\\
+\text{با قیود}\quad&
+w_{s,r}\ge0,\qquad
+\sum_{s=1}^n\sum_{r\ne y_s}w_{s,r}=1,\\
+&\boldsymbol\mu_c\in\mathbb R^K,\qquad c=1,\ldots,K
+\end{aligned}
+\end{equation}
+است. از آنجا که مسئلهٔ اولیه دارای جواب مجاز و بهینهٔ متناهی است، طبق دوگانگی قوی برنامه‌ریزی خطی \cite[{\lr{Chapter 5}}]{BoydVandenberghe2004ConvexOptimization}، مقدارهای بهینهٔ اولیه و دوگان برابرند. مقدار تابع هدف دوگان در هر نقطهٔ مجاز، کران بالایی برای $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}$ و کمینهٔ واقعی حاشیه‌های هر آرایش مجاز هم‌مرکز، کران پایینی برای آن است. بنابراین می‌توان جواب حلگر را بدون تکیه بر مقدار هدف اعلام‌شدهٔ آن کنترل کرد.
+
+وزن‌های $w_{s,r}$ یک توزیع احتمال روی قیود حاشیه تشکیل می‌دهند. مطابق شرط مکملی، برای هر جفت جواب بهینهٔ اولیه و دوگان داریم:
+\begin{equation}\label{cmp:eq:ch3-centered-margin-complementarity}
+w_{s,r}>0\quad\Longrightarrow\quad
+[\boldsymbol\pi_{s,\bot}Q_s]_r=\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}.
+\end{equation}
+در نتیجه وزن مثبت تنها به قیودی تعلق می‌گیرد که حاشیهٔ آن‌ها در جواب بهینه به کمینهٔ سراسری رسیده است. این وزن‌ها می‌توانند قیود محدودکننده را مشخص کنند؛ بااین‌حال، فعال بودن یک قید الزاماً مستلزم مثبت بودن وزن دوگان آن نیست و جواب دوگان ممکن است یکتا نباشد.
+
+بردار $\boldsymbol\mu_c$ ضریب دوگان قید حفظ مرکز طبقه است. برای تفسیر این ضریب، مسئله‌ای را در نظر می‌گیریم که در آن سمت راست قید حفظ مجموع بازنمایی‌های طبقه از $|D_c|\mathcal V_c$ به $|D_c|\mathcal V_c+\varepsilon_c$ تغییر می‌کند، ولی سیاست میانی، ماتریس‌های بازنمایی شرطی آغاز $\mathscr Y_{s\mid\bot}$ و مراکز تعیین‌کنندهٔ مرزهای تصمیم و در نتیجه ماتریس‌های $Q_s$ بدون تغییر باقی می‌مانند. بردار سطری $\varepsilon_c\in\mathbb R^K$ میزان تغییر مجموع بازنمایی‌های مورد مطالبه از طبقهٔ $c$ را مشخص می‌کند. از نرمال بودن بازنمایی‌ها نتیجه می‌شود که برای مجاز بودن مسئلهٔ جدید، شرط $\varepsilon_c\mathbf1_K=0$ لازم است.
+
+اگر مسئلهٔ تغییریافته مجاز باشد و $(\boldsymbol w,\boldsymbol\mu)$ هر جواب بهینهٔ دوگان مسئلهٔ مرجع باشد، برای اختلاف مقادیر بهینهٔ دو مسئله داریم:
+\begin{equation}\label{cmp:eq:ch3-centered-margin-dual-sensitivity}
+\boxed{
+\widetilde\gamma_{\mathrm{new}}^{\mathrm{opt}}
+-\widetilde\gamma_{\mathrm{old}}^{\mathrm{opt}}
+\le\sum_{c=1}^K\varepsilon_c\boldsymbol\mu_c^\top.
+}
+\end{equation}
+در این رابطه $\widetilde\gamma_{\mathrm{old}}^{\mathrm{opt}}=\widetilde\gamma_{\mathrm{free}}^{\mathrm{opt}}$ مقدار بهینهٔ مسئلهٔ مرجع و $\widetilde\gamma_{\mathrm{new}}^{\mathrm{opt}}$ مقدار بهینهٔ مسئله با قید تغییریافته است. بنابراین ضرایب دوگان، کران بالایی برای میزان بهبود یا تغییر حاشیهٔ بهینه در نتیجهٔ تغییر قید حفظ مراکز فراهم می‌کنند. به‌ویژه، منفی بودن سمت راست رابطه نشان می‌دهد که مقدار بهینه در مسئلهٔ جدید کاهش می‌یابد. این کران نیازمند مشتق‌پذیری مقدار بهینه نیست. همچنین به دلیل شرط $\varepsilon_c\mathbf1_K=0$، افزودن مضرب دلخواه بردار همه‌یک به $\boldsymbol\mu_c$ کران را تغییر نمی‌دهد. این نتیجه حساسیت نسبت به قید حفظ مراکز را بیان می‌کند، نه اثر کامل جابه‌جایی مراکز تصمیم؛ در حالت اخیر ضرایب حاشیه نیز تغییر می‌کنند. اثبات رابطه در بخش~\ref{app:geometry-margin-dual} پیوست آمده است.
+
+\paragraph{اثر اشتراک سیاست آغاز بر مسئلهٔ دوگان.}
+در خانوادهٔ آزاد، برای هر نمونه می‌توان بردار احتمال آغاز را مستقل از سایر نمونه‌ها انتخاب کرد. به همین دلیل، جملهٔ دوم تابع هدف دوگان در رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-centered-dual}، مجموع بیشینه‌های جداگانهٔ نمونه‌هاست. اما در خانوادهٔ ثابت ماتریسی، نمونه‌هایی که از یک سطر مشترک امتیازهای آغاز استفاده می‌کنند و مجموعهٔ ویژگی‌های موجود یکسانی دارند، باید بردار احتمال آغاز یکسانی داشته باشند.
+
+برای بیان این محدودیت، $\mathcal G$ را افراز نمونه‌ها به گروه‌های دارای سطر امتیاز آغاز مشترک در نظر می‌گیریم. در صورت یکسان بودن مجموعهٔ ویژگی‌های موجود در هر گروه، $A_G=A_{X_s}$ برای تمام $s\in G$ است. در سیاست مشترک یک گروه شامل تمام نمونه‌ها و در سیاست طبقه‌محور یک گروه برای هر طبقه داریم، با این فرض که مجموعهٔ ویژگی‌های موجود در هر گروه یکسان باشد. بنابراین در مسئلهٔ اولیه باید قید برابری بردارهای احتمال آغاز اعضای هر گروه را نیز اعمال کنیم. در دوگان، دیگر نمی‌توان برای هر عضو گروه به‌طور جداگانه بیشینه‌گیری کرد؛ ابتدا سهم تمام اعضای گروه جمع می‌شود و سپس بیشینه‌گیری روی ویژگی‌های موجود همان گروه انجام می‌گیرد. در نتیجه جملهٔ دوم تابع هدف دوگان با عبارت
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term}
+\sum_{G\in\mathcal G}\max_{b\in A_G}
+\left[\sum_{s\in G}
+(Q_s\boldsymbol w_s^\top-\mathscr Y_{s\mid\bot}\boldsymbol\mu_{y_s}^\top)
+\right]_b
+\end{equation}
+جایگزین می‌شود. جملهٔ مربوط به حفظ مراکز و قیود ضرایب دوگان بدون تغییر باقی می‌مانند. استخراج هر دو صورت در بخش~\ref{app:geometry-margin-dual} پیوست آمده است.
+
+از آنجا که بیشینهٔ مجموع چند تابع از مجموع بیشینه‌های جداگانهٔ آن‌ها بیشتر نیست، برای هر انتخاب مجاز ضرایب دوگان، عبارت اخیر از جملهٔ متناظر در دوگان خانوادهٔ آزاد بزرگ‌تر نیست. در نتیجه، اگر سیاست مرجع به خانوادهٔ ثابت ماتریسی مورد بررسی تعلق داشته باشد، هر دو مسئله مجازند و بیشترین حاشیهٔ امن در خانوادهٔ ثابت ماتریسی نمی‌تواند از مقدار بهینهٔ خانوادهٔ آزاد بیشتر باشد. این تفاوت ناشی از محدودیت انتخاب هم‌زمان احتمال‌های آغاز است، نه تغییر هندسهٔ پایه یا مراکز. در بخش‌های بعد، با برداشتن قید حفظ مراکز نیز ظرفیت اصلاح هر نمونه را بررسی می‌کنیم تا اثر اشتراک سیاست آغاز، قید حفظ مراکز و محدودیت فضای بازنمایی دست‌یافتنی را از یکدیگر تفکیک کنیم.
+
+\subsubsection{حاشیهٔ دست‌یافتنی تک‌نمونه‌ای}
+\label{cmp:subsec:ch3-geometry-individual-margin}
+
+در بخش پیشین، تغییر احتمال‌های آغاز با قید حفظ مراکز طبقات بررسی شد. اکنون با برداشتن این قید و در نظر گرفتن خانوادهٔ آزاد سیاست آغاز، می‌توان ظرفیت افزایش حاشیهٔ نسبی هر نمونه را مستقل از سایر نمونه‌ها بررسی کرد. در این تحلیل، سیاست میانی و مراکز مرجع همچنان بدون تغییر باقی می‌مانند، اما میانگین بازنمایی‌های حاصل در هر طبقه الزاماً با مرکز مرجع آن طبقه برابر نیست. بنابراین هدف، تعیین بیشترین حاشیهٔ نسبی دست‌یافتنی در چندوجهی بازنمایی هر نمونه، نسبت به مرزهای تصمیم مشخص است.
+
+تمام فرض‌های پیشین دربارهٔ مثبت و متمایز بودن مراکز و استفاده از واگرایی KL به‌عنوان سنجهٔ ناهمانندی همچنان برقرارند.
+
+برای نمونهٔ $X_s\in D_c$، مقدار حاشیهٔ تعلق نسبی در سیاست مرجع را با $\widetilde\gamma_s^{\mathrm{ref}}=\min_{r\ne c}[\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}Q_s]_r$ و بیشترین حاشیهٔ نسبی دست‌یافتنی آن را به صورت
+\begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-optimum}
+\boxed{
+\widetilde\gamma_s^{\mathrm{opt}}=\max_{\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}}\min_{r\ne c}[\boldsymbol\pi_{s,\bot} Q_s]_r
+}
+\end{equation}
+تعریف می‌کنیم. در این تعریف، $Q_s$ همان ماتریس ثابت رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-Q} است و بهینه در قرارداد بستهٔ احتمال‌ها محقق می‌شود. برنامهٔ خطی متناظر عبارت است از
+\begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-LP}
+\begin{aligned}
+\max_{\boldsymbol\pi_{s,\bot},\,\widetilde\gamma\in\mathbb R}\quad&\widetilde\gamma\\
+\text{با قیود}\quad&
+[\boldsymbol\pi_{s,\bot} Q_s]_r\ge \widetilde\gamma,\quad r\ne c,\\
+&\boldsymbol\pi_{s,\bot}\mathbf1_{d_s}=1,\qquad \boldsymbol\pi_{s,\bot}\ge0.
+\end{aligned}
+\end{equation}
+در این مسئلهٔ مستقل، مرکز مرجع فقط مرز تصمیم را تعیین می‌کند و قید میانگین‌گیری بازنمایی‌ها وجود ندارد. این دستگاه تنها $d_s+1$ متغیر، $K-1$ قید حاشیه و یک قید نرمال‌سازی دارد. همچنین از دوگانگی قوی برنامه‌ریزی خطی داریم
+\begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-dual}
+\widetilde\gamma_s^{\mathrm{opt}}=\min_{\boldsymbol w_s\in\Delta_{K-1}}\max_{b\in A_{X_s}}[Q_s\boldsymbol w_s^\top]_b .
+\end{equation}
+کمترین حاشیهٔ دوتایی حاصل از هر بردار احتمال آغاز مجاز، کران پایین و بیشینهٔ مؤلفه‌های $Q_s\boldsymbol w_s^\top$ برای هر بردار وزن رقیب مجاز، کران بالای مقدار بهینه را فراهم می‌کند. بنابراین در حساب دقیق، کران بالای منفی گواه اصلاح‌ناپذیری و کران پایین اکیداً مثبت گواه وجود تصمیم صحیح اکید است؛ در قرارداد مثبت نیز از تقریب جواب با حاشیهٔ اکید استفاده می‌کنیم. قرار گرفتن صفر در بازهٔ کران‌ها لزوماً به معنای صفر بودن مقدار بهینه نیست. در محاسبات عددی، اعتبار کران‌ها و عدم قطعیت علامت باید جداگانه بررسی شود.
+
+\paragraph{تفسیر در قالب بازی دونفرهٔ مجموع صفر.}
+صورت اولیه و دوگان مسئلهٔ حاشیهٔ دست‌یافتنی تک‌نمونه‌ای را می‌توان به صورت یک بازی دونفرهٔ مجموع صفر تفسیر کرد که در آن $Q_s$ ماتریس پرداخت است. بازیکن نخست با انتخاب توزیع احتمال آغاز، در پی بیشینه‌سازی حاشیهٔ نسبی نمونه و بازیکن دوم با انتخاب توزیع وزن رقبا، در پی کمینه‌سازی آن است. تابع پرداخت بازیکن نخست برابر $\boldsymbol\pi_{s,\bot}Q_s\boldsymbol w_s^\top$ و تابع پرداخت بازیکن دوم قرینهٔ آن است. با استفاده از قضیهٔ کمینه--بیشینهٔ فون نویمان برای بازی‌های دونفرهٔ مجموع صفر \cite[{\lr{Theorem 2.3.1, p. 37}}]{KarlinPeres2017GameTheory} داریم:
+\begin{equation}\label{cmp:eq:ch3-individual-margin-minimax-game}
+\begin{aligned}
+\widetilde\gamma_s^{\mathrm{opt}}
+&=\max_{\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}}
+\min_{\boldsymbol w_s\in\Delta_{K-1}}
+\boldsymbol\pi_{s,\bot}Q_s\boldsymbol w_s^\top\\
+&=\min_{\boldsymbol w_s\in\Delta_{K-1}}
+\max_{\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}}
+\boldsymbol\pi_{s,\bot}Q_s\boldsymbol w_s^\top.
+\end{aligned}
+\end{equation}
+بنابراین بیشترین حاشیهٔ نسبی دست‌یافتنی نمونه همان ارزش بازی است. در این تفسیر، وزن‌های رقبا ابزار تحلیل مسئله‌اند و به سیاست گشت یا پارامترهای مدل افزوده نمی‌شوند.
+
+از آنجا که انتخاب قطعی هر ویژگی یا هر رقیب، حالت خاصی از انتخاب توزیع احتمال روی آن‌هاست، از صورت اولیه و دوگان به‌ترتیب کران‌های زیر به دست می‌آیند:
+\begin{equation}\label{cmp:eq:ch3-individual-margin-pure-bounds}
+\begin{aligned}
+\max_{b\in A_{X_s}}\min_{r\ne c}[Q_s]_{b,r}
+&\le\widetilde\gamma_s^{\mathrm{opt}}\\
+&\le\min_{r\ne c}\max_{b\in A_{X_s}}[Q_s]_{b,r}.
+\end{aligned}
+\end{equation}
+کران پایین، بیشترین حاشیهٔ تعلق نسبی حاصل از انتخاب قطعی ویژگی آغاز را بیان می‌کند. کران بالا نیز کمترین مقدار از بیشترین حاشیه‌های دوتایی دست‌یافتنی در برابر هر یک از رقباست. اگر دو کران برابر باشند، مقدار بهینه مشخص است و انتخاب قطعی یک ویژگی آغاز برای دستیابی به آن کافی است.
+
+\paragraph{حالت دوطبقه‌ای و نقش انتخاب احتمالی.}
+در مسئلهٔ دوطبقه‌ای تنها یک رقیب $r\ne c$ برای هر نمونه وجود دارد. در نتیجه دو کران رابطهٔ~\eqref{cmp:eq:ch3-individual-margin-pure-bounds} همواره برابرند و داریم:
+\begin{equation}\label{cmp:eq:ch3-individual-margin-binary}
+\widetilde\gamma_s^{\mathrm{opt}}=\max_{b\in A_{X_s}}[Q_s]_{b,r}.
+\end{equation}
+بنابراین در قرارداد بسته، برای مسئلهٔ تک‌نمونه‌ای دوطبقه‌ای همواره دست‌کم یک انتخاب قطعی ویژگی آغاز بهینه است و نیازی به حل برنامهٔ خطی نیست. در مسائل چندطبقه‌ای این ویژگی الزاماً برقرار نیست و ترکیب احتمالی ویژگی‌های آغاز می‌تواند حاشیهٔ تعلق نسبی بزرگ‌تری از تمام انتخاب‌های قطعی ایجاد کند.
+
+برای نمونه، در سیمپلکس سه‌طبقه‌ای، مراکز فرضی را به صورت
+\[
+\begin{aligned}
+\mathcal V_1&=(0.6,0.2,0.2),\\
+\mathcal V_2&=(0.2,0.6,0.2),\\
+\mathcal V_3&=(0.2,0.2,0.6)
+\end{aligned}
+\]
+در نظر می‌گیریم. فرض کنیم نمونه‌ای از طبقهٔ نخست دو ویژگی موجود با بازنمایی‌های شرطی آغاز زیر داشته باشد:
+\[
+\mathscr Y_{s\mid\bot}=
+\begin{pmatrix}
+0.4&0.5&0.1\\
+0.4&0.1&0.5
+\end{pmatrix}.
+\]
+با ترتیب ستون‌های رقیب $2$ و $3$، از رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-Q} به دست می‌آید:
+\[
+Q_s=
+\begin{pmatrix}
+-1/4&3/4\\
+3/4&-1/4
+\end{pmatrix}.
+\]
+هر دو انتخاب قطعی آغاز، حاشیهٔ تعلق نسبی $-1/4$ دارند؛ اما برای $\boldsymbol\pi_{s,\bot}=(p,1-p)$ با $0\le p\le1$ داریم:
+\[
+\begin{aligned}
+\mathscr Y_s&=(0.4,0.1+0.4p,0.5-0.4p),\\
+\widetilde\gamma_s&=\min\{3/4-p,p-1/4\}.
+\end{aligned}
+\]
+بیشینهٔ این کمینه در $p=1/2$ حاصل می‌شود. در نتیجه سیاست آغاز $(1/2,1/2)$، بازنمایی $\mathscr Y_s=(0.4,0.3,0.3)$ و حاشیهٔ بهینه $\widetilde\gamma_s^{\mathrm{opt}}=1/4$ را ایجاد می‌کند. هر دو انتخاب قطعی به تصمیم نادرست می‌انجامند، در حالی که ترکیب مساوی آن‌ها، حاشیهٔ مثبت در برابر هر دو رقیب و تصمیم صحیح را به همراه دارد. شکل~\ref{cmp:fig:ch3-individual-margin-mixed-start} این وضعیت را نشان می‌دهد. این مثال بر اساس مراکز و بازنمایی‌های شرطی فرضی معتبر در سیمپلکس ساخته شده است و حاصل اجرای مدل روی یک گراف مشخص نیست.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.75\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% Same barycentric coordinates as the nested regions figure.
+% e1=(0,5), e2=(-3,0), e3=(3,0).
+% Conditional representations=(-1.2,2),(1.2,2); midpoint=(0,2).
+\filldraw[fill=blue!9,draw=blue!60!black] (0,5)--(-1.5,2.5)--(0,1.6666667)--(1.5,2.5)--cycle;
+\draw[black!65] (0,5)--(-3,0)--(3,0)--cycle;
+\draw[orange!80!black,very thick] (-1.2,2)--(1.2,2);
+\fill[red!75!black] (-1.2,2) circle (2.2pt) (1.2,2) circle (2.2pt);
+\fill[teal!80!black] (0,2) circle (2.8pt);
+\draw[black,thick] (-.10,3)--(.10,3) (0,2.90)--(0,3.10);
+\fill[black!65] (-1.2,1) circle (1.5pt) (1.2,1) circle (1.5pt);
+\node[above] at (0,5) {$e_1$};
+\node[below left] at (-3,0) {$e_2$};
+\node[below right] at (3,0) {$e_3$};
+\node[anchor=west] at (.13,3) {$\mathcal V_1$};
+\node[below] at (-1.2,1) {$\mathcal V_2$};
+\node[below] at (1.2,1) {$\mathcal V_3$};
+\node[red!75!black,anchor=east] at (-1.3,2) {$\mathscr Y_{s\mid 1}$};
+\node[red!75!black,anchor=west] at (1.3,2) {$\mathscr Y_{s\mid 2}$};
+\node[teal!80!black,anchor=south] at (0,2.12) {$\mathscr Y_s$};
+\node[blue!70!black] at (0,3.8) {$\mathcal D_1(0)$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمونهٔ فرضی نقش ترکیب احتمالی انتخاب‌های آغاز در مسئلهٔ سه‌طبقه‌ای. دو انتهای پاره‌خط بازنمایی‌های شرطی آغاز با حاشیهٔ تعلق نسبی منفی $-1/4$ هستند. نقطهٔ میانی با انتخاب مساوی دو ویژگی، درون ناحیهٔ تصمیم صحیح قرار می‌گیرد و حاشیهٔ تعلق نسبی $1/4$ دارد.}
+\label{cmp:fig:ch3-individual-margin-mixed-start}
+\end{figure}
+
+\paragraph{هندسهٔ نواحی حاشیهٔ امن.}
+برای بیان هندسی، ناحیهٔ دارای حاشیهٔ نسبی حداقل $\widetilde\gamma$ را در سیمپلکس به صورت
+\begin{equation}\label{cmp:eq:ch3-geometry-individual-safe-region}
+\mathcal D_c(\widetilde\gamma)=\left\{P\in\Delta_K:
+Pa_{c,r}^{\top}\ge \widetilde\gamma d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r),
+\ \forall r\ne c\right\}
+\end{equation}
+در نظر می‌گیریم. این ناحیه اشتراک سیمپلکس با نیم‌فضاهای بسته است و بنابراین چندوجهی محدب و فشرده‌ای است که ممکن است تهی باشد. از مثبت بودن واگرایی میان مراکز متمایز، برای $\widetilde\gamma_1\le\widetilde\gamma_2$ داریم:
+\begin{equation}\label{cmp:eq:ch3-individual-safe-region-nesting}
+\mathcal D_c(\widetilde\gamma_2)\subseteq\mathcal D_c(\widetilde\gamma_1).
+\end{equation}
+از آنجا که $\mathcal V_c\in\mathcal D_c(1)$، این ناحیه برای هر سطح هدف حداکثر یک ناتهی است. برای سطح‌های بزرگ‌تر از یک نیز ممکن است ناتهی باشد؛ زیرا برخلاف مسئلهٔ هم‌مرکز، کران بالای عمومی یک برای حاشیهٔ دست‌یافتنی تک‌نمونه‌ای از بقای میانگین حاشیه‌ها به دست نمی‌آید. با استفاده از تعریف چندوجهی نمونه در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، داریم
+\begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-intersection}
+\widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma
+\quad\Longleftrightarrow\quad
+\mathcal P_s(\pi_{\mathrm{mid}})\cap\mathcal D_c(\widetilde\gamma)\ne\varnothing .
+\end{equation}
+شکل~\ref{cmp:fig:ch3-relative-margin-safe-regions} نشان می‌دهد که افزایش سطح هدف، ناحیهٔ امن را بزرگ‌تر نمی‌کند و بیشترین حاشیهٔ دست‌یافتنی از آخرین سطح دارای اشتراک با چندوجهی نمونه به دست می‌آید.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.87\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% Barycentric coordinates: e1=(0,5), e2=(-3,0), e3=(3,0).
+% Centers: (0.6,0.2,0.2), (0.2,0.6,0.2), (0.2,0.2,0.6).
+% D_c(gamma_tilde): p1-p2 >= 0.4 gamma_tilde and p1-p3 >= 0.4 gamma_tilde.
+\draw[black!65] (0,5)--(-3,0)--(3,0)--cycle;
+\filldraw[fill=blue!7,draw=blue!55!black]
+ (0,5)--(-1.5,2.5)--(0,1.6666667)--(1.5,2.5)--cycle;
+\filldraw[fill=blue!17,draw=blue!65!black]
+ (0,5)--(-1.2,3)--(0,2.3333333)--(1.2,3)--cycle;
+\filldraw[fill=blue!32,draw=blue!80!black]
+ (0,5)--(-.9,3.5)--(0,3)--(.9,3.5)--cycle;
+% Example sample polytope: max first coordinate 0.55 < 0.6.
+\draw[orange!85!black,very thick,densely dashed]
+ (-.45,1.25)--(-.15,2.75)--(.96,2.4)--cycle;
+\fill[orange!85!black] (-.45,1.25) circle (1.3pt)
+ (-.15,2.75) circle (1.3pt) (.96,2.4) circle (1.3pt);
+\node[orange!85!black,anchor=west] at (.7,1.83) {$\mathcal P_s(\pi_{\mathrm{mid}})$};
+\fill[black] (0,3) circle (1.8pt);
+\node[anchor=west,fill=white,inner sep=1pt] at (.09,3.05) {$\mathcal V_1$};
+\fill[black!65] (-1.2,1) circle (1.4pt) (1.2,1) circle (1.4pt);
+\node[anchor=east] at (-1.28,1) {$\mathcal V_2$};
+\node[anchor=west] at (1.28,1) {$\mathcal V_3$};
+\node[above] at (0,5) {$e_1$};
+\node[below left] at (-3,0) {$e_2$};
+\node[below right] at (3,0) {$e_3$};
+% Separate legend.
+\filldraw[fill=blue!7,draw=blue!55!black] (3.4,4.0) rectangle (3.9,4.28);
+\node[anchor=west] at (4.0,4.14) {$\mathcal D_1(0)$};
+\filldraw[fill=blue!17,draw=blue!65!black] (3.4,3.42) rectangle (3.9,3.70);
+\node[anchor=west] at (4.0,3.56) {$\mathcal D_1(0.5)$};
+\filldraw[fill=blue!32,draw=blue!80!black] (3.4,2.84) rectangle (3.9,3.12);
+\node[anchor=west] at (4.0,2.98) {$\mathcal D_1(1)$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای شماتیک نواحی تودرتوی حاشیهٔ امن برای طبقهٔ نخست، با مراکز فرضی $(0.6,0.2,0.2)$، $(0.2,0.6,0.2)$ و $(0.2,0.2,0.6)$. مرزهای این نواحی مستقیماً از قیود حاشیهٔ نسبی به دست آمده‌اند. چندوجهی خط‌چین، یک فضای فرضی بازنمایی نمونه است که با ناحیهٔ سطح $0.5$ اشتراک دارد، اما با ناحیهٔ سطح $1$ اشتراک ندارد. این شکل حاصل اجرای مدل نیست.}
+\label{cmp:fig:ch3-relative-margin-safe-regions}
+\end{figure}
+
+ازاین‌رو، $\widetilde\gamma_s^{\mathrm{opt}}<0$ به معنی نبود اشتراک با ناحیهٔ تصمیم صحیح حتی در قرارداد بسته است؛ $\widetilde\gamma_s^{\mathrm{opt}}=0$ امکان رسیدن به مرز را بدون تضمین حذف تساوی نشان می‌دهد؛ و $\widetilde\gamma_s^{\mathrm{opt}}>0$ وجود بازنمایی با تصمیم صحیح و بدون تساوی را تضمین می‌کند. اگر احتمال‌های اکیداً مثبت شرط باشند، برای هر سطح هدف اکیداً پایین‌تر از بهینه می‌توان با ترکیب محدب بردار احتمال بهینه و بردار احتمال آغاز اکیداً مثبت مرجع، به حاشیه‌ای دست‌کم برابر آن سطح رسید. برابری دقیق با بهینه، به‌ویژه در مرز سیمپلکس احتمال‌ها، الزاماً دست‌یافتنی نیست.
+
+\subsubsection{محدودیت‌های هندسی و ظرفیت اصلاح سیاست}
+\label{cmp:subsubsec:ch3-margin-capacity}
+
+\paragraph{مقایسهٔ حاشیه‌های دست‌یافتنی.}
+با استفاده از نتایج دو زیربخش پیشین، می‌توان محدودیت‌های ناشی از خانوادهٔ سیاست آغاز، قید حفظ مراکز و هندسهٔ پایه را از یکدیگر تفکیک کرد. در تمام مقایسه‌های این زیربخش، داده‌ها، سیاست میانی و مراکز مرجع تعیین‌کنندهٔ مرزهای تصمیم یکسان‌اند. برای این منظور، چهار مقدار سراسری زیر را در نظر می‌گیریم.
+
+کمترین حاشیهٔ نسبی در سیاست مرجع، با استفاده از حاشیهٔ تعلق نسبی هر نمونه در بخش~\ref{cmp:subsec:ch3-geometry-individual-margin}، برابر است با
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-current}
+\widetilde\gamma_{\mathrm{current}}
+=\min_s\widetilde\gamma_s^{\mathrm{ref}}
+=\min_{s,\,r\ne y_s}[\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}Q_s]_r.
+\end{equation}
+
+مقدار $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{fixed}}$ بیشترین حاشیهٔ امن با حفظ مراکز در خانوادهٔ ثابت ماتریسی مورد بررسی است. این مقدار از برنامهٔ خطی رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-maximin-LP} با افزودن قیود اشتراک بردارهای احتمال آغاز در هر گروه به دست می‌آید؛ گروه‌ها همان افراز $\mathcal G$ معرفی‌شده در بخش~\ref{cmp:subsubsec:ch3-centered-attainable-margin} هستند. صورت دوگان این مسئله نیز با جایگزینی جملهٔ دوم تابع هدف دوگان با عبارت رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term} به دست می‌آید. در این صورت‌بندی، مجموعهٔ ویژگی‌های موجود اعضای هر گروه یکسان فرض می‌شود.
+
+مقدار $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}$، مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-maximin-LP}، بیشترین حاشیهٔ امن با حفظ مراکز در خانوادهٔ آزاد سیاست آغاز است. در این خانواده بردار احتمال آغاز هر نمونه را می‌توان مستقل از سایر نمونه‌ها انتخاب کرد، اما میانگین بازنمایی‌های هر طبقه همچنان باید با مرکز مرجع آن طبقه برابر باشد.
+
+سرانجام، $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}$ بیشترین حاشیهٔ امن در خانوادهٔ آزاد سیاست آغاز بدون قید حفظ مراکز است. با استفاده از حاشیهٔ بهینهٔ تک‌نمونه‌ای رابطهٔ~\eqref{cmp:eq:ch3-geometry-individual-margin-optimum} داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-independent-margin}
+\begin{aligned}
+\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}
+&=\max_{\{\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}\}}
+\min_{s,\,r\ne y_s}[\boldsymbol\pi_{s,\bot}Q_s]_r\\
+&=\min_s\widetilde\gamma_s^{\mathrm{opt}}.
+\end{aligned}
+\end{equation}
+برابری اخیر از امکان انتخاب هم‌زمان یک جواب بهینهٔ مستقل برای هر نمونه نتیجه می‌شود.
+
+با فرض تعلق سیاست مرجع به خانوادهٔ ثابت ماتریسی مورد بررسی، یکسان بودن مجموعهٔ ویژگی‌های موجود در هر گروه و استفاده از قرارداد بستهٔ احتمال‌ها، از شمول مجموعه‌های مجاز به دست می‌آید:
+\begin{equation}\label{cmp:eq:ch3-geometry-independent-margin-hierarchy}
+\boxed{
+\begin{aligned}
+\widetilde\gamma_{\mathrm{current}}
+&\le\widetilde\gamma^{\mathrm{opt}}_{\mathrm{fixed}}\\
+&\le\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}\\
+&\le\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}.
+\end{aligned}}
+\end{equation}
+علاوه بر این، از بقای میانگین حاشیه‌های نسبی در رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-mean} داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-hierarchy}
+\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}\le1.
+\end{equation}
+این کران برای سه مقدار نخست رابطهٔ~\eqref{cmp:eq:ch3-geometry-independent-margin-hierarchy} برقرار است، اما برای مقدار مستقل الزاماً برقرار نیست. به همین ترتیب، در یک خانوادهٔ پارامتری عمومی که سیاست مرجع را در بر دارد، سوپریمم حاشیهٔ امن با حفظ مراکز بین مقدار فعلی و بهینهٔ خانوادهٔ آزاد قرار می‌گیرد.
+
+\paragraph{تجزیهٔ ظرفیت اصلاح حاشیه.}
+اختلاف بیشترین حاشیهٔ امن مستقل و حاشیهٔ امن سیاست مرجع را می‌توان به صورت مجموع سه اختلاف نامنفی نوشت:
+\begin{equation}\label{cmp:eq:ch3-margin-capacity-decomposition}
+\begin{aligned}
+&\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}
+-\widetilde\gamma_{\mathrm{current}}\\
+&\quad=
+(\widetilde\gamma^{\mathrm{opt}}_{\mathrm{fixed}}
+-\widetilde\gamma_{\mathrm{current}})\\
+&\qquad+
+(\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}
+-\widetilde\gamma^{\mathrm{opt}}_{\mathrm{fixed}})\\
+&\qquad+
+(\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}
+-\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}).
+\end{aligned}
+\end{equation}
+جملهٔ نخست ظرفیت باقی‌مانده برای افزایش حاشیه را در همان خانوادهٔ سیاست آغاز و با حفظ مراکز نشان می‌دهد. جملهٔ دوم افزایش بیشترین حاشیهٔ دست‌یافتنی بر اثر برداشتن قید اشتراک بردارهای احتمال آغاز است. جملهٔ سوم افزایش بیشترین حاشیهٔ دست‌یافتنی بر اثر برداشتن قید حفظ مراکز در خانوادهٔ آزاد است. این تجزیه به ترتیب یادشدهٔ برداشتن قیود وابسته است و نباید سه جملهٔ آن را اثرهایی مستقل از ترتیب برداشتن قیود تلقی کرد.
+
+همچنین جملهٔ نخست لزوماً خطای حلگر یا ضعف آموزش را اندازه نمی‌گیرد؛ زیرا تابع هدف آموزش سیاست مرجع ممکن است با بیشینه‌سازی کمترین حاشیه متفاوت باشد.
+
+\paragraph{تفسیر تشخیصی.}
+با استفاده از علامت مقادیر رابطهٔ~\eqref{cmp:eq:ch3-geometry-independent-margin-hierarchy} می‌توان موارد زیر را از یکدیگر متمایز کرد:
+\begin{itemize}
+\item اگر مقدار فعلی منفی و بهینهٔ خانوادهٔ ثابت ماتریسی مثبت باشد، اصلاح تمام حاشیه‌های منفی در همان خانواده و با حفظ مراکز ممکن است.
+\item اگر بهینهٔ خانوادهٔ ثابت ماتریسی منفی و بهینهٔ خانوادهٔ آزاد مثبت باشد، قید اشتراک بردارهای احتمال آغاز مانع اصلاح هم‌زمان تمام حاشیه‌های منفی با حفظ مراکز است.
+\item اگر بهینهٔ خانوادهٔ آزاد منفی و بهینهٔ مستقل مثبت باشد، همهٔ نمونه‌ها در خانوادهٔ آزاد و بدون قید حفظ مراکز می‌توانند حاشیهٔ مثبت داشته باشند، اما حفظ مراکز مانع تحقق هم‌زمان این وضعیت است.
+\item اگر بهینهٔ مستقل منفی باشد، دست‌کم یک نمونه حتی با انتخاب مستقل بردار احتمال آغاز در قرارداد بسته، به ناحیهٔ تصمیم صحیح نمی‌رسد. بنابراین در همان داده و با همان هندسهٔ پایه و مرزهای تصمیم، تغییر صرفاً سیاست آغاز برای اصلاح همهٔ نمونه‌ها کافی نیست.
+\end{itemize}
+مثبت بودن هر مقدار بهینه به معنای امکان دستیابی به حاشیهٔ مثبت برای همهٔ نمونه‌ها تحت قیود همان مسئله است. منفی بودن آن به معنای ناممکن بودن حذف تمام حاشیه‌های منفی است. مقدار صفر در قرارداد بسته امکان نامنفی شدن همهٔ حاشیه‌ها را بدون تضمین حذف تساوی نشان می‌دهد.
+
+این نتایج دربارهٔ امکان اصلاح بازنمایی‌ها نسبت به مرزهای تصمیم مرجع هستند، نه دربارهٔ مطلوب بودن اصلاح تمام حاشیه‌های منفی؛ زیرا داده ممکن است هم‌پوشانی طبقه‌ای داشته باشد. بهینه‌سازی سیاست میانی با استفاده از مقدار بهینهٔ مسئلهٔ هم‌مرکز به‌عنوان تابع هدف، یک مسئلهٔ دوسطحی و موضوع پژوهش آینده است. در اینجا صرفاً از مقادیر بهینه به‌عنوان معیار تشخیصی استفاده می‌کنیم.
+
+\paragraph{دست‌یافتنی بودن در قرارداد مثبت.}
+در مسائل هم‌مرکز خانوادهٔ آزاد و خانوادهٔ ثابت ماتریسی با مجموعهٔ ویژگی‌های موجود یکسان در هر گروه، جواب بهینهٔ قرارداد بسته ممکن است شامل احتمال‌های صفر باشد و با امتیازهای متناهی قابل تحقق نباشد. بااین‌حال، اگر سیاست مرجع اکیداً مثبت باشد، برای هر یک از این دو مسئله می‌توان از ترکیب محدب جواب بهینه و سیاست مرجع استفاده کرد:
+\begin{equation}\label{cmp:eq:ch3-margin-positive-approximation}
+\boldsymbol\pi_{s,\bot}^{(\varepsilon)}
+=(1-\varepsilon)\boldsymbol\pi_{s,\bot}^{\mathrm{opt}}
++\varepsilon\boldsymbol\pi_{s,\bot}^{\mathrm{ref}},
+\qquad 0<\varepsilon\le1.
+\end{equation}
+در این رابطه $\boldsymbol\pi_{s,\bot}^{\mathrm{opt}}$ به جواب بهینهٔ قرارداد بسته در خانوادهٔ مورد بررسی اشاره دارد. ترکیب اخیر بردارهای احتمال اکیداً مثبت ایجاد می‌کند و به دلیل خطی بودن بازنمایی نسبت به احتمال‌های آغاز، مراکز را دقیقاً حفظ می‌کند. در خانوادهٔ ثابت ماتریسی نیز قیود اشتراک بردارهای احتمال آغاز در هر گروه حفظ می‌شوند. از مقعر بودن کمینهٔ حاشیه‌های خطی نسبت به بردارهای احتمال آغاز، داریم:
+\begin{equation}\label{cmp:eq:ch3-margin-positive-approximation-bound}
+\begin{aligned}
+\min_{s,\,r\ne y_s}[\boldsymbol\pi_{s,\bot}^{(\varepsilon)}Q_s]_r
+\ge{}&(1-\varepsilon)\widetilde\gamma^{\mathrm{opt}}\\
+&+\varepsilon\widetilde\gamma_{\mathrm{current}},
+\end{aligned}
+\end{equation}
+که در آن $\widetilde\gamma^{\mathrm{opt}}$ مقدار بهینهٔ قرارداد بسته در همان خانواده است. هنگامی که $\varepsilon$ به صفر میل کند، کمترین حاشیه به مقدار بهینه همگرا می‌شود. بنابراین بهینهٔ قرارداد بسته، سوپریمم قرارداد مثبت نیز هست، هرچند تحقق دقیق آن تضمین نمی‌شود.
+
+برای هر سطح هدف اکیداً پایین‌تر از این بهینه، سیاستی با احتمال‌های اکیداً مثبت، مراکز یکسان و حاشیهٔ امن دست‌کم برابر سطح هدف وجود دارد. به‌ویژه، مثبت بودن بهینهٔ قرارداد بسته امکان دستیابی به حاشیهٔ مثبت را در قرارداد مثبت نیز تضمین می‌کند؛ اما در حالت بهینهٔ صفر، حتی تحقق حاشیهٔ نامنفی در قرارداد مثبت الزاماً تضمین نمی‌شود. این استدلال لزوماً به خانواده‌های پارامتری عمومی با قیود اشتراک غیرخطی یا مجموعه‌های متفاوت ویژگی‌های موجود درون هر گروه تعمیم نمی‌یابد.
+
+\subsubsection{پوشش حاشیهٔ امن}
+\label{cmp:subsubsec:ch3-margin-coverage}
+
+در زیربخش‌های پیشین، کمترین حاشیهٔ نسبی نمونه‌ها مبنای مقایسهٔ سیاست‌ها و بررسی ظرفیت اصلاح آن‌ها قرار گرفت. بااین‌حال، این مقدار تنها وضعیت دشوارترین نمونه‌ها را منعکس می‌کند و اطلاعاتی دربارهٔ توزیع حاشیه‌ها در میان سایر نمونه‌ها فراهم نمی‌کند. برای مثال، ممکن است در دو سیاست با کمترین حاشیهٔ یکسان، نسبت نمونه‌هایی که دارای حاشیهٔ مثبت‌اند یا به سطح مشخصی از حاشیهٔ نسبی رسیده‌اند، به‌طور قابل توجهی متفاوت باشد.
+
+از سوی دیگر، منفی بودن بیشترین حاشیهٔ امن سراسری تنها نشان می‌دهد که حذف هم‌زمان تمام حاشیه‌های منفی تحت قیود مسئله ممکن نیست، اما مشخص نمی‌کند چه نسبتی از نمونه‌ها حتی با انتخاب مستقل سیاست آغاز به ناحیهٔ تصمیم صحیح دسترسی ندارند.
+
+ازاین‌رو، در این زیربخش به جای تمرکز صرف بر کمترین حاشیه، توزیع حاشیه‌های فعلی و بیشترین حاشیه‌های دست‌یافتنی تک‌نمونه‌ای را بررسی می‌کنیم. این تحلیل امکان تعیین نسبت نمونه‌های واجد سطح مشخصی از حاشیه، برآورد ظرفیت اصلاح بازنمایی‌ها و استخراج کران‌هایی برای دقت طبقه‌بندی را فراهم می‌کند.
+
+\paragraph{تعریف و خواص پوشش حاشیهٔ امن.}
+برای سطح دلخواه $\widetilde\gamma\in\mathbb R$، نسبت نمونه‌هایی را که حاشیهٔ تعلق نسبی آن‌ها در سیاست مرجع به این سطح می‌رسد و نسبت نمونه‌هایی را که در خانوادهٔ آزاد سیاست آغاز، بدون قید حفظ مراکز و در قرارداد بسته، می‌توانند به این سطح برسند، به‌ترتیب به صورت زیر تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-coverage}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}\ge \widetilde\gamma\},\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma\}.
+\end{aligned}
+\end{equation}
+در این روابط، حاشیه‌های تک‌نمونه‌ای مطابق بخش~\ref{cmp:subsec:ch3-geometry-individual-margin} محاسبه می‌شوند. نسخه‌های متوازن طبقه‌ای این دو تابع نیز با اختصاص وزن یکسان به هر طبقه به دست می‌آیند:
+\begin{equation}\label{cmp:eq:ch3-geometry-balanced-margin-coverage}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(\widetilde\gamma)
+&=\frac1K\sum_{c=1}^K\frac1{|D_c|}
+\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}\ge \widetilde\gamma\},\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(\widetilde\gamma)
+&=\frac1K\sum_{c=1}^K\frac1{|D_c|}
+\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma\}.
+\end{aligned}
+\end{equation}
+این توابع نامتزایدند و مقادیری در بازهٔ $[0,1]$ دارند. از آنجا که $\widetilde\gamma_s^{\mathrm{ref}}\le\widetilde\gamma_s^{\mathrm{opt}}$ برای هر نمونه برقرار است، برای هر سطح هدف داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-margin-coverage-order}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)
+&\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma),\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(\widetilde\gamma)
+&\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(\widetilde\gamma).
+\end{aligned}
+\end{equation}
+پوشش دست‌یافتنی مستقل، کران بالای پوشش هر سیاست آغاز در همان هندسه و نسبت به همان مرزهای تصمیم است. در خانوادهٔ آزاد و قرارداد بسته، بدون قید حفظ مراکز، انتخاب هم‌زمان جواب بهینهٔ تک‌نمونه‌ای برای هر نمونه، این کران را برای تمام سطوح هدف، هم در پوشش معمول و هم در پوشش متوازن، محقق می‌کند. در خانواده‌های دارای پارامتر مشترک یا تحت قید حفظ مراکز چنین تضمینی وجود ندارد.
+
+در محاسبات عددی، اگر برای مقدار بهینهٔ تک‌نمونه‌ای کران‌های معتبر $L_s\le\widetilde\gamma_s^{\mathrm{opt}}\le U_s$ در اختیار داشته باشیم، برای هر سطح هدف می‌توان پوشش مستقل را نیز بین دو کران معتبر قرار داد: نسبت نمونه‌هایی که کران پایین آن‌ها دست‌کم برابر سطح هدف است و نسبت نمونه‌هایی که کران بالای آن‌ها دست‌کم برابر سطح هدف است. اختلاف این دو کران، نسبت نمونه‌هایی است که هنوز وضعیت دست‌یابی آن‌ها به سطح هدف مشخص نشده است. رابطهٔ دقیق این کران‌ها و ملاحظات محاسباتی در بخش~\ref{app:geometry-margin-computation} پیوست آمده‌اند.
+
+شکل~\ref{cmp:fig:ch3-relative-margin-coverage} تفاوت پوشش فعلی و پوشش دست‌یافتنی مستقل را در سطوح مختلف نشان می‌دهد.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.86\linewidth}{!}{%
+\begin{tikzpicture}[x=3.15cm,y=3.65cm,every node/.style={font=\small}]
+\foreach \p/\lab in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+ \draw[black!12] (-.68,\p)--(1.48,\p);
+ \draw[black!60] (-.68,\p)--(-.71,\p);
+ \node[anchor=east] at (-.73,\p) {$\lab$};
+}
+\foreach \x in {-.5,0,.5,1,1.5}{
+ \draw[black!65] (\x,0)--(\x,-.025);
+ \node[below] at (\x,-.025) {$\x$};
+}
+\draw[black!70,densely dotted] (0,0)--(0,1);
+\draw[-stealth,black!75] (-.68,0)--(1.58,0);
+\draw[-stealth,black!75] (-.68,0)--(-.68,1.09);
+\node[above,align=center] at (-.68,1.09) {\rl{نسبت نمونه‌ها}};
+\node[below,align=center] at (.44,-.15) {\rl{سطح حاشیهٔ نسبی} $\widetilde\gamma$};
+% Exact empirical survival curves of eight hypothetical paired margins.
+\draw[black!65,thick,densely dashed]
+ (-.68,1)--(-.5,1)--(-.5,.875)--(-.25,.875)--(-.25,.75)
+ --(0,.75)--(0,.625)--(.2,.625)--(.2,.5)
+ --(.35,.5)--(.35,.375)--(.5,.375)--(.5,.25)
+ --(.75,.25)--(.75,.125)--(1,.125)--(1,0)--(1.48,0);
+\draw[teal!80!black,very thick]
+ (-.68,1)--(-.3,1)--(-.3,.875)--(0,.875)--(0,.75)
+ --(.2,.75)--(.2,.625)--(.4,.625)--(.4,.5)
+ --(.6,.5)--(.6,.375)--(.8,.375)--(.8,.25)
+ --(1,.25)--(1,.125)--(1.25,.125)--(1.25,0)--(1.48,0);
+\draw[black!65,thick,densely dashed] (.58,.94)--(.78,.94);
+\node[anchor=west] at (.81,.94) {$\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)$};
+\draw[teal!80!black,very thick] (.58,.83)--(.78,.83);
+\node[anchor=west] at (.81,.83) {$\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای شماتیک پوشش حاشیهٔ امن برای هشت نمونهٔ فرضی. خط‌چین پوشش فعلی و خط پیوسته پوشش دست‌یافتنی مستقل را نشان می‌دهد. هر دو منحنی از حاشیه‌های فرضی به صورت پله‌ای رسم شده‌اند؛ در آستانهٔ هر افت، مقدار بالاتر پله منظور است، زیرا تعریف پوشش شامل برابری نیز هست. این شکل نتیجهٔ تجربی مدل نیست.}
+\label{cmp:fig:ch3-relative-margin-coverage}
+\end{figure}
+
+\paragraph{ارتباط پوشش حاشیه با دقت طبقه‌بندی.}
+سطح صفر پوشش حاشیهٔ امن اهمیت ویژه‌ای دارد؛ زیرا مثبت بودن حاشیهٔ تعلق نسبی معادل آن است که مرکز طبقهٔ واقعی نمونه، تنها مرکز دارای کمترین ناهمانندی نسبت به بازنمایی آن باشد. حاشیهٔ منفی انتساب نادرست را تضمین می‌کند و در حالت حاشیهٔ صفر، مرکز طبقهٔ واقعی در میان نزدیک‌ترین مراکز قرار دارد، اما انتساب صحیح به قرارداد رفع تساوی وابسته است.
+
+برای هر یک از توابع پوشش تعریف‌شده، نماد $0^+$ در ورودی تابع به معنی حد از سمت راست در صفر است. برای مثال، در دادهٔ متناهی مرجع داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-margin-coverage-right-limit}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}(0^+)
+&:=\lim_{\widetilde\gamma\downarrow0}\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)\\
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}>0\}.
+\end{aligned}
+\end{equation}
+در نتیجه، اگر $\mathrm{Acc}_{\mathrm{ref}}$ و $\mathrm{BA}_{\mathrm{ref}}$ به‌ترتیب دقت و دقت متوازن قاعدهٔ نزدیک‌ترین مرکز در سیاست مرجع باشند، داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-reference-accuracy-coverage}
+\boxed{
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}(0^+)
+&\le\mathrm{Acc}_{\mathrm{ref}}\le\mathrm{Cov}_{\mathrm{mar}}(0),\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(0^+)
+&\le\mathrm{BA}_{\mathrm{ref}}\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(0).
+\end{aligned}}
+\end{equation}
+اختلاف کران بالا و پایین دقت در این رابطه برابر است با
+\begin{equation}\label{cmp:eq:ch3-geometry-reference-tie-fraction}
+\mathrm{Cov}_{\mathrm{mar}}(0)-\mathrm{Cov}_{\mathrm{mar}}(0^+)
+=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}=0\}.
+\end{equation}
+برای دقت متوازن نیز این اختلاف با میانگین یکنواخت نسبت نمونه‌های دارای حاشیهٔ صفر در هر طبقه برابر است. بنابراین در نبود حاشیه‌های صفر، دقت و دقت متوازن سیاست مرجع دقیقاً برابر پوشش معمول و متوازن در سطح صفر خواهند بود.
+
+\paragraph{نسبت نمونه‌های اصلاح‌ناپذیر و کران‌های دقت دست‌یافتنی.}
+با توجه به تعریف پوشش دست‌یافتنی مستقل، نسبت نمونه‌هایی را که حتی در قرارداد بسته و بدون قید حفظ مراکز نمی‌توانند به حاشیهٔ نامنفی برسند، می‌توان به صورت مکمل پوشش مستقل در سطح صفر بیان کرد:
+\begin{equation}\label{cmp:eq:ch3-geometry-unattainable-fraction}
+\begin{aligned}
+E_{\mathrm{unattainable}}
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}<0\}\\
+&=1-\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0),\\
+E_{\mathrm{unattainable}}^{\mathrm{bal}}
+&=\frac1K\sum_{c=1}^K\frac1{|D_c|}
+\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}<0\}\\
+&=1-\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0).
+\end{aligned}
+\end{equation}
+برای هر سیاست آغاز مجاز، با همان سیاست میانی و مراکز مرجع تعیین‌کنندهٔ مرزهای تصمیم، دقت و دقت متوازن قاعدهٔ نزدیک‌ترین مرکز بر روی بازنمایی‌های حاصل از آن سیاست در دادهٔ مرجع از کران‌های زیر تجاوز نمی‌کنند:
+\begin{equation}\label{cmp:eq:ch3-geometry-unattainable-accuracy-bound}
+\boxed{
+\begin{aligned}
+\mathrm{Acc}&\le1-E_{\mathrm{unattainable}}
+=\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0),\\
+\mathrm{BA}&\le1-E_{\mathrm{unattainable}}^{\mathrm{bal}}
+=\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0).
+\end{aligned}}
+\end{equation}
+زیرا نمونه‌های دارای بهینهٔ اکیداً منفی حتی در خانوادهٔ آزاد و بدون قید حفظ مراکز قابل انتساب صحیح نیستند. نمونه‌های دارای بهینهٔ صفر در این کران به‌عنوان خطای قطعی شمرده نمی‌شوند، زیرا نتیجهٔ انتساب آن‌ها در حالت تساوی به قاعدهٔ رفع تساوی وابسته است.
+
+اکنون $\mathrm{Acc}^{\mathrm{opt}}$ و $\mathrm{BA}^{\mathrm{opt}}$ را به‌ترتیب بیشترین دقت و بیشترین دقت متوازن قابل دستیابی در خانوادهٔ آزاد سیاست آغاز، در قرارداد بسته و بدون قید حفظ مراکز، با همان سیاست میانی، مراکز تصمیم مرجع و قرارداد مشخص رفع تساوی تعریف می‌کنیم. چون بردارهای احتمال آغاز نمونه‌ها در این مسئله مستقل از یکدیگر انتخاب می‌شوند، می‌توان برای هر نمونهٔ دارای $\widetilde\gamma_s^{\mathrm{opt}}>0$ به‌طور هم‌زمان بازنمایی‌ای با حاشیهٔ مثبت انتخاب کرد. در مقابل، هیچ نمونهٔ دارای $\widetilde\gamma_s^{\mathrm{opt}}<0$ قابل انتساب صحیح نیست. در نتیجه:
+\begin{equation}\label{cmp:eq:ch3-geometry-optimal-accuracy-coverage}
+\boxed{
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0^+)
+&\le\mathrm{Acc}^{\mathrm{opt}}\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0),\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0^+)
+&\le\mathrm{BA}^{\mathrm{opt}}\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0).
+\end{aligned}}
+\end{equation}
+اختلاف دو کران دقت بهینه برابر نسبت نمونه‌های دارای بهینهٔ تک‌نمونه‌ای صفر، و اختلاف دو کران دقت متوازن بهینه برابر نسبت متوازن همین نمونه‌هاست. این اختلاف نشان‌دهندهٔ بخشی است که صرفاً با دانستن علامت مقدار بهینه و بدون بررسی قرارداد رفع تساوی و مجموعهٔ بازنمایی‌های دست‌یافتنی روی مرز، نمی‌توان دربارهٔ انتساب صحیح آن حکم قطعی داد. به‌ویژه، اگر حاشیهٔ بهینهٔ هیچ نمونه‌ای صفر نباشد، دو کران منطبق می‌شوند و داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-optimal-accuracy-no-ties}
+\begin{aligned}
+\mathrm{Acc}^{\mathrm{opt}}&=\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0),\\
+\mathrm{BA}^{\mathrm{opt}}&=\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0).
+\end{aligned}
+\end{equation}
+بنابراین در این حالت، بیشترین دقت و دقت متوازن در مسئلهٔ مستقل مستقیماً از علامت حاشیه‌های بهینهٔ تک‌نمونه‌ای تعیین می‌شوند، بدون آنکه نیاز به تعیین مقدار دقیق تمام این حاشیه‌ها باشد. در قرارداد مثبت نیز نمونه‌های دارای بهینهٔ اکیداً مثبت می‌توانند حاشیهٔ مثبت داشته باشند؛ اما دربارهٔ نمونه‌های دارای بهینهٔ صفر، علاوه بر قرارداد رفع تساوی، دست‌یافتنی بودن نقاط مرزی باید بررسی شود.
+
+در محاسبات عددی، با استفاده از کران‌های معتبر اولیه و دوگان هر نمونه، نسبت نمونه‌های دارای کران پایین اکیداً مثبت و نسبت نمونه‌های دارای کران بالای نامنفی به‌ترتیب کران پایین و بالای $\mathrm{Acc}^{\mathrm{opt}}$ را فراهم می‌کنند. نسخهٔ متوازن نیز به همین ترتیب حاصل می‌شود؛ روابط دقیق محاسباتی در بخش~\ref{app:geometry-margin-computation} پیوست آمده‌اند. این کران پایین به مسئلهٔ مستقل مربوط است و لزوماً در خانواده‌های دارای اشتراک سیاست یا قید حفظ مراکز محقق نمی‌شود؛ در مقابل، کران بالای پوشش مستقل برای هر سیاست آغاز مجاز در هندسهٔ مورد بررسی معتبر است.
+
+تمام این نتایج به دادهٔ مرجع، سیاست میانی و مرزهای تصمیم مشخص وابسته‌اند و کران دقت بیزی، دقت تعمیم یا قاعدهٔ استنتاج با بازنمایی‌های متفاوت تحت فرضیه‌های طبقه‌ای نیستند.
+
+\paragraph{حدود تفسیر و بازبینی داده.}
+اصلاح‌ناپذیری هندسی برای سیاست میانی و مرزهای تصمیم مشخص را نباید با اصلاح‌ناپذیری ذاتی نمونه در فضای داده یکی دانست. هم‌پوشانی توزیع‌های طبقه‌ها، ابهام برچسب، خطای اندازه‌گیری، ویژگی‌های ناکافی، محدودیت گراف و سیاست میانی و موقعیت مراکز همگی می‌توانند در مشاهدهٔ حاشیهٔ منفی نقش داشته باشند. حتی در داده‌ای با هم‌پوشانی واقعی، الزام به طبقه‌بندی صحیح همهٔ نمونه‌های آموزشی ممکن است به بیش‌برازش بینجامد. بنابراین مثبت شدن کمینهٔ حاشیه‌ها هدف الزامی یادگیری نیست.
+
+یک کاربرد بالقوهٔ این ابزار، اولویت‌بندی نمونه‌ها برای بازبینی خبره است. نمونه‌های دارای حاشیهٔ فعلی منفی و بهینهٔ مستقل مثبت از نمونه‌هایی که بهینهٔ مستقل منفی دارند تفکیک می‌شوند. گروه دوم را می‌توان بر حسب مقدار بهینهٔ مستقل مرتب کرد و همراه با شواهد مستقل از فضای داده، مانند احتمال پسین بیزی در دادهٔ مصنوعی با سازوکار تولید معلوم، برای بررسی ارائه داد. این مقایسه می‌تواند سازگاری تجربی محدودیت هندسی با ابهام داده را نشان دهد، اما به‌تنهایی علت آن را اثبات نمی‌کند. نمونهٔ دشوار ولی معتبر نباید صرفاً به دلیل منفی بودن حاشیه حذف شود؛ تصمیم دربارهٔ اصلاح برچسب، حذف خطا یا حفظ نمونه مستلزم بررسی مستقل است. استفاده از این معیار برای پالایش داده با نظارت خبره، تشخیص ناهنجاری و بهینه‌سازی سیاست میانی، موضوع پژوهش آینده است؛ در اینجا الگوریتم آموزش یا حذف داده‌ای پیشنهاد نمی‌شود. 
+
+جزئیات ساخت دستگاه، ملاحظات عددی و روندهای محاسبهٔ حاشیه‌های دست‌یافتنی در بخش~\ref{app:geometry-margin-computation} پیوست آمده‌اند. الگوریتم‌های~\ref{cmp:alg:ch3-build-margin-system} و~\ref{cmp:alg:ch3-attainable-margins} به‌ترتیب دستگاه حاشیه‌ها را می‌سازند و مسئله‌های تک‌نمونه‌ای و هم‌مرکز را حل می‌کنند.
+

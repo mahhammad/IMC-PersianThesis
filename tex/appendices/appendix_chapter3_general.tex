@@ -1,0 +1,410 @@
+% !TeX root=../../main.tex
+\chapter{مطالب و اثبات‌های تکمیلی فصل سوم}
+\label{app:ch3-general}
+در این پیوست، نتایج مربوط به تعریف گشت، ترکیب سیاست‌ها و محاسبهٔ بازنمایی همسایگی در فصل~\ref{cmp:ch:method} را اثبات می‌کنیم.
+
+\section{تجزیهٔ توزیع همسایگی به توزیع‌های انتقال چندگامی}
+\label{app:ch3-weighted-walk-proof}
+
+با قراردادهای زیربخش‌های~\ref{cmp:subsec:ch3-walk} و~\ref{cmp:subsec:ch3-representations}، می‌گذاریم $p_\ell=\Pr(L=\ell)$. برای $0<\beta<1$ این احتمال از رابطهٔ~\eqref{cmp:eq:ch3-geometric-length} به دست می‌آید و برای $\beta=1$ تمام جرم روی طول یک قرار دارد.
+
+\begin{proposition}\label{prop:app-ch3-alpha}
+تحت قراردادهای فوق، رابطهٔ~\eqref{cmp:eq:ch3-h-alpha} برقرار است و ضرایب آن نامنفی و دارای مجموع یک‌اند.
+\end{proposition}
+
+\begin{proof}
+برای هر $\ell$ با $p_\ell>0$، از تعریف بردار گشت در رابطهٔ~\eqref{cmp:eq:ch3-walk-vector} داریم
+\begin{equation}\label{eq:app-ch3-cond}
+\mathbb E[R(W)\mid X_s,L=\ell]
+=\frac{1}{\mathcal N_\ell(\lambda)}
+\sum_{t=1}^{\ell}\lambda^{t-1}
+\mathbb E[e_{J_t}\mid X_s,L=\ell].
+\end{equation}
+از آنجا که توقف مستقل از مسیر حرکت فرض شده است، توزیع نمونهٔ مشاهده‌شده در گام $t$، مشروط بر $L=\ell\ge t$، با توزیع حرکت ادامه‌یافته یکسان است. بنابراین:
+\begin{equation}\label{eq:app-ch3-independent}
+\mathbb E[e_{J_t}\mid X_s,L=\ell]=P_{X_s,t},
+\qquad 1\le t\le\ell,\quad p_\ell>0.
+\end{equation}
+با شرط‌کردن بر طول گشت و استفاده از قانون امید ریاضی کل داریم:
+\begin{equation}\label{eq:app-ch3-total-expectation}
+\begin{aligned}
+h_s
+&=\mathbb E[R(W)\mid X_s]\\[5pt]
+&=\sum_{\ell:\,p_\ell>0}p_\ell\,
+\mathbb E[R(W)\mid X_s,L=\ell].
+\end{aligned}
+\end{equation}
+در نتیجه، با جایگذاری روابط \eqref{eq:app-ch3-cond} و \eqref{eq:app-ch3-independent} در رابطهٔ بالا و افزودن جمله‌های صفر پس از حذف امید شرطی، داریم
+\begin{equation}\label{eq:app-ch3-double-sum}
+\begin{aligned}
+h_s
+&=\sum_{\ell=1}^{\infty}p_\ell
+\frac{\sum_{t=1}^{\ell}\lambda^{t-1}P_{X_s,t}}{\mathcal N_\ell(\lambda)}\\
+&=\sum_{t=1}^{\infty}
+\left(\lambda^{t-1}\sum_{\ell=t}^{\infty}
+\frac{p_\ell}{\mathcal N_\ell(\lambda)}\right)P_{X_s,t}.
+\end{aligned}
+\end{equation}
+تغییر ترتیب جمع‌ها به‌دلیل نامنفی‌بودن جمله‌ها مجاز است؛ زیرا همهٔ بردارهای $P_{X_s,t}$ توزیع احتمال‌اند. با توجه به تعریف $p_\ell=\Pr(L=\ell)$، عبارت داخل پرانتز دقیقاً ضریب $\alpha_t(\beta,\lambda)$ در رابطه \eqref{cmp:eq:ch3-h-alpha} می‌شود.
+
+برای اثبات نرمال‌بودن ضرایب، ابتدا از نامنفی بودن $p_\ell$، $\lambda^{t-1}$ و $\mathcal N_\ell(\lambda)>0$ نتیجه می‌گیریم که $\alpha_t\ge0$. سپس:
+\begin{equation}\label{eq:app-ch3-normalization}
+\begin{aligned}
+\sum_{t=1}^{\infty}\alpha_t
+&=\sum_{t=1}^{\infty}\lambda^{t-1}
+\sum_{\ell=t}^{\infty}\frac{p_\ell}{\mathcal N_\ell(\lambda)}\\
+&=\sum_{\ell=1}^{\infty}\frac{p_\ell}{\mathcal N_\ell(\lambda)}
+\sum_{t=1}^{\ell}\lambda^{t-1}\\
+&=\sum_{\ell=1}^{\infty}p_\ell=1.
+\end{aligned}
+\end{equation}
+در تساوی سوم از تعریف $\mathcal N_\ell(\lambda)$ استفاده کردیم. بنابراین $h_s$ ترکیب محدبی از بردارهای احتمال $P_{X_s,t}$ و خود نیز یک بردار احتمال است.
+\end{proof}
+
+\paragraph{تفاوت با نرمال‌سازی پس از تجمیع گشت‌ها.}
+اگر وزن‌ها را پس از امیدگیری نرمال کنیم، وزن گام $t$ پیش از نرمال‌سازی برابر $\lambda^{t-1}\Pr(L\ge t)$ است. با تقسیم بر مجموع این وزن‌ها، ضریب گام نخست $1-\lambda(1-\beta)$ و نسبت دو وزن متوالیِ مثبت $\lambda(1-\beta)$ می‌شود. در مقابل، در رابطهٔ~\eqref{cmp:eq:ch3-h-alpha} هر گشت جداگانه نرمال می‌شود. مثلاً برای $\lambda=1$ و $0<\beta<1$، ضریب نخست در این رابطه $\mathbb E[1/L]>\Pr(L=1)=\beta$ است، زیرا طول‌های بزرگ‌تر از یک نیز سهم مثبت دارند.
+
+\paragraph{میانگین گشت‌ها و میانگین بازدیدها.}
+\label{app:ch3-policy-center-sequential-restart}
+برای $\lambda=1$، گشت‌های مستقل از یک مبدأ ثابت را با طول‌های $L_k$ و بردارهای $R(W_k)$ در نظر می‌گیریم. اگر پس از هر توقف دوباره از همان مبدأ آغاز کنیم، دو روش میانگین‌گیری داریم. طبق قانون قوی اعداد بزرگ، چون $\mathbb E[L]=1/\beta<\infty$ و $\|R(W)\|_1=1$، تقریباً حتماً
+\[
+\begin{aligned}
+\frac1N\sum_{k=1}^N R(W_k)&\longrightarrow h_s,\\
+\frac{\sum_{k=1}^N L_kR(W_k)}{\sum_{k=1}^N L_k}
+&\longrightarrow \frac{\mathbb E[L R(W)\mid X_s]}{\mathbb E[L]}
+=\sum_{t\ge1}\beta\Pr(L\ge t)P_{X_s,t}.
+\end{aligned}
+\]
+تساوی آخر از استقلال طول و مسیر به دست می‌آید. در سطر نخست سهم هر گشت یکسان است، در سطر دوم سهم هر بازدید. ازاین‌رو شمارش مستقیم بازدیدها در گشت‌های متوالی عموماً برآوردگر سازگاری برای $h_s$ نیست.
+
+\section{وجود نقطهٔ ثابت برای سیاست ترکیبی با وزن‌دهی تطبیقی}
+\label{app:ch3-adaptive-policy-fixed-point}
+در زیربخش~\ref{cmp:subsec:ch3-out-of-graph-policy} برای هر فرضیهٔ طبقه یک گشت مستقل تعریف شد. در این بخش، یک مسیر نظری جایگزین را بررسی می‌کنیم: ترکیب سیاست‌های آموخته‌شده در سطح احتمال انتخاب ویژگی، به‌گونه‌ای که وزن هر عضو خانواده با مؤلفهٔ متناظر توزیع برچسب همسایگی حاصل از سیاست ترکیبی برابر باشد. این نتیجه جزو قرارداد پیش‌بینی اصلی پژوهش نیست.
+
+\paragraph{فرض‌ها و تعریف نگاشت.}
+گراف مرجع، برچسب‌های آن، هسته‌های انتقال عمودی، پارامترهای گشت و اعضای خانوادهٔ سیاست طبقه‌محور پس از آموزش ثابت‌اند. برای نمونهٔ جدید $X_\star\notin D$ فرض می‌کنیم توزیع آغاز هر عضو $c$ مطابق زیربخش~\ref{cmp:subsec:ch3-out-of-graph-policy} تعریف‌پذیر است و پس از محدودسازی به ویژگی‌های دارای مقصد عمودی معتبر، جرم مثبت دارد. توزیع‌های آغاز را \emph{پیش از ترکیب} روی همین مجموعهٔ مجاز نرمال می‌کنیم. همچنین هر عضو خانواده در هر حالت مرجع، یک توزیع احتمال معتبر روی ویژگی‌های مجاز همان حالت تعیین می‌کند. احتمال گزینه‌های نامجاز صفر است. این توزیع‌ها بر مجموعه‌های اندیسی یکسان بیان می‌شوند، اما لازم نیست تکیه‌گاه‌های مثبت آن‌ها یکسان باشند. هسته‌های عمودی و مجموعهٔ حالت‌ها مستقل از عضو سیاست و وزن‌های ترکیب‌اند. این فرض‌ها هم گراف کامل و هم گراف تنک با انتقال‌های معتبر را پوشش می‌دهند.
+
+بردار وزن‌های ترکیب را به‌صورت محلی با $\boldsymbol{\omega}=(\omega_1,\ldots,\omega_K)$ نشان می‌دهیم؛ این وزن‌ها پارامترهای آموزش یا وزن‌های تجمیع تابع زیان نیستند. دامنهٔ آن‌ها همان سیمپلکس احتمال معرفی‌شده در رابطهٔ~\eqref{cmp:eq:ch3-probability-simplex} است:
+\begin{equation}\label{eq:app-ch3-adaptive-policy-simplex}
+\boldsymbol{\omega}\in\Delta_K.
+\end{equation}
+برای وزن ثابت $\boldsymbol{\omega}$، سیاست ترکیبی آغاز و سیاست ترکیبی میانی را به‌ترتیب چنین تعریف می‌کنیم:
+\begin{equation}\label{eq:app-ch3-adaptive-policy-mixture}
+\boxed{\begin{aligned}
+\overline\pi_\star(b\mid\star,\bot;\boldsymbol{\omega})
+&=\sum_{c=1}^{K}\omega_c\,\pi_\star^{(c)}(b\mid\star,\bot),\\
+\overline\pi(b\mid i,a;\boldsymbol{\omega})
+&=\sum_{c=1}^{K}\omega_c\,\pi^{(c)}(b\mid i,a).
+\end{aligned}}
+\end{equation}
+هر دو توزیع معتبرند، زیرا ترکیب محدبی از توزیع‌های معتبرند. وزن‌ها در تمام گام‌های هر گشت ثابت‌اند؛ ترکیب در سطح احتمال انتخاب ویژگی انجام می‌شود، نه امتیاز خام یا بازنمایی نهایی. این قرارداد با انتخاب تصادفی یک عضو خانواده در آغاز و اجرای انحصاری همان عضو در تمام گام‌ها متفاوت است.
+
+توزیع برچسب همسایگی حاصل از سیاست ترکیبی را با $\mathscr Y_\star(\boldsymbol{\omega})$ و نگاشت به‌روزرسانی وزن‌ها را با
+\begin{equation}\label{eq:app-ch3-adaptive-policy-map}
+T(\boldsymbol{\omega}):=\mathscr Y_\star(\boldsymbol{\omega})
+\end{equation}
+نشان می‌دهیم. برای افق محدود، منظور از $\mathscr Y_\star$ بازنمایی سقف‌دار با طول $L_H=\min(L,H)$ است؛ برای افق نامحدود، همان تعریف امید گشت بدون سقف به کار می‌رود.
+
+\begin{proposition}\label{prop:app-ch3-adaptive-policy-fixed-point}
+تحت فرض‌های فوق، برای هر افق محدود $H\ge1$ و نیز برای قانون طول هندسی بدون سقف فصل سوم، نگاشت $T:\Delta_K\longrightarrow\Delta_K$ پیوسته است و دست‌کم یک بردار $\boldsymbol{\omega}^{\mathrm{fp}}\in\Delta_K$ وجود دارد که
+\begin{equation}\label{eq:app-ch3-adaptive-policy-fixed-point}
+\boxed{\boldsymbol{\omega}^{\mathrm{fp}}
+=\mathscr Y_\star(\boldsymbol{\omega}^{\mathrm{fp}}).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\textbf{وابستگی توزیع نخستین گام و انتقال‌های میانی به وزن‌ها.}
+از آنجا که $X_\star\notin D$، فضای حالت پس از نخستین انتقال همان $\mathcal S$ است (رابطهٔ~\eqref{cmp:eq:ch3-out-of-graph-state-space}). برای عضو $c$، از قرارداد ماتریس انتقال میانی $P_{\mathcal S}^{(c)}$ در رابطهٔ~\eqref{cmp:eq:ch3-base-valid-transition} و توزیع نخستین گام $\rho_\star^{(c)}$ در رابطهٔ~\eqref{cmp:eq:ch3-query-first-state} استفاده می‌کنیم. در گراف تنک نیز منظور ماتریس و توزیع نخستین گام متناظر با همان هسته‌های ثابت و معتبر است. احتمال هر انتقال کامل حاصل‌ضرب احتمال انتخاب ویژگی و احتمال انتقال عمودی است. با توجه به استقلال عامل عمودی از وزن‌ها و رابطهٔ~\eqref{eq:app-ch3-adaptive-policy-mixture}، داریم:
+\begin{equation}\label{eq:app-ch3-adaptive-policy-matrix-affine}
+\boxed{\begin{aligned}
+P_{\mathcal S}(\boldsymbol{\omega})
+&=\sum_{c=1}^{K}\omega_c\,P_{\mathcal S}^{(c)},\\
+\rho_\star(\boldsymbol{\omega})
+&=\sum_{c=1}^{K}\omega_c\,\rho_\star^{(c)}.
+\end{aligned}}
+\end{equation}
+بنابراین هر درایهٔ ماتریس و هر مؤلفهٔ توزیع نخستین گام، تابعی خطی از وزن‌هاست. ماتریس حاصل سطری--تصادفی و بردار حاصل یک توزیع احتمال است. نرمال‌سازی جداگانهٔ توزیع‌های آغاز پیش از ترکیب برای این استدلال اهمیت دارد؛ نرمال‌سازی دوبارهٔ ترکیب خام پس از حذف گزینه‌ها عموماً وابستگی خطی فوق را حفظ نمی‌کند.
+
+\textbf{افق محدود.}
+ماتریس تجمیع برچسب $\mathsf M^{(Y)}$ در رابطهٔ~\eqref{cmp:eq:ch3-state-aggregation-matrices} به وزن‌ها وابسته نیست و هر سطر آن یک بردار یک‌داغ است. با استفاده از انتقال چندگامی و ضرایب سقف‌دار رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha}، بازنمایی حاصل از سیاست ترکیبی برابر است با
+\begin{equation}\label{eq:app-ch3-adaptive-policy-capped-output}
+\mathscr Y_\star^{(H)}(\boldsymbol{\omega})
+=\rho_\star(\boldsymbol{\omega})
+\left(\sum_{t=1}^{H}\alpha_t^{(H)}
+P_{\mathcal S}(\boldsymbol{\omega})^{t-1}\right)
+\mathsf M^{(Y)}.
+\end{equation}
+هر مؤلفهٔ توزیع برچسب مشاهده‌شده در گام $t$، چندجمله‌ای‌ای با درجهٔ حداکثر $t$ در وزن‌هاست. ضرایب $\alpha_t^{(H)}$ مستقل از وزن‌ها، نامنفی و دارای مجموع یک‌اند. بنابراین بازنمایی سقف‌دار هم پیوسته است و هم برای هر وزن مجاز به $\Delta_K$ تعلق دارد.
+
+\textbf{افق نامحدود.}
+طبق رابطهٔ~\eqref{cmp:eq:ch3-h-alpha} و گزارهٔ~\ref{prop:app-ch3-alpha}، ضرایب $\alpha_t(\beta,\lambda)$ مستقل از وزن‌ها، نامنفی و دارای مجموع یک‌اند. در این حالت:
+\begin{equation}\label{eq:app-ch3-adaptive-policy-infinite-output}
+\mathscr Y_\star(\boldsymbol{\omega})
+=\sum_{t=1}^{\infty}\alpha_t(\beta,\lambda)
+\rho_\star(\boldsymbol{\omega})
+P_{\mathcal S}(\boldsymbol{\omega})^{t-1}\mathsf M^{(Y)}.
+\end{equation}
+هر بردار توزیع برچسب داخل جمع متعلق به $\Delta_K$ است. ازاین‌رو سری در نرم یک همگراست و مجموع آن نامنفی و دارای مجموع مؤلفه‌های برابر یک است. به‌طور یکنواخت نسبت به وزن‌ها نیز داریم:
+\begin{equation}\label{eq:app-ch3-adaptive-policy-uniform-tail}
+\left\|
+\mathscr Y_\star(\boldsymbol{\omega})
+-\sum_{t=1}^{H}\alpha_t
+\rho_\star(\boldsymbol{\omega})
+P_{\mathcal S}(\boldsymbol{\omega})^{t-1}\mathsf M^{(Y)}
+\right\|_1
+=\sum_{t=H+1}^{\infty}\alpha_t
+\xrightarrow[H\to\infty]{}0.
+\end{equation}
+تساوی نرم یک از نامنفی بودن همهٔ مؤلفه‌های باقیمانده و مجموع واحد هر توزیع حاصل می‌شود. مجموع‌های جزئی پیوسته‌اند و حد یکنواخت آن‌ها نیز پیوسته است. توجه شود که این مجموع جزئی از ضرایب افق نامحدود استفاده می‌کند و با بازنمایی گشت سقف‌دار لزوماً برابر نیست.
+
+\textbf{وجود نقطهٔ ثابت.}
+در هر دو قرارداد طول گشت، $T$ یک نگاشت پیوسته از مجموعهٔ ناتهی، فشرده و محدب $\Delta_K$ به خودش است. بنابراین طبق قضیهٔ نقطهٔ ثابت بروئر~\cite{Brouwer1911Mapping}، دست‌کم یک $\boldsymbol{\omega}^{\mathrm{fp}}$ وجود دارد که رابطهٔ~\eqref{eq:app-ch3-adaptive-policy-fixed-point} را ارضا می‌کند.
+\end{proof}
+
+\paragraph{دامنهٔ نتیجه.}
+این استدلال فقط وجود نقطهٔ ثابت را برای توزیع‌های آغاز معتبر تضمین می‌کند. یکتایی نقطهٔ ثابت، همگرایی تکرار $\boldsymbol{\omega}\gets T(\boldsymbol{\omega})$ و کیفیت پیش‌بینی به بررسی جداگانه نیاز دارند.
+
+\section{عامل‌بندی بلوکی ماتریس انتقال پایه}
+\label{app:ch3-block-factorization}
+برای استخراج ساختار ضربی رابطهٔ~\eqref{cmp:eq:ch3-base-valid-transition}، ابتدا همهٔ $nd$ زوج نمونه--ویژگی را به ترتیب نمونه و سپس ویژگی در نظر می‌گیریم، که در آن $d=|A_D|$ است. با قرارداد رابطهٔ~\eqref{cmp:eq:ch3-base-vertical-transition}، بلوک انتقال عمودی از نمونهٔ $i$ به نمونهٔ $j$ و بلوک انتخاب ویژگی در نمونهٔ $i$ عبارت‌اند از
+\begin{equation}\label{cmp:eq:ch3-block-diagonal-V}
+V_{ij}
+=\operatorname{diag}_{b\in A_D}(q_b(j\mid i))
+\in\mathbb R^{d\times d}.
+\end{equation}
+\begin{equation}\label{cmp:eq:ch3-intermediate-policy-matrix}
+\Pi_i^{(c)}
+=\bigl[\pi^{(c)}(b\mid i,a)\bigr]_{a,b\in A_D}
+\in\mathbb R^{d\times d}.
+\end{equation}
+در $\Pi_i^{(c)}$ سطر آغاز $\bot$ را وارد نمی‌کنیم و سطرها و ستون‌های ویژگی‌های ناموجود را صفر می‌گذاریم. در ضرب دو بلوک، قطری‌بودن $V_{ij}$ باعث می‌شود در جمع روی ویژگی واسط فقط جملهٔ متناظر با ویژگی مقصد $b$ باقی بماند. بنابراین
+\begin{equation}\label{cmp:eq:ch3-block-Tij}
+\boxed{
+P_{ij}^{(c)}
+=\Pi_i^{(c)}V_{ij},
+\qquad
+[P_{ij}^{(c)}]_{ab}
+=\pi^{(c)}(b\mid i,a)q_b(j\mid i).
+}
+\end{equation}
+\begin{equation}\label{cmp:eq:ch3-block-factorization}
+\boxed{
+\begin{aligned}
+\mathsf F^{(c)}
+&=\operatorname{blockdiag}_{i=1}^{n}(\Pi_i^{(c)}),\\
+\mathsf V&=[V_{ij}]_{i,j=1}^{n},\\
+\mathsf P^{(c)}
+&=\mathsf F^{(c)}\mathsf V
+=[P_{ij}^{(c)}]_{i,j=1}^{n}
+\in\mathbb R^{nd\times nd},\\
+P_{\mathcal S}^{(c)}
+&=[\mathsf P^{(c)}]_{\mathcal S}.
+\end{aligned}
+}
+\end{equation}
+نماد $[\cdot]_{\mathcal S}$ محدودسازی هم‌زمان سطرها و ستون‌ها به حالت‌های موجود است. اگر $b\notin A_{X_j}$ باشد، آنگاه $q_b(j\mid i)=0$ و هیچ جرمی به حالت ناموجود نمی‌رسد. بنابراین حذف ستون‌های ناموجود جمع سطرهای معتبر را تغییر نمی‌دهد. با حذف سطرهای صفر نیز همان ماتریس سطری--تصادفی رابطهٔ~\eqref{cmp:eq:ch3-base-valid-transition} به دست می‌آید.
+
+برای مبدأ آموزشی، پس از این محدودسازی باید اصلاح رابطهٔ~\eqref{cmp:eq:ch3-origin-masked-transition} را اعمال کرد. توزیع نخستین گام جداگانه از رابطهٔ~\eqref{cmp:eq:ch3-block-first-step} به دست می‌آید. در زیرروال‌های زیربخش~\ref{cmp:subsec:ch3-computational-procedures} می‌توان دو عامل را به‌ترتیب روی حالت‌های موجود اعمال کرد و از تشکیل ماتریس کامل پرهیز کرد. این عامل‌بندی مستلزم کم‌رتبه‌بودن ماتریس نیست.
+
+\section{ضرایب گشت سقف‌دار، بازگشت‌های ماتریسی و کران تقریب}
+\label{app:ch3-matrix-walk-proofs}
+
+در این بخش اثبات‌های تکمیلی زیربخش~\ref{cmp:subsec:ch3-exact-matrix-walk} ارائه می‌شوند.
+
+\paragraph{ضرایب سقف‌دار.}
+برای $L_H=\min(L,H)$ و $p_\ell^{(H)}=\Pr(L_H=\ell)$، تا پیش از سقف داریم $p_\ell^{(H)}=p_\ell$ و در سقف، تمام جرم رویداد $L\ge H$ به طول $H$ منتقل می‌شود. پس مطابق رابطهٔ~\eqref{cmp:eq:ch3-capped-length}، برای $H>1$ داریم $p_H^{(H)}=(1-\beta)^{H-1}$ و برای $H=1$ داریم $p_1^{(1)}=1$.
+گشت $W_H$ را بخش نخست گشت $W$ تا طول $L_H$
+می‌نامیم؛ بردار $R(W_H)$ با همان قرارداد
+رابطه~\eqref{cmp:eq:ch3-walk-vector} و با طول $L_H$
+نرمال می‌شود. چون $L_H$ مستقل از مسیر است،
+با شرط‌کردن روی طول‌های دارای احتمال مثبت و تعویض
+ترتیب جمع‌های نامنفی داریم:
+\begin{equation}\label{eq:app-ch3-capped-alpha-proof}
+\begin{aligned}
+\mathbb E[R(W_H)\mid X_s]
+&=\sum_{\ell=1}^{H}p_\ell^{(H)}
+\sum_{t=1}^{\ell}
+\frac{\lambda^{t-1}}{\mathcal N_\ell(\lambda)}P_{X_s,t}\\
+&=\sum_{t=1}^{H}\left(
+\lambda^{t-1}\sum_{\ell=t}^{H}
+\frac{p_\ell^{(H)}}{\mathcal N_\ell(\lambda)}\right)P_{X_s,t}.
+\end{aligned}
+\end{equation}
+با جمع روی $t$، مجموع ضرایب داخل پرانتز به
+$\sum_{\ell=1}^{H}p_\ell^{(H)}=1$ تبدیل می‌شود. این محاسبه نشان می‌دهد سقف گشت با قطع ساده سری نامتناهی یکی نیست.
+
+برای اثبات کران محاسبهٔ ضرایب، مطابق زیرروال
+\ref{cmp:alg:ch3-capped-walk-weights}،
+ابتدا $\mathcal N_0=0$ و $u_1=1$ را قرار می‌دهیم.
+با روابط $\mathcal N_\ell=1+\lambda\mathcal N_{\ell-1}$
+و $u_{\ell+1}=\lambda u_\ell$،
+به استقرا $u_t=\lambda^{t-1}$ به دست می‌آید.
+احتمال‌های طول نیز با نگهداری
+$r=(1-\beta)^{\ell-1}$ در آغاز تکرار $\ell$
+در یک پیمایش پیش‌رونده محاسبه می‌شوند.
+سپس از $v_{H+1}=0$ آغاز می‌کنیم و می‌نویسیم:
+\begin{equation}\label{eq:app-ch3-capped-weight-recursion}
+v_t=v_{t+1}+\frac{p_t^{(H)}}{\mathcal N_t},
+\qquad
+\alpha_t^{(H)}=u_tv_t,\qquad t=H,\ldots,1.
+\end{equation}
+به استقرای پس‌رونده،
+$v_t=\sum_{\ell=t}^H p_\ell^{(H)}/\mathcal N_\ell$
+است؛ بنابراین این بازگشت دقیقاً ضرایب
+رابطه~\eqref{cmp:eq:ch3-capped-alpha} را بازتولید
+می‌کند. هر پیمایش $O(H)$ عملیات و ذخیرهٔ
+بردارهای لازم $O(H)$ حافظه می‌خواهد.
+در حالت $H=1$ نیز $\alpha_1^{(1)}=1$ است.
+
+\paragraph{هم‌ارزی محاسبه پیش‌رونده و پس‌رونده.}
+برای $G_{s,t}$ در
+رابطه~\eqref{cmp:eq:ch3-matrix-backward-recursion}
+به روش استقرای معکوس داریم:
+\begin{equation}\label{eq:app-ch3-backward-recursion-proof}
+G_{s,t}
+=\sum_{u=t}^{H}\alpha_u^{(H)}
+P_{\mathcal S_s}^{\,u-t}\mathsf M_s^{(Y)},
+\qquad 1\le t\le H.
+\end{equation}
+برای $t=H$، این برابری از $G_{s,H+1}=0$
+و رابطه بازگشتی به‌دست می‌آید.
+اگر در $t+1$ برقرار باشد، با جایگذاری بسط $G_{s,t+1}$ در رابطهٔ بازگشتی، ضرب از چپ در $P_{\mathcal S_s}$ توان هر جمله را یک واحد افزایش می‌دهد و $\alpha_t^{(H)}\mathsf M_s^{(Y)}$ جملهٔ $u=t$ را تأمین می‌کند.
+بنابراین در $t=1$، حاصل
+$\rho_sG_{s,1}
+=\sum_{u=1}^{H}\alpha_u^{(H)}
+\rho_sP_{\mathcal S_s}^{u-1}\mathsf M_s^{(Y)}$
+همان جمع پیش‌رونده
+رابطه~\eqref{cmp:eq:ch3-matrix-forward-recursion} است.
+به همین ترتیب، روی فضای کامل حالت‌های موجود
+$\mathcal S$ و برای عضو مشخص $c$ از خانوادهٔ سیاست،
+با جایگزینی $P_{\mathcal S}^{(c)}$ و $\mathsf M^{(Y)}$
+در استقرای بالا نتیجه می‌شود:
+\[
+G_t^{(c)}=\sum_{u=t}^{H}\alpha_u^{(H)}
+(P_{\mathcal S}^{(c)})^{u-t}\mathsf M^{(Y)}.
+\]
+در نتیجه $G_1^{(c)}=B^{(c,H)}$ و
+رابطه~\eqref{cmp:eq:ch3-new-sample-backward}
+با رابطه~\eqref{cmp:eq:ch3-new-sample-precompute}
+هم‌ارز است. مقداردهی مستقیم
+$G_H^{(c)}=\alpha_H^{(H)}\mathsf M^{(Y)}$
+نیز همان شرط مرزی است و از ضرب اضافی در ماتریس صفر
+جلوگیری می‌کند. استدلال با جایگزینی ماتریس انتقال
+تنک‌شده بدون تغییر برقرار می‌ماند.
+
+\paragraph{اثبات کران تقریب.}
+برای $1\le r<H$، در رابطهٔ~\eqref{cmp:eq:ch3-matrix-truncated} داریم
+$1-\varepsilon_r=\sum_{t=1}^r\alpha_t^{(H)}\ge\alpha_1^{(H)}>0$.
+با جداکردن $r$ جملهٔ نخست رابطهٔ~\eqref{cmp:eq:ch3-matrix-forward-recursion} و استفاده از اینکه فاصلهٔ دو توزیع در نرم یک حداکثر دو است، به دست می‌آوریم
+\begin{equation}\label{eq:app-ch3-truncation-mixture}
+\begin{aligned}
+\mathscr Y_s-\widehat{\mathscr Y}_{s,r}
+&=\sum_{t=r+1}^{H}\alpha_t^{(H)}
+\bigl(\nu_{s,t}\mathsf M_s^{(Y)}-\widehat{\mathscr Y}_{s,r}\bigr),\\
+\|\mathscr Y_s-\widehat{\mathscr Y}_{s,r}\|_1
+&\le 2\sum_{t=r+1}^{H}\alpha_t^{(H)}=2\varepsilon_r.
+\end{aligned}
+\end{equation}
+این استدلال برای $\varepsilon_r=0$ نیز برقرار است و در آن حالت تقریب دقیق است.
+از سوی دیگر،
+$\varepsilon_r=\mathbb E[
+\sum_{t=r+1}^{L_H}\lambda^{t-1}/\mathcal N_{L_H}(\lambda)]$
+است. مجموع درون امید حداکثر
+$\mathbf1\{L_H>r\}$ است؛ پس
+$\varepsilon_r\le\Pr(L_H>r)=(1-\beta)^r$ برای $r<H$.
+با تقسیم نامساوی نرم یک بر دو، کران فاصلهٔ
+تغییر کل در رابطه~\eqref{cmp:eq:ch3-matrix-truncation-bound}
+به دست می‌آید. همین استدلال برای توزیع نمونه‌ای
+برقرار است. برای مراکزی که با میانگین‌گیری از
+بازنمایی‌های اعضای ثابت یک طبقه ساخته می‌شوند،
+نامساوی مثلثی نرم یک و نامنفی‌بودن وزن‌های میانگین،
+همان کران را نتیجه می‌دهند. این برهان برای گراف
+تنک‌شده نیز برقرار است، مشروط به اینکه توزیع دقیق
+و تقریبی هر دو از همان قانون انتقال به دست آیند؛
+این کران خطای تغییر خود قانون انتقال را اندازه نمی‌گیرد.
+
+\section{تعبیر احتمالاتی توزیع همسایگی و توزیع برچسب همسایگی}
+\label{app:ch3-neighborhood-probability-proof}
+در این بخش تعبیر احتمالاتی معرفی‌شده در روابط~\eqref{cmp:eq:ch3-weighted-observation-position}، \eqref{cmp:eq:ch3-neighborhood-probability} و \eqref{cmp:eq:ch3-label-neighborhood-probability} را برای گشت سقف‌دار اثبات می‌کنیم.
+
+\begin{proof}
+مبدأ $X_s$ و سیاست $\pi_s$ را ثابت می‌گیریم. مطابق روابط~\eqref{cmp:eq:ch3-step-observation-distribution} و \eqref{cmp:eq:ch3-block-t-step}، توزیع نمونه در گام $t$ام مسیر ادامه‌یافته برابر است با
+\begin{equation}\label{eq:app-ch3-observed-sample-marginal}
+\Pr(J_t=j\mid J_0=s)=[\rho_sP_{\mathcal S_s}^{t-1}\mathsf M_s^{(X)}]_j.
+\end{equation}
+برای $j=s$ نیز هر دو طرف صفرند، زیرا ستون $s$ ماتریس تجمیع صفر است.
+
+با تصادفی‌سازی مستقل از مسیر، به شرط طول گشت دارای احتمال مثبت، گام مشاهده را انتخاب می‌کنیم:
+\begin{equation}\label{eq:app-ch3-conditional-observation-step}
+\Pr(\xi=t\mid L_H=\ell)=
+\begin{cases}
+\lambda^{t-1}/\mathcal N_\ell(\lambda),&1\le t\le\ell,\\
+0,&\text{در غیر این صورت}.
+\end{cases}
+\end{equation}
+از استقلال طول گشت از مسیر ادامه‌یافته و استقلال شرطی انتخاب گام نتیجه می‌شود که قانون $\xi$ با دانستن کل مسیر تغییر نمی‌کند. با قانون احتمال کل و رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha} داریم:
+\begin{equation}\label{eq:app-ch3-marginal-observation-step}
+\Pr(\xi=t)=\sum_{\ell=t}^{H}
+p_\ell^{(H)}\frac{\lambda^{t-1}}{\mathcal N_\ell(\lambda)}
+=\alpha_t^{(H)}.
+\end{equation}
+در این جمع طول‌های با احتمال صفر سهمی ندارند و نیازی به تعریف احتمال شرطی روی آن‌ها نیست. از استقلال $\xi$ و مسیر ادامه‌یافته و رابطهٔ~\eqref{cmp:eq:ch3-matrix-forward-recursion} نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-observation-neighborhood}
+\Pr(J_\xi=j\mid J_0=s)
+=\sum_{t=1}^{H}\Pr(\xi=t,J_t=j\mid J_0=s)
+=\sum_{t=1}^{H}\alpha_t^{(H)}P_{X_s,t}(j)=h_{sj}.
+\end{equation}
+با تجمیع برحسب برچسب، مطابق رابطهٔ~\eqref{cmp:eq:ch3-Y-script}،
+\begin{equation}\label{eq:app-ch3-observation-label-neighborhood}
+\Pr(y_{J_\xi}=c\mid J_0=s)
+=\sum_{j=1}^{n}h_{sj}Y_{jc}=\mathscr Y_s(c).
+\end{equation}
+\end{proof}
+این احتمال مربوط به برچسب نمونهٔ مشاهده‌شده است، نه برچسب مبدأ. برچسب مبدأ در تجمیع مشارکت مستقیم ندارد، هرچند در آموزش خانوادهٔ طبقه‌محور در انتخاب سیاست نقش دارد.
+
+\section{خواص مارکوفی و یکتایی بازنمایی برای یک سیاست مشخص}
+\label{app:ch3-policy-center-markov}
+
+\paragraph{اثر حذف مبدأ.}
+طبق شرط اتصال‌پذیری~\eqref{cmp:eq:ch3-connectivity}، میان هر دو نمونه زنجیره‌ای از نمونه‌های متوالی با ویژگی مشترک وجود دارد. کامل‌بودن زیرگراف‌های افقی و عمودی، این زنجیره را به مسیری در گراف اولیهٔ نمونه--ویژگی تبدیل می‌کند. پس از حذف مبدأ، فرض پنجم زیربخش~\ref{cmp:subsec:ch3-definitions} وجود مقصد مجاز را برای هر ویژگی موجود تضمین می‌کند. در نتیجه، مطابق رابطهٔ~\eqref{cmp:eq:ch3-origin-row-stochastic}، ماتریس $P_{\mathcal S_s}$ سطری--تصادفی است. بااین‌حال، ممکن است برخی حالت‌ها دیگر از یکدیگر دست‌یافتنی نباشند.
+
+\paragraph{مثال نقض همگرایی توان‌های ماتریس.}
+پنج نمونه و دو ویژگی $a,b$ را با الگوی زیر در نظر می‌گیریم:
+\[
+D_a=\{X_s,X_1,X_2\},\qquad D_b=\{X_s,X_3,X_4\}.
+\]
+برای هر ویژگی، مقدار آن در مبدأ و دو نمونهٔ دیگر را به‌ترتیب $0,1,2$ می‌گیریم. با متریک قدر مطلق و تابع وزن $\kappa_a(u)=\kappa_b(u)=1/(1+u)$، وزن‌های مبدأ به دو مقصد هر ویژگی $1/2$ و $1/3$ هستند. اگر $X_s,X_1,X_3$ در طبقهٔ اول و $X_2,X_4$ در طبقهٔ دوم باشند، هر پنج فرض زیربخش~\ref{cmp:subsec:ch3-definitions} برقرارند.
+
+با انتخاب یکنواخت ویژگی در مبدأ، در ترتیب $(X_1,a),(X_2,a),(X_3,b),(X_4,b)$، از رابطهٔ~\eqref{cmp:eq:ch3-block-first-step} داریم
+\[
+\rho_s=(3/10,1/5,3/10,1/5).
+\]
+پس از حذف مبدأ، هر حالت فقط به عضو دیگر همان جفت منتقل می‌شود. در نتیجه
+\[
+P_{\mathcal S_s}=\operatorname{diag}(Q,Q),\qquad
+Q=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+زنجیره دو ردهٔ بسته دارد که هر یک دورهٔ دو دارند. چون $P_{\mathcal S_s}^2=I_4$ و $\rho_sP_{\mathcal S_s}\ne\rho_s$، توزیع گامی مسیر ادامه‌یافته میان دو بردار نوسان می‌کند. حتی احتمال مشاهدهٔ طبقهٔ اول در گام‌های فرد $3/5$ و در گام‌های زوج $2/5$ است.
+
+\paragraph{یکتایی بازنمایی.}
+برای گراف، برچسب‌ها، سیاست و پارامترهای گشت ثابت، بردار
+$v_{s,t}=\rho_sP_{\mathcal S_s}^{t-1}\mathsf M_s^{(Y)}$
+یک توزیع احتمال معین است. در افق محدود، رابطهٔ~\eqref{cmp:eq:ch3-matrix-forward-recursion} بازنمایی را با یک جمع متناهی تعیین می‌کند. در افق نامحدود نیز از گزارهٔ~\ref{prop:app-ch3-alpha} داریم
+\[
+\sum_{t\ge1}\|\alpha_t v_{s,t}\|_1
+=\sum_{t\ge1}\alpha_t=1.
+\]
+بنابراین سری بازنمایی در نرم یک مطلقاً همگراست، حتی اگر توزیع‌های گامی همگرا نباشند. میانگین بازنمایی‌های اعضای ثابت هر طبقه نیز یکتاست. از این نتیجه نمی‌توان یکتایی سیاست را برای مراکز داده‌شده استنتاج کرد.
+
+\section{اعتبار کران‌های پیچیدگی محاسباتی}
+\label{app:ch3-computational-cost-proof}
+این تحلیل مکمل زیربخش~\ref{cmp:subsec:ch3-computational-methods} است و پس از آماده‌سازی گراف، ضرایب گشت و احتمال‌های سیاست انجام می‌شود. هزینهٔ ساخت گراف و ارزیابی یا مشتق‌گیری سیاست جداست.
+
+در هر گام میانی، انتخاب افقی در نمونهٔ $X_i$ حداکثر $d_i^2$ حاصل‌ضرب و جمع و انتشار عمودی تعداد ثابتی عملیات به‌ازای هر رکورد جهت‌دار نیاز دارد. در گراف کامل، شمار رکوردهای عمودی $e_v$ است، نه شمار یال‌های بدون جهت $e_v/2$ (رابطهٔ~\eqref{cmp:eq:ch3-graph-size}). در گراف تنک، پس از حذف مبدأ، شمار این رکوردها حداکثر $\Delta m_s$ است؛ در نتیجه کران رابطهٔ~\eqref{cmp:eq:ch3-sparse-step-cost} حاصل می‌شود. تشکیل یا ذخیرهٔ حاصل‌ضرب عوامل انتقال لازم نیست. برای گراف کامل حافظهٔ عوامل میانی یک سیاست از مرتبهٔ $O(e_h+e_v+m)$ است؛ ذخیرهٔ سطرهای آغاز نیز حداکثر $m$ مؤلفهٔ دیگر نیاز دارد. در گراف تنک، جملهٔ عمودی با $O(\Delta m)$ جایگزین می‌شود.
+
+ساخت توزیع نخستین گام در نسخهٔ تنک حداکثر $O(\Delta d_s)$ عملیات نیاز دارد. از فرض پنجم، هر ویژگی مبدأ در دست‌کم دو نمونهٔ دیگر موجود است؛ بنابراین $m_s\ge2d_s$. همچنین $m_s\ge n-1$، زیرا هر نمونه دست‌کم یک ویژگی موجود دارد. با انباشت جرم حالت‌ها در $O(Hm_s)$ عملیات و تجمیع نهایی در $O(m_s+n+K)$ عملیات، از $K\le n$ نتیجه می‌شود که هزینهٔ آغاز و تجمیع نیز در کران رابطهٔ~\eqref{cmp:eq:ch3-sparse-training-cost} قرار می‌گیرند. در گراف کامل، هزینهٔ آغاز نیز حداکثر $O(e_v)$ است. کران کل برای تمام مبدأها از جمع کران‌های هر مبدأ به دست می‌آید؛ این شمار عملیات است، نه زمان اجرای موازی.
+
+برای بازگشت پس‌روندهٔ نمونهٔ جدید، مطابق عامل‌بندی~\eqref{cmp:eq:ch3-block-factorization} ابتدا عملگر عمودی و سپس عملگر افقی روی هر ستون ماتریس کمکی اعمال می‌شود؛ این ترتیب به علت ضرب ماتریس انتقال از چپ است. به‌ازای $K$ ستون، هزینهٔ هر گام حداکثر $O(K(e_h+\Delta m))$ و حافظهٔ کاری از مرتبهٔ $O(mK)$ است. شرط مرزی و جمع جملهٔ تجمیع نیز در همین کران‌ها جای می‌گیرند. برای $K$ عضو خانواده، جمع هزینه‌ها کران رابطهٔ~\eqref{cmp:eq:ch3-sparse-precompute-total-cost} را می‌دهد. در صورت نیاز به تمام ماتریس‌ها به‌طور هم‌زمان، حافظهٔ خروجی $O(mK^2)$ است. اگر توزیع نخستین گام نمونهٔ جدید با حداکثر $\Delta d_\star$ مؤلفهٔ ناصفر آماده باشد، ضرب آن در ماتریس پیش‌محاسبه تنها به ترکیب همان تعداد سطر نیاز دارد؛ هزینهٔ بازیابی همسایه‌ها و ساخت توزیع آغاز در کران $O(\Delta d_\star K)$ منظور نشده است.
+
+این کران‌ها بدترین حالت را توصیف می‌کنند. در محاسبهٔ پیش‌رونده، حالت‌های با جرم دقیقاً صفر سهمی در انتشار ندارند و می‌توان به‌طور دقیق محاسبات را به تکیه‌گاه توزیع جاری محدود کرد. کاهش واقعی عملیات به اندازهٔ این تکیه‌گاه و ساختار فهرست‌های همسایگی وابسته است.

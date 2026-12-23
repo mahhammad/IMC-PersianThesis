@@ -1,0 +1,60 @@
+% مثال اقلیدسی دوبعدی؛ مختصات در هر دو قاب یکسان‌اند.
+% پوشش کامل: مرکز (-.25,0)، شعاع 1.65، نقاط 1 و 8 پشتیبان‌اند.
+% پوشش 7 عضو: مرکز (.75,0)، شعاع .65، نقاط 1 و 2 پشتیبان‌اند.
+% فاصله هر یک از سه عضو بیرونی از هر عضو خوشه بیش از 1.30 است؛
+% بنابراین هیچ زیرمجموعهٔ 7 عضوی دیگری شعاع .65 یا کمتر ندارد.
+\begingroup
+\definecolor{fqgreen}{HTML}{25816B}
+\definecolor{fqink}{HTML}{334453}
+\definecolor{fqpanel}{HTML}{F7F9FC}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  sample/.style={fill=fqgreen,draw=white,line width=.55pt},
+  excluded/.style={draw=fqgreen,line width=.65pt},
+  center/.style={fill=fqgreen,draw=white,line width=.55pt},
+  every node/.style={text=fqink}]
+\def\fqpoints{1/.10/0,2/1.40/0,3/.50/.50,4/.95/.50,5/.50/-.40,6/1.10/-.35,7/.80/.15,8/-1.90/0,9/-1.30/.80,10/-1.40/-.70}
+\foreach \panel/\offset/\cx/\rad in {1/0/-.25/1.65,2/5.05/.75/.65}{%
+  \begin{scope}[xshift=\offset cm]
+    \fill[fqpanel,rounded corners=3pt] (-2.35,-2.18) rectangle (2.35,2.18);
+    \draw[fqink!25,line width=.5pt,rounded corners=3pt] (-2.35,-2.18) rectangle (2.35,2.18);
+    \ifnum\panel=1\relax
+      \node[font=\small\bfseries] at (0,1.94) {\RL{(الف) پوشش کامل}};
+    \else
+      \node[font=\small\bfseries] at (0,1.94) {\RL{(ب) پوشش چندکی}};
+      % توپ پیشین به عنوان مرجع برای جابه‌جایی مرکز و کاهش شعاع.
+      \draw[fqink!35,dashed,line width=.65pt] (-.25,0) circle (1.65);
+      \draw[fqink!45,densely dotted,->] (-.25,0)--(.75,0);
+      \draw[fqink!50,line width=.6pt] (-.31,-.06) rectangle (-.19,.06);
+    \fi
+    \fill[fqgreen!11] (\cx,0) circle (\rad);
+    \draw[fqgreen,line width=1.05pt] (\cx,0) circle (\rad);
+    \draw[fqgreen!80!black,line width=.65pt] (\cx,0)--++(125:\rad);
+    \foreach \k/\xx/\yy in \fqpoints {%
+      \ifnum\panel=2\relax
+        \ifnum\k>7\relax
+          \draw[excluded] (\xx,\yy) circle (.066);
+          \draw[fqink!80,line width=.65pt] (\xx,\yy) ++(-.055,-.055)--++(.11,.11);
+          \draw[fqink!80,line width=.65pt] (\xx,\yy) ++(-.055,.055)--++(.11,-.11);
+        \else
+          \filldraw[sample] (\xx,\yy) circle (.066);
+        \fi
+      \else
+        \filldraw[sample] (\xx,\yy) circle (.066);
+      \fi
+    }
+    \filldraw[center] (\cx,0) ++(-.065,-.065) rectangle ++(.13,.13);
+    \ifnum\panel=1\relax
+      \node[font=\footnotesize,anchor=south west] at (-1.02,.58) {$R_{c,1}^{(\mathcal H,\mathrm{free})}$};
+      \node[font=\footnotesize,anchor=north] at (-.25,-.13) {$\zeta_{c,1}^{\mathrm{opt}}$};
+      \node[font=\small] at (0,-1.95) {$\alpha=1,\quad n_c=10$};
+    \else
+      \node[font=\footnotesize,anchor=south] at (.70,.69) {$R_{c,\alpha}^{(\mathcal H,\mathrm{free})}$};
+      \draw[fqink!65,line width=.45pt] (.75,-.065)--(.75,-.78);
+      \node[font=\footnotesize,anchor=north] at (.75,-.84) {$\zeta_{c,\alpha}^{\mathrm{opt}}$};
+      \node[font=\small] at (0,-1.95) {$\alpha=0.7,\quad n_{c,\alpha}=7$};
+    \fi
+  \end{scope}
+}
+\draw[->,fqink!70,line width=.8pt] (2.40,0)--(2.65,0);
+\end{tikzpicture}
+\endgroup

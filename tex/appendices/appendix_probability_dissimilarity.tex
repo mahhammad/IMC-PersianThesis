@@ -1,0 +1,819 @@
+% !TeX root=../../main.tex
+\chapter{مبانی نظریهٔ اطلاعات و ناهمانندی توزیع‌های احتمال}
+\label{app:probability-dissimilarity}
+در این پیوست، مبانی اطلاعاتی و پشتوانهٔ نظری سنجه‌های معرفی‌شده در زیربخش~\ref{cmp:subsec:ch3-decision-dissimilarities} را مستقل از مدل بررسی می‌کنیم. ابتدا آنتروپی و اطلاعات متقابل، سپس واگرایی‌های کولبک--لایبلر و جنسن--شنون و نمایش هیلبرتی خانوادهٔ جنسن--شنون معرفی می‌شوند. در پایان، هندسهٔ تصویر، تحدب و توزیع‌های دورترین را تحلیل می‌کنیم. همهٔ لگاریتم‌ها طبیعی‌اند؛ واحد آنتروپی و واگرایی‌های اطلاعاتی نَت است. مبانی نظریهٔ اطلاعات از منابع \cite{Shannon1948Communication,CoverThomas2006,Gray2011Entropy} و نتایج شناخته‌شدهٔ خانوادهٔ جنسن--شنون از منابع \cite{Lin1991JensenShannon,EndresSchindelin2003,FugledeTopsoe2004} اخذ شده‌اند. اثبات‌های لازم برای مطالعهٔ مستقل بازسازی می‌شوند و تحلیل‌های هندسی و رأسی از این مبانی استنتاج می‌شوند.
+
+\section{فضای احتمال و مبانی نظریهٔ اطلاعات}
+\label{app:pd-information-foundations}
+برای عدد صحیح $K\ge1$، مجموعهٔ توزیع‌های احتمال روی یک فضای متناهی با $K$ عضو، سیمپلکس
+\begin{equation}\label{eq:app-pd-simplex}
+\Delta_K=\{P=(p_1,\ldots,p_K)\in\mathbb R_{\ge0}^K:\ \sum_{j=1}^Kp_j=1\}
+\end{equation}
+است؛ در اینجا $p_j=P(j)$ احتمال عضو $j$ام است. تکیه‌گاه $P$ را با $\operatorname{supp}(P)=\{j:p_j>0\}$ و رأس $j$ام سیمپلکس را با $e_j$، یعنی $e_j(u)=\mathbf1_{\{j=u\}}$، نشان می‌دهیم. در نتیجه $P=\sum_jp_je_j$.
+
+\paragraph{آنتروپی شانون.}
+اگر متغیر تصادفی گسستهٔ $X$ با توزیع $P\in\Delta_K$ باشد، مقدار $-\log p_j$ برای $p_j>0$ اطلاعات حاصل از مشاهدهٔ $X=j$ را بیان می‌کند. آنتروپی شانون، امید این مقدار یا اندازهٔ متوسط عدم‌قطعیت پیش از مشاهده است \cite{Shannon1948Communication}\cite[2.1]{CoverThomas2006}:
+\begin{equation}\label{eq:app-pd-entropy}
+H(X)=H(P)=\mathbb E_{X\sim P}[-\log P(X)]
+=-\sum_{j=1}^K p_j\log p_j.
+\end{equation}
+قرارداد $0\log0=0$ از حد $x\log x\to0$ برای $x\downarrow0$ حاصل می‌شود. از $0\le p_j\le1$ نتیجه می‌شود $H(P)\ge0$ و تساوی دقیقاً هنگامی رخ می‌دهد که $P$ یکی از رأس‌های سیمپلکس باشد، یعنی مقدار متغیر با احتمال یک معلوم باشد. تقعر و کران‌های آنتروپی از خواص استاندارد آن‌اند \cite[2.6]{CoverThomas2006}. تابع $-x\log x$ روی $[0,1]$ پیوسته و اکیداً مقعر است (مشتق دوم آن برای $x>0$ برابر $-1/x$ است). بنابراین از نامساوی ینسن:
+\[
+0\le H(P)\le K\left[-\frac1K\log\frac1K\right]=\log K.
+\]
+کران بالا تنها برای توزیع یکنواخت محقق می‌شود. در نتیجه برای توزیعی با $m=|\operatorname{supp}(P)|$ عضو دارای احتمال مثبت، $H(P)\le\log m$ نیز برقرار است. برای مثال، آنتروپی توزیع $(1,0)$ صفر و آنتروپی توزیع $(1/2,1/2)$ برابر $\log2$ است. در حالت $K=1$ هر دو کران برابر صفرند؛ در بخش‌های مربوط به مقایسهٔ توزیع‌ها فرض $K\ge2$ را در نظر می‌گیریم.
+
+\paragraph{آنتروپی مشترک و شرطی.}
+دو متغیر تصادفی متناهی $A,B$ با توزیع مشترک $P_{A,B}$، توزیع‌های حاشیه‌ای $P_A,P_B$ و توزیع شرطی $P_{A\mid B=b}$ را در نظر می‌گیریم. آنتروپی مشترک و شرطی به‌ترتیب آنتروپی زوج و میانگین آنتروپی توزیع‌های شرطی‌اند \cite[2.2]{CoverThomas2006} (رابطه~\eqref{cmp:eq:ch3-joint-conditional-entropy}):
+\begin{equation}\label{eq:app-pd-joint-conditional-entropy}
+\begin{aligned}
+H(A,B)&=-\sum_{a,b}P_{A,B}(a,b)\log P_{A,B}(a,b),\\
+H(A\mid B)&=\sum_{b:P_B(b)>0}P_B(b)H(P_{A\mid B=b}).
+\end{aligned}
+\end{equation}
+در جمع اول فقط جمله‌های دارای جرم مثبت در محاسبهٔ لگاریتم مشارکت دارند. با استفاده از تجزیهٔ $P_{A,B}(a,b)=P_B(b)P_{A\mid B=b}(a)$ در همین جمله‌ها و بسط لگاریتم، قاعدهٔ زنجیره‌ای آنتروپی به دست می‌آید \cite[2.5]{CoverThomas2006} (رابطه~\eqref{cmp:eq:ch3-entropy-chain-rule}):
+\begin{equation}\label{eq:app-pd-entropy-chain}
+H(A,B)=H(B)+H(A\mid B)=H(A)+H(B\mid A).
+\end{equation}
+آنتروپی شرطی نامنفی است و دقیقاً هنگامی صفر است که برای هر مقدار $b$ با احتمال مثبت، توزیع شرطی $A$ در یک نقطه متمرکز باشد؛ به عبارت دیگر، $A$ تابعی از $B$ با احتمال یک است. از تقعر اکید آنتروپی و رابطهٔ $P_A=\sum_{b:P_B(b)>0} P_B(b)P_{A\mid B=b}$ داریم
+\[
+0\le H(A\mid B)\le H(A).
+\]
+تساوی کران بالا دقیقاً هنگامی رخ می‌دهد که همهٔ توزیع‌های شرطی دارای وزن مثبت با $P_A$ برابر باشند، یعنی $A$ و $B$ مستقل باشند. این کاهش عدم‌قطعیت یک حکم میانگین است و برای تک‌تک مقدارهای $b$ الزاماً برقرار نیست.
+
+\paragraph{اطلاعات متقابل.}
+اطلاعات متقابل میزان کاهش متوسط عدم‌قطعیت دربارهٔ یکی از دو متغیر در اثر مشاهدهٔ متغیر دیگر است. برای متغیرهای متناهی، با استفاده از قاعدهٔ زنجیره‌ای داریم \cite[2.3--2.4]{CoverThomas2006} (رابطه~\eqref{cmp:eq:ch3-mutual-information-definition}):
+\begin{equation}\label{eq:app-pd-mutual-information}
+\begin{aligned}
+\mathcal I(A;B)&=H(A)-H(A\mid B)\\
+&=H(B)-H(B\mid A)\\
+&=H(A)+H(B)-H(A,B).
+\end{aligned}
+\end{equation}
+با بسط آنتروپی‌ها، صورت معادل
+\[
+\mathcal I(A;B)=
+\sum_{a,b:P_{A,B}(a,b)>0}P_{A,B}(a,b)
+\log\frac{P_{A,B}(a,b)}{P_A(a)P_B(b)}
+\]
+به دست می‌آید که همان واگرایی کولبک--لایبلر توزیع مشترک از حاصل‌ضرب توزیع‌های حاشیه‌ای است؛ تعریف این واگرایی در بخش بعد می‌آید. از خواص آنتروپی شرطی نتیجه می‌شود \cite[2.6]{CoverThomas2006}
+\begin{equation}\label{eq:app-pd-mi-bounds}
+0\le\mathcal I(A;B)\le\min\{H(A),H(B)\}.
+\end{equation}
+اطلاعات متقابل متقارن است و اگر و تنها اگر دو متغیر مستقل باشند، صفر است و کران $H(A)$ دقیقاً هنگامی محقق می‌شود که $A$ از $B$ با احتمال یک تعیین شود. شرط متناظر برای کران $H(B)$ نیز برقرار است. برای مثال، اگر $A$ دودویی و یکنواخت باشد و $B=A$، اطلاعات متقابل برابر $\log2$ است؛ اگر $B$ مستقل از $A$ باشد، این مقدار صفر است.
+
+\paragraph{اطلاعات متقابل شرطی و قاعدهٔ زنجیره‌ای.}
+برای سه متغیر متناهی $A,B,C$، اطلاعات متقابل شرطی به‌صورت میانگین اطلاعات متقابل در توزیع‌های شرطی تعریف می‌شود \cite[2.5--2.6]{CoverThomas2006}:
+\begin{equation}\label{eq:app-pd-conditional-mi}
+\begin{aligned}
+\mathcal I(A;B\mid C)
+&=\sum_{c:P_C(c)>0}P_C(c)\mathcal I(A;B\mid C=c)\\
+&=H(A\mid C)-H(A\mid B,C)\\
+&=H(B\mid C)-H(B\mid A,C).
+\end{aligned}
+\end{equation}
+در سطر اول، $\mathcal I(A;B\mid C=c)$ از توزیع مشترک شرطی زوج $(A,B)$ به دست می‌آید. دو سطر دیگر با اعمال تعریف اطلاعات متقابل در هر توزیع شرطی و میانگین‌گیری حاصل می‌شوند. در نتیجه $\mathcal I(A;B\mid C)\ge0$ و تساوی دقیقاً در صورت استقلال شرطی $A$ و $B$ با توجه به $C$ برقرار است. با افزودن و کاستن $H(A\mid B)$ در تعریف اطلاعات متقابل $A$ و زوج $(B,C)$، قاعدهٔ زنجیره‌ای شناخته‌شده به دست می‌آید \cite[2.5]{CoverThomas2006}:
+\begin{equation}\label{eq:app-pd-mi-chain}
+\mathcal I(A;B,C)=\mathcal I(A;B)+\mathcal I(A;C\mid B).
+\end{equation}
+پس افزودن یک مشاهده، اطلاعات متقابل را کاهش نمی‌دهد؛ مقدار افزایش دقیقاً اطلاعات متقابل شرطی مشاهدهٔ افزوده است. اگر $C=f(B)$ باشد، مشاهدهٔ $C$ در حضور $B$ اطلاعات تازه‌ای دربارهٔ $A$ فراهم نمی‌کند و $\mathcal I(A;C\mid B)=0$. اگر $A$ و $C$ با توجه به $B$ مستقل باشند، از دو ترتیب بسط قاعدهٔ زنجیره‌ای داریم
+\[
+\mathcal I(A;B,C)=\mathcal I(A;B)
+=\mathcal I(A;C)+\mathcal I(A;B\mid C)
+\ge\mathcal I(A;C).
+\]
+این صورت نامساوی پردازش داده است \cite[2.8]{CoverThomas2006} و حالت تابع قطعی را نیز در بر می‌گیرد.
+
+استقلال حاشیه‌ای با استقلال شرطی یکسان نیست. برای مثال، اگر $A,B$ دو متغیر دودویی مستقل و یکنواخت و $C$ یای انحصاری آن‌ها باشد، $\mathcal I(C;A)=\mathcal I(C;B)=0$، اما $\mathcal I(C;A,B)=\log2$ و $\mathcal I(C;A\mid B)=\log2$ است. این مثال اهمیت بررسی اطلاعات افزوده را نشان می‌دهد.
+
+\paragraph{برچسب متناهی و مشاهدهٔ غیرگسسته.}
+برای متغیر متناهی $A$ و مشاهده‌های $B,C$ که ممکن است پیوسته یا برداری باشند، در صورت وجود توزیع‌های شرطی منظم (مانند مشاهده‌های حقیقی و برداری متعارف)، کافی است آنتروپی شرطی متغیر متناهی را تعریف کنیم؛ برای چارچوب عمومی سنجه‌های اطلاعاتی روی فضاهای غیرمتناهی به \cite{Gray2011Entropy} رجوع شود:
+\[
+\begin{aligned}
+H(A\mid B)&=\mathbb E_B[H(P_{A\mid B})],\\
+\mathcal I(A;B)&=H(A)-H(A\mid B),\\
+\mathcal I(A;B\mid C)&=H(A\mid C)-H(A\mid B,C).
+\end{aligned}
+\]
+در این صورت نیازی به تعریف آنتروپی دیفرانسیلی مشاهده‌ها نیست. از تقعر اکید آنتروپی و میانگین‌گیری شرطی نتیجه می‌شود که این اطلاعات متقابل نامنفی‌اند. صفر بودن اطلاعات متقابل معادل استقلال است و صفر بودن اطلاعات متقابل شرطی معادل استقلال در توزیع‌های شرطی، تقریباً همه‌جا نسبت به متغیر شرطی، است. قاعدهٔ زنجیره‌ای رابطه~\eqref{eq:app-pd-mi-chain} نیز با همین تعریف‌ها برقرار می‌ماند. این صورت‌بندی مبنای تحلیل اطلاعاتی ویژگی‌ها در بخش~\ref{cmp:sec:ch3-noise-feature-analysis} است.
+
+\section{واگرایی کولبک--لایبلر}
+\label{cmp:subsec:ch3-probability-distance-similarity}
+\label{cmp:subsec:ch3-probability-dissimilarity-families}
+از این بخش به بعد، $K\ge2$ در نظر گرفته می‌شود.
+
+\paragraph{تمایز واگرایی، متریک و شباهت.}
+متریک تابعی متناهی، نامنفی و متقارن است که اگر و تنها اگر دو عضو برابر باشند، صفر می‌شود و نامساوی مثلثی را ارضا می‌کند. واگرایی الزاماً همهٔ این خواص را ندارد؛ شباهت نیز برخلاف ناهمانندی، مقدار بزرگ‌تر را نشانهٔ نزدیکی بیشتر می‌گیرد.
+
+\paragraph{تعریف واگرایی نسبی.}
+برای $P,Q\in\Delta_K$، با $p_j=P(j)$ و $q_j=Q(j)$، واگرایی کولبک--لایبلر مطابق رابطه~\eqref{eq:app-pd-kl} تعریف می‌شود \cite{KullbackLeibler1951Information}\cite[2.3]{CoverThomas2006}:
+\[
+d_{\mathrm{KL}}(P,Q):=\operatorname{KL}(P\|Q)
+=\sum_{j=1}^K p_j\log\frac{p_j}{q_j}.
+\]
+قراردادهای $0\log(0/q)=0$ برای $q\ge0$ و $p\log(p/0)=+\infty$ برای $p>0$ برقرارند. بنابراین KL دقیقاً هنگامی متناهی است که $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$. برخلاف آنتروپی، این تابع دو توزیع را مقایسه می‌کند.
+
+\paragraph{نامنفی‌بودن و حالت تساوی.}
+نامساوی اطلاعات و شرط تساوی آن از نتایج استاندارد نظریهٔ اطلاعات‌اند \cite[2.6]{CoverThomas2006}. اگر $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$، برای اثبات آن از $\log x\le x-1$ برای $x>0$ استفاده می‌کنیم:
+\begin{equation}\label{eq:app-pd-kl-nonnegative}
+\begin{aligned}
+d_{\mathrm{KL}}(P,Q)
+&=-\sum_{j:p_j>0}p_j\log(q_j/p_j)\\
+&\ge 1-\sum_{j:p_j>0}q_j\ge0.
+\end{aligned}
+\end{equation}
+تساوی در نامساوی نخست تنها وقتی رخ می‌دهد که $q_j=p_j$ روی تکیه‌گاه $P$؛ از مجموع یک نتیجه می‌شود $Q$ خارج از آن تکیه‌گاه جرم ندارد. بنابراین تساوی دقیقاً معادل $P=Q$ است. حالت نامتناهی نیز نامنفی است و تساوی ندارد. بنابراین در حالت متناهیِ متغیرها، صورت واگرایی اطلاعات متقابل چنین است:
+\[
+\mathcal I(A;B)=d_{\mathrm{KL}}(P_{A,B},P_A P_B).
+\]
+در این رابطه توزیع حاصل‌ضرب روی فضای مشترک $(A,B)$ تعریف می‌شود؛ واگرایی متناهی است، زیرا مثبت بودن جرم مشترک، مثبت بودن هر دو جرم حاشیه‌ای متناظر را تضمین می‌کند.
+
+\paragraph{تجزیهٔ واگرایی و آنتروپی مخلوط.}
+برای $P_1,\ldots,P_g\in\Delta_K$ و وزن‌های نامنفی $\eta_r$ با
+$\sum_r\eta_r=1$، توزیع مخلوط را $\overline P=\sum_r\eta_r P_r$
+می‌گیریم. در جمع‌های وزن‌دار، جمله‌های با وزن صفر حذف می‌شوند.
+برای هر گروه با وزن مثبت، از $\overline P(u)\ge\eta_r P_r(u)$
+نتیجه می‌شود که $d_{\mathrm{KL}}(P_r,\overline P)$ متناهی است.
+اگر $Q\in\Delta_K$ روی تکیه‌گاه مخلوط مثبت باشد، با تفکیک
+لگاریتم نسبت و جابه‌جایی جمع‌های متناهی داریم
+\begin{equation}\label{eq:app-ch3-mixture-KL-decomposition-proof}
+\begin{aligned}
+\sum_r\eta_r d_{\mathrm{KL}}(P_r,Q)
+&=\sum_r\eta_r\sum_{u:P_r(u)>0}P_r(u)\log\frac{P_r(u)}{\overline P(u)}\\
+&\quad+\sum_{u:\overline P(u)>0}\overline P(u)\log\frac{\overline P(u)}{Q(u)}.
+\end{aligned}
+\end{equation}
+بنابراین هویت تجزیهٔ واگرایی به صورت زیر است:
+\begin{equation}\label{eq:app-ch3-mixture-KL-general}
+\boxed{\begin{aligned}
+\sum_r\eta_rd_{\mathrm{KL}}(P_r,Q)
+&=\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)\\
+&\quad+d_{\mathrm{KL}}(\overline P,Q).
+\end{aligned}}
+\end{equation}
+اگر $Q$ در دست‌کم یک مؤلفهٔ تکیه‌گاه مخلوط صفر باشد، هر دو طرف نامتناهی‌اند و جملهٔ نخست سمت راست همچنان متناهی است.
+
+اختلاف آنتروپی مخلوط و میانگین آنتروپی مؤلفه‌های آن، صورت
+تعمیم‌یافتهٔ واگرایی جنسن--شنون در رابطهٔ~\lr{(5.1)}
+مقالهٔ لین~\cite{Lin1991JensenShannon} است.
+تعبیر این اختلاف به‌صورت اطلاعات متقابل از تعریف واگرایی
+و رابطهٔ اطلاعات متقابل با آنتروپی شرطی به دست می‌آید~\cite[2.3--2.4]{CoverThomas2006}.
+در ادامه، صورت متناهی این هویت را با نمادگذاری این پژوهش می‌آوریم.
+\begin{proposition}\label{prop:app-ch3-entropy-mixture}
+برای همان توزیع‌ها و وزن‌ها، هویت آنتروپی مخلوط برقرار است:
+\begin{equation}\label{eq:app-ch3-mixture-entropy}
+\boxed{\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
+=H(\overline P)-\sum_r\eta_rH(P_r).}
+\end{equation}
+هر دو طرف متناهی و نامنفی‌اند و دقیقاً هنگامی صفرند که تمام توزیع‌های دارای وزن مثبت یکسان باشند.
+\end{proposition}
+\begin{proof}
+با بسط تعریف واگرایی، قرارداد صفرها و تعریف مخلوط داریم:
+\begin{equation}\label{eq:app-ch3-mixture-entropy-proof}
+\begin{aligned}
+\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
+&=-\sum_r\eta_rH(P_r)
+-\sum_{u:\overline P(u)>0}\overline P(u)\log\overline P(u)\\
+&=H(\overline P)-\sum_r\eta_rH(P_r).
+\end{aligned}
+\end{equation}
+شرط تساوی نیز از نامساوی اطلاعات و مثبت بودن وزن گروه‌های منظورشده نتیجه می‌شود.
+\end{proof}
+
+اگر $\Omega$ شناسهٔ تصادفی گروه با $\Pr(\Omega=r)=\eta_r$ باشد
+و توزیع شرطی $X$ به شرط $\Omega=r$ برابر $P_r$ باشد،
+توزیع حاشیه‌ای $X$ همان $\overline P$ است.
+از تعریف آنتروپی شرطی و رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} داریم
+\begin{equation}\label{eq:app-pd-mixture-mi}
+\begin{aligned}
+\mathcal I(\Omega;X)&=H(\overline P)-\sum_r\eta_r H(P_r)\\
+&=\sum_r\eta_r d_{\mathrm{KL}}(P_r,\overline P)\\
+&\le\min\{H(\Omega),H(\overline P)\}.
+\end{aligned}
+\end{equation}
+این مقدار اطلاعاتی است که مشاهدهٔ $X$ دربارهٔ گروه مولد فراهم می‌کند.
+برای دو گروه با وزن برابر، همین کمیت واگرایی جنسن--شنون است.
+
+\paragraph{تفکیک آنتروپی بر دو بخش مجزا.}
+اگر $X$ توزیع $P$ داشته باشد و $p=\Pr(X\notin A)$، آنگاه
+$B=\mathbf 1_{\{X\notin A\}}$ تابعی از $X$ است.
+پس $H(B\mid X)=0$ و قاعدهٔ زنجیره‌ای~\eqref{eq:app-pd-entropy-chain}
+نتیجه می‌دهد
+\begin{equation}\label{eq:app-pd-entropy-partition}
+H(P)=h_{\mathrm b}(p)+(1-p)H(P_{\mid A})+pH(P_{\mid A^{\complement}}).
+\end{equation}
+در این رابطه $P_{\mid A}$ و $P_{\mid A^{\complement}}$ توزیع‌های شرطی
+روی دو بخش‌اند و $h_{\mathrm b}(p)=-p\log p-(1-p)\log(1-p)$
+آنتروپی دودویی است. برای $p=0$ یا $p=1$ جملهٔ دارای وزن صفر حذف می‌شود.
+
+\paragraph{تعبیر درست‌نمایی و هزینهٔ مدل‌سازی نادرست.}
+فرض کنیم متغیر تصادفی $X$ با توزیع واقعی $P$ تولید شود و دو توزیع $P$ و $Q$ را به‌عنوان مدل‌های احتمالاتی برای مشاهدهٔ آن مقایسه کنیم. اگر $X=j$ مشاهده شود، درست‌نمایی‌های متناظر با این دو مدل به‌ترتیب $p_j$ و $q_j$ هستند. در نتیجه، لگاریتم نسبت درست‌نمایی دو مدل، برای همان مشاهده، برابر $\log(p_j/q_j)$ است. با میانگین‌گیری نسبت به توزیع مولد $P$، از رابطه~\eqref{eq:app-pd-kl} مستقیماً به دست می‌آید:
+\begin{equation}\label{eq:app-pd-kl-likelihood-ratio}
+\boxed{
+d_{\mathrm{KL}}(P,Q)
+=\mathbb E_{X\sim P}\left[\log\frac{P(X)}{Q(X)}\right].
+}
+\end{equation}
+در این رابطه، $P(X)$ و $Q(X)$ احتمال مشاهدهٔ مقدار تحقق‌یافتهٔ $X$ تحت دو مدل‌اند. بنابراین KL امید لگاریتم نسبت درست‌نمایی است، نه لگاریتم امید نسبت درست‌نمایی. همچنین امید نسبت به $P$ گرفته می‌شود و جابه‌جایی دو توزیع، هم مدل‌ها و هم قانون میانگین‌گیری را تغییر می‌دهد.
+
+برای روشن‌شدن معنای این کمیت، میانگین منفی لگاریتم درست‌نمایی مدل $Q$ را برای مشاهدات تولیدشده از $P$ تعریف می‌کنیم:
+\begin{equation}\label{eq:app-pd-cross-entropy}
+H(P,Q):=\mathbb E_{X\sim P}[-\log Q(X)]
+=-\sum_{j=1}^{K}p_j\log q_j.
+\end{equation}
+این کمیت آنتروپی متقاطع نام دارد؛ نماد دوآرگومانی $H(P,Q)$ با آنتروپی شانون $H(P)$ و آنتروپی مشترک دو متغیر تصادفی متفاوت است. اگر مدل مورد استفاده خود توزیع واقعی $P$ باشد، این هزینه به $H(P)$ کاهش می‌یابد. با افزودن و کاستن $\sum_jp_j\log p_j$ داریم:
+\begin{equation}\label{eq:app-pd-kl-excess-nll}
+\boxed{
+\begin{aligned}
+H(P,Q)&=H(P)+d_{\mathrm{KL}}(P,Q),\\
+d_{\mathrm{KL}}(P,Q)&=H(P,Q)-H(P).
+\end{aligned}
+}
+\end{equation}
+این تعبیر، مبتنی بر تعریف اطلاعات نسبی و رابطهٔ آن با امید لگاریتم نسبت درست‌نمایی \cite{KullbackLeibler1951Information,CoverThomas2006} است. پس واگرایی کولبک--لایبلر دقیقاً افزایش مورد انتظار منفی لگاریتم درست‌نمایی به ازای هر مشاهده، در اثر استفاده از مدل $Q$ به جای توزیع واقعی $P$ است. به همین دلیل، بیشینه‌سازی امید لگاریتم درست‌نمایی و کمینه‌سازی KL در جهت $P\|Q$ معادل‌اند:
+\begin{equation}\label{eq:app-pd-kl-expected-mle}
+\underset{Q\in\Delta_K}{\arg\max}\;
+\mathbb E_{X\sim P}[\log Q(X)]
+=
+\underset{Q\in\Delta_K}{\arg\min}\;
+d_{\mathrm{KL}}(P,Q)
+=\{P\}.
+\end{equation}
+برابری آخر از شرط تساوی نامساوی اطلاعات حاصل می‌شود. اگر مدل‌ها به زیرمجموعه‌ای از سیمپلکس محدود باشند، به دلیل ثابت بودن $H(P)$، دو مسئله همچنان معادل‌اند؛ اما وجود یک مدل با زیان متناهی و تحقق کمینه به زیرمجموعهٔ مجاز وابسته است.
+
+\paragraph{ارتباط با درست‌نمایی یک نمونهٔ تصادفی.}
+فرض کنیم $(X_r)_{r\ge1}$ دنباله‌ای از متغیرهای تصادفی مستقل و هم‌توزیع با قانون $P$ باشد و نخستین $N$ مشاهده را در نظر بگیریم. درست‌نمایی داده‌ها تحت مدل مستقل و هم‌توزیع $Q$ عبارت است از
+$\mathcal L_N(Q)=\prod_{r=1}^N Q(X_r)$.
+با فرض $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$، نسبت درست‌نمایی تقریباً حتماً تعریف‌شده و مثبت است. با استفاده از لگاریتم حاصل‌ضرب و خطی‌بودن امید ریاضی:
+\begin{equation}\label{eq:app-pd-kl-sample-likelihood}
+\begin{aligned}
+\log\frac{\mathcal L_N(P)}{\mathcal L_N(Q)}
+&=\sum_{r=1}^N\log\frac{P(X_r)}{Q(X_r)},\\
+\mathbb E_{P^{\otimes N}}\left[
+\log\frac{\mathcal L_N(P)}{\mathcal L_N(Q)}
+\right]&=N d_{\mathrm{KL}}(P,Q).
+\end{aligned}
+\end{equation}
+چون فضای احتمال متناهی است و نسبت‌ها روی تکیه‌گاه $P$ متناهی‌اند، متغیرهای لگاریتم نسبت درست‌نمایی انتگرال‌پذیرند. با اعمال قانون قوی اعداد بزرگ به لگاریتم نسبت درست‌نمایی تک‌مشاهده نتیجهٔ زیر حاصل می‌شود (برای زمینهٔ ارتباط نظریهٔ اطلاعات با قانون اعداد بزرگ، بنگرید به \cite[11.2]{CoverThomas2006}):
+\begin{equation}\label{eq:app-pd-kl-likelihood-limit}
+\boxed{
+\frac{1}{N}\log\frac{\mathcal L_N(P)}{\mathcal L_N(Q)}
+\xrightarrow[N\to\infty]{\text{تقریباً حتماً}}
+d_{\mathrm{KL}}(P,Q).
+}
+\end{equation}
+بنابراین KL علاوه بر تعبیر امید ریاضی، حد بلندمدت لگاریتم نسبت درست‌نمایی به ازای هر مشاهده نیز هست. این نتیجه برای مدل‌های ثابت $P$ و $Q$ بیان شده و ادعای همگرایی یکنواخت روی خانواده‌ای از مدل‌ها نیست. مثبت‌بودن KL به معنای بیشتر بودن درست‌نمایی $P$ برای تک‌تک مشاهدات یا هر نمونهٔ متناهی نیست.
+
+در حالت $\operatorname{supp}(P)\nsubseteq\operatorname{supp}(Q)$، مجموعهٔ $A=\{j:p_j>0,\ q_j=0\}$ دارای جرم $P(A)>0$ است. احتمال آنکه هیچ‌یک از $N$ مشاهده در $A$ قرار نگیرد برابر $(1-P(A))^N$ است و به صفر میل می‌کند. تقریباً حتماً پس از تعداد متناهی مشاهده، مدل $Q$ به داده‌ها درست‌نمایی صفر اختصاص می‌دهد، درحالی‌که درست‌نمایی $P$ مثبت است. از آن پس لگاریتم نسبت درست‌نمایی برابر $+\infty$ است؛ این رفتار با مقدار نامتناهی KL سازگار است.
+
+\paragraph{نامتقارنی و نقض نامساوی مثلثی.}
+برای $P=(1,0)$ و $Q=(1/2,1/2)$، واگرایی $d_{\mathrm{KL}}(P,Q)=\log2$ ولی $d_{\mathrm{KL}}(Q,P)=+\infty$ است. حتی درون سیمپلکس، نامساوی مثلثی الزاماً برقرار نیست: برای $P=(3/4,1/4)$، $Q=(1/2,1/2)$ و $R=(1/4,3/4)$،
+\begin{equation}\label{eq:app-pd-kl-not-metric}
+d_{\mathrm{KL}}(P,R)=\tfrac12\log3,\qquad
+d_{\mathrm{KL}}(P,Q)+d_{\mathrm{KL}}(Q,R)=\tfrac14\log3.
+\end{equation}
+پس KL متریک نیست.
+
+\paragraph{تحدب مشترک واگرایی کولبک--لایبلر.}
+تحدب مشترک KL خاصیتی شناخته‌شده است \cite[2.7]{CoverThomas2006}. در اینجا به جای اثبات مبتنی بر نامساوی جمع لگاریتمی، از آزمون هسین برای توابع محدب \cite[3.1]{BoydVandenberghe2004ConvexOptimization} استفاده می‌کنیم. برای $x,y>0$، تابع $f(x,y)=x\log(x/y)$ دارای هسین
+\begin{equation}\label{eq:app-pd-kl-joint-convexity}
+\nabla^2 f(x,y)=
+\begin{pmatrix}1/x&-1/y\\-1/y&x/y^2\end{pmatrix}
+\end{equation}
+است که فرم درجه‌دوم آن برای $u,v\in\mathbb R$
+برابر $(u/\sqrt{x}-\sqrt{x}\,v/y)^2\ge0$ است.
+پس مجموع این جمله‌ها نسبت به زوج توزیع‌ها محدب است.
+نتیجه با امتداد پایین‌نیمه‌پیوستهٔ تابع به مرز، با
+قراردادهای رابطه~\eqref{eq:app-pd-kl}، در معنای
+مقادیر تعمیم‌یافته نیز برقرار است؛ این امتداد همان
+بستار تابع محدب $f$ است.
+
+\paragraph{مقایسهٔ KL با رأس‌های سیمپلکس.}
+با جایگذاری مستقیم $e_j$ در رابطه~\eqref{eq:app-pd-kl}
+داریم:
+\begin{equation}\label{eq:app-pd-kl-vertex-values}
+d_{\mathrm{KL}}(e_j,P)=-\log p_j,\qquad
+d_{\mathrm{KL}}(P,e_j)=
+\begin{cases}
+0,&P=e_j,\\
++\infty,&P\ne e_j.
+\end{cases}
+\end{equation}
+برای $p_{\min}=\min_jp_j>0$ و هر $Q=\sum_jq_je_j$،
+از تحدب نتیجه می‌شود:
+\begin{equation}\label{eq:app-pd-kl-fixed-distribution-bound}
+0\le d_{\mathrm{KL}}(Q,P)
+\le\sum_jq_jd_{\mathrm{KL}}(e_j,P)
+\le-\log p_{\min}.
+\end{equation}
+کران بالا در هر رأس متناظر با $p_{\min}$ محقق
+می‌شود. از تحدب اکید $\sum_j q_j\log q_j$ نسبت
+به $Q$ نتیجه می‌شود که در حالت تکیه‌گاه کامل،
+هیچ نقطهٔ غیررأسی بیشینه‌ساز نیست. اگر $p_{\min}=0$،
+بیشینه نامتناهی است و هر $Q$ که به دست‌کم یک
+مؤلفهٔ صفر $P$ جرم مثبت بدهد، آن را محقق می‌کند.
+در جهت معکوس، برای $K\ge2$، می‌توان مؤلفه‌ای
+با $p_j>0$ را در $Q$ صفر کرد؛ بنابراین
+بیشینهٔ $d_{\mathrm{KL}}(P,Q)$ همواره نامتناهی است.
+در هر دو جهت مقدار کمینه صفر و در $Q=P$ محقق می‌شود.
+
+\section{واگرایی جنسن--شنون}
+برای $P,Q\in\Delta_K$، مخلوط برابر $M=(P+Q)/2$ و واگرایی جنسن--شنون با وزن‌های برابر را مطابق رابطهٔ~\eqref{cmp:eq:ch3-JSD-definition} تعریف می‌کنیم \cite{Lin1991JensenShannon}:
+\[
+\begin{aligned}
+d_{\mathrm{JS}}(P,Q)&:=\operatorname{JSD}(P,Q)\\
+&=\tfrac12 d_{\mathrm{KL}}(P,M)+\tfrac12 d_{\mathrm{KL}}(Q,M)\\
+&=H(M)-\tfrac12[H(P)+H(Q)].
+\end{aligned}
+\]
+تساوی آخر از رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} با دو وزن برابر حاصل می‌شود.
+با همین وزن‌ها، از رابطهٔ~\eqref{eq:app-ch3-mixture-KL-general}
+برای هر توزیع مرجع $S$ که روی تکیه‌گاه $M$ مثبت باشد، داریم
+\begin{equation}\label{eq:app-pd-js-reference}
+\frac{d_{\mathrm{KL}}(P,S)+d_{\mathrm{KL}}(Q,S)}{2}
+=d_{\mathrm{JS}}(P,Q)+d_{\mathrm{KL}}(M,S).
+\end{equation}
+تقارن واگرایی از تعریف و پیوستگی آن روی $\Delta_K^2$ از پیوستگی
+امتداد $x\log x$ در صفر و صورت آنتروپی نتیجه می‌شود.
+
+\paragraph{تعبیر اطلاعاتی و کران‌ها.}
+تعبیر اطلاعاتی JSD و کران‌های آن از صورت آنتروپی واگرایی جنسن--شنون \cite{Lin1991JensenShannon} و رابطهٔ استاندارد آنتروپی و اطلاعات متقابل \cite[2.4]{CoverThomas2006} نتیجه می‌شوند. اگر $\Omega$ شناسهٔ گروه مولد با دو مقدار صفر و یک و احتمال‌های برابر باشد و $X$ به شرط $\Omega=0$ از $P$ و به شرط $\Omega=1$ از $Q$ پیروی کند، توزیع حاشیه‌ای $X$ همان $M$ است. اطلاعات متقابل، مطابق رابطهٔ~\eqref{cmp:eq:ch3-mutual-information-definition}، میزان کاهش متوسط عدم‌قطعیت دربارهٔ یک متغیر با مشاهدهٔ دیگری است. در اینجا داریم:
+\[
+\mathcal I(\Omega;X)=H(X)-H(X\mid \Omega)
+=H(M)-\tfrac12[H(P)+H(Q)]=d_{\mathrm{JS}}(P,Q).
+\]
+این مقدار اطلاعاتی را می‌سنجد که مشاهدهٔ $X$ دربارهٔ منشأ توزیع فراهم می‌کند.
+
+چون $M(j)\ge p_j/2$ و $M(j)\ge q_j/2$، هر دو واگرایی نسبت به مخلوط متناهی و حداکثر $\log2$ هستند. از نامساوی اطلاعات و شرط تساوی آن نتیجه می‌شود (روابط~\eqref{eq:app-pd-js-range-zero} و~\eqref{eq:app-pd-js-max}):
+\[
+\begin{aligned}
+0&\le d_{\mathrm{JS}}(P,Q)\le\log2,\\
+d_{\mathrm{JS}}(P,Q)=0&\iff P=Q,\\
+d_{\mathrm{JS}}(P,Q)=\log2
+&\iff \operatorname{supp}(P)\cap\operatorname{supp}(Q)=\varnothing.
+\end{aligned}
+\]
+تساوی کران بالا دقیقاً هنگامی رخ می‌دهد که در هر مؤلفهٔ دارای جرم مثبت یکی از دو توزیع، توزیع دیگر جرم صفر داشته باشد؛ زیرا فقط در این صورت نسبت احتمال به احتمال مخلوط در همهٔ جمله‌های دارای وزن مثبت برابر دو است.
+خود JSD متریک نیست: اگر $P=e_1$، $R=e_2$ و $Q=(e_1+e_2)/2$، آنگاه
+\begin{equation}\label{eq:app-pd-js-not-metric}
+\begin{aligned}
+d_{\mathrm{JS}}(P,R)&=\log2,\\
+d_{\mathrm{JS}}(P,Q)+d_{\mathrm{JS}}(Q,R)
+&=\tfrac32\log(4/3)<\log2.
+\end{aligned}
+\end{equation}
+بنابراین نامساوی مثلثی نقض می‌شود.
+
+\section{نمایش هیلبرتی و اثبات متریک‌بودن جذر جنسن--شنون}
+\label{app:probability-dissimilarity-proofs}
+متریک‌بودن جذر JSD \cite{EndresSchindelin2003} و وجود نمایش هیلبرتی آن \cite{FugledeTopsoe2004} نتایج شناخته‌شده‌اند. برای مطالعهٔ هندسهٔ این سنجه و شباهت متناظر، در ادامه یک صورت انتگرالی صریح همراه با اثبات مستقل ارائه می‌کنیم. شکل نمایی نگاشت امکان استفاده از هویت انتگرالی لگاریتم و محاسبهٔ ضرب داخلی و نرم تصویرها را فراهم می‌کند.
+
+\paragraph{خوش‌تعریف بودن نگاشت.}
+مطابق زیربخش~\ref{cmp:subsec:ch3-within-class-compactness} و رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map}، فضای هیلبرت حقیقی
+$\mathcal H=L^2((0,\infty);\mathbb R^K)$ را با اندازهٔ لبگ و ضرب داخلی زیر در نظر می‌گیریم:
+\[
+\langle f,g\rangle_{\mathcal H}
+=\sum_{j=1}^K\int_0^\infty f_j(t)g_j(t)\,dt,
+\qquad \|f\|_{\mathcal H}^2=\langle f,f\rangle_{\mathcal H}.
+\]
+اعضای این فضا توابع مربع‌انتگرال‌پذیرند که برابری آن‌ها تا مجموعه‌های اندازهٔ صفر در نظر گرفته می‌شود. نگاشت $\Phi:\Delta_K\to\mathcal H$ را به‌صورت
+\[
+\Phi(P)(t)=(\phi_{p_1}(t),\ldots,\phi_{p_K}(t)),
+\qquad \phi_a(t)=\frac{1-e^{-at}}{2t},\quad a\ge0,\ t>0
+\]
+در نظر می‌گیریم. از
+$0\le1-e^{-at}\le\min\{at,1\}$ نتیجه می‌شود
+$0\le\phi_a(t)\le\min\{a/2,1/(2t)\}$؛ به‌طور صریح
+\[
+\int_0^\infty|\phi_a(t)|^2\,dt
+\le \int_0^1\frac{a^2}{4}\,dt+\int_1^\infty\frac{1}{4t^2}\,dt
+=\frac{a^2+1}{4}<\infty.
+\]
+در نتیجه $\Phi(P)$ برای هر $P\in\Delta_K$ عضوی از $\mathcal H$ است و نگاشت خوش‌تعریف است.
+
+\paragraph{خواص نگاشت.}
+برای $a\ge0$ و $t>0$، مشتق‌های مؤلفهٔ نگاشت عبارت‌اند از:
+\begin{equation}\label{eq:app-ch3-js-map-derivatives}
+\begin{aligned}
+\frac{\partial\phi_a(t)}{\partial a}
+&=\frac12e^{-at}>0,\\
+\frac{\partial^2\phi_a(t)}{\partial a^2}
+&=-\frac t2e^{-at}<0,\\
+\frac{\partial\phi_a(t)}{\partial t}
+&=\frac{(at+1)e^{-at}-1}{2t^2}\le0.
+\end{aligned}
+\end{equation}
+نامساوی آخر از $e^{at}\ge1+at$ ناشی می‌شود و برای $a>0$ اکید است. همچنین
+\[
+\lim_{t\to0^+}\phi_a(t)=\frac a2,\qquad
+\lim_{t\to\infty}\phi_a(t)=0.
+\]
+از مشتق اول، برای هر $t>0$ داریم:
+\[
+a>b\ \Longleftrightarrow\ \phi_a(t)>\phi_b(t).
+\]
+پس نگاشت ترتیب احتمال‌ها را میان مؤلفه‌های تصویر حفظ می‌کند. همچنین اگر
+$\Phi(P)=\Phi(Q)$ در $\mathcal H$ باشد، مؤلفه‌های دو تصویر تقریباً همه‌جا برابرند؛ به دلیل پیوستگی آن‌ها در $t>0$، این برابری برای هر $t>0$ برقرار است. از اکیداً صعودی بودن $\phi_a(t)$ نسبت به $a$ نتیجه می‌شود $p_c=q_c$ برای تمام $c$. بنابراین $\Phi$ یک‌به‌یک است.
+
+\paragraph{محاسبهٔ ضرب داخلی و نرم تصویرها.}
+مستقیماً از تعریف نگاشت، برای $a,b>0$ داریم:
+\[
+\langle\phi_a,\phi_b\rangle_{L^2}
+=\frac14\int_0^\infty
+\frac{(1-e^{-at})(1-e^{-bt})}{t^2}\,dt.
+\]
+بگذارید $F(t)=(1-e^{-at})(1-e^{-bt})$. چون $F(t)=O(t^2)$ در صفر و $0\le F(t)\le1$ در بی‌نهایت، $F(t)/t$ در هر دو انتها به صفر میل می‌کند. انتگرال‌گیری جزءبه‌جزء ابتدا روی بازهٔ محدود $[\varepsilon,T]$ انجام می‌شود و سپس با $\varepsilon\to0^+$ و $T\to\infty$، رابطهٔ زیر حاصل می‌شود:
+\begin{equation}\label{eq:app-ch3-js-integral-representation}
+\begin{aligned}
+4\langle\phi_a,\phi_b\rangle_{L^2}
+&=\int_0^\infty\frac{
+a(e^{-at}-e^{-(a+b)t})
++b(e^{-bt}-e^{-(a+b)t})}{t}\,dt\\
+&=a\log\frac{a+b}{a}
++b\log\frac{a+b}{b}.
+\end{aligned}
+\end{equation}
+برای تساوی دوم از هویت فرولانی استفاده شده است. برای اثبات آن، اگر $0<u<v$، از
+\[
+\frac{e^{-ut}-e^{-vt}}{t}=\int_u^v e^{-xt}\,dx
+\]
+و قضیهٔ تونلی برای تابع نامنفی نتیجه می‌شود:
+\[
+\begin{aligned}
+\int_0^\infty\frac{e^{-ut}-e^{-vt}}{t}\,dt
+&=\int_u^v\int_0^\infty e^{-xt}\,dt\,dx\\
+&=\int_u^v\frac{dx}{x}=\log(v/u).
+\end{aligned}
+\]
+برای $u>v$ با تغییر علامت و برای $u=v$ با صفر بودن دو طرف، هویت برقرار می‌ماند. اگر $a=0$ یا $b=0$ باشد، یکی از دو تابع صفر است. در این حالت صورت لگاریتمی رابطه با امتداد پیوسته تفسیر می‌شود و هر دو طرف صفرند.
+
+حال با قرار دادن $a=b$، داریم:
+\[
+\|\phi_a\|_{L^2}^2=\frac{a\log2}{2}.
+\]
+در نتیجه، به دلیل $\sum_cp_c=1$، مربع نرم تصویر هر توزیع ثابت است:
+\begin{equation}\label{eq:app-ch3-js-sphere}
+\boxed{
+\|\Phi(P)\|_{\mathcal H}^2
+=\sum_{c=1}^{K}\|\phi_{p_c}\|_{L^2}^2
+=\frac{\log2}{2}.
+}
+\end{equation}
+بنابراین تمام تصاویر توزیع‌های احتمال روی کره‌ای به شعاع
+$\sqrt{\log2/2}$ در $\mathcal H$ قرار می‌گیرند.
+
+\paragraph{فاصلهٔ دو تصویر و رابطهٔ آن با جذر JSD.}
+با بسط مربع فاصله و جایگذاری رابطهٔ ضرب داخلی:
+\begin{equation}\label{cmp:eq:ch3-js-Hilbert-metric}
+\begin{aligned}
+\|\Phi(P)-\Phi(Q)\|_{\mathcal H}^2
+&=\|\Phi(P)\|^2+\|\Phi(Q)\|^2
+-2\langle\Phi(P),\Phi(Q)\rangle\\
+&=\log2-\frac12\sum_{c=1}^{K}
+\left[
+p_c\log\frac{p_c+q_c}{p_c}
++q_c\log\frac{p_c+q_c}{q_c}
+\right]\\
+&=\frac12\sum_{c=1}^{K}\left[
+p_c\log\frac{2p_c}{p_c+q_c}
++q_c\log\frac{2q_c}{p_c+q_c}
+\right]\\
+&=d_{\mathrm{JS}}(P,Q).
+\end{aligned}
+\end{equation}
+در تمام سطرها، عبارت‌های دارای ضریب صفر با مقدار حدی آن‌ها تفسیر می‌شوند. با تعریف $d_{\sqrt{\mathrm{JS}}}(P,Q):=\sqrt{d_{\mathrm{JS}}(P,Q)}$ نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-js-distance}
+\boxed{
+d_{\sqrt{\mathrm{JS}}}(P,Q)=\|\Phi(P)-\Phi(Q)\|_{\mathcal H}.
+}
+\end{equation}
+این برابری نشان می‌دهد که نگاشت $\Phi$ نسبت به متریک جذر JSD (نه فاصلهٔ اقلیدسی روی سیمپلکس) \emph{ایزومتریک} است؛ به‌ویژه از یک‌به‌یک بودن نگاشت و خواص نرم هیلبرتی نتیجه می‌شود جذر JSD یک متریک است و:
+\begin{equation}\label{eq:app-ch3-js-triangle}
+d_{\sqrt{\mathrm{JS}}}(P,R)\le
+d_{\sqrt{\mathrm{JS}}}(P,Q)+d_{\sqrt{\mathrm{JS}}}(Q,R).
+\end{equation}
+به‌علاوه، چون همهٔ مؤلفه‌های $\Phi(P)(t)$ و $\Phi(Q)(t)$ نامنفی‌اند، ضرب داخلی آن‌ها نامنفی است. از رابطهٔ مربع فاصله نتیجه می‌شود
+$0\le d_{\mathrm{JS}}(P,Q)\le\log2$؛
+پس فاصله مزبور متناهی و کراندار است.
+
+\section{هندسهٔ تصویر و شباهت نرمال‌شده}
+\paragraph{شباهت تصاویر و رابطهٔ آن با شباهت نرمال‌شده.}
+در ادبیات هسته‌های اطلاعاتی، هسته‌های مبتنی بر جنسن--شنون نیز بررسی شده‌اند \cite{MartinsEtAl2009InformationKernels}. در اینجا شباهت نرمال‌شده را مستقیماً از نمایش هیلبرتی بالا به دست می‌آوریم. از بسط مربع فاصله در رابطه~\eqref{cmp:eq:ch3-js-Hilbert-metric}
+و ثابت بودن نرم‌ها مطابق رابطه~\eqref{eq:app-ch3-js-sphere}،
+رابطه~\eqref{cmp:eq:ch3-js-Hilbert-cosine} در زیربخش
+~\ref{cmp:subsec:ch3-within-class-compactness} نتیجه می‌شود:
+\[
+d_{\mathrm{JS}}(P,Q)=\log2-2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}.
+\]
+با تعریف شباهت نرمال‌شده مطابق رابطه~\eqref{cmp:eq:ch3-decision-js-similarity}،
+$s(P,Q):=1-d_{\mathrm{JS}}(P,Q)/\log2$،
+رابطهٔ آن با شباهت کسینوسی دو تصویر چنین است:
+\begin{equation}\label{cmp:eq:ch3-js-similarity}
+\begin{gathered}
+\frac{\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}}
+{\|\Phi(P)\|_{\mathcal H}\|\Phi(Q)\|_{\mathcal H}}\\
+=\frac{2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}}{\log2}
+=s(P,Q).
+\end{gathered}
+\end{equation}
+بنابراین $d_{\sqrt{\mathrm{JS}}}$ فاصلهٔ هیلبرتی تصاویر است؛
+$s$ نیز شباهت کسینوسی همان تصاویر را نشان می‌دهد.
+هر دو متقارن‌اند و $0\le s(P,Q)\le1$.
+همچنین $s(P,Q)=1$ اگر و فقط اگر $P=Q$.
+
+از نامنفی بودن $\phi_a(t)$
+و مثبت بودن اکید آن برای $a>0$ نتیجه می‌شود
+که $s(P,Q)=0$ دقیقاً در صورت جدا بودن
+تکیه‌گاه‌های $P$ و $Q$ رخ می‌دهد.
+افزون بر این، $s$ یک هستهٔ مثبت نیمه‌معین است.
+برای هر $n\ge1$، توزیع‌های $P_1,\ldots,P_n\in\Delta_K$ و ضرایب حقیقی $\alpha_1,\ldots,\alpha_n$ داریم:
+\begin{equation}\label{eq:app-pd-similarity-psd}
+\begin{aligned}
+\sum_{i,j=1}^{n}\alpha_i\alpha_j s(P_i,P_j)
+&=\frac{2}{\log2}
+\left\|\sum_{i=1}^{n}\alpha_i\Phi(P_i)\right\|_{\mathcal H}^2\\
+&\ge0.
+\end{aligned}
+\end{equation}
+در مقابل، $s$ متریک نیست، زیرا $s(P,P)=1$ است؛ شباهت بزرگ‌تر به معنای فاصلهٔ کوچک‌تر است.
+
+\paragraph{محدودبودن تصویر به ناحیهٔ مجاز کره.}
+خواص این بند به تصویر نگاشت صریح تعریف‌شده در بخش پیشین مربوط‌اند و از همان ساخت استنتاج می‌شوند. برای $P\in\Delta_K$، از
+$\phi_{p_j}(t)=(1-e^{-p_jt})/(2t)\ge0$
+نتیجه می‌شود تمام مؤلفه‌های
+$\Phi(P)(t)$ نامنفی هستند. بنابراین
+تصویر $\Phi(\Delta_K)$ در تقاطع کره و مخروط نامنفی قرار می‌گیرد:
+\begin{equation}\label{cmp:eq:ch3-js-positive-spherical-image}
+\begin{aligned}
+\Phi(\Delta_K)\subsetneq\{f\in\mathcal H:\;&
+\|f\|_{\mathcal H}^2=\tfrac{\log2}{2},\\
+&f_j(t)\ge0\quad\text{برای تقریباً همهٔ }t>0,\ \forall j\}.
+\end{aligned}
+\end{equation}
+\emph{عکس این حکم درست نیست}:
+هر تابع دلخواه نامنفی روی این کره،
+لزوماً به شکل $\Phi(P)$ نیست،
+زیرا هر مؤلفه باید تقریباً همه‌جا با تابع $\phi_{p_j}$ برای ضرایب ثابت $p_j\ge0$ با مجموع یک برابر باشد.
+برای مثال، تابعی که تنها مؤلفهٔ ناصفر آن
+$\sqrt{\log2/2}\,\mathbf1_{[1,2]}(t)$ باشد، عضو تقاطع فوق است، اما تصویر هیچ توزیعی نیست؛ زیرا مؤلفهٔ ناصفر هر تصویر در تمام $t>0$ اکیداً مثبت است.
+از پیوستگی JSD و رابطهٔ فاصلهٔ هیلبرتی نتیجه می‌شود $\Phi$ پیوسته است. سیمپلکس فشرده و $\mathcal H$ هاسدورف است، پس نگاشت پیوستهٔ یک‌به‌یک $\Phi$ هم‌ریختی توپولوژیک (نگاشت دوسویهٔ پیوسته با وارون پیوسته) روی تصویر خود است. در نتیجه، بعد توپولوژیک تصویر همان $K-1$ است، هرچند فضای محیط بی‌نهایت‌بعدی است. تصویر محدب نیست: اگر دو تصویر متمایز با نرم ثابت $r$ را میانگین بگیریم، مربع نرم میانگین برابر $r^2-\|\Phi(P)-\Phi(Q)\|^2/4<r^2$ خواهد بود؛ پس این میانگین خارج از تصویر است.
+به‌علاوه، برای هر دو توزیع
+$P,Q$، ضرب داخلی تصاویر آن‌ها
+نامنفی است؛ بنابراین زاویهٔ هیلبرتی
+این تصاویر در بازه $[0,\pi/2]$ قرار دارد.
+در مقابل، تصاویر بردارهای یک‌داغ
+$e_j$ و $e_k$ برای $j\ne k$
+متعامدند: برای این دو توزیع
+تکیه‌گاه جدا، $d_{\mathrm{JS}}(e_j,e_k)=\log2$
+و از رابطه~\eqref{cmp:eq:ch3-js-Hilbert-cosine}
+ضرب داخلی صفر می‌شود.
+بنابراین تصویر صرفاً زیرمجموعه‌ای از بخش نامنفی کره است، نه تمام آن.
+
+\paragraph{حفظ ترتیب احتمال‌ها در مقایسه با رأس‌های سیمپلکس.}
+یک توزیع $P=(p_1,\ldots,p_K)$ و بردار یک‌داغ $e_c$ را در نظر بگیریم. چون تنها مؤلفه $c$ در تصویر $e_c$ ناصفر است، رابطهٔ ضرب داخلی به‌صورت زیر ساده می‌شود:
+\[
+\langle\Phi(e_c),\Phi(P)\rangle_{\mathcal H}
+=\frac14\left[
+\log(1+p_c)+p_c\log\frac{1+p_c}{p_c}
+\right].
+\]
+با اعمال نرمال‌سازی کسینوسی نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-js-onehot-monotonic}
+\begin{aligned}
+s(e_c,P)
+&=\frac{(1+p_c)\log(1+p_c)-p_c\log p_c}{2\log2},\\
+\frac{d\,s(e_c,P)}{dp_c}
+&=\frac{1}{2\log2}\log\frac{1+p_c}{p_c}>0,
+\qquad 0<p_c<1.
+\end{aligned}
+\end{equation}
+به دلیل پیوستگی تابع در $p_c=0$ و $p_c=1$، این شباهت در کل $[0,1]$ اکیداً صعودی است؛ بنابراین:
+\[
+p_c>p_r\quad\Longleftrightarrow\quad
+s(e_c,P)>s(e_r,P).
+\]
+پس انتخاب بیشترین شباهت با بردارهای یک‌داغ،
+ترتیب احتمالات را حفظ می‌کند.
+از طرف دیگر،
+\[
+d_{\sqrt{\mathrm{JS}}}(e_c,P)^2
+=\log2\,[1-s(e_c,P)].
+\]
+بنابراین انتخاب کمترین فاصله نیز همین ترتیب را دارد.
+این خاصیت به مقایسه با بردارهای یک‌داغ اختصاص دارد.
+برای مقایسه با توزیع‌های دلخواه، چنین رابطه‌ای میان ترتیب مؤلفه‌ها و ترتیب شباهت‌ها لزوماً برقرار نیست.
+
+\section{تحدب و تعیین توزیع‌های دورترین}
+\paragraph{تحدب مشترک واگرایی و تقعر مشترک شباهت.}
+تحدب مشترک JSD از تحدب مشترک KL و خطی بودن مخلوط نتیجه می‌شود \cite[2.7]{CoverThomas2006}. برای مطالعهٔ مستقیم ساختار این واگرایی، در ادامه از معیار هسین \cite[3.1]{BoydVandenberghe2004ConvexOptimization} استفاده می‌کنیم. برای مشتق‌گیری، صورت جمع مؤلفه‌ای JSD را به مختصات نامنفی مستقل از قید مجموع یک امتداد می‌دهیم. با ثابت گرفتن $Q$ و برای $p_c>0$، داریم:
+\[
+\frac{\partial^2d_{\mathrm{JS}}(P,Q)}{\partial p_c^2}
+=\frac{q_c}{2p_c(p_c+q_c)}\ge0,
+\qquad
+\frac{\partial^2d_{\mathrm{JS}}(P,Q)}
+{\partial p_c\partial p_r}=0\quad(c\ne r).
+\]
+بنابراین JSD نسبت به $P$ محدب و $s(P,Q)$ نسبت به $P$ مقعر است. به دلیل تقارن، حکم مشابه برای $Q$ با ثابت‌بودن $P$ نیز برقرار است. نتیجه به مرز سیمپلکس با پیوستگی تعمیم می‌یابد.
+
+برای اثبات تحدب مشترک نیز تابع اسکالر
+\[
+f(p,q)=\tfrac12[p\log p+q\log q-(p+q)\log((p+q)/2)]
+\]
+را در نظر بگیرید که $d_{\mathrm{JS}}(P,Q)=\sum_jf(p_j,q_j)$ است. برای $p,q>0$، هسین آن برابر است با
+\begin{equation}\label{eq:app-pd-js-joint-convexity}
+\nabla^2 f(p,q)=\frac{1}{2(p+q)}
+\begin{pmatrix}
+q/p&-1\\
+-1&p/q
+\end{pmatrix}.
+\end{equation}
+برای هر $u,v\in\mathbb R$، فرم درجه‌دوم این ماتریس برابر
+$(\sqrt{q/p}\,u-\sqrt{p/q}\,v)^2/[2(p+q)]\ge0$
+است. پس JSD نسبت به زوج $(P,Q)$ نیز محدب است؛ نتیجه با پیوستگی به مرز تعمیم می‌یابد. ازاین‌رو، طبق رابطه~\eqref{cmp:eq:ch3-js-similarity}، شباهت $s$ نسبت به زوج توزیع‌ها مقعر است.
+
+\paragraph{شبه‌تحدب جذر جنسن--شنون.}
+با وجود تحدب مشترک JSD، جذر آن در مختصات سیمپلکس
+عموماً محدب نیست. برای $K=2$، $P=Q_1=(1,0)$
+و $Q_2=(0,1)$، داریم:
+\begin{equation}\label{eq:app-pd-sqrt-js-nonconvex}
+d_{\sqrt{\mathrm{JS}}}(P,(Q_1+Q_2)/2)
+=\sqrt{\tfrac34\log(4/3)}
+>\tfrac12\sqrt{\log2}
+=\tfrac12\bigl[d_{\sqrt{\mathrm{JS}}}(P,Q_1)
++d_{\sqrt{\mathrm{JS}}}(P,Q_2)\bigr].
+\end{equation}
+نامساوی اکید از $(4/3)^3>2$ حاصل می‌شود؛ پس جذر JSD حتی نسبت به یک آرگومان با ثابت بودن آرگومان دیگر محدب نیست.
+بااین‌حال جذر JSD شبه‌محدب مشترک است؛ با استفاده از تعریف استاندارد شبه‌تحدب بر اساس مجموعه‌های زیرتراز \cite[3.4]{BoydVandenberghe2004ConvexOptimization} این حکم مستقیماً از تحدب JSD به دست می‌آید، زیرا برای هر $a\ge0$، مجموعهٔ زیرتراز آن
+\[
+\{(P,Q)\in\Delta_K^2:d_{\sqrt{\mathrm{JS}}}(P,Q)\le a\}
+=\{(P,Q)\in\Delta_K^2:d_{\mathrm{JS}}(P,Q)\le a^2\}
+\]
+به دلیل تحدب مشترک JSD محدب است و برای $a<0$ تهی است (رابطه~\eqref{eq:app-pd-sqrt-js-quasiconvex}). به دلیل صعودی بودن اکید جذر و نزولی بودن اکید تبدیل به شباهت، برای هر $P,Q,R\in\Delta_K$ داریم (رابطه~\eqref{eq:app-pd-js-order-equivalence}):
+\[
+\begin{aligned}
+d_{\mathrm{JS}}(P,Q)\le d_{\mathrm{JS}}(P,R)
+&\iff d_{\sqrt{\mathrm{JS}}}(P,Q)\le d_{\sqrt{\mathrm{JS}}}(P,R)\\
+&\iff s(P,Q)\ge s(P,R).
+\end{aligned}
+\]
+پس مجموعهٔ بیشینه‌سازها و کمینه‌سازهای جذر با JSD یکسان است.
+این هم‌ارزی به مقایسهٔ مقادیر منفرد مربوط است، نه
+به میانگین‌ها یا تفاضل فاصله‌ها. برای مثال، اگر
+$z_1,\ldots,z_m$ مقادیر JSD باشند، تقعر جذر می‌دهد:
+\begin{equation}\label{eq:app-pd-js-mean-sqrt}
+\frac1m\sum_{i=1}^{m}\sqrt{z_i}
+\le\sqrt{\frac1m\sum_{i=1}^{m}z_i},
+\end{equation}
+که در صورت نابرابری مقادیر، اکید است. برای دو مقدار
+$a>b\ge0$ نیز $\sqrt a-\sqrt b=(a-b)/(\sqrt a+\sqrt b)$؛
+پس اندازهٔ حاشیه با تبدیل جذر تغییر می‌کند و
+ترتیب تفاضل‌ها نیز لزوماً حفظ نمی‌شود.
+
+\paragraph{بیشینهٔ ناهمانندی جنسن--شنون از یک توزیع ثابت.}
+تعیین توزیع‌های دورترین از یک توزیع ثابت، کاربرد نامساوی ینسن و تحدب توابع روی سیمپلکس \cite[3.1]{BoydVandenberghe2004ConvexOptimization} در مسئلهٔ بیشینه‌سازی JSD است. در اینجا مقدار بیشینه و مجموعهٔ همهٔ بیشینه‌سازها را مستقیماً از خواص قبلی استنتاج می‌کنیم. می‌خواهیم نشان دهیم برای هر
+$P=(p_1,\ldots,p_K)\in\Delta_K$،
+بیشینه فاصله تا $Q\in\Delta_K$
+در دست‌کم یکی از رأس‌های $e_j$
+سیمپلکس به‌دست می‌آید.
+از تحدب مشترک اثبات‌شده در رابطه~\eqref{eq:app-pd-js-joint-convexity}،
+$Q\mapsto d_{\mathrm{JS}}(P,Q)$
+روی تمام سیمپلکس محدب است.
+هر $Q$ را به شکل ترکیب محدب
+$Q=\sum_{j=1}^{K}q_je_j$ می‌نویسیم.
+از نامساوی ینسن داریم (رابطهٔ~\eqref{eq:app-ch3-js-farthest-vertex-convexity}):
+\[
+d_{\mathrm{JS}}(P,Q)
+\le\sum_j q_j d_{\mathrm{JS}}(P,e_j)
+\le\max_j d_{\mathrm{JS}}(P,e_j).
+\]
+از طرف دیگر، خود رأس‌ها
+عضو $\Delta_K$ هستند؛
+پس این کران قابل‌دستیابی است و
+دست‌کم یکی از رأس‌ها بیشینه‌ساز است.
+برای مشخص‌کردن رأس دورتر،
+رابطه~\eqref{eq:app-ch3-js-onehot-monotonic}
+به ما می‌دهد:
+\begin{equation}\label{eq:app-ch3-js-farthest-vertex-formula}
+\begin{aligned}
+d_{\mathrm{JS}}(P,e_j)
+&=\log2\,[1-s(P,e_j)]\\
+&=\log2-\frac12\left[
+(1+p_j)\log(1+p_j)-p_j\log p_j
+\right].
+\end{aligned}
+\end{equation}
+با قرارداد $0\log0=0$ و
+پیوستگی در کرانه‌ها، تابع
+$g(p)=(1+p)\log(1+p)-p\log p$
+روی $[0,1]$ اکیداً صعودی است؛
+زیرا برای $0<p<1$ داریم
+$g'(p)=\log((1+p)/p)>0$.
+پس $j_*\in\arg\min_jp_j$
+رأسی با \emph{کمترین شباهت}
+و \emph{بیشترین فاصله} خواهد بود.
+اگر $p_*=\min_jp_j$ باشد،
+مقدار دقیق بیشینه عبارت است از:
+\begin{equation}\label{eq:app-ch3-js-max-distance-value}
+\boxed{
+\max_{Q\in\Delta_K}d_{\sqrt{\mathrm{JS}}}(P,Q)^2
+=\log2-\frac12\left[
+(1+p_*)\log(1+p_*)-p_*\log p_*
+\right].
+}
+\end{equation}
+در نتیجه اگر همهٔ مؤلفه‌های $P$
+مثبت باشند، بیشترین فاصله
+از کران عمومی $\sqrt{\log2}$
+\emph{کوچک‌تر} است.
+اگر دست‌کم یک مؤلفه صفر باشد،
+بیشترین فاصله برابر
+$\sqrt{\log2}$ خواهد بود.
+در حالت اخیر، اگر دست‌کم دو مؤلفهٔ $P$ صفر باشند،
+بیشینه‌سازهای غیررأسی نیز وجود دارند. هر $Q$ با تکیه‌گاه محدود به
+مؤلفه‌های صفر $P$، تکیه‌گاهی جدا از $P$
+و فاصلهٔ بیشینه دارد.
+برای نمونه، در $K=3$ داریم:
+\[
+P=(1,0,0),\qquad
+Q=\left(0,\frac12,\frac12\right).
+\]
+این مثال یک بیشینه‌ساز غیررأسی است.
+صورت معادل نتیجه:
+\begin{equation}\label{cmp:eq:ch3-js-farthest-vertex}
+\max_{Q\in\Delta_K}d_{\sqrt{\mathrm{JS}}}(P,Q)
+=d_{\sqrt{\mathrm{JS}}}(P,e_{j_*}),\qquad
+j_*\in\arg\min_jp_j.
+\end{equation}
+می‌توان مجموعهٔ همهٔ بیشینه‌سازها را نیز مشخص کرد. اگر $p_*>0$ باشد، مشتق دوم تابع $q\mapsto f(p_j,q)$ برای $q>0$ برابر $p_j/[2q(p_j+q)]>0$ است. بنابراین این تابع با امتداد پیوسته تا $q=0$ اکیداً محدب است و مجموع آن‌ها روی سیمپلکس نیز اکیداً محدب است. هر نقطهٔ غیررأسی ترکیبی محدب و غیربدیهی از دست‌کم دو رأس است؛ نامساوی اکید ینسن نشان می‌دهد مقدار آن کمتر از بیشینهٔ مقادیر رأسی است. پس در حالت تکیه‌گاه کامل، همهٔ بیشینه‌سازها و فقط آن‌ها رأس‌های متناظر با کمترین مؤلفه‌اند. اگر $p_*=0$ باشد، از شرط تساوی کران بالای JSD نتیجه می‌شود همهٔ بیشینه‌سازها دقیقاً توزیع‌های دارای تکیه‌گاه جدا از $P$ هستند:
+\begin{equation}\label{eq:app-pd-all-maximizers}
+\arg\max_{Q\in\Delta_K}d_{\sqrt{\mathrm{JS}}}(P,Q)
+=
+\begin{cases}
+\{e_j:p_j=p_*\},&p_*>0,\\
+\{Q\in\Delta_K:\operatorname{supp}(Q)\subseteq\{j:p_j=0\}\},&p_*=0.
+\end{cases}
+\end{equation}
+بنابراین وجود یک رأس دورترین همواره تضمین شده است؛ بیشینه‌ساز غیررأسی دقیقاً هنگامی وجود دارد که دست‌کم دو مؤلفهٔ $P$ صفر باشند.
+
+\paragraph{خلاصهٔ روابط رأسی و کران‌های تیز.}
+با استفاده از نتایج پیشین، برای توزیع ثابت
+$P=(p_1,\ldots,p_K)$، می‌نویسیم
+$p_{\min}=\min_jp_j$ و $p_{\max}=\max_jp_j$.
+در واگرایی کولبک--لایبلر، رابطه~\eqref{eq:app-pd-kl-vertex-values}
+نتیجه می‌دهد:
+\begin{equation}\label{cmp:eq:ch3-kl-vertex-bounds}
+-\log p_{\max}\le d_{\mathrm{KL}}(e_j,P)
+\le-\log p_{\min}.
+\end{equation}
+با قرارداد $-\log0=+\infty$، هر دو کران رأسی تیزند.
+برای هر $Q\in\Delta_K$ نیز از
+رابطه~\eqref{eq:app-pd-kl-fixed-distribution-bound}
+و حالت مرزی بررسی‌شده در ادامهٔ آن، داریم
+$0\le d_{\mathrm{KL}}(Q,P)\le-\log p_{\min}$.
+در جهت معکوس، بیشینهٔ $d_{\mathrm{KL}}(P,Q)$ نسبت به $Q\in\Delta_K$ نامتناهی است.
+
+برای خانوادهٔ جنسن--شنون، با همان تابع کمکی
+$g(p)=(1+p)\log(1+p)-p\log p$ از بحث پیشین،
+روابط~\eqref{eq:app-ch3-js-onehot-monotonic}
+و~\eqref{eq:app-ch3-js-farthest-vertex-formula}
+را می‌توان به‌صورت زیر خلاصه کرد (رابطهٔ~\eqref{cmp:eq:ch3-js-family-vertex-values}):
+\[
+\begin{aligned}
+d_{\mathrm{JS}}(P,e_j)&=\log2-\tfrac12g(p_j),\\
+d_{\sqrt{\mathrm{JS}}}(P,e_j)&=\sqrt{\log2-\tfrac12g(p_j)},\\
+s(P,e_j)&=\frac{g(p_j)}{2\log2}.
+\end{aligned}
+\]
+از اکیداً صعودی‌بودن $g$، کران‌های تیز زیر برای
+مقایسه با رأس‌ها به دست می‌آیند:
+\begin{equation}\label{cmp:eq:ch3-js-family-vertex-bounds}
+\begin{aligned}
+\log2-\tfrac12g(p_{\max})
+&\le d_{\mathrm{JS}}(P,e_j)
+\le\log2-\tfrac12g(p_{\min}),\\
+\sqrt{\log2-\tfrac12g(p_{\max})}
+&\le d_{\sqrt{\mathrm{JS}}}(P,e_j)
+\le\sqrt{\log2-\tfrac12g(p_{\min})},\\
+\frac{g(p_{\min})}{2\log2}
+&\le s(P,e_j)\le\frac{g(p_{\max})}{2\log2}.
+\end{aligned}
+\end{equation}
+از روابط~\eqref{eq:app-ch3-js-max-distance-value}
+و~\eqref{eq:app-pd-all-maximizers}، برای هر
+$Q\in\Delta_K$ نیز کران‌های تیز زیر برقرارند:
+\begin{equation}\label{cmp:eq:ch3-js-family-fixed-distribution-bounds}
+\begin{aligned}
+0&\le d_{\mathrm{JS}}(P,Q)
+\le\log2-\tfrac12g(p_{\min}),\\
+0&\le d_{\sqrt{\mathrm{JS}}}(P,Q)
+\le\sqrt{\log2-\tfrac12g(p_{\min})},\\
+\frac{g(p_{\min})}{2\log2}&\le s(P,Q)\le1.
+\end{aligned}
+\end{equation}
+کران‌های متناظر با بیشترین نزدیکی در $Q=P$ و
+کران‌های متناظر با بیشترین ناهمانندی در توزیع‌های
+مشخص‌شده در رابطه~\eqref{eq:app-pd-all-maximizers}
+محقق می‌شوند. در صورت تکیه‌گاه کامل $P$، بیشترین
+ناهمانندی به کران عمومی $\log2$ یا $\sqrt{\log2}$
+نمی‌رسد؛ و کمترین شباهت نیز اکیداً مثبت است.
+

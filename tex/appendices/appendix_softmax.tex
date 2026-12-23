@@ -1,0 +1,185 @@
+% !TeX root=../../main.tex
+\chapter{خواص نرمال‌سازی با بیشینهٔ هموار}
+\label{app:ch3-softmax}
+در این پیوست، ابتدا تعریف نرمال‌سازی با بیشینهٔ هموار و صورت ماسک‌دار آن را یادآوری می‌کنیم؛ سپس خواص مورد استفاده در فصل~\ref{cmp:ch:method}، اثر دما و تثبیت نرم بردار امتیازها را اثبات می‌کنیم.
+
+\section{خواص نرمال‌سازی با بیشینهٔ هموار و نرمال‌سازی بردار امتیازها}
+\label{app:ch3-softmax-properties}
+مطابق رابطه~\eqref{cmp:eq:ch3-fixed-policy-softmax} در بخش~\ref{cmp:subsec:ch3-parametric-feature-policy}، برای یک سطر از امتیازهای انتخاب ویژگی و مجموعهٔ مجاز ناتهی $A\subseteq A_D$، صورت ماسک‌دار نرمال‌سازی چنین است:
+\[
+p_A(b)=
+\begin{cases}
+\dfrac{\exp(z_b)}{\sum_{u\in A}\exp(z_u)},& b\in A,\\
+0,& b\in A_D\setminus A.
+\end{cases}
+\]
+در اینجا $A_D$ مجموعهٔ ویژگی‌های دادهٔ مرجع است و امتیازهای گزینه‌های مجاز متناهی‌اند. در مدل، $A=A_{X_i}$ مجموعهٔ ویژگی‌های موجود نمونهٔ جاری $X_i$ و $z_b$ امتیاز انتخاب ویژگی $b$ در سطر موردنظر است. احتمال‌های مجاز مثبت‌اند و مجموعشان یک است. برای دو ماسک ناتهی $A,A'\subseteq A_D$، اگر امتیازهای دو گزینهٔ مشترک $b,u\in A\cap A'$ ثابت بمانند، با حذف مخرج مشترک داریم (رابطه~\eqref{cmp:eq:ch3-masked-softmax-log-ratio}):
+\[
+\log\frac{p_A(b)}{p_A(u)}
+=\log\frac{p_{A'}(b)}{p_{A'}(u)}=z_b-z_u.
+\]
+بنابراین تغییر ماسک نسبت احتمال‌های این دو گزینه را تغییر نمی‌دهد. همچنین با ماسک ثابت، افزودن ثابت $h\in\mathbb R$ به تمام امتیازهای مجاز توزیع را تغییر نمی‌دهد، زیرا برای هر $b\in A$ داریم:
+\[
+\frac{\exp(z_b+h)}{\sum_{u\in A}\exp(z_u+h)}
+=\frac{\exp(z_b)}{\sum_{u\in A}\exp(z_u)}=p_A(b).
+\]
+احتمال گزینه‌های خارج از ماسک نیز همچنان صفر است.
+
+در ادامه، صورت بدون ماسک معرفی‌شده در رابطه~\eqref{cmp:eq:ch3-score-softmax-map} را روی بردار امتیاز متناهی $v\in\mathbb R^K$، با $K\ge2$، بررسی می‌کنیم:
+\[
+\operatorname{Softmax}(v)_c=\frac{\exp(v_c)}{\sum_{r=1}^K\exp(v_r)},\qquad c=1,\ldots,K.
+\]
+در این تحلیل، بردارها ستونی‌اند، $\mathbf1$ بردار همه‌یک با بعد متناسب و $\tau>0$ دمای عمومی است (در زیربخش~\ref{cmp:subsec:ch3-label-probability-vector}، $\tau_\psi$ برای سنجهٔ $\psi$). همهٔ مؤلفه‌های خروجی مثبت‌اند و مجموعشان یک است.
+
+\paragraph{حفظ ترتیب و ناوردایی انتقال و مقیاس.}
+از حذف مخرج مشترک و صعودی‌بودن تابع نمایی نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-softmax-order}
+\begin{aligned}
+\log\frac{\operatorname{Softmax}(v)_c}{\operatorname{Softmax}(v)_r}&=v_c-v_r,\\
+v_c>v_r&\iff \operatorname{Softmax}(v)_c>\operatorname{Softmax}(v)_r,\\
+\arg\max_c \operatorname{Softmax}(av)_c&=\arg\max_c v_c\quad(a>0).
+\end{aligned}
+\end{equation}
+تساوی مؤلفه‌ها نیز حفظ می‌شود. برای هر $b\in\mathbb R$:
+\begin{equation}\label{eq:app-ch3-softmax-translation}
+\operatorname{Softmax}(v+b\mathbf1)_c
+=\frac{e^{v_c+b}}{\sum_re^{v_r+b}}
+=\frac{e^{v_c}}{\sum_re^{v_r}}=\operatorname{Softmax}(v)_c.
+\end{equation}
+اگر $\operatorname{Softmax}(v)=\operatorname{Softmax}(w)$، برابری نسبت احتمال‌های هر دو مؤلفه
+در رابطه~\eqref{eq:app-ch3-softmax-order} نتیجه می‌دهد
+$v_c-v_r=w_c-w_r$ برای تمام $c,r$. با ثابت‌گرفتن
+$r$، اختلاف $v_c-w_c$ مستقل از $c$ است. عکس گزاره
+از ناوردایی انتقال به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-softmax-equality}
+\operatorname{Softmax}(v)=\operatorname{Softmax}(w)\iff\exists b\in\mathbb R:\ v-w=b\mathbf1.
+\end{equation}
+با جایگذاری $w=av$ برای $a>0$، شرط برابری خروجی در تغییر مقیاس به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-softmax-scale-equality}
+\operatorname{Softmax}(av)=\operatorname{Softmax}(v)\iff (a=1)\ \lor\
+(v\in\operatorname{span}\{\mathbf1\}).
+\end{equation}
+زیرا برای $a\ne1$، شرط $(a-1)v=b\mathbf1$ دقیقاً
+معادل ثابت‌بودن مؤلفه‌هاست. بردار ثابت به توزیع
+یکنواخت نگاشته می‌شود. بنابراین تغییر مثبت مقیاس
+در سایر حالت‌ها همواره توزیع را تغییر می‌دهد.
+افزودن یک بردار دلخواه نیز فقط هنگامی توزیع را
+حفظ می‌کند که آن بردار ثابت باشد.
+
+\paragraph{کران احتمال و رفتار حدی دما.}
+برای اثبات کران عمومی رابطه~\eqref{cmp:eq:ch3-margin-softmax-ceiling}، اگر $|v_c|\le B$ برای تمام $c$، با $B\ge0$ و
+$\tau>0$ داریم:
+\begin{equation}\label{eq:app-ch3-margin-softmax-box-bound}
+\operatorname{Softmax}(v/\tau)_c
+=\frac{1}{1+\sum_{r\ne c}e^{(v_r-v_c)/\tau}}
+\le\frac{1}{1+(K-1)e^{-2B/\tau}}.
+\end{equation}
+نامساوی از $v_r-v_c\ge-2B$ حاصل می‌شود.
+برای $B>0$ تساوی دقیقاً در $v_c=B$ و
+$v_r=-B$ برای تمام $r\ne c$ رخ می‌دهد؛ برای $B=0$
+تنها بردار مجاز صفر است و تساوی برقرار است.
+این کران در مکعب امتیازها تیز است و دست‌یافتنی
+بودن آن برای بازنمایی‌های مدل را تضمین نمی‌کند.
+برای هر مؤلفهٔ بیشینه‌ساز $c$، اختلاف‌های $v_c-v_r$ نامنفی‌اند. بنابراین با کاهش $\tau>0$، هر جملهٔ $\exp(-(v_c-v_r)/\tau)$ در مخرج رابطهٔ بالا افزایش نمی‌یابد و در نتیجه احتمال مؤلفهٔ بیشینه‌ساز کاهش نمی‌یابد. اگر مؤلفه‌های $v$ همگی برابر نباشند، دست‌کم یکی از اختلاف‌ها مثبت است و این افزایش احتمال اکید خواهد بود.
+برای بررسی رفتار حدی دما، $m=\max_r v_r$ و
+$M=\arg\max_r v_r$ را در نظر می‌گیریم و با ناوردایی
+انتقال، $\operatorname{Softmax}(v/\tau)_c=e^{(v_c-m)/\tau}/\sum_r
+e^{(v_r-m)/\tau}$ می‌نویسیم. هنگام $\tau\downarrow0$
+جمله‌های متناظر با $M$ یک و سایر جمله‌ها به صفر
+میل می‌کنند. برای $\tau\to\infty$ همهٔ جمله‌های
+نمایی به یک میل می‌کنند. بنابراین:
+\begin{equation}\label{eq:app-ch3-softmax-temperature-limits}
+\begin{aligned}
+\lim_{\tau\to\infty}\operatorname{Softmax}(v/\tau)_c&=1/K,\\
+\lim_{\tau\downarrow0}\operatorname{Softmax}(v/\tau)_c
+&=\begin{cases}1/|M|,&c\in M,\\0,&c\notin M.\end{cases}
+\end{aligned}
+\end{equation}
+برای دو بردار متناهی $v,w$ و دماهای مثبت $\tau,\tau'$،
+با استفاده از رابطه~\eqref{eq:app-ch3-softmax-equality}:
+\begin{equation}\label{eq:app-ch3-softmax-affine-temperature}
+\operatorname{Softmax}(w/\tau')=\operatorname{Softmax}(v/\tau)
+\iff \exists b\in\mathbb R:\ w=(\tau'/\tau)v+b\mathbf1.
+\end{equation}
+پس دما تنها اختلاف مقیاس مثبت مشترک را، به‌علاوهٔ
+انتقال مشترکی که خود نگاشت حذف می‌کند، جبران می‌کند.
+برای یک جفت بردار، شرط بالا لازم و کافی است؛ برای
+تمام نمونه‌ها با دو دمای ثابت، ضریب $\tau'/\tau$
+باید در همهٔ نمونه‌ها یکسان باشد.
+
+\paragraph{نرمال‌سازی نرم بردار حاشیه‌ها.}
+مطابق رابطه~\eqref{cmp:eq:ch3-margin-norm-scaling}، برای بردار متناهی حاشیه‌ها $g\in\mathbb R^K$ و $q\in\{1,2\}$، ابتدا مرکزکردن و سپس تثبیت نرم را به‌صورت زیر تعریف می‌کنیم:
+\[
+\overline g=K^{-1}\sum_cg_c,\qquad v=g-\overline g\mathbf1,\qquad
+z=\begin{cases}v/\|v\|_q,&v\ne0,\\0,&v=0.\end{cases}
+\]
+بردار احتمال متناظر $\operatorname{Softmax}(z/\tau)$ است.
+اگر $g'=ag+b\mathbf1$ با $a>0$، داریم
+$\overline g'=a\overline g+b$ و $v'=av$.
+از همگنی نرم برای $q\in\{1,2\}$ و $v\ne0$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-margin-norm-invariance}
+\frac{v'}{\|v'\|_q}=\frac{av}{a\|v\|_q}
+=\frac{v}{\|v\|_q}.
+\end{equation}
+در حالت $v=0$، هر دو بردار مرکز‌شده صفرند و
+قرارداد امتیاز صفر اعمال می‌شود. برای $K=2$ و $v\ne0$،
+$v=(t,-t)^\top$ با $t\ne0$ است، بنابراین
+$\|v\|_q=2^{1/q}|t|$ و
+\begin{equation}\label{eq:app-ch3-binary-margin-norm}
+\frac{v}{\|v\|_q}=
+\frac{\operatorname{sgn}(t)}{2^{1/q}}(1,-1)^\top.
+\end{equation}
+پس مقدار $|t|$ به‌طور کامل حذف می‌شود و در هر ناحیه
+با علامت ثابت $t$، نگاشت نرمال‌شده ثابت است.
+
+برای بردار نرمال‌شدهٔ $z$ که در ابتدای این بند تعریف شد، اگر $q=1$ باشد، داریم
+$|z_c-z_r|\le |z_c|+|z_r|\le1$ برای $c\ne r$.
+برای $q=2$، از نامساوی کوشی--شوارتس داریم
+$|z_c-z_r|\le\sqrt2\|z\|_2\le\sqrt2$.
+با تعریف $C_1=1$ و $C_2=\sqrt2$، برای هر دو نرم
+و هر $\tau>0$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-margin-norm-bound}
+|z_c-z_r|\le C_q,\qquad
+\operatorname{Softmax}(z/\tau)_c\le\frac{1}{1+(K-1)e^{-C_q/\tau}}.
+\end{equation}
+کران احتمال با جایگذاری $z_r-z_c\ge -C_q$ در مخرج رابطه~\eqref{eq:app-ch3-margin-softmax-box-bound} حاصل می‌شود. این کران برای بردار صفر نیز برقرار است.
+
+\paragraph{کران تیز احتمال پس از تثبیت نرم.}
+برای بردار مرکز‌شدهٔ رابطهٔ~\eqref{cmp:eq:ch3-margin-norm-scaling} می‌توان از شرط $\sum_r z_r=0$ نیز استفاده کرد. برای $q=1$، مجموع مؤلفه‌های مثبت حداکثر $1/2$ است. برای $q=2$، با نامساوی کوشی--شوارتس داریم
+$z_c=(e_c-\mathbf1/K)^\top z\le\sqrt{(K-1)/K}$،
+که $e_c$ بردار واحد مختصهٔ $c$ است. از طرف دیگر، میانگین امتیاز رقبا $-z_c/(K-1)$ است. پس از نامساوی ینسن نتیجه می‌شود
+\[
+\sum_{r\ne c}\exp((z_r-z_c)/\tau)
+\ge (K-1)\exp\!\left(-\frac{Kz_c}{(K-1)\tau}\right).
+\]
+با جایگذاری دو کران بالا در مخرج احتمال به دست می‌آوریم
+\begin{equation}\label{eq:app-ch3-normalized-general-pmax}
+\operatorname{Softmax}(z/\tau)_c
+\le
+\begin{cases}
+\bigl[1+(K-1)\exp\!\bigl(-K/(2(K-1)\tau)\bigr)\bigr]^{-1},&q=1,\\
+\bigl[1+(K-1)\exp\!\bigl(-\sqrt{K/(K-1)}/\tau\bigr)\bigr]^{-1},&q=2.
+\end{cases}
+\end{equation}
+در هر دو حالت، با انتخاب $z_c$ برابر کران بالای آن و $z_r=-z_c/(K-1)$ برای همهٔ رقبا، نرم متناظر یک می‌شود و تساوی برقرار است. تیزی کران روی مجموعهٔ بردارهای مرکز‌شده با نرم واحد، دست‌یابی به آن را برای یک گراف و خانوادهٔ سیاست مشخص تضمین نمی‌کند.
+
+\section{تغییر احتمال انتخاب ویژگی در یک سطر بدون ماسک}
+\label{app:ch3-unmasked-logpolicy-proof}
+برای یک سطر آغاز یا میانی در زنجیرهٔ انتخاب ویژگی زیربخش~\ref{cmp:subsec:ch3-noise-selection}، امتیازهای متناهی $z$ را روی تمام ویژگی‌های $A_D$ نرمال می‌کنیم و $p_b(z)=\exp(z_b)/\sum_{u\in A_D}\exp(z_u)$ می‌گذاریم. از رابطهٔ~\eqref{eq:app-ch3-gradient-log-policy-differential} در پیوست~\ref{app:ch3-gradient-derivations}، برای هر گروه $A_0\subseteq A_D$ و مکمل آن $\overline A_0$ داریم
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-differential}
+\mathrm d\log p_b=\mathrm dz_b
+-\sum_{u\in A_0}p_u\,\mathrm dz_u
+-\sum_{u\in\overline A_0}p_u\,\mathrm dz_u.
+\end{equation}
+برای گذار از وضعیت $t$ به $t+1$، به اختصار $\Delta z=\Delta z^{(t)}=z^{(t+1)}-z^{(t)}$ و $\Delta\log p_b=\Delta\log p_b^{(t)}$ می‌نویسیم. با تشکیل نسبت دو احتمال و خارج‌کردن عامل نرمال‌سازی پیشین از مخرج، دقیقاً داریم
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-finite}
+\Delta\log p_b
+=\log\frac{p_b(z+\Delta z)}{p_b(z)}
+=\Delta z_b-\log\sum_{u\in A_D}p_u(z)e^{\Delta z_u},
+\qquad z=z^{(t)}.
+\end{equation}
+در تفاضل دو تغییر، جملهٔ مشترک حذف می‌شود. در نتیجه
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-ratio}
+\Delta\log(p_a/p_b)=\Delta z_a-\Delta z_b.
+\end{equation}
+اگر تنها امتیازهای گروه $A_0$ تغییر کنند، نسبت احتمال هر دو ویژگی در $\overline A_0$ ثابت می‌ماند، هرچند احتمال هر یک می‌تواند تغییر کند. این محاسبه برای مجموعهٔ ثابت ویژگی‌هاست. هنگام افزودن یک ویژگی، مخرج نرمال‌سازی جمله‌ای تازه دارد و رابطهٔ~\eqref{cmp:eq:ch3-noise-logpolicy-finite} به این صورت قابل استفاده نیست.

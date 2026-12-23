@@ -1,0 +1,1119 @@
+% !TeX root=../../main.tex
+\chapter{اثبات‌ها و محاسبات تکمیلی گرادیان}
+\label{app:ch3-gradient-derivations}
+
+در این پیوست، روابط بخش~\ref{cmp:sec:ch3-gradient-calculation}
+را به ترتیب انتشار مشتق اثبات می‌کنیم: از زیان به
+ناهمانندی‌ها، از آن‌ها به بازنمایی‌ها و مراکز، از بازنمایی
+به توزیع آغاز و انتقال‌های گشت، و سرانجام به پارامترهای سیاست.
+قاعدهٔ زنجیره‌ای و انتشار پس‌رونده اصول استاندارد
+مشتق‌گیری خودکارند~\cite{BaydinEtAl2018AutomaticDifferentiation}؛
+در اینجا صورت آن‌ها را برای ساختار خاص مدل استخراج می‌کنیم.
+دادهٔ مرجع، برچسب‌ها، گراف، ماسک‌ها، ضرایب گشت و
+پارامترهای ثابت تابع زیان در محاسبهٔ یک گرادیان تغییر نمی‌کنند.
+فرض می‌کنیم همهٔ ناهمانندی‌های ورودی تابع زیان متناهی‌اند.
+بازنمایی‌ها و توزیع‌های گشت سطری و بردارهای حساسیت ستونی‌اند.
+
+\section{مشتق تابع زیان نسبت به ناهمانندی‌ها}
+\label{app:ch3-gradient-loss-dissimilarities}
+
+برای سنجهٔ ثابت $\psi$، ناهمانندی‌های رابطهٔ
+\eqref{cmp:eq:ch3-general-center-dissimilarity} را با $d_{i,c}$
+نشان می‌دهیم و در این مرحله آن‌ها را متغیرهای مستقل می‌گیریم.
+
+\subsection{مشتق تابع هدف وزن‌دار و حاشیه‌ها}
+\label{app:ch3-gradient-loss-margin-chain}
+
+در رابطهٔ~\eqref{cmp:eq:ch3-training-weighted-loss} تنها $\ell_i$
+به $d_{i,c}$ وابسته است. پس
+\[
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial d_{i,c}}
+=\frac{\omega_{y_i}}{|D_{y_i}|}
+\frac{\partial\ell_i}{\partial d_{i,c}}.
+\]
+این همان رابطهٔ~\eqref{cmp:eq:ch3-gradient-loss-distance-coefficient} است.
+با جایگذاری $d_{i,c}=-s(\mathscr Y_i,\mathcal V_c)$، علامت حساسیت
+تغییر می‌کند و رابطهٔ~\eqref{cmp:eq:ch3-gradient-loss-similarity-coefficient}
+به دست می‌آید.
+
+در حاشیهٔ $\gamma_{i,c}^{(\psi)}=\min_{u\ne c}d_{i,u}-d_{i,c}$
+از رابطهٔ~\eqref{cmp:eq:ch3-fixed-representation-margin}، اگر رقیب
+$r_i(c)$ در رابطهٔ~\eqref{cmp:eq:ch3-gradient-nearest-rival} یکتا باشد،
+به دلیل متناهی بودن شمار رقبا و پیوستگی اختلاف ناهمانندی‌ها،
+در همسایگی این نقطه نیز همان رقیب نزدیک‌ترین است. پس برای $r=1,\ldots,K$ داریم
+\begin{equation}\label{eq:app-ch3-gradient-margin-distance}
+\frac{\partial\gamma_{i,c}^{(\psi)}}{\partial d_{i,r}}
+=\mathbf1\{r=r_i(c)\}-\mathbf1\{r=c\}.
+\end{equation}
+همچنین از تعریف حاشیهٔ دوتایی در
+رابطه~\eqref{cmp:eq:ch3-training-pairwise-margin}،
+برای $u\ne y_i$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-gradient-pairwise-distance}
+\frac{\partial m_{i,u}^{(\psi)}}{\partial d_{i,r}}
+=\mathbf1\{r=u\}-\mathbf1\{r=y_i\}.
+\end{equation}
+رابطهٔ اخیر به یکتایی هیچ رقیبی نیاز ندارد.
+
+\subsection{استخراج مشتق سه تابع زیان}
+\label{app:ch3-gradient-loss-three-derivatives}
+
+\paragraph{زیان لگاریتمی.}
+در حالت یکتایی نزدیک‌ترین رقیب برای همهٔ
+طبقه‌ها، قاعدهٔ زنجیره‌ای و
+روابط~\eqref{cmp:eq:ch3-training-margin-nll-derivative}
+و~\eqref{eq:app-ch3-gradient-margin-distance}
+نتیجه می‌دهند:
+\[
+\begin{aligned}
+\frac{\partial\ell_i}{\partial d_{i,r}}
+&=\sum_{c=1}^{K}
+\frac{\partial\ell_i}{\partial\gamma_{i,c}^{(\psi)}}
+\frac{\partial\gamma_{i,c}^{(\psi)}}{\partial d_{i,r}}\\
+&=\sum_{c=1}^{K}
+\frac{\widehat p_{i,c}^{(\psi,\tau_\psi)}-Y_{ic}}{\tau_\psi}
+\bigl(\mathbf1\{r=r_i(c)\}-\mathbf1\{r=c\}\bigr).
+\end{aligned}
+\]
+بنابراین رابطه~\eqref{cmp:eq:ch3-gradient-nll-distance}
+برقرار است.
+
+\paragraph{زیان سیگموئیدی.}
+در حالت یکتایی نزدیک‌ترین رقیب طبقهٔ واقعی، از
+روابط~\eqref{cmp:eq:ch3-training-sigmoid-derivative}
+و~\eqref{eq:app-ch3-gradient-margin-distance}
+به دست می‌آید:
+\[
+\begin{aligned}
+\frac{\partial\ell_i}{\partial d_{i,r}}
+&=\frac{\partial\ell_i}{\partial\gamma_{i,y_i}^{(\psi)}}
+\frac{\partial\gamma_{i,y_i}^{(\psi)}}{\partial d_{i,r}}\\
+&=-\frac{\ell_i(1-\ell_i)}{\tau_{\mathrm{SG}}}
+\bigl(\mathbf1\{r=r_i(y_i)\}-\mathbf1\{r=y_i\}\bigr).
+\end{aligned}
+\]
+این همان رابطه~\eqref{cmp:eq:ch3-gradient-sigmoid-distance}
+است.
+
+\paragraph{زیان سافت‌پلاس.}
+از قاعدهٔ زنجیره‌ای روی همهٔ حاشیه‌های دوتایی
+و رابطه~\eqref{eq:app-ch3-gradient-pairwise-distance}
+داریم:
+\[
+\frac{\partial\ell_i}{\partial d_{i,r}}
+=\sum_{u\ne y_i}
+\frac{\partial\ell_i}{\partial m_{i,u}^{(\psi)}}
+\bigl(\mathbf1\{r=u\}-\mathbf1\{r=y_i\}\bigr).
+\]
+برای $r\ne y_i$ فقط جملهٔ $u=r$ باقی
+می‌ماند و برای $r=y_i$ همهٔ جمله‌ها با علامت
+منفی جمع می‌شوند؛ بنابراین
+رابطه~\eqref{cmp:eq:ch3-gradient-softplus-distance}
+حاصل می‌شود. مشتق هر جمله نسبت به حاشیه
+در رابطه~\eqref{cmp:eq:ch3-training-softplus-derivative}
+محاسبه شده است و به انتخاب نزدیک‌ترین رقیب
+وابسته نیست.
+
+\subsection{تساوی نزدیک‌ترین رقبا و مشتق جهت‌دار}
+\label{app:ch3-gradient-loss-ties}
+
+اندیس منتخب $r_i(c)$ در رابطه~
+\eqref{cmp:eq:ch3-gradient-nearest-rival} تعریف شده است.
+برای بررسی تساوی، مجموعهٔ اندیس رقبای فعال را در
+این زیربخش با
+\[
+\mathcal R_i(c):=\arg\min_{r\ne c}d_{i,r}
+\]
+نشان می‌دهیم. برای جهت تغییر
+$\boldsymbol v=(v_1,\ldots,v_K)$ در فضای
+ناهمانندی‌ها، مشتق جهت‌دار یک‌طرفهٔ حاشیه
+برابر است با
+\begin{equation}\label{eq:app-ch3-gradient-margin-directional}
+\lim_{\varepsilon\downarrow0}
+\frac{\min_{u\ne c}(d_{i,u}+\varepsilon v_u)
+-(d_{i,c}+\varepsilon v_c)-\gamma_{i,c}^{(\psi)}}
+{\varepsilon}
+=\min_{u\in\mathcal R_i(c)}v_u-v_c.
+\end{equation}
+زیرا برای $\varepsilon$ مثبت و به‌اندازهٔ کافی
+کوچک، هیچ رقیب غیرفعالی به دلیل شکاف مثبت
+نمی‌تواند به کمینه برسد. اگر همهٔ رقبا فعال
+باشند، رابطه مستقیماً از تعریف کمینه به دست
+می‌آید.
+
+در حالت تساوی چند رقیب، عبارت سمت راست
+به‌طور کلی تابعی خطی از جهت نیست و حاشیه
+مشتق معمول ندارد. مشتق جهت‌دار زیان لگاریتمی
+از جمع مشتق‌های جهت‌دار حاشیه‌ها با ضرایب
+رابطه~\eqref{cmp:eq:ch3-training-margin-nll-derivative}
+و مشتق جهت‌دار زیان سیگموئیدی از ضرب مشتق
+جهت‌دار حاشیهٔ طبقهٔ واقعی در
+رابطه~\eqref{cmp:eq:ch3-training-sigmoid-derivative}
+حاصل می‌شود. ممکن است ترکیب این مشتق‌ها در
+موارد خاص خطی شود؛ بنابراین عدم مشتق‌پذیری
+حاشیه لزوماً به عدم مشتق‌پذیری زیان نمی‌انجامد.
+
+در قرارداد متن، کوچک‌ترین اندیس فعال برای هر
+حاشیه انتخاب می‌شود. برای اثبات سازگاری این انتخاب‌ها
+در فضای ناهمانندی‌ها، جهت مشترک $v_u=u$ را
+در نظر بگیرید. برای $\varepsilon>0$ به‌اندازهٔ کافی کوچک،
+اغتشاش $d_{i,u}+\varepsilon u$ هیچ ترتیب اکید قبلی را
+تغییر نمی‌دهد و هر تساوی را به نفع کوچک‌ترین اندیس
+رفع می‌کند. بنابراین تمام رقبا به‌طور هم‌زمان یکتا
+می‌شوند و ضرایب شاخهٔ منتخب، حد مشتق‌ها در این
+جهت در فضای ناهمانندی‌ها هستند. این استدلال
+دست‌یافتنی بودن چنین جهت تغییری در فضای پارامترهای
+سیاست را تضمین نمی‌کند. همچنین در سطح هر حاشیه، می‌توان
+بردارهای مشتق شاخه‌های فعال را با وزن‌های
+نامنفی و مجموع یک ترکیب کرد؛ در این صورت
+$\mathbf1\{r=r_i(c)\}$ با وزن مربوط به
+رقیب $r$ جایگزین می‌شود (وزن رقبا خارج از
+مجموعهٔ فعال صفر است).
+این‌ها قراردادهای انتشار مشتق در نقطهٔ تساوی‌اند؛
+نباید آن‌ها را با مشتق معمول یا مشتق جهت‌دار
+در تمام جهت‌ها یکی دانست. همچنین در زیان
+لگاریتمی، انتخاب‌های مستقل شاخه‌ها برای حاشیه‌های
+مختلف لزوماً از یک همسایگی مشتق‌پذیر مشترک
+ناشی نمی‌شوند.
+
+\subsection{ناوردایی انتقال مشترک و خاصیت مجموع صفر}
+\label{app:ch3-gradient-loss-zero-sum}
+
+اگر به تمام ناهمانندی‌های نمونهٔ $i$ مقدار
+ثابت $t$ افزوده شود، تمام حاشیه‌های دوتایی
+و حاشیه‌های تعلق بدون تغییر می‌مانند، زیرا
+اختلاف ناهمانندی‌ها ثابت می‌ماند. در نتیجه
+بردار احتمال تخمینی برچسب و هر سه زیان نیز
+ثابت می‌مانند. در نقاط مشتق‌پذیر، مشتق این
+همانی نسبت به $t$ در $t=0$ برابر است با
+\[
+0=\left.\frac{\mathrm d}{\mathrm dt}
+\ell_i(d_{i,1}+t,\ldots,d_{i,K}+t)\right|_{t=0}
+=\sum_{r=1}^{K}\frac{\partial\ell_i}{\partial d_{i,r}}.
+\]
+در قرارداد انتخاب شاخهٔ فعال نیز مجموع
+مؤلفه‌های بردار
+$\mathbf1\{r=r_i(c)\}-\mathbf1\{r=c\}$
+صفر است؛ همین ویژگی برای ترکیب وزن‌دار
+شاخه‌ها برقرار می‌ماند. برای سافت‌پلاس، صفر
+بودن مجموع مستقیماً از
+رابطه~\eqref{cmp:eq:ch3-gradient-softplus-distance}
+نتیجه می‌شود. در نهایت با ضرب در وزن ثابت
+$\omega_{y_i}/|D_{y_i}|$،
+رابطه~\eqref{cmp:eq:ch3-gradient-loss-zero-sum}
+به دست می‌آید.
+
+\section{مشتق سنجه‌های ناهمانندی و شباهت}
+\label{app:ch3-gradient-measures}
+
+در این بخش، روابط مشتق‌گیری
+زیربخش~\ref{cmp:subsec:ch3-gradient-measures}
+را اثبات می‌کنیم. تعریف سنجه‌ها همان تعریف‌های
+زیربخش~\ref{cmp:subsec:ch3-decision-dissimilarities}
+است و تمام لگاریتم‌ها طبیعی‌اند.
+
+\subsection{مشتق‌گیری روی سیمپلکس احتمال}
+\label{app:ch3-gradient-measures-simplex}
+
+برای توزیع‌های دارای مؤلفه‌های اکیداً مثبت،
+فرمول‌های تعریف سنجه را به همسایگی مثبت
+در فضای $\mathbb R^K\times\mathbb R^K$ امتداد
+می‌دهیم و نسبت به مختصات مستقل مشتق می‌گیریم.
+اگر $P$ و $Q$ بر حسب پارامترهای سیاست
+تغییر کنند و مجموع مؤلفه‌های هر یک همواره
+یک باشد، از مشتق این دو قید داریم
+$\sum_u\mathrm dP(u)=\sum_u\mathrm dQ(u)=0$.
+برای سنجهٔ مشتق‌پذیر $d_\psi$ در این همسایگی،
+قاعدهٔ زنجیره‌ای نتیجه می‌دهد:
+\[
+\mathrm d d_\psi(P,Q)
+=\sum_{u=1}^{K}\left[
+\frac{\partial d_\psi(P,Q)}{\partial P(u)}\,\mathrm dP(u)
++\frac{\partial d_\psi(P,Q)}{\partial Q(u)}\,\mathrm dQ(u)
+\right].
+\]
+افزودن هر مضرب ثابت از بردار همه‌یک به
+هر یک از دو گرادیان، مقدار این دیفرانسیل را
+تغییر نمی‌دهد، زیرا تغییرات توزیع‌ها مجموع
+صفر دارند. ازاین‌رو مشتق‌های فضای محیطی برای
+انتشار مشتق در مسیرهای مجاز سیمپلکس کافی‌اند؛
+برای انتشار مشتق، محاسبهٔ گرادیان مقید جداگانه لازم نیست.
+در قرارداد سطری توزیع‌ها، این دیفرانسیل به‌صورت
+$(\mathrm dP)\nabla_P d_\psi+(\mathrm dQ)\nabla_Q d_\psi$
+نوشته می‌شود و هر دو گرادیان ستونی‌اند.
+
+\subsection{واگرایی کولبک--لایبلر}
+\label{app:ch3-gradient-measures-kl}
+
+از تعریف~\eqref{cmp:eq:ch3-KL-definition} داریم:
+\[
+d_{\mathrm{KL}}(P,Q)
+=\sum_{u=1}^{K}\bigl(P(u)\log P(u)-P(u)\log Q(u)\bigr).
+\]
+برای $P(u),Q(u)>0$، تنها جملهٔ متناظر با
+مؤلفهٔ $u$ در مشتق جزئی آن مؤلفه دخالت دارد:
+\[
+\begin{aligned}
+\frac{\partial d_{\mathrm{KL}}}{\partial P(u)}
+&=\log P(u)+1-\log Q(u),\\
+\frac{\partial d_{\mathrm{KL}}}{\partial Q(u)}
+&=-P(u)/Q(u).
+\end{aligned}
+\]
+با ترکیب لگاریتم‌ها رابطهٔ
+\eqref{cmp:eq:ch3-gradient-kl-partials} حاصل می‌شود.
+
+\subsection{واگرایی جنسن--شنون}
+\label{app:ch3-gradient-measures-js}
+
+با استفاده از تعریف
+رابطه~\eqref{cmp:eq:ch3-decision-js} و
+هویت آنتروپی در رابطه~\eqref{cmp:eq:ch3-JSD-entropy}
+می‌نویسیم:
+\[
+d_{\mathrm{JS}}(P,Q)
+=H\!\left(\frac{P+Q}{2}\right)-\frac{H(P)+H(Q)}2 .
+\]
+در اینجا $H$ آنتروپی تعریف‌شده در رابطهٔ~\eqref{eq:app-pd-entropy} است.
+رابطهٔ بالا از هویت آنتروپی مخلوط~\eqref{eq:app-ch3-mixture-entropy}
+با دو وزن برابر به دست می‌آید (بخش~\ref{cmp:subsec:ch3-probability-dissimilarity-families}).
+برای مؤلفه‌های مثبت داریم:
+\[
+\begin{aligned}
+\frac{\partial d_{\mathrm{JS}}}{\partial P(u)}
+&=-\frac12\left(\log\frac{P(u)+Q(u)}2+1\right)
++\frac12(\log P(u)+1)\\
+&=\frac12\log\frac{2P(u)}{P(u)+Q(u)}.
+\end{aligned}
+\]
+با جابه‌جایی $P$ و $Q$ و تقارن JSD، مشتق
+نسبت به آرگومان دوم نیز حاصل می‌شود. در نتیجه
+رابطه~\eqref{cmp:eq:ch3-gradient-js-partials}
+اثبات می‌شود.
+
+\subsection{متریک جذر جنسن--شنون و شباهت}
+\label{app:ch3-gradient-measures-sqrt}
+
+در نقاط مشتق‌پذیری JSD که مقدار آن مثبت
+است، مشتق تابع جذر برابر
+$1/(2\sqrt{d_{\mathrm{JS}}(P,Q)})$ است.
+با قاعدهٔ زنجیره‌ای و تعریف
+رابطه~\eqref{cmp:eq:ch3-decision-js-metric}،
+رابطه~\eqref{cmp:eq:ch3-gradient-sqrt-js-partials}
+حاصل می‌شود. همچنین تعریف شباهت در
+رابطه~\eqref{cmp:eq:ch3-decision-js-similarity}
+نگاشتی آفین از JSD است؛ بنابراین مشتق
+آن نسبت به هر آرگومان، مشتق JSD ضرب در
+$-1/\log2$ است و
+رابطه~\eqref{cmp:eq:ch3-gradient-js-similarity-partials}
+برقرار می‌شود.
+
+\subsection{شرایط مرزی و تکیه‌گاه ثابت}
+\label{app:ch3-gradient-measures-boundary}
+
+قرارداد $0\log0=0$ برای مقدار آنتروپی
+به معنای وجود مشتق متناهی در صفر نیست.
+فرض کنیم تکیه‌گاه هر یک از دو توزیع در
+همسایگی پارامترها ثابت باشد؛ مؤلفه‌های صفر
+در این همسایگی ثابت‌اند و از محاسبهٔ مشتق
+حذف می‌شوند. نباید حاصل‌ضرب صوری
+$0\cdot\log0$ را در فرمول مشتق به کار برد.
+
+\paragraph{واگرایی کولبک--لایبلر.}
+اگر $P(u)>0$ و $Q(u)=0$ باشد، واگرایی نامتناهی است
+و روابط مشتق‌گیری این پیوست در آن نقطه کاربرد ندارند.
+ازاین‌رو، برای استفاده از این روابط باید
+$\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$ باشد.
+با ثابت بودن تکیه‌گاه‌ها، برای دو مؤلفهٔ مثبت از
+رابطه~\eqref{cmp:eq:ch3-gradient-kl-partials}
+استفاده می‌شود؛ اگر $P(u)=0$ و $Q(u)>0$
+باشد، جملهٔ متناظر همواره صفر و مشتق آن
+نسبت به مؤلفهٔ مثبت $Q(u)$ نیز صفر است.
+اگر هر دو مؤلفه صفر ساختاری باشند، سهم
+آن‌ها در دیفرانسیل صفر است.
+
+\paragraph{واگرایی جنسن--شنون و شباهت.}
+در JSD تکیه‌گاه‌ها می‌توانند متفاوت باشند.
+برای $P(u)>0$ و $Q(u)=0$ ساختاری،
+سهم مؤلفهٔ $u$ برابر $P(u)\log2/2$ و
+مشتق نسبت به $P(u)$ برابر $\log2/2$ است.
+حالت $P(u)=0$ ساختاری و $Q(u)>0$ متقارن
+است. اگر هر دو مؤلفه صفر ساختاری باشند،
+سهم و تغییر آن صفر است. در هر دو سنجهٔ
+JSD و KL، هنگامی که مؤلفهٔ صفر آرگومان
+نخست در برابر مؤلفهٔ مثبت آرگومان دوم
+از صفر افزایش می‌یابد، عبارت $x\log x$
+دارای مشتق راست نامتناهی منفی است.
+برای JSD همین وضعیت با تعویض آرگومان‌ها
+نیز رخ می‌دهد. اگر هر دو مؤلفه صفر باشند
+و بتوانند هم‌زمان تغییر کنند، رفتار به مسیر
+تغییر وابسته است: برای JSD سهم مؤلفه در
+مسیر $(P(u),Q(u))=(ta,tb)$، با $t>0$،
+دقیقاً $t$ برابر سهم متناظر با $(a,b)$ است؛
+این سهم نسبت به $(a,b)$ عموماً خطی نیست.
+بنابراین متناهی بودن JSD وجود مشتق معمول
+در همهٔ جهت‌های مرزی را تضمین نمی‌کند.
+نتایج شباهت از رابطهٔ آفین آن با JSD حاصل
+می‌شوند.
+
+\paragraph{رفتار متریک جذر در برابری دو توزیع.}
+برای نشان دادن مسئله حتی در داخل سیمپلکس،
+$P=Q$ را با مؤلفه‌های مثبت در نظر بگیرید
+و بردار غیرصفر $v$ را با $\sum_u v(u)=0$
+انتخاب کنید. برای $t$ با قدر مطلق کافی کوچک،
+$P+tv$ یک توزیع احتمال است. از بسط تیلور
+آنتروپی، با مشتق دوم $-1/P(u)$ در هر
+مؤلفه، به دست می‌آید:
+\[
+d_{\mathrm{JS}}(P+tv,P)
+=\frac{t^2}{8}\sum_{u=1}^{K}\frac{v(u)^2}{P(u)}
++o(t^2).
+\]
+در نتیجه
+\[
+d_{\sqrt{\mathrm{JS}}}(P+tv,P)
+=|t|\sqrt{\frac18\sum_{u=1}^{K}
+\frac{v(u)^2}{P(u)}}+o(|t|).
+\]
+مشتق‌های چپ و راست نسبت به $t$ متفاوت‌اند؛
+پس متریک جذر JSD در نقطهٔ برابری دو
+توزیع داخلی مشتق معمول ندارد. در یک مسیر
+خاص پارامترهای سیاست ممکن است دو توزیع
+با هم ثابت بمانند یا تغییر مرتبهٔ نخست
+آن‌ها یکسان باشد؛ ازاین‌رو عدم مشتق‌پذیری
+سنجه به‌تنهایی تعیین‌کنندهٔ مشتق تابع مرکب
+در تمام مسیرها نیست.
+
+\subsection{هموارسازی و انتشار مشتق}
+\label{app:ch3-gradient-measures-smoothing}
+
+هموارسازی مشترک
+رابطه~\eqref{cmp:eq:ch3-stable-smoothed-representations}
+برای توزیع‌های عمومی $P,Q$ با بردار یکنواخت
+$U$ و پارامتر ثابت $0<\eta<1$، مؤلفه‌های
+$P^{(\eta)}=(1-\eta)P+\eta U$ و
+$Q^{(\eta)}=(1-\eta)Q+\eta U$ را در
+بازهٔ $[\eta/K,1]$ قرار می‌دهد.
+در نتیجه:
+\[
+\begin{aligned}
+0\le d_{\mathrm{KL}}(P^{(\eta)},Q^{(\eta)})
+&\le-\sum_u P^{(\eta)}(u)\log Q^{(\eta)}(u)\\
+&\le\log(K/\eta)<\infty.
+\end{aligned}
+\]
+کران پایین از نامنفی بودن KL و کران بالا
+از $\sum_u P^{(\eta)}(u)\log P^{(\eta)}(u)\le0$
+و حد پایین مؤلفه‌های $Q^{(\eta)}$ به دست می‌آید.
+
+چون $\eta$ و $U$ ثابت‌اند، $\mathrm dP^{(\eta)}=(1-\eta)\,\mathrm dP$
+و برای $Q$ نیز همین رابطه برقرار است. بنابراین برای هر سنجهٔ
+مشتق‌پذیر در ورودی‌های هموارشده داریم
+\[
+\begin{aligned}
+\nabla_P[d_\psi(P^{(\eta)},Q^{(\eta)})]
+&=(1-\eta)\nabla_{P^{(\eta)}}d_\psi(P^{(\eta)},Q^{(\eta)}),\\
+\nabla_Q[d_\psi(P^{(\eta)},Q^{(\eta)})]
+&=(1-\eta)\nabla_{Q^{(\eta)}}d_\psi(P^{(\eta)},Q^{(\eta)}).
+\end{aligned}
+\]
+همین قاعده برای شباهت نیز برقرار است. هموارسازی تابع هدف را
+تغییر می‌دهد، اما چون $P^{(\eta)}=Q^{(\eta)}$ اگر و تنها اگر $P=Q$،
+مشکل مشتق‌پذیری جذر جنسن--شنون در نقطهٔ برابری باقی می‌ماند.
+
+\section{انتقال مشتق به بازنمایی‌ها و مراکز طبقه‌ها}
+\label{app:ch3-gradient-centers-representations}
+
+در این بخش روابط
+زیربخش~\ref{cmp:subsec:ch3-gradient-centers-representations}
+را از تعریف مراکز، حساسیت‌های تابع هدف و
+قاعدهٔ زنجیره‌ای استخراج می‌کنیم. داده، برچسب‌ها،
+مجموعهٔ اعضای هر طبقه و وزن طبقه‌ها ثابت‌اند
+و شرایط مشتق‌پذیری سنجه‌ها مطابق
+بخش~\ref{app:ch3-gradient-measures} است.
+
+\subsection{مشتق نگاشت تشکیل مراکز}
+\label{app:ch3-gradient-center-map}
+
+طبق رابطهٔ~\eqref{cmp:eq:ch3-class-center}، تغییر بازنمایی
+$\mathscr Y_s$ تنها مرکز طبقهٔ $y_s$ را تغییر می‌دهد.
+از خطی بودن میانگین، برای هر طبقهٔ $c$ داریم
+\begin{equation}\label{eq:app-ch3-gradient-center-jacobian}
+\boxed{
+\frac{\partial\mathcal V_c}{\partial\mathscr Y_s}
+=\frac{\mathbf1\{y_s=c\}}{|D_c|}I_K.
+}
+\end{equation}
+در اینجا $I_K$ ماتریس همانی مرتبهٔ $K$ است.
+رابطه در فضای مختصات محیطی نوشته شده است
+و روی تغییرات مجاز سیمپلکس نیز معتبر است.
+با مشتق‌گیری از میانگین متناهی نسبت به
+پارامترهای سیاست، برای هر مؤلفهٔ مرکز داریم:
+\begin{equation}\label{cmp:eq:ch3-margin-center-policy-derivative}
+\boxed{
+\nabla_\theta\mathcal V_c(u)
+=\frac1{|D_c|}\sum_{X_j\in D_c}
+\nabla_\theta\mathscr Y_j(u).
+}
+\end{equation}
+به‌طور معادل، ژاکوبین مرکز نسبت به پارامترها
+میانگین ژاکوبین‌های بازنمایی اعضای آن است.
+این نتیجه به نوع سنجه یا تابع زیان وابسته نیست.
+
+\subsection{مشتق جزئی تابع هدف نسبت به مراکز}
+\label{app:ch3-gradient-center-accumulation}
+
+ابتدا تابع هدف آموزش را به‌صورت تابعی از
+بازنمایی‌ها و مراکز مستقل در نظر می‌گیریم.
+در این قرارداد، تغییر مرکز $\mathcal V_c$
+تنها ناهمانندی‌های $d_{i,c}^{(\psi)}$ را برای
+$i=1,\ldots,n$ تغییر می‌دهد؛ تمام بازنمایی‌ها
+و سایر مراکز ثابت‌اند. با استفاده از تعریف
+حساسیت در
+رابطه~\eqref{cmp:eq:ch3-gradient-loss-distance-coefficient}
+و قاعدهٔ زنجیره‌ای داریم:
+\[
+\begin{aligned}
+\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}
+&=\sum_{i=1}^{n}
+\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial d_{i,c}^{(\psi)}}
+\nabla_Q d_\psi(\mathscr Y_i,\mathcal V_c)\\
+&=\sum_{i=1}^{n}g_{i,c}^{(\psi)}
+\nabla_Q d_\psi(\mathscr Y_i,\mathcal V_c).
+\end{aligned}
+\]
+این همان رابطه~\eqref{cmp:eq:ch3-gradient-center-accumulation}
+است. وزن هر نمونه قبلاً در $g_{i,c}^{(\psi)}$
+لحاظ شده است و نباید هنگام تجمیع دوباره
+اعمال شود.
+
+\subsection{گرادیان کل نسبت به بازنمایی}
+\label{app:ch3-gradient-representation-total}
+
+با ثابت فرض کردن مراکز، تنها ناهمانندی‌های
+نمونهٔ $s$ نسبت به تمام مراکز به بازنمایی
+$\mathscr Y_s$ وابسته‌اند. بنابراین سهم مستقیم
+گرادیان برابر است با
+\[
+\sum_{c=1}^{K}g_{s,c}^{(\psi)}
+\nabla_P d_\psi(\mathscr Y_s,\mathcal V_c).
+\]
+اکنون مراکز را تابع بازنمایی‌ها قرار می‌دهیم.
+مطابق قاعدهٔ زنجیره‌ای و
+رابطه~\eqref{eq:app-ch3-gradient-center-jacobian}،
+سهم غیرمستقیم برابر است با
+\[
+\begin{aligned}
+\sum_{c=1}^{K}
+\left(\frac{\partial\mathcal V_c}
+{\partial\mathscr Y_s}\right)^{\mathsf T}
+\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}
+&=\sum_{c=1}^{K}
+\frac{\mathbf1\{y_s=c\}}{|D_c|}
+\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}\\
+&=\frac1{|D_{y_s}|}
+\nabla_{\mathcal V_{y_s}}\mathcal L_{\mathrm{tr}}.
+\end{aligned}
+\]
+جمع این دو سهم،
+رابطه~\eqref{cmp:eq:ch3-gradient-representation-total}
+را نتیجه می‌دهد. در این رابطه سهم مرکز شامل
+زیان خود نمونه نیز هست؛ دو سهم، دو مسیر
+متفاوت وابستگی همان تابع هدف‌اند، نه دو
+تابع هدف جداگانه.
+
+از آنجا که بازنمایی در محاسبات پیش‌رونده
+گشت به‌صورت بردار سطری نوشته می‌شود، در این
+قرارداد گرادیان $\mathbf g_s$ ستونی است؛
+در نتیجه دیفرانسیل تابع هدف را می‌توان به
+صورت زیر نوشت:
+\[
+\mathrm d\mathcal L_{\mathrm{tr}}
+=\sum_{s=1}^{n}(\mathrm d\mathscr Y_s)\mathbf g_s.
+\]
+برای شباهت، همین استخراج با جایگزینی
+$d_\psi$ و $g_{i,c}^{(\psi)}$ به‌ترتیب با
+$s$ و $g_{i,c}^{(s)}$ برقرار است.
+
+\subsection{سازگاری با هموارسازی}
+\label{app:ch3-gradient-centers-smoothing}
+
+چون هموارسازی نگاشتی آفین است، با میانگین‌گیری جابه‌جا می‌شود
+(رابطهٔ~\eqref{cmp:eq:ch3-stable-smoothed-representations}).
+با اعمال قاعدهٔ زیربخش~\ref{app:ch3-gradient-measures-smoothing}
+به مجموع سهم مستقیم و سهم مرکز، گرادیان نسبت به بازنمایی خام برابر است با
+\[
+\begin{aligned}
+\mathbf g_s
+=(1-\eta)\Bigg[
+&\sum_{c=1}^{K}g_{s,c}^{(\psi)}
+\nabla_P d_\psi(\mathscr Y_s^{(\eta)},\mathcal V_c^{(\eta)})\\
+&+\frac1{|D_{y_s}|}\sum_{i=1}^{n}
+g_{i,y_s}^{(\psi)}
+\nabla_Q d_\psi(\mathscr Y_i^{(\eta)},\mathcal V_{y_s}^{(\eta)})
+\Bigg].
+\end{aligned}
+\]
+حساسیت‌ها در ناهمانندی‌های هموارشده ارزیابی می‌شوند.
+عامل $(1-\eta)$ در هر مسیر تنها یک‌بار وارد می‌شود.
+اگر مشتق سنجهٔ مرکب را نسبت به ورودی خام محاسبه کنیم،
+این عامل در خود مشتق منظور شده است.
+
+\subsection{مشتق شباهت جنسن--شنون نسبت به پارامترهای سیاست}
+\label{app:ch3-gradient-centers-js-special}
+
+برای دو توزیع $P$ و $Q$ با مؤلفه‌های مثبت که به $\theta$ وابسته‌اند،
+از رابطهٔ~\eqref{cmp:eq:ch3-gradient-js-similarity-partials}
+و قاعدهٔ زنجیره‌ای داریم
+\begin{equation}
+\label{cmp:eq:ch3-margin-score-policy-gradient}
+\label{cmp:eq:ch3-softplus-js-score-chain}
+\begin{aligned}
+\nabla_\theta s(P,Q)
+=-\frac{1}{2\log 2}\sum_{u=1}^{K}\Bigg[
+&\log\frac{2P(u)}{P(u)+Q(u)}\,\nabla_\theta P(u)\\
+&+\log\frac{2Q(u)}{P(u)+Q(u)}\,\nabla_\theta Q(u)
+\Bigg].
+\end{aligned}
+\end{equation}
+با قرار دادن $P=\mathscr Y_i$ و $Q=\mathcal V_c$،
+جملهٔ نخست سهم بازنمایی نمونه و جملهٔ دوم سهم مرکز است.
+مشتق مرکز از رابطهٔ~\eqref{cmp:eq:ch3-margin-center-policy-derivative}
+به دست می‌آید. این رابطه به انتخاب تابع زیان وابسته نیست.
+برای صفرهای ساختاری، قرارداد زیربخش~\ref{app:ch3-gradient-measures-boundary}
+و برای ورودی‌های هموارشده، قاعدهٔ زیربخش~\ref{app:ch3-gradient-centers-smoothing}
+را به کار می‌بریم.
+
+\section{مشتق‌گیری از گشت دقیق}
+\label{app:ch3-gradient-walk}
+
+در این بخش روابط
+زیربخش~\ref{cmp:subsec:ch3-gradient-exact-walk}
+را اثبات می‌کنیم. داده، برچسب‌ها، فضای حالت،
+ماسک‌ها، وزن‌های عمودی و پارامترهای
+$\beta,\lambda,H$ ثابت‌اند. در نتیجه احتمال‌های
+عمودی، ضرایب اصلاح وابسته به مبدأ،
+ضرایب $\alpha_t^{(H)}$ و ماتریس تجمیع برچسب
+به پارامترهای قابل‌آموزش سیاست وابسته نیستند.
+مشتق‌ها در نقاطی که زنجیرهٔ تابع هدف مشتق‌پذیر
+است محاسبه می‌شوند؛ در نقاط تساوی رقبا با
+قرارداد مشتق‌گیری بخش‌های پیشین، همان روابط
+انتشار حساسیت منتخب را انجام می‌دهند.
+
+\subsection{دیفرانسیل توان ماتریس و بازنمایی سقف‌دار}
+\label{app:ch3-gradient-walk-differential}
+
+برای ماتریس مربعی $P_{\mathcal S_s}$،
+از قاعدهٔ ضرب ماتریس‌ها و با قرارداد
+$P_{\mathcal S_s}^0=I$ داریم:
+\begin{equation}\label{eq:app-ch3-power-differential}
+\mathrm d(P_{\mathcal S_s}^q)
+=\sum_{j=0}^{q-1}P_{\mathcal S_s}^j
+(\mathrm dP_{\mathcal S_s})P_{\mathcal S_s}^{q-1-j},
+\qquad q\ge1.
+\end{equation}
+برای $q=1$ رابطه بدیهی است. اگر برای $q$
+برقرار باشد، مشتق حاصل‌ضرب
+$P_{\mathcal S_s}^qP_{\mathcal S_s}$،
+با ضرب جمله‌های جمع در $P_{\mathcal S_s}$
+و افزودن $P_{\mathcal S_s}^q\mathrm dP_{\mathcal S_s}$،
+همین رابطه را برای $q+1$ نتیجه می‌دهد.
+برای $q=0$ مشتق صفر است.
+با جایگذاری
+$\nu_{s,t}=\rho_sP_{\mathcal S_s}^{t-1}$
+در رابطه~\eqref{cmp:eq:ch3-matrix-forward-recursion}،
+و با استفاده از مشتق میانگین مراکز در
+زیربخش~\ref{app:ch3-gradient-center-map}، به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-center-differential}
+\begin{aligned}
+\mathrm d\mathscr Y_s
+={}&(\mathrm d\rho_s)
+\sum_{t=1}^{H}\alpha_t^{(H)}
+P_{\mathcal S_s}^{t-1}\mathsf M_s^{(Y)}\\
+&+\rho_s\sum_{t=2}^{H}\alpha_t^{(H)}
+\sum_{j=0}^{t-2}P_{\mathcal S_s}^j
+(\mathrm dP_{\mathcal S_s})
+P_{\mathcal S_s}^{t-2-j}\mathsf M_s^{(Y)},\\
+\mathrm d\mathcal V_c
+={}&|D_c|^{-1}\sum_{X_s\in D_c}\mathrm d\mathscr Y_s.
+\end{aligned}
+\end{equation}
+این صورت علاوه بر انتشار گرادیان برای محاسبهٔ
+ژاکوبین بازنمایی‌ها و مراکز نیز کاربرد دارد.
+اگر $\beta$ یا $\lambda$ به‌عنوان پارامتر
+قابل‌آموزش انتخاب شوند، باید جمله‌های حاصل
+از دیفرانسیل $\alpha_t^{(H)}$ نیز افزوده شوند؛
+این حالت جزو قرارداد فعلی آموزش نیست.
+
+\subsection{استخراج بازگشت پس‌روندهٔ حساسیت}
+\label{app:ch3-gradient-walk-adjoint}
+
+از زیربخش~\ref{app:ch3-gradient-representation-total}
+می‌دانیم دیفرانسیل تابع هدف برابر مجموع
+$(\mathrm d\mathscr Y_s)\mathbf g_s$
+روی همهٔ مبدأهاست. برای مبدأ ثابت $s$،
+دیفرانسیل بازنمایی پیش‌رونده برابر
+\[
+\mathrm d\mathscr Y_s
+=\sum_{t=1}^{H}\alpha_t^{(H)}
+(\mathrm d\nu_{s,t})\mathsf M_s^{(Y)}
+\]
+است و دیفرانسیل انتقال از رابطهٔ
+\[
+\mathrm d\nu_{s,t+1}
+=(\mathrm d\nu_{s,t})P_{\mathcal S_s}
++\nu_{s,t}\mathrm dP_{\mathcal S_s},
+\qquad
+\mathrm d\nu_{s,1}=\mathrm d\rho_s
+\]
+پیروی می‌کند. در گام آخر، سهم دیفرانسیل
+$\nu_{s,H}$ در تابع هدف برابر
+$(\mathrm d\nu_{s,H})\alpha_H^{(H)}
+\mathsf M_s^{(Y)}\mathbf g_s$ است.
+اگر حساسیت کل گام بعد
+$\mathbf g_{s,t+1}^{(\nu)}$ باشد، تغییر
+$\nu_{s,t}$ علاوه بر سهم مستقیم گام $t$،
+از طریق انتقال بعدی سهم
+$(\mathrm d\nu_{s,t})P_{\mathcal S_s}
+\mathbf g_{s,t+1}^{(\nu)}$ را نیز ایجاد
+می‌کند. جمع دو سهم، با استقرا از انتهای افق،
+رابطه~\eqref{cmp:eq:ch3-gradient-walk-adjoint}
+را نتیجه می‌دهد:
+\[
+\mathbf g_{s,H+1}^{(\nu)}=0_{m_s\times1},
+\qquad
+\mathbf g_{s,t}^{(\nu)}
+=\alpha_t^{(H)}\mathsf M_s^{(Y)}\mathbf g_s
++P_{\mathcal S_s}\mathbf g_{s,t+1}^{(\nu)}.
+\]
+از آنجا که $\nu_{s,t}$ سطری است و حساسیت
+ستونی، در ضرب پس‌رونده خود $P_{\mathcal S_s}$
+به کار می‌رود، نه ترانهادهٔ آن.
+
+\subsection{ارتباط با بازگشت محاسبهٔ بازنمایی}
+\label{app:ch3-gradient-walk-equivalence}
+
+با ضرب بازگشت
+رابطه~\eqref{cmp:eq:ch3-matrix-backward-recursion}
+از راست در $\mathbf g_s$ داریم:
+\[
+G_{s,t}\mathbf g_s
+=\alpha_t^{(H)}\mathsf M_s^{(Y)}\mathbf g_s
++P_{\mathcal S_s}(G_{s,t+1}\mathbf g_s).
+\]
+از شرط انتهایی یکسان
+$G_{s,H+1}\mathbf g_s=0_{m_s\times1}$،
+به استقرای معکوس
+رابطه~\eqref{cmp:eq:ch3-gradient-walk-backward-equivalence}
+حاصل می‌شود. به‌طور معادل:
+\[
+\mathbf g_{s,t}^{(\nu)}
+=\sum_{u=t}^{H}\alpha_u^{(H)}
+P_{\mathcal S_s}^{u-t}\mathsf M_s^{(Y)}\mathbf g_s.
+\]
+در این محاسبه $\mathbf g_s$ حساسیت ارزیابی‌شده
+در نقطهٔ پیش‌رونده است؛ مشتق دوبارهٔ خود آن
+برای انتشار مشتق مرتبهٔ اول لازم نیست. همچنین این
+بازگشت حاصل جمع سهم گام‌های آینده است، نه حل
+مسئلهٔ بهینه‌سازی سیاست.
+
+\subsection{مشتق نسبت به توزیع آغاز و ماتریس انتقال}
+\label{app:ch3-gradient-walk-transition}
+
+از بازگشت حساسیت داریم:
+\[
+\begin{aligned}
+\alpha_t^{(H)}(\mathrm d\nu_{s,t})
+\mathsf M_s^{(Y)}\mathbf g_s
+={}&(\mathrm d\nu_{s,t})\mathbf g_{s,t}^{(\nu)}\\
+&-(\mathrm d\nu_{s,t})P_{\mathcal S_s}
+\mathbf g_{s,t+1}^{(\nu)} .
+\end{aligned}
+\]
+با جایگذاری دیفرانسیل انتقال و جمع روی
+$t$، جمله‌های میانی حذف می‌شوند و به دلیل
+شرط انتهایی صفر، سهم مبدأ $s$ در دیفرانسیل
+تابع هدف برابر است با:
+\begin{equation}\label{eq:app-ch3-gradient-walk-loss-differential}
+\boxed{
+(\mathrm d\mathscr Y_s)\mathbf g_s
+=(\mathrm d\rho_s)\mathbf g_{s,1}^{(\nu)}
++\sum_{t=1}^{H-1}\nu_{s,t}
+(\mathrm dP_{\mathcal S_s})\mathbf g_{s,t+1}^{(\nu)}.
+}
+\end{equation}
+با استخراج ضریب هر درایهٔ $\mathrm d\rho_s$
+و $\mathrm dP_{\mathcal S_s}$،
+رابطه~\eqref{cmp:eq:ch3-gradient-walk-transition}
+به دست می‌آید. سهم گام‌های متعدد جمع می‌شود
+زیرا یک ماتریس انتقال در همهٔ گام‌ها مشترک
+است. این مشتق هنوز نسبت به نسخهٔ مختص مبدأ
+ماتریس است و اشتراک پارامترها میان مبدأها
+در مرحلهٔ بعد لحاظ می‌شود.
+صورت ماتریسی مشتق انتقال برابر است با
+\[
+\nabla_{P_{\mathcal S_s}}\mathcal L_{\mathrm{tr}}
+=\sum_{t=1}^{H-1}\nu_{s,t}^{\mathsf T}
+(\mathbf g_{s,t+1}^{(\nu)})^{\mathsf T}.
+\]
+این صورت برای اثبات مفید است، اما در محاسبهٔ
+حساسیت سیاست نیازی به تشکیل یا ذخیرهٔ آن نیست.
+
+\subsection{انتقال مشتق به احتمال انتخاب ویژگی}
+\label{app:ch3-gradient-walk-local-policy}
+
+از رابطه~\eqref{cmp:eq:ch3-origin-transition-entry}،
+با ثابت‌بودن احتمال عمودی و برای یک کاربرد
+محلی انتخاب ویژگی داریم:
+\[
+\mathrm d[P_{\mathcal S_s}]_{(i,a),(j,b)}
+=q_b^{(s)}(j\mid i)\,\mathrm d\pi_s(b\mid i,a).
+\]
+با جایگذاری در دیفرانسیل
+رابطه~\eqref{eq:app-ch3-gradient-walk-loss-differential}
+و استخراج ضریب $\mathrm d\pi_s(b\mid i,a)$،
+حساسیت
+\[
+g_{s;i,a,b}^{(\pi)}
+=\sum_{t=1}^{H-1}\nu_{s,t}(i,a)
+\sum_{j:(X_j,b)\in\mathcal S_s}
+q_b^{(s)}(j\mid i)\mathbf g_{s,t+1}^{(\nu)}(j,b)
+\]
+به دست می‌آید. برای نخستین انتخاب، از
+رابطه~\eqref{cmp:eq:ch3-block-first-step}
+داریم
+$\mathrm d\rho_s(j,b)=q_b(j\mid s)
+\,\mathrm d\pi_s(b\mid s,\bot)$.
+بنابراین ضریب این تغییر در جملهٔ نخست
+دیفرانسیل، برابر
+\[
+g_{s;s,\bot,b}^{(\pi)}
+=\sum_{j:(X_j,b)\in\mathcal S_s}
+q_b(j\mid s)\mathbf g_{s,1}^{(\nu)}(j,b)
+\]
+است. بدین ترتیب هر دو رابطهٔ
+\eqref{cmp:eq:ch3-gradient-local-policy-middle}
+و~\eqref{cmp:eq:ch3-gradient-local-policy-start}
+اثبات می‌شوند. این مشتق‌ها مختص کاربرد
+محلی احتمال هستند، حتی اگر چند کاربرد از
+پارامتر مشترک به دست آمده باشند.
+
+\subsection{گراف تنک، شرایط مرزی و ساختار محاسبات}
+\label{app:ch3-gradient-walk-sparse}
+
+در گراف تنکِ ثابت نیز احتمال‌های عمودی از پارامترهای سیاست
+مستقل‌اند. در نخستین گام از احتمال پایهٔ تنک‌شده و در گام‌های
+میانی از احتمال اصلاح‌شده پس از حذف مبدأ استفاده می‌کنیم.
+مشتق حاصل برای قانون انتقال همین گراف دقیق است.
+
+برای $H=1$، از
+$\alpha_1^{(1)}=1$ و شرط انتهایی صفر داریم
+$\mathbf g_{s,1}^{(\nu)}
+=\mathsf M_s^{(Y)}\mathbf g_s$؛
+جمع انتقال‌های میانی تهی است و تنها حساسیت
+نخستین انتخاب باقی می‌ماند. در گام‌های
+میانی، حساسیت‌های سطرهای بازدیدنشده سهم
+صفر دارند، زیرا $\nu_{s,t}(i,a)=0$ است.
+
+برای هر زوج $(i,b)$، زیرروال~\ref{cmp:alg:ch3-vertical-row}
+مجموعهٔ مقصدهای مجاز $\mathcal J_{i,b}^{(s)}$ و احتمال‌های
+$\bar q_b^{(s)}(\cdot\mid i)$ را برمی‌گرداند.
+سپس در زیرروال~\ref{cmp:alg:ch3-gradient-walk-backward}،
+برای $t=H-1,\ldots,1$ جمع عمودی
+\[
+\sum_{X_j\in\mathcal J_{i,b}^{(s)}}
+\bar q_b^{(s)}(j\mid i)\,\mathbf g_{s,t+1}^{(\nu)}(j,b)
+\]
+را محاسبه می‌کنیم. این جمع از ویژگی ورودی $a$ مستقل است.
+ضرب در $\pi_s(b\mid i,a)$ و جمع روی
+$b\in A_{X_i}$ بخش انتقالی بازگشت حساسیت
+را می‌سازد؛ ضرب همان جمع در
+$\nu_{s,t}(i,a)$ سهم گام $t$ در
+$g_{s;i,a,b}^{(\pi)}$ را می‌سازد.
+بنابراین پیمایش عمودی یک‌بار برای هر
+$(i,b)$ و پیمایش افقی روی زوج‌های ویژگی
+مجاز کافی است. افزون بر این، طبق ساختار
+یک‌داغ ماتریس تجمیع برچسب در
+رابطه~\eqref{cmp:eq:ch3-state-aggregation-matrices}،
+برای هر حالت $(X_i,a)\in\mathcal S_s$ داریم:
+\[
+(\mathsf M_s^{(Y)}\mathbf g_s)(i,a)
+=\mathbf g_s(y_i).
+\]
+پس برای هر حالت فعال کافی است $\mathbf g_s(y_i)$ را در
+$\alpha_t^{(H)}$ ضرب کنیم. نیازی به تشکیل ماتریس تجمیع
+یا محاسبهٔ سهم مستقیم برای حالت‌های غیرفعال نیست.
+
+با امتیازهای خام متناهی، هر انتخاب مجاز
+ویژگی احتمال مثبت دارد. ازاین‌رو اگر
+$\nu_{s,t}(i,a)>0$ و انتقال عمودی مجاز
+از $(X_i,a)$ به $(X_j,b)$ دارای احتمال
+مثبت باشد، آنگاه $\nu_{s,t+1}(j,b)>0$.
+بنابراین در بازگشت پس‌رونده، حساسیت هر
+حالت فعال تنها به حساسیت مقصدهای فعال
+گام بعد وابسته است. با استقرا از گام
+$H$ تا گام نخست، حساسیت محاسبه‌شده در
+این حالت‌ها دقیقاً با مقدار متناظر در
+پیمایش کامل برابر است. سهم حالت‌های
+غیرفعال در مشتق‌های موضعی نیز به دلیل
+صفر بودن جرم پیش‌رونده صفر است.
+در نخستین انتخاب نیز تمام مقصدهای دارای
+احتمال مثبت در تکیه‌گاه $\rho_s$ قرار دارند.
+پس محدودسازی به تکیه‌گاه‌های دقیق هیچ
+تقریبی در مشتق قانون انتقال انتخاب‌شده
+ایجاد نمی‌کند.
+
+در بازگشت پس‌رونده تنها حساسیت‌های گام جاری و گام بعد لازم‌اند.
+توزیع‌های پیش‌رونده را می‌توان ذخیره یا دوباره محاسبه کرد.
+برای هزینهٔ پیمایش کامل به کران~\eqref{cmp:eq:ch3-sparse-linear-bound}
+و برای پیمایش روی تکیه‌گاه به کران اندازهٔ تکیه‌گاه
+در رابطهٔ~\eqref{cmp:eq:ch3-gradient-reachable-bound}
+و تحلیل زمان و حافظه در زیربخش~\ref{cmp:subsec:ch3-gradient-procedure}
+رجوع کنید.
+
+\section{انتقال مشتق به پارامترهای سیاست}
+\label{app:ch3-gradient-policy-parameters}
+
+در این بخش روابط
+زیربخش~\ref{cmp:subsec:ch3-gradient-policy-parameters}
+را با استفاده از صورت ماسک‌دار نرمال‌سازی
+بیشینهٔ هموار (پیوست~\ref{app:ch3-softmax}) اثبات می‌کنیم.
+ماسک‌ها ثابت و ناتهی‌اند، امتیازهای خام مجاز متناهی‌اند
+و شرایط اعتبار مشتق‌های مراحل پیشین برقرارند.
+
+\subsection{دیفرانسیل لگاریتم احتمال و ژاکوبین بیشینهٔ هموار ماسک‌دار}
+\label{app:ch3-gradient-log-policy}
+\label{app:ch3-gradient-masked-jacobian}
+
+برای اختصار و صرفاً در محاسبات این بخش، یک سطر
+موضعی سیاست را با مجموعهٔ مجاز ثابت $A$، امتیازهای خام
+$z=(z_b)_{b\in A}$ و احتمال‌های
+$p_b=\exp(z_b)/\sum_{u\in A}\exp(z_u)$
+در نظر می‌گیریم. چون $p_b>0$ برای
+$b\in A$، داریم:
+\[
+\log p_b=z_b-\log\sum_{u\in A}\exp(z_u).
+\]
+با مشتق‌گیری نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-gradient-log-policy-differential}
+\boxed{
+\mathrm d\log p_b
+=\mathrm dz_b-\sum_{u\in A}p_u\,\mathrm dz_u.
+}
+\end{equation}
+این هویت فقط برای $b\in A$ به کار می‌رود.
+با استفاده از $\mathrm dp_b=p_b\,\mathrm d\log p_b$ داریم
+\[
+\mathrm dp_b=p_b\left(\mathrm dz_b
+-\sum_{u\in A}p_u\,\mathrm dz_u\right).
+\]
+با استخراج ضریب $\mathrm dz_u$ نتیجه می‌شود:
+\[
+\frac{\partial p_b}{\partial z_u}
+=p_b(\mathbf1\{b=u\}-p_u).
+\]
+با جایگذاری $A=A_{X_i}$ و احتمال‌های
+موضعی $\pi_s$، رابطه
+\eqref{cmp:eq:ch3-gradient-masked-softmax}
+به دست می‌آید. در فضای کامل ویژگی‌ها،
+درایه‌های ژاکوبین مربوط به سطر یا ستون
+نامجاز صفرند، زیرا احتمال آن ویژگی به
+صورت ثابت صفر تعریف می‌شود و امتیازهای
+نامجاز نیز در مخرج نرمال‌سازی وارد نمی‌شوند.
+
+\subsection{انتقال مشتق به امتیازهای خام}
+\label{app:ch3-gradient-raw-scores}
+
+برای یک تابع اسکالر مشتق‌پذیر از احتمال‌های
+همان سطر، با نماد محلی $F(p)$، از قاعدهٔ
+زنجیره‌ای و ژاکوبین بالا داریم:
+\[
+\begin{aligned}
+\frac{\partial F}{\partial z_u}
+&=\sum_{b\in A}\frac{\partial F}{\partial p_b}
+p_b(\mathbf1\{b=u\}-p_u)\\
+&=p_u\left[
+\frac{\partial F}{\partial p_u}
+-\sum_{b\in A}p_b\frac{\partial F}{\partial p_b}
+\right].
+\end{aligned}
+\]
+در کاربرد موضعی مورد نظر، حساسیت
+$\partial F/\partial p_b$ همان
+$g_{s;i,a,b}^{(\pi)}$ است؛ بنابراین
+رابطه~\eqref{cmp:eq:ch3-gradient-local-score}
+حاصل می‌شود. برای سطر آغاز، $i=s$ و
+$a=\bot$ قرار می‌گیرد.
+برای محاسبهٔ مشتق تمام امتیازهای یک سطر،
+جمع وزن‌دار داخل کروشه یک‌بار محاسبه و
+برای همهٔ مؤلفه‌ها بازاستفاده می‌شود.
+ازاین‌رو با فرض دسترسی به احتمال‌ها و
+حساسیت‌های محلی، هزینهٔ محاسبه $O(|A|)$
+است و تشکیل ژاکوبین کامل لازم نیست.
+
+\subsection{خواص گرادیان و جهت‌های بی‌اثر}
+\label{app:ch3-gradient-score-invariance}
+
+با جمع کردن مشتق امتیازها روی $u\in A$
+و استفاده از $\sum_{u\in A}p_u=1$ داریم:
+\[
+\begin{aligned}
+\sum_{u\in A}\frac{\partial F}{\partial z_u}
+&=\sum_{u\in A}p_u\frac{\partial F}{\partial p_u}
+-\left(\sum_{u\in A}p_u\right)
+\sum_{b\in A}p_b\frac{\partial F}{\partial p_b}\\
+&=0.
+\end{aligned}
+\]
+این نتیجه رابطه
+\eqref{cmp:eq:ch3-gradient-local-score-zero-sum}
+را اثبات می‌کند. مطابق ناوردایی انتقال در
+رابطه~\eqref{eq:app-ch3-softmax-translation}،
+افزودن ثابت مشترک به همهٔ امتیازهای مجاز سطر،
+احتمال‌های آن را تغییر نمی‌دهد؛ بنابراین مشتق
+جهت انتقال مشترک صفر است. اگر $|A|=1$ باشد، احتمال تنها
+ویژگی مجاز برابر یک و تمام مشتق‌های سطر
+صفرند. در آرایه‌های امتیاز آزاد نیز مجموع مؤلفه‌های گرادیان
+هر سطر مشترک صفر است، زیرا مجموع مؤلفه‌ها در هر کاربرد
+موضعی صفر است و درایه‌های نامجاز سهمی ندارند.
+
+\subsection{تجمیع گرادیان در خانواده‌های امتیاز آزاد}
+\label{app:ch3-gradient-free-score-families}
+
+دیفرانسیل تابع هدف از جمع جمله‌های
+$g_{s;i,a,b}^{(z)}\,\mathrm dz_{s;i,a,b}$ روی تمام کاربردهای
+مجاز سطر آغاز و سطرهای میانی به دست می‌آید.
+با جایگذاری $z_{s;i,a,b}=z_{s;i,a,b}(\theta)$، قاعدهٔ زنجیره‌ای
+رابطهٔ~\eqref{cmp:eq:ch3-gradient-parameter-chain} را نتیجه می‌دهد.
+در خانواده‌های امتیاز آزاد، هر کاربرد به یک درایهٔ آرایهٔ
+پارامترها وابسته است و مشتق آن نسبت به همان درایه یک است.
+بنابراین حساسیت تمام کاربردهای هر درایه را جمع می‌کنیم.
+
+در روابط زیر، برای سطرهای میانی
+$a,b\in A_D$ و برای سطر آغاز $b\in A_D$
+است؛ جمع تهی برابر صفر است. برای
+خانواده‌های شرطی به طبقه، قرارداد
+$c_s=y_s$ برقرار است.
+
+\paragraph{سیاست ثابت ماتریسی مشترک.}
+مطابق رابطه~\eqref{cmp:eq:ch3-fixed-policy-matrix}،
+$z_{s;i,a,b}=z_{ab}$ و
+$z_{s;s,\bot,b}=z_{\bot b}$ است. بنابراین:
+\begin{equation}\label{eq:app-ch3-gradient-shared-scores}
+\begin{aligned}
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial z_{ab}}
+&=\sum_{s=1}^n
+\sum_{\substack{i\ne s\\a,b\in A_{X_i}}}
+g_{s;i,a,b}^{(z)},\\
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial z_{\bot b}}
+&=\sum_{\substack{1\le s\le n\\b\in A_{X_s}}}
+g_{s;s,\bot,b}^{(z)}.
+\end{aligned}
+\end{equation}
+
+\paragraph{سیاست ثابت ماتریسی طبقه‌محور.}
+در این خانواده، امتیاز هر کاربرد از
+$Z^{(y_s)}$ انتخاب می‌شود. ازاین‌رو:
+\begin{equation}\label{eq:app-ch3-gradient-class-scores}
+\begin{aligned}
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial z^{(c)}_{ab}}
+&=\sum_{X_s\in D_c}
+\sum_{\substack{i\ne s\\a,b\in A_{X_i}}}
+g_{s;i,a,b}^{(z)},\\
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial z^{(c)}_{\bot b}}
+&=\sum_{\substack{X_s\in D_c\\b\in A_{X_s}}}
+g_{s;s,\bot,b}^{(z)}.
+\end{aligned}
+\end{equation}
+
+\paragraph{سیاست گره‌محور.}
+مطابق رابطه~\eqref{cmp:eq:ch3-policy-family-shapes}،
+امتیاز میانی در ماتریس $Z_i$
+با گره جاری $i$ مشخص می‌شود، نه مبدأ.
+برای $a,b\in A_{X_i}$ و به‌ترتیب
+$b\in A_{X_i}$ در سطر آغاز داریم:
+\begin{equation}\label{eq:app-ch3-gradient-node-scores}
+\begin{aligned}
+\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial z_{i,a,b}}
+&=\sum_{s\ne i}g_{s;i,a,b}^{(z)},\\
+\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial z_{i,\bot,b}}
+&=g_{i;i,\bot,b}^{(z)}.
+\end{aligned}
+\end{equation}
+مشتق درایه‌های نامجاز در هر دو سطر صفر است.
+
+\paragraph{سیاست گره--طبقه.}
+برای ماتریس $Z_i^{(c)}$،
+گره جاری و طبقهٔ مبدأ هر دو امتیاز
+موضعی را تعیین می‌کنند. برای ویژگی‌های
+مجاز همان گره داریم:
+\begin{equation}\label{eq:app-ch3-gradient-node-class-scores}
+\begin{aligned}
+\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial z^{(c)}_{i,a,b}}
+&=\sum_{\substack{X_s\in D_c\\s\ne i}}
+g_{s;i,a,b}^{(z)},\\
+\frac{\partial\mathcal L_{\mathrm{tr}}}
+{\partial z^{(c)}_{i,\bot,b}}
+&=\begin{cases}
+g_{i;i,\bot,b}^{(z)},&y_i=c,\\
+0,&y_i\ne c.
+\end{cases}
+\end{aligned}
+\end{equation}
+در آموزش، تنها سطر آغاز مربوط به طبقهٔ
+واقعی هر گره به کار می‌رود؛ درایه‌های
+آغاز مربوط به دیگر طبقه‌ها و نیز درایه‌های
+نامجاز، از تابع هدف فعلی سهم مشتق ندارند.
+این امر دربارهٔ سطرهای میانی صدق نمی‌کند؛
+زیرا گشت مبدأهای هر طبقه می‌تواند از
+گره‌های متعلق به سایر طبقه‌ها عبور کند.
+
+\paragraph{اشتراک مستقل پارامترهای سطر آغاز.}
+اگر سطرهای میانی گره‌محور یا گره--طبقه باشند و سطر آغاز
+به‌صورت ثابت مشترک یا شرطی به طبقه تعریف شود، مشتق سطرهای
+میانی تغییری نمی‌کند. برای سطر آغاز، به‌ترتیب از رابطهٔ
+\eqref{eq:app-ch3-gradient-shared-scores}
+یا~\eqref{eq:app-ch3-gradient-class-scores} استفاده می‌کنیم.
+
+\subsection{انتقال مشتق به پارامترهای ماتریس توابع}
+\label{app:ch3-gradient-parametric-functions}
+
+برای خانوادهٔ توابع پارامتری در
+روابط~\eqref{cmp:eq:ch3-parametric-feature-score}
+و~\eqref{cmp:eq:ch3-parametric-start-score}،
+با ثابت‌بودن مقادیر ویژگی‌های ورودی، مشتق
+امتیاز خام همان مشتق تابع تولیدکنندهٔ
+امتیاز نسبت به مؤلفه‌های قابل‌آموزش
+$\Theta$ است. برای یک مؤلفهٔ دلخواه
+$\theta_j$ از $\theta$ داریم:
+\[
+\begin{aligned}
+\frac{\partial\mathcal L_{\mathrm{tr}}}{\partial\theta_j}
+=\sum_{s=1}^{n}\Bigg[
+&\sum_{b\in A_{X_s}}g_{s;s,\bot,b}^{(z)}
+\frac{\partial F_{c_s,b}
+(b(X_s);\Theta)}{\partial\theta_j}\\
+&+\sum_{i\ne s}\sum_{a,b\in A_{X_i}}
+g_{s;i,a,b}^{(z)}
+\frac{\partial F_{c_s,a,b}
+(a(X_i),b(X_i);\Theta)}{\partial\theta_j}
+\Bigg].
+\end{aligned}
+\]
+اگر مؤلفهٔ $\theta_j$ در چند تابع مشترک
+باشد، سهم تمام آن توابع جمع می‌شود؛ اگر
+در تابعی حضور نداشته باشد، سهم مشتق آن
+تابع صفر است. بنابراین روش به ساختار
+داخلی توابع تولیدکنندهٔ امتیاز وابسته نیست
+و حساسیت‌های خروجی آن‌ها را می‌توان
+به روش مشتق‌گیری مناسب همان ساختار
+به پارامترهایشان منتقل کرد. این صورت،
+توابع خطی، غیرخطی و شبکه‌های عصبی را
+در نقاط دارای مشتق معتبر پوشش می‌دهد.
+برای سیاست مستقل از طبقه، اندیس طبقهٔ
+مبدأ در انتخاب تابع نقشی ندارد. سیاست
+یکنواخت نیز فاقد پارامتر قابل‌آموزش
+است.

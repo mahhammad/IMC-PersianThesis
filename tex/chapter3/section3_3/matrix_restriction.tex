@@ -1,0 +1,72 @@
+% !TeX root=../../../main.tex
+% Schematic example: four samples, two features each; origin is X_2.
+% All matrices are schematic. Correction colors encode (current sample, chosen feature).
+\begin{tikzpicture}[x=.44cm,y=.44cm,font=\small]
+\definecolor{mrBlue}{HTML}{9BBED6}
+\definecolor{mrRed}{HTML}{CF7777}
+\definecolor{mrGreen}{HTML}{78B5A5}
+\definecolor{mrGold}{HTML}{D8BA76}
+% Full matrix: zero diagonal sample blocks; mark the removed rows and columns.
+\foreach \i in {0,...,7}{
+  \foreach \j in {0,...,7}{
+    \pgfmathtruncatemacro{\ri}{int(\i/2)}
+    \pgfmathtruncatemacro{\cj}{int(\j/2)}
+    \def\cellcolor{mrBlue!65}
+    \ifnum\ri=\cj\relax\def\cellcolor{black!12}\fi
+    \ifnum\ri=1\relax\def\cellcolor{mrRed!65}\fi
+    \ifnum\cj=1\relax\def\cellcolor{mrRed!65}\fi
+    \filldraw[fill=\cellcolor,draw=white,line width=.35pt]
+      (7+\j,12-\i) rectangle ++(1,-1);
+  }
+}
+\draw[black!60] (7,12) rectangle (15,4);
+\foreach \k/\sample in {0/1,2/2,4/3,6/4}{
+  \node[font=\scriptsize] at (8+\k,12.45) {$X_{\sample}$};
+  \node[font=\scriptsize,anchor=east] at (6.85,11-\k) {$X_{\sample}$};
+}
+\node at (11,13.3) {$P_{\mathcal S}^{(c_s)}$};
+\draw[mrRed!90!black,thick] (9,12) rectangle (11,4);
+\draw[mrRed!90!black,thick] (7,10) rectangle (15,8);
+\draw[->,>=Stealth,black!70,thick] (11,3.5) -- (11,2.4) -- (3,2.4) -- (3,1.4);
+\node[anchor=west,text=mrRed!80!black] at (11.4,3.25) {$\mathcal S_{X_s}=\mathcal S_{X_2}$};
+% Retained states: X_1, X_3, X_4. Two feature states per sample.
+\foreach \i in {0,...,5}{
+  \foreach \j in {0,...,5}{
+    \pgfmathtruncatemacro{\ri}{int(\i/2)}
+    \pgfmathtruncatemacro{\cj}{int(\j/2)}
+    \pgfmathtruncatemacro{\feat}{mod(\j,2)}
+    \def\basefill{mrBlue!65}
+    \def\resultfill{mrGreen!68}
+    \ifnum\ri=\cj\relax
+      \def\basefill{black!12}\def\resultfill{black!12}
+    \fi
+    \filldraw[fill=\basefill,draw=white,line width=.35pt]
+      (\j,-\i) rectangle ++(1,-1);
+    % Repeated column stripes within each pair of source-state rows:
+    % depends on i and b, not a or destination sample j.
+    \pgfmathtruncatemacro{\strength}{30+23*\ri}
+    \edef\factorfill{mrGold!\strength}
+    \ifnum\feat=1\relax\edef\factorfill{mrBlue!\strength}\fi
+    \filldraw[fill=\factorfill,draw=white,line width=.35pt]
+      (8+\j,-\i) rectangle ++(1,-1);
+    \filldraw[fill=\resultfill,draw=white,line width=.35pt]
+      (16+\j,-\i) rectangle ++(1,-1);
+  }
+}
+\foreach \offset in {0,8,16}{
+  \draw[black!60] (\offset,0) rectangle ++(6,-6);
+  \foreach \k/\sample in {0/1,2/3,4/4}{
+    \node[font=\scriptsize] at (\offset+1+\k,.4) {$X_{\sample}$};
+    \draw[black!35,line width=.45pt] (\offset+\k,0) -- ++(0,-6);
+    \draw[black!35,line width=.45pt] (\offset,-\k) -- ++(6,0);
+  }
+}
+\foreach \k/\sample in {0/1,2/3,4/4}{
+  \node[font=\scriptsize,anchor=east] at (-.12,-1-\k) {$X_{\sample}$};
+}
+\node[font=\large] at (7,-3) {$\odot$};
+\node[font=\large] at (15,-3) {$=$};
+\node at (3,-6.8) {$[P_{\mathcal S}^{(c_s)}]_{\mathcal S_s}$};
+\node at (11,-6.8) {$\Lambda_s$};
+\node at (19,-6.8) {$P_{\mathcal S_s}$};
+\end{tikzpicture}
