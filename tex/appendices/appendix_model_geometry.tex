@@ -81,7 +81,7 @@ L_n(Q)=\prod_{r=1}^g\prod_{t=1}^{n_r}Q(Z_{r,t}).
 برچسب مبدأ تفاوت دارد.
 
 \paragraph{قرارداد محاسبهٔ عددی.}
-در محاسبهٔ دقیق، مؤلفه‌های دارای جرم صفر در توزیع نخست سهمی ندارند.
+در محاسبهٔ دقیق، جرم‌های صفر توزیع نخست سهمی ندارند.
 جایگزینی احتمال‌های کوچک با یک کران پایین مثبت، می‌تواند مقدار واگرایی را
 تغییر دهد. تضمین متناهی بودن واگرایی نسبت به مرکز خود طبقه
 برای مرکز رقیب لزوماً برقرار نیست.
@@ -89,9 +89,8 @@ L_n(Q)=\prod_{r=1}^g\prod_{t=1}^{n_r}Q(Z_{r,t}).
 \section{هزینهٔ تجمیع و کران‌های تراکم درون‌طبقه‌ای}
 \label{app:ch3-entropy-mixture}
 \label{cmp:sec:ch3-quality-criteria-theory}
-با انتخاب بازنمایی‌های یک طبقه با وزن‌های برابر در هویت آنتروپی
-مخلوط~\eqref{eq:app-ch3-mixture-entropy} از پیوست~\ref{app:probability-dissimilarity}،
-رابطهٔ~\eqref{cmp:eq:ch3-R-entropy} حاصل می‌شود.
+هویت آنتروپی مخلوط~\eqref{eq:app-ch3-mixture-entropy} از پیوست~\ref{app:probability-dissimilarity}
+را برای بازنمایی‌های هم‌وزن یک طبقه به کار می‌بریم. حاصل، رابطهٔ~\eqref{cmp:eq:ch3-R-entropy} است.
 با میانگین‌گیری روی طبقه‌ها داریم
 \begin{equation}\label{cmp:eq:ch3-R-average-entropy}
 \boxed{R=\sum_{c=1}^{K}\omega_c H(\mathcal V_c)
@@ -298,7 +297,7 @@ R_{c,\mathrm{JS}}^{\mathrm{pair}}
 باید قرارداد وزن‌دهی زوج‌ها
 حفظ شود.
 
-\section{تجزیهٔ واگرایی زوجی کولبک--لایبلر و صورت معکوس اصلاح‌شده}
+\section{واگرایی زوجی کولبک--لایبلر: تجزیه و معکوس اصلاح‌شده}
 \label{app:geometry-KL-pair-mask}
 
 در این بخش، روابط~\eqref{cmp:eq:ch3-KL-pair-decomposition}
@@ -595,9 +594,8 @@ d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j)
 \le d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)
 +d_{\sqrt{\mathrm{JS}}}(\mathscr Y_j,\mathcal V_c).
 \]
-با میانگین‌گیری روی همهٔ زوج‌های مرتب، هر یک از دو
-جملهٔ سمت راست به $R_{c,\sqrt{\mathrm{JS}}}$ تبدیل
-می‌شود و رابطه~\eqref{cmp:eq:ch3-js-root-pair-inequality}
+با میانگین‌گیری روی همهٔ زوج‌های مرتب، هر دو جملهٔ سمت راست
+به $R_{c,\sqrt{\mathrm{JS}}}$ تبدیل می‌شوند؛ پس رابطه~\eqref{cmp:eq:ch3-js-root-pair-inequality}
 به دست می‌آید.
 
 \paragraph{تعبیر شباهتی معیارهای تجمیع‌شده.}
@@ -626,8 +624,7 @@ R_{\sqrt{\mathrm{JS}}}&=\sqrt{\log2}
 متریک به‌طور کلی از میانگین شباهت به‌تنهایی به دست
 نمی‌آید.
 
-اگر $D$ فاصلهٔ جذر جنسن--شنون تا مرکز طبقه باشد و هر عضو
-با احتمال $\omega_c/|D_c|$ انتخاب شود، از
+هر عضو را با احتمال $\omega_c/|D_c|$ انتخاب می‌کنیم و فاصلهٔ جذر جنسن--شنون تا مرکز طبقه را $D$ می‌نامیم. از
 $(\mathbb E[D])^2\le\mathbb E[D^2]$ و $D^2\le\sqrt{\log2}\,D$ داریم
 \[
 \bigl(R_{\sqrt{\mathrm{JS}}}\bigr)^2
@@ -752,13 +749,10 @@ $x_i=\Phi(\mathscr Y_i)$
 نه برای یکتایی جواب مسئلهٔ انتخاب آزاد زیرمجموعه.
 
 \paragraph{وجود و یکتایی مرکز و دوگان مسئله.}
-برای مجموعهٔ متناهی و ناتهی شناسه‌های منتخب
-$S$ (نماد محلی)، شعاع کمینهٔ پوشاننده را در این
-پیوست با $R(S)$ و مرکز آن را با
-$\zeta^{\mathrm{opt}}(S)$ نشان می‌دهیم. تابع
-$f(\zeta)=\max_{i\in S}
-\|x_i-\zeta\|_{\mathcal H}^2$
-را در نظر بگیریم.
+مجموعهٔ متناهی و ناتهی شناسه‌های منتخب را با $S$ (نماد محلی) نشان می‌دهیم. شعاع کمینهٔ پوشاننده در این پیوست $R(S)$ و مرکز آن $\zeta^{\mathrm{opt}}(S)$ است. تابع زیر را در نظر بگیریم:
+\[
+f(\zeta)=\max_{i\in S}\|x_i-\zeta\|_{\mathcal H}^2.
+\]
 اگر $L$ پوش آفین نقاط $x_i$ باشد،
 فرافکنی هر $\zeta$ بر $L$
 فاصله‌اش تا تمام $x_i$ را
@@ -983,7 +977,7 @@ $L_\sigma=-\sum_c\omega_c\log\mathcal V_{c,\sigma(c)}$ نشان می‌دهیم.
 \begin{equation}\label{eq:app-ch3-Jensen-sigma}
 L_\sigma\ge-\log t_\sigma.
 \end{equation}
-برای جایگشت همانی، این رابطه به $TNL(\mathcal V)\ge-\log T(\mathcal V)$ تبدیل می‌شود. در حالت جایگشتی، کمینه‌گیری از دو سوی نامساوی و نزولی بودن $-\log$ نشان می‌دهد:
+در جایگشت همانی، رابطه به $TNL(\mathcal V)\ge-\log T(\mathcal V)$ تبدیل می‌شود. در حالت جایگشتی، کمینه‌گیری از دو سوی نامساوی و نزولی بودن $-\log$ نشان می‌دهد:
 \begin{equation}\label{eq:app-ch3-Jensen-BTNL}
 \begin{aligned}
 BTNL(\mathcal V)
@@ -1537,7 +1531,7 @@ d(P',\mathcal V'_r)-d(P',\mathcal V'_c)
 
 \section{کاهش زیان سیگموئیدی و افزایش خطای تصمیم}
 \label{app:ch3-sigmoid-error-example}
-برای بررسی دامنهٔ نتیجهٔ~\eqref{cmp:eq:ch3-margin-sigmoid-error-bound}، دو مشاهدهٔ هم‌وزن با حاشیه‌های تعلق $(0.02,0.02)$ را در نظر می‌گیریم. با $\tau_{\mathrm{SG}}=0.1$، میانگین زیان در رابطهٔ~\eqref{cmp:eq:ch3-training-sigmoid-sample} تقریباً $0.4502$ است و هر دو تصمیم درست‌اند. اگر حاشیه‌ها به $(-0.01,0.30)$ تبدیل شوند، میانگین زیان به
+برای بررسی دامنهٔ رابطهٔ~\eqref{cmp:eq:ch3-margin-sigmoid-error-bound}، دو مشاهدهٔ هم‌وزن با حاشیه‌های تعلق $(0.02,0.02)$ در نظر می‌گیریم. با $\tau_{\mathrm{SG}}=0.1$، میانگین زیان در رابطهٔ~\eqref{cmp:eq:ch3-training-sigmoid-sample} تقریباً $0.4502$ است و هر دو تصمیم درست‌اند. اگر حاشیه‌ها به $(-0.01,0.30)$ تبدیل شوند، میانگین زیان به
 \[
 \tfrac12\left(\frac{1}{1+e^{-0.1}}+\frac{1}{1+e^3}\right)
 \simeq 0.2862
