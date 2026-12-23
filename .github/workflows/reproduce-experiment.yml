@@ -1,0 +1,56 @@
+name: Reproduce IMC experiment
+on:
+  workflow_call:
+    inputs:
+      experiment:
+        required: true
+        type: string
+      thesis_section:
+        required: true
+        type: string
+      assets:
+        required: true
+        type: string
+      artifact_name:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      EXPERIMENT: ${{ inputs.experiment }}
+      THESIS_SECTION: ${{ inputs.thesis_section }}
+      ASSETS: ${{ inputs.assets }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install reproducible environment
+        run: |
+          python -m pip install -r code/requirements-repro.txt
+          python -m pip install --no-deps -e code
+      - name: Run shared and experiment-specific tests
+        run: |
+          python -m unittest discover -s code/tests -v
+          python -m unittest discover -s "code/experiments/$EXPERIMENT" -p 'test_*.py' -v
+      - name: Reproduce experiment
+        run: python "code/experiments/$EXPERIMENT/run.py" --out "results/$EXPERIMENT"
+      - name: Check manuscript assets against generated results
+        run: |
+          for asset in $ASSETS; do
+            diff -u "tex/chapter4/$THESIS_SECTION/$asset" "results/$EXPERIMENT/$asset"
+          done
+      - name: Upload experiment artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: results/${{ inputs.experiment }}/
+          if-no-files-found: error

@@ -15,4 +15,9 @@ are documented under `experiments/`. Each experiment has its own runnable
 entry point and GitHub Actions workflow. Large generated outputs are
 workflow artifacts, not tracked source code.
 
-Available: [E00 — Synthetic reference data](experiments/e00_synthetic_data/README.md).
+Available experiments:
+
+- [E00 — Synthetic reference data](experiments/e00_synthetic_data/README.md)
+- [E01 — One-step transition convergence](experiments/e01_transition_convergence/README.md)
+
+Both workflows reuse the same test, execution, asset-checking, and artifact-upload workflow.

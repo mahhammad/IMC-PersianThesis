@@ -16,6 +16,6 @@ The generated PDF is at `build/main.pdf`. GitHub Actions also builds and uploads
 
 ## Experiments
 
-See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data workflow. Results are generated independently of the PDF build.
+See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data and E01 transition-convergence workflows. Results are generated independently of the PDF build.
 
 See `README.upstream.md` and `LICENSE` for the template's original attribution and license.

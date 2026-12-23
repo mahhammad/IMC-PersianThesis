@@ -1,0 +1,28 @@
+name: E01 - One-step transition convergence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'code/src/imc/**'
+      - 'code/tests/**'
+      - 'code/pyproject.toml'
+      - 'code/requirements-repro.txt'
+      - 'code/experiments/e00_synthetic_data/config.json'
+      - 'code/experiments/e01_transition_convergence/**'
+      - 'tex/chapter4/section4_2/convergence_rows.tex'
+      - 'tex/chapter4/section4_2/feature_tv.tex'
+      - '.github/workflows/e01-transition-convergence.yml'
+      - '.github/workflows/reproduce-experiment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e01_transition_convergence
+      thesis_section: section4_2
+      assets: 'convergence_rows.tex feature_tv.tex'
+      artifact_name: E01-transition-convergence
