@@ -20,12 +20,12 @@ class ProtocolTests(unittest.TestCase):
         cls.params, cls.settings, cls.seeds, cls.batch = load_protocol(HERE/"config.json")
         # Small budget, two paired seeds. The actual workflow independently runs all six trainings.
         cls.result, cls.snapshots = analyze(cls.spec, cls.params,
-            {**cls.settings,"updates":1}, cls.seeds[:2], cls.batch)
+            {**cls.settings,"updates":1}, cls.seeds[:2], cls.batch, workers=2)
         cls.rows = summary_rows(cls.result)
 
     def test_protocol_and_pairing(self):
         self.assertEqual(self.seeds,[20261102,20261103,20261104])
-        self.assertEqual(self.settings,{"updates":25,"learning_rate":.12,"temperature":.005})
+        self.assertEqual(self.settings,{"updates":100,"learning_rate":.12,"temperature":.005})
         self.assertEqual(len(self.result["runs"]),8)
         self.assertFalse(self.result["historical_test_accessed"])
         self.assertEqual(self.result["selected_step"],1)
@@ -71,7 +71,7 @@ class ProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output:
             save(self.result,self.snapshots,Path(output))
             for filename in ("metrics.json","summary.csv","per_class.csv","representations.npz",
-                "paired.csv","aggregate.csv","paired_ba_rows.tex","geometry_rows.tex","comparison_curves.tex","diagnostic_curves.tex"):
+                "paired.csv","aggregate.csv","paired_ba_rows.tex","geometry_rows.tex","comparison_curves.tex","diagnostic_curves.tex","gradient_curves.tex"):
                 self.assertTrue((Path(output)/filename).is_file())
 
 

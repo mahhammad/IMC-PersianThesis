@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import json
 from pathlib import Path
 
@@ -41,23 +43,46 @@ def load_protocol(path: Path):
     return params, settings, seeds, batch
 
 
-def analyze(spec: GaussianSpec, params: WalkParameters, settings: dict,
-            seeds: list[int], batch_size: int, *, progress: bool = False):
-    runs, snapshots, datasets = [], {}, []
-    for seed in seeds:
-        seeded = validate_config({**spec.config, "seed": seed})
-        walk, train_y, val_x, val_y, metadata = prepare_reference(seeded)
-        datasets.append(metadata)
-        noise = list(seeded.marginal_noise)
-        evaluator = TrainingEvaluator(walk, train_y, val_x, val_y, params, noise, batch_size)
-        for objective in OBJECTIVES:
-            for run, snap in evaluator.trajectory(objective, settings, prefix=f"s{seed}_{objective}"):
-                run.update(data_seed=seed, objective=objective)
-                runs.append(run)
-                snapshots[run["run_id"]] = snap
-            if progress:
-                print(f"{seed} {objective}: train BA={run['train']['balanced_accuracy']:.4%} "
+def _analyze_seed(seed: int, *, spec: GaussianSpec, params: WalkParameters,
+                  settings: dict, batch_size: int, progress: bool):
+    """Reuse one reference graph for both objectives of this independent seed."""
+    seeded = validate_config({**spec.config, "seed": seed})
+    walk, train_y, val_x, val_y, metadata = prepare_reference(seeded)
+    evaluator = TrainingEvaluator(walk, train_y, val_x, val_y, params,
+                                  seeded.marginal_noise, batch_size)
+    runs, snapshots = [], {}
+    for objective in OBJECTIVES:
+        for run, snap in evaluator.trajectory(objective, settings, prefix=f"s{seed}_{objective}"):
+            run.update(data_seed=seed, objective=objective)
+            runs.append(run)
+            snapshots[run["run_id"]] = snap
+            if progress and run["step"] in (25, 50, 75, settings["updates"]):
+                print(f"{seed} {objective} t={run['step']}: "
+                      f"train BA={run['train']['balanced_accuracy']:.4%} "
                       f"validation BA={run['validation']['balanced_accuracy']:.4%}", flush=True)
+    return runs, snapshots, metadata
+
+
+def analyze(spec: GaussianSpec, params: WalkParameters, settings: dict,
+            seeds: list[int], batch_size: int, *, progress: bool = False, workers: int = 1):
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    one_seed = partial(_analyze_seed, spec=spec, params=params, settings=settings,
+                       batch_size=batch_size, progress=progress)
+    runs, snapshots, datasets = [], {}, []
+
+    def collect(results):
+        for seed_runs, seed_snapshots, metadata in results:
+            runs.extend(seed_runs)
+            snapshots.update(seed_snapshots)
+            datasets.append(metadata)
+
+    # map preserves the configured seed order independently of completion order.
+    if workers == 1:
+        collect(map(one_seed, seeds))
+    else:
+        with ProcessPoolExecutor(max_workers=min(workers, len(seeds))) as pool:
+            collect(pool.map(one_seed, seeds))
     return {
         "experiment_id": EXPERIMENT,
         "policy": "shared_matrix_softmax",
@@ -143,13 +168,14 @@ def main():
     parser.add_argument("--config", type=Path, default=HERE / "config.json")
     parser.add_argument("--data-config", type=Path, default=BASE_CONFIG)
     parser.add_argument("--out", type=Path, default=Path("results") / EXPERIMENT)
+    parser.add_argument("--workers", type=int, default=2, help="independent data-seed workers")
     args = parser.parse_args()
     params, settings, seeds, batch = load_protocol(args.config)
     spec = load_config(args.data_config)
-    result, snapshots = analyze(spec, params, settings, seeds, batch, progress=True)
+    result, snapshots = analyze(spec, params, settings, seeds, batch, progress=True, workers=args.workers)
     save(result, snapshots, args.out)
     write_manifest(args.out, experiment_id=EXPERIMENT, seed=spec.seed, data_seeds=seeds,
-                   config=args.config, data_config_sha256=sha256_file(args.data_config),
+                   config=args.config, data_config_sha256=sha256_file(args.data_config), workers=args.workers,
                    historical_test_accessed=False, scipy=scipy.__version__)
 
 
