@@ -73,6 +73,19 @@ class ProtocolTests(unittest.TestCase):
             for filename in ("metrics.json","summary.csv","per_class.csv","representations.npz",
                 "paired.csv","aggregate.csv","paired_ba_rows.tex","geometry_rows.tex","comparison_curves.tex","diagnostic_curves.tex","gradient_curves.tex"):
                 self.assertTrue((Path(output)/filename).is_file())
+            diagnostic = (Path(output) / "diagnostic_curves.tex").read_text()
+            paths = [line for line in diagnostic.splitlines() if "plot coordinates" in line]
+            # Both metrics: one faint curve per seed/objective and two means, drawn last.
+            n = len(self.result["data_seeds"])
+            width = 2 * n + 2
+            self.assertEqual(len(paths), 2 * width)
+            for start in range(0, len(paths), width):
+                panel = paths[start:start + width]
+                self.assertTrue(all("blue!35!white,thin,solid" in line for line in panel[:n]))
+                self.assertTrue(all("orange!55!white,thin,densely dashed" in line
+                                    for line in panel[n:2*n]))
+                self.assertIn("blue!75!black,solid", panel[-2])
+                self.assertIn("orange!85!black,densely dashed", panel[-1])
 
 
 if __name__=="__main__":

@@ -10,6 +10,7 @@ from imc.reporting import axis_label, write_step_panels, write_tex_rows
 SOURCE = "code/experiments/e05_loss_comparison/run.py"
 OBJECTIVES = ("sigmoid", "softplus")
 STYLES = ("blue!75!black,solid", "orange!85!black,densely dashed")
+TRACE_STYLES = ("blue!35!white,thin,solid", "orange!55!white,thin,densely dashed")
 
 
 def write_assets(rows: list[dict], pairs: list[dict], aggregates: list[dict], result: dict, outdir: Path):
@@ -65,10 +66,10 @@ def write_comparison_plot(rows: list[dict], result: dict, path: Path):
     write_step_panels(x, panels, path, source=SOURCE, checkpoints=(25,), x_tick_intervals=4)
 
 def write_diagnostics_plot(rows: list[dict], result: dict, path: Path):
-    """Average within-seed relative training loss and actual noise selection."""
+    """Individual and mean within-seed relative training loss and actual noise selection."""
     lookup = {(r["data_seed"], r["objective"], r["step"]):r for r in rows}
     x = np.arange(result["selected_step"]+1)
-    loss_curves, noise_curves = [], []
+    loss_runs, noise_runs = [], []
     for objective in OBJECTIVES:
         losses, shares = [], []
         for seed in result["data_seeds"]:
@@ -77,11 +78,19 @@ def write_diagnostics_plot(rows: list[dict], result: dict, path: Path):
                 raise ValueError("relative loss diagnostic requires a positive initial loss")
             losses.append([lookup[seed,objective,int(step)]["train_loss"]/initial for step in x])
             shares.append([100*lookup[seed,objective,int(step)]["train_noise_share"] for step in x])
-        loss_curves.append(np.mean(losses, axis=0))
-        noise_curves.append(np.mean(shares, axis=0))
+        loss_runs.append(np.asarray(losses))
+        noise_runs.append(np.asarray(shares))
+
+    # Draw all individual runs first, then both means on top.
+    def with_means(runs):
+        return [curve for objective_runs in runs for curve in objective_runs] + [
+            objective_runs.mean(axis=0) for objective_runs in runs
+        ]
+
+    styles = tuple(style for style in TRACE_STYLES for _ in result["data_seeds"]) + STYLES
     panels = [
-        (.95, loss_curves, STYLES, r"\mathcal L_t/\mathcal L_0"),
-        (6.70, noise_curves, STYLES, r"s_{A_0}^{\mathrm{walk}}\ (\%)"),
+        (.95, with_means(loss_runs), styles, r"\mathcal L_t/\mathcal L_0"),
+        (6.70, with_means(noise_runs), styles, r"s_{A_0}^{\mathrm{walk}}\ (\%)"),
     ]
     write_step_panels(x, panels, path, source=SOURCE, checkpoints=(25,), x_tick_intervals=4)
 
