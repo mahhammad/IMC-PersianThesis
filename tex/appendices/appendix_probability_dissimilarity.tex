@@ -31,7 +31,11 @@ H(A,B)&=-\sum_{a,b}P_{A,B}(a,b)\log P_{A,B}(a,b),\\
 H(A\mid B)&=\sum_{b:P_B(b)>0}P_B(b)H(P_{A\mid B=b}).
 \end{aligned}
 \end{equation}
-در جمع اول، لگاریتم فقط برای جمله‌های با جرم مثبت محاسبه می‌شود. تجزیهٔ $P_{A,B}(a,b)=P_B(b)P_{A\mid B=b}(a)$ و بسط لگاریتم در همین جمله‌ها، قاعدهٔ زنجیره‌ای آنتروپی را نتیجه می‌دهند \cite[2.5]{CoverThomas2006} (رابطه~\eqref{cmp:eq:ch3-entropy-chain-rule}):
+در جمع اول فقط جمله‌های با جرم مثبت در محاسبهٔ لگاریتم مشارکت دارند. تجزیهٔ زیر را برای این جمله‌ها به کار می‌بریم:
+\[
+P_{A,B}(a,b)=P_B(b)P_{A\mid B=b}(a).
+\]
+با بسط لگاریتم، قاعدهٔ زنجیره‌ای آنتروپی به دست می‌آید \cite[2.5]{CoverThomas2006} (رابطه~\eqref{cmp:eq:ch3-entropy-chain-rule}):
 \begin{equation}\label{eq:app-pd-entropy-chain}
 H(A,B)=H(B)+H(A\mid B)=H(A)+H(B\mid A).
 \end{equation}
