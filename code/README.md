@@ -21,6 +21,7 @@ Available experiments:
 - [E01 — One-step transition convergence](experiments/e01_transition_convergence/README.md)
 - [E02 — Uniform policy sensitivity](experiments/e02_uniform_sensitivity/README.md)
 - [E03 — Guided probability mixture](experiments/e03_guided_mixture/README.md)
+- [E04 — Shared policy training](experiments/e04_shared_training/README.md)
 
 All workflows reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. All experiment and PDF workflows are manual-only.
@@ -30,5 +31,7 @@ The reusable exact evaluator builds feature-wise transitions in
 distributions and capped coefficients in `imc.walk`, and uses
 `imc.metrics` and `imc.evaluation` for center geometry and inference.
 A single graph and trajectory cache can be reused for all walk-length
-parameters. This is a fixed-policy forward engine; future training
-requires a differentiable or analytic-gradient implementation.
+parameters. The shared-policy training engine in `imc.training` reuses
+this forward propagation, differentiates the capped walk analytically through
+`imc.walk.gradient`, and includes the derivative of the arithmetic centers.
+Actual feature-selection shares are provided by `imc.evaluation.feature_selection`.

@@ -50,23 +50,33 @@ class ExactWalk:
         if any(type(x) is not int or x < 1 for x in (horizon, batch_size)):
             raise ValueError("horizon and batch_size must be positive integers")
 
-    def _propagate(self, state, middle, horizon, origins=None):
+    def _propagate(self, state, middle, horizon, origins=None, *,
+                   normalizers=None, trajectory=None, feature_output=None):
         g = self.graph
-        normalizers = None if origins is None else g.origin_normalizers(origins)
+        if origins is not None and normalizers is None:
+            normalizers = g.origin_normalizers(origins)
         distributions = np.empty((horizon, len(state), self.n_classes))
         for t in range(horizon):
             if (not np.isfinite(state).all() or np.any(state < 0)
                     or not np.allclose(state.sum(axis=(1, 2)), 1, atol=1e-10, rtol=0)):
                 raise ArithmeticError(f"walk lost probability mass at step {t + 1}")
+            if trajectory is not None:
+                trajectory.append(state)
             distributions[t] = state.sum(axis=2) @ self.labels
+            if feature_output is not None:
+                feature_output[t] = state.sum(axis=1)
             if t + 1 < horizon:
                 selected = np.einsum("mja,jab->mjb", state, middle, optimize=True)
                 state = g.advance(selected, origins, normalizers)
         return distributions
 
+    def _training_initial_state(self, starts, batch):
+        return self.graph.base[:, batch, :].transpose(1, 2, 0) * starts[batch, None, :]
+
     def training_steps(self, policy: FeaturePolicy, horizon: int, *,
-                       batch_size: int = 64, origins=None) -> np.ndarray:
-        """Label distributions (H,n_origins,K); origins may be a subset."""
+                       batch_size: int = 64, origins=None,
+                       return_features: bool = False) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+        """Label distributions (H,n_origins,K), optionally feature marginals (H,n_origins,d)."""
         self._check_sizes(horizon, batch_size)
         g = self.graph
         ids = np.arange(g.n) if origins is None else np.asarray(origins)
@@ -76,15 +86,18 @@ class ExactWalk:
         middle = self._middle(policy)
         starts = self._checked_policy(policy.start(g.available), g.available)
         result = np.empty((horizon, len(ids), self.n_classes))
+        features = np.empty((horizon, len(ids), g.d)) if return_features else None
         for first in range(0, len(ids), batch_size):
             batch = ids[first:first + batch_size]
-            state = g.base[:, batch, :].transpose(1, 2, 0) * starts[batch, None, :]
-            result[:, first:first + len(batch)] = self._propagate(state, middle, horizon, batch)
-        return result
+            state = self._training_initial_state(starts, batch)
+            feature_output = features[:, first:first + len(batch)] if return_features else None
+            result[:, first:first + len(batch)] = self._propagate(
+                state, middle, horizon, batch, feature_output=feature_output)
+        return (result, features) if return_features else result
 
     def query_steps(self, queries: np.ndarray, policy: FeaturePolicy, horizon: int, *,
-                    batch_size: int = 64) -> np.ndarray:
-        """Label distributions (H,n_queries,K) for truly external samples."""
+                    batch_size: int = 64, return_features: bool = False) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+        """Label distributions for external queries, optionally feature marginals."""
         self._check_sizes(horizon, batch_size)
         g = self.graph
         queries = feature_matrix(queries, g.d, "queries")
@@ -94,8 +107,11 @@ class ExactWalk:
         middle = self._middle(policy)
         starts = self._checked_policy(policy.start(available), available)
         result = np.empty((horizon, len(queries), self.n_classes))
+        features = np.empty((horizon, len(queries), g.d)) if return_features else None
         for first in range(0, len(queries), batch_size):
             batch = queries[first:first + batch_size]
             state = g.query_weights(batch) * starts[first:first + len(batch), None, :]
-            result[:, first:first + len(batch)] = self._propagate(state, middle, horizon)
-        return result
+            feature_output = features[:, first:first + len(batch)] if return_features else None
+            result[:, first:first + len(batch)] = self._propagate(
+                state, middle, horizon, feature_output=feature_output)
+        return (result, features) if return_features else result

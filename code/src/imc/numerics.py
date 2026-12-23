@@ -34,3 +34,8 @@ def feature_matrix(x: np.ndarray, d: int, name: str = "x") -> np.ndarray:
     if result.ndim != 2 or result.shape[1] != d or np.isinf(result).any():
         raise ValueError(f"{name} must have shape (n, {d}); use NaN for missing values")
     return result
+
+
+def softmax_vjp(probabilities: np.ndarray, cotangent: np.ndarray) -> np.ndarray:
+    """Apply the softmax Jacobian transpose on the last axis; masks stay zero."""
+    return probabilities * (cotangent - (probabilities * cotangent).sum(axis=-1, keepdims=True))

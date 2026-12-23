@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from imc.reporting import write_tex_rows
+from imc.reporting import axis_label, nice_tick_step, write_tex_rows
 
 SOURCE = "code/experiments/e02_uniform_sensitivity/run.py"
 FACTORS = ("beta", "lambda", "horizon")
@@ -46,16 +46,6 @@ def write_assets(rows: list[dict], outdir: Path) -> None:
     write_geometry_plot(rows, outdir / "geometry_depth.tex")
 
 
-def _nice_step(span: float, target: int = 4) -> float:
-    raw = max(span, 1e-12) / target
-    base = 10 ** math.floor(math.log10(raw))
-    return next(scale * base for scale in (1, 2, 2.5, 5, 10) if scale * base >= raw)
-
-
-def _axis_label(value: float) -> str:
-    return f"{value:.8g}"
-
-
 def write_geometry_plot(rows: list[dict], path: Path) -> None:
     """Two panels share the effective-depth axis; each line is a one-factor sweep."""
     baseline = rows[0]
@@ -66,7 +56,7 @@ def write_geometry_plot(rows: list[dict], path: Path) -> None:
         groups.append(sorted(group, key=lambda r: r["effective_depth"]))
     x_min = min(r["effective_depth"] for r in rows)
     x_max = max(r["effective_depth"] for r in rows)
-    x_step = _nice_step(x_max - x_min if x_max > x_min else 1.0, 4)
+    x_step = nice_tick_step(x_max - x_min if x_max > x_min else 1.0, 4)
     x_low = math.floor((x_min + 1e-10) / x_step) * x_step
     x_high = math.ceil((x_max - 1e-10) / x_step) * x_step
     if x_high <= x_low:
@@ -76,7 +66,7 @@ def write_geometry_plot(rows: list[dict], path: Path) -> None:
     bottom, width, height = .85, 4.25, 3.65
     for left, field, title in ((0.95, "I", "I"), (6.70, "train_R_JS", r"R_{\mathrm{JS}}")):
         maximum = max(r[field] for r in rows)
-        y_step = _nice_step(max(maximum, 1e-6), 4)
+        y_step = nice_tick_step(max(maximum, 1e-6), 4)
         y_ticks = max(1, math.ceil(maximum / y_step))
         y_high = y_ticks * y_step
         def x_coord(value):
@@ -88,14 +78,14 @@ def write_geometry_plot(rows: list[dict], path: Path) -> None:
             value = j * y_step
             y = y_coord(value)
             lines.append(rf"\draw[thin,gray!25] ({left:.4f},{y:.4f})--({left+width:.4f},{y:.4f});")
-            lines.append(rf"\node[anchor=east,font=\scriptsize] at ({left-.10:.4f},{y:.4f}) {{${_axis_label(value)}$}};")
+            lines.append(rf"\node[anchor=east,font=\scriptsize] at ({left-.10:.4f},{y:.4f}) {{${axis_label(value)}$}};")
         lines.append(rf"\draw[->,thin] ({left:.4f},{bottom:.4f})--({left+width+.18:.4f},{bottom:.4f});")
         lines.append(rf"\draw[->,thin] ({left:.4f},{bottom:.4f})--({left:.4f},{bottom+height+.18:.4f});")
         for j in range(x_ticks + 1):
             value = x_low + j * x_step
             x = x_coord(value)
             lines.append(rf"\draw[thin] ({x:.4f},{bottom:.4f})--({x:.4f},{bottom-.09:.4f});")
-            lines.append(rf"\node[anchor=north,font=\scriptsize] at ({x:.4f},{bottom-.13:.4f}) {{${_axis_label(value)}$}};")
+            lines.append(rf"\node[anchor=north,font=\scriptsize] at ({x:.4f},{bottom-.13:.4f}) {{${axis_label(value)}$}};")
         lines.append(rf"\node[font=\small] at ({left+width/2:.4f},0.12) {{$\mathbb E[\xi]$}};")
         lines.append(rf"\node[font=\small,anchor=south] at ({left+width/2:.4f},{bottom+height+.30:.4f}) {{${title}$}};")
 

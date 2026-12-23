@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 import os
 import platform
 from pathlib import Path
@@ -60,3 +61,13 @@ def write_manifest(
         },
     }
     write_json(outdir / "manifest.json", payload)
+
+def nice_tick_step(span: float, target: int = 4) -> float:
+    """Choose a readable decimal tick spacing for deterministic TikZ plots."""
+    raw = max(span, 1e-12) / target
+    base = 10 ** math.floor(math.log10(raw))
+    return next(scale * base for scale in (1, 2, 2.5, 5, 10) if scale * base >= raw)
+
+
+def axis_label(value: float) -> str:
+    return f"{value:.8g}"

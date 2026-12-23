@@ -66,6 +66,13 @@ class FeatureGraph:
         """Retained mass of each base row after excluding each batch origin."""
         return [w.sum(axis=1)[None, :] - w[:, origins].T for w in self.base]
 
+    def _conditional_weights(self, a, rows, current, origins):
+        """Stable fallback for rows whose retained mass is numerically tiny."""
+        logits = gaussian_logits(self.x[current, a], self.x[:, a], self.gamma[a])
+        logits[np.arange(len(rows)), current] = -np.inf
+        logits[np.arange(len(rows)), origins[rows]] = -np.inf
+        return softmax(logits, allow_empty=True)
+
     def advance(self, selected: np.ndarray, origins: np.ndarray | None = None,
                 normalizers: list[np.ndarray] | None = None) -> np.ndarray:
         """Propagate selected-feature mass (batch,n,d), excluding self/origin.
@@ -91,10 +98,30 @@ class FeatureGraph:
             rows, current = np.nonzero((~safe) & (mass > 0))
             for first in range(0, len(rows), 128):
                 r, i = rows[first:first + 128], current[first:first + 128]
-                logits = gaussian_logits(self.x[i, a], self.x[:, a], self.gamma[a])
-                logits[np.arange(len(r)), i] = -np.inf
-                logits[np.arange(len(r)), origins[r]] = -np.inf
-                probs = softmax(logits, allow_empty=True)
+                probs = self._conditional_weights(a, r, i, origins)
                 np.add.at(dest, r, mass[r, i, None] * probs)
             moved[:, :, a] = dest
         return moved
+
+    def advance_adjoint(self, cotangent: np.ndarray, origins: np.ndarray,
+                        normalizers: list[np.ndarray]) -> np.ndarray:
+        """Transpose of the origin-excluding vertical propagation operator.
+
+        The fallback uses exactly the same conditional kernel as advance,
+        including underflowed rows. No dense origin-specific graph is stored.
+        """
+        result = np.empty_like(cotangent)
+        for a, w in enumerate(self.base):
+            destination = cotangent[:, :, a].copy()
+            destination[np.arange(len(origins)), origins] = 0.0
+            den = normalizers[a]
+            safe = den > 1e-5
+            values = np.divide(destination @ w.T, den,
+                               out=np.zeros_like(destination), where=safe)
+            rows, current = np.nonzero((~safe) & self.available[None, :, a])
+            for first in range(0, len(rows), 128):
+                r, i = rows[first:first + 128], current[first:first + 128]
+                probs = self._conditional_weights(a, r, i, origins)
+                values[r, i] = np.einsum("ij,ij->i", probs, destination[r])
+            result[:, :, a] = values
+        return result

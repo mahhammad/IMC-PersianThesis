@@ -30,6 +30,6 @@ package installation and TeX format generation.
 
 ## Experiments
 
-See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data, E01 transition-convergence, E02 uniform-policy sensitivity and E03 guided-probability mixture workflows. Results are generated independently of the PDF build.
+See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data, E01 transition-convergence, E02 uniform-policy sensitivity, E03 guided-probability mixture and E04 shared-policy training workflows. Results are generated independently of the PDF build.
 
 See `README.upstream.md` and `LICENSE` for the template's original attribution and license.
