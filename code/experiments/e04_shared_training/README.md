@@ -35,7 +35,7 @@ fixed-budget run, checks both manuscript assets and uploads the following:
   predictions, margins, centers and feature-selection summaries;
 - `per_class.csv`: precision, recall and compactness per split/class;
 - `representations.npz`: train, validation and centers per iterate;
-- `endpoints_rows.tex` and `learning_curves.tex`: deterministic manuscript assets;
+- `endpoints_rows.tex`, `learning_curves.tex` and `behavior_curves.tex`: deterministic manuscript assets;
 - `manifest.json`: protocol/data hashes, versions and artifact checksums.
 
 The analytical gradient is checked against central finite differences (individual

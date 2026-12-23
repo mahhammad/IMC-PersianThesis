@@ -55,7 +55,7 @@ class ProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output:
             save(self.result, self.snapshots, Path(output))
             for filename in ("metrics.json", "summary.csv", "per_class.csv", "representations.npz",
-                             "endpoints_rows.tex", "learning_curves.tex"):
+                             "endpoints_rows.tex", "learning_curves.tex", "behavior_curves.tex"):
                 self.assertTrue((Path(output)/filename).is_file())
             data = json.loads((Path(output)/"metrics.json").read_text())
             self.assertEqual(len(data["runs"]), 4)

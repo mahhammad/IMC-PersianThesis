@@ -108,7 +108,7 @@ def summary_rows(result: dict):
 def save(result, snapshots, outdir):
     rows = summary_rows(result)
     save_policy_results(result, snapshots, outdir, rows)
-    write_assets(rows, outdir)
+    write_assets(rows, result, outdir)
 
 
 def main():
