@@ -1,0 +1,13 @@
+name: E02 - Uniform policy sensitivity
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e02_uniform_sensitivity
+      artifact_name: E02-uniform-policy-sensitivity

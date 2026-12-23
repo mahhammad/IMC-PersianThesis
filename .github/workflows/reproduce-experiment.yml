@@ -6,11 +6,13 @@ on:
         required: true
         type: string
       thesis_section:
-        required: true
+        required: false
         type: string
+        default: ''
       assets:
-        required: true
+        required: false
         type: string
+        default: ''
       artifact_name:
         required: true
         type: string
@@ -44,6 +46,7 @@ jobs:
       - name: Reproduce experiment
         run: python "code/experiments/$EXPERIMENT/run.py" --out "results/$EXPERIMENT"
       - name: Check manuscript assets against generated results
+        if: inputs.assets != ''
         run: |
           for asset in $ASSETS; do
             diff -u "tex/chapter4/$THESIS_SECTION/$asset" "results/$EXPERIMENT/$asset"

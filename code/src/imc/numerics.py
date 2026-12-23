@@ -4,13 +4,18 @@ from __future__ import annotations
 import numpy as np
 
 
-def softmax(logits: np.ndarray, axis: int = -1) -> np.ndarray:
-    """Stable softmax; each slice must have at least one finite logit."""
+def softmax(logits: np.ndarray, axis: int = -1, *, allow_empty: bool = False) -> np.ndarray:
+    """Stable softmax; explicitly allowed all-masked slices return zero."""
+    logits = np.asarray(logits, dtype=float)
+    if np.any(np.isnan(logits) | np.isposinf(logits)):
+        raise ValueError("softmax logits must be finite or negative infinity")
     maximum = np.max(logits, axis=axis, keepdims=True)
-    if not np.isfinite(maximum).all():
+    if not allow_empty and not np.isfinite(maximum).all():
         raise ValueError("softmax requires a finite maximum in every slice")
+    maximum = np.where(np.isfinite(maximum), maximum, 0.0)
     weights = np.exp(logits - maximum)
-    return weights / weights.sum(axis=axis, keepdims=True)
+    total = weights.sum(axis=axis, keepdims=True)
+    return np.divide(weights, total, out=weights, where=total > 0)
 
 
 def feature_vector(value, d: int, name: str) -> np.ndarray:

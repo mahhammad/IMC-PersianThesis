@@ -1,17 +1,6 @@
 name: E00 - Synthetic reference data
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'code/src/imc/**'
-      - 'code/tests/**'
-      - 'code/pyproject.toml'
-      - 'code/requirements-repro.txt'
-      - 'code/experiments/e00_synthetic_data/**'
-      - 'tex/chapter4/section4_1/*_rows.tex'
-      - '.github/workflows/e00-synthetic-data.yml'
-      - '.github/workflows/reproduce-experiment.yml'
 
 permissions:
   contents: read

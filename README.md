@@ -12,10 +12,10 @@ On Ubuntu or Debian with TeX Live, install the dependencies listed in the GitHub
 bash build.sh
 ```
 
-The generated PDF is at `build/main.pdf`. GitHub Actions also builds and uploads the PDF as an artifact. This build performs no training or experimental computation.
+The generated PDF is at `build/main.pdf`. The manually dispatched GitHub Actions workflow also builds and uploads the PDF as an artifact. This build performs no training or experimental computation.
 
 ## Experiments
 
-See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data and E01 transition-convergence workflows. Results are generated independently of the PDF build.
+See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data, E01 transition-convergence and E02 uniform-policy sensitivity workflows. Results are generated independently of the PDF build.
 
 See `README.upstream.md` and `LICENSE` for the template's original attribution and license.

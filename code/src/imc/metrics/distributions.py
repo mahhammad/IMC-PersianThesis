@@ -51,3 +51,22 @@ def jensen_shannon(p: np.ndarray, q: np.ndarray) -> np.ndarray:
 def sqrt_jensen_shannon(p: np.ndarray, q: np.ndarray) -> np.ndarray:
     """Jensen–Shannon metric; take the root before averaging across samples."""
     return np.sqrt(jensen_shannon(p, q))
+
+
+def entropy(p: np.ndarray) -> np.ndarray:
+    """Shannon entropy in nats, with 0 log 0 = 0."""
+    p = validate_probabilities(p)
+    logs = np.zeros_like(p)
+    np.log(p, out=logs, where=p > 0)
+    return -(p * logs).sum(axis=-1)
+
+
+def kl_divergence(p: np.ndarray, q: np.ndarray) -> np.ndarray:
+    """Forward KL in nats; positive mass outside q's support gives infinity."""
+    p, q = _pair(p, q)
+    logp = np.zeros_like(p)
+    logq = np.zeros_like(q)
+    np.log(p, out=logp, where=p > 0)
+    np.log(q, out=logq, where=q > 0)
+    terms = (p * (logp - logq)).sum(axis=-1)
+    return np.where(np.any((p > 0) & (q == 0), axis=-1), np.inf, np.maximum(terms, 0.0))

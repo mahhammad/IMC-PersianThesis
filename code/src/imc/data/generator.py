@@ -29,17 +29,25 @@ def sample_split(
     return x, mask, y
 
 
+def sample_named_splits(spec: GaussianSpec, names: tuple[str, ...]) -> dict:
+    """Recreate only requested E00 splits using their fixed independent substreams."""
+    if len(set(names)) != len(names) or any(name not in SPLITS for name in names):
+        raise ValueError("invalid or duplicate split name")
+    children = dict(zip(SPLITS, np.random.SeedSequence(spec.seed).spawn(len(SPLITS))))
+    return {
+        name: sample_split(spec, spec.split_sizes[name], np.random.default_rng(children[name]))
+        for name in names
+    }
+
+
 def generate(
     spec: GaussianSpec, outdir: str | Path, *, finite_q: bool = True
 ) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
     """Write observed data separately from the analytic and finite-Q oracles."""
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    splits = {}
-    seeds = np.random.SeedSequence(spec.seed).spawn(len(SPLITS))
-    for name, child in zip(SPLITS, seeds):
-        x, mask, y = sample_split(spec, spec.split_sizes[name], np.random.default_rng(child))
-        splits[name] = (x, mask, y)
+    splits = sample_named_splits(spec, SPLITS)
+    for name, (x, mask, y) in splits.items():
         np.savez_compressed(outdir / f"{name}.npz", x=x, mask=mask, y=y)
         np.savez_compressed(
             outdir / f"oracle_{name}.npz",

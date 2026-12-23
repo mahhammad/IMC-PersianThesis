@@ -9,6 +9,7 @@ import numpy as np
 from imc.data import GaussianSpec, generate, load_config
 from imc.data.config import SPLITS
 from imc.evaluation import classification_scores, validate_probability_rows
+from imc.graph import validate_reference_mask
 from imc.reporting import write_csv, write_json, write_manifest, write_tex_rows
 
 HERE = Path(__file__).resolve().parent
@@ -19,20 +20,9 @@ def validate_generated_data(spec: GaussianSpec, directory: Path) -> None:
     """Check all saved schemas and the base reference graph assumptions."""
     with np.load(directory / "train.npz") as train:
         ref_counts = train["mask"].sum(axis=0)
-        if np.any(ref_counts < 3):
-            raise ValueError("training graph requires at least three observations per feature")
+        validate_reference_mask(train["mask"])
         if np.any(np.bincount(train["y"], minlength=spec.n_classes) == 0):
             raise ValueError("the training reference must contain all classes")
-        # Check structural connectivity by expanding reachable features.
-        mask = train["mask"]
-        reached = mask[0].copy()
-        while True:
-            expanded = mask[(mask & reached).any(axis=1)].any(axis=0)
-            if np.array_equal(expanded, reached):
-                break
-            reached = expanded
-        if not reached.all():
-            raise ValueError("training reference graph is structurally disconnected")
     for split in SPLITS:
         with (
             np.load(directory / f"{split}.npz") as data,

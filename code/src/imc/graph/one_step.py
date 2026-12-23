@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from imc.graph.kernels import gaussian_logits
 from imc.numerics import feature_matrix, feature_vector, softmax
 
 
@@ -82,7 +83,7 @@ def finite_one_step(
                 continue
             batch = batch[good]
             eligible = eligible[good]
-            logw = -gamma[a] * (queries[batch, a, None] - values[None, :]) ** 2
+            logw = gaussian_logits(queries[batch, a], values, gamma[a])
             logw[~eligible] = -np.inf
-            out[batch, a, :] = softmax(logw, axis=1) @ destination_labels
+            out[batch, a, :] = softmax(logw) @ destination_labels
     return out

@@ -8,11 +8,11 @@ python -m pip install --no-deps -e code
 python -m unittest discover -s code/tests -v
 ```
 
-The reproducibility environment uses Python 3.12 and pinned NumPy.
+The reproducibility environment uses Python 3.12 and pinned NumPy and SciPy.
 Reusable code lives in `src/imc`; experiment scripts import it and never
 import other experiments. Experiment-specific settings and output contracts
 are documented under `experiments/`. Each experiment has its own runnable
-entry point and GitHub Actions workflow. Large generated outputs are
+entry point and manually dispatched GitHub Actions workflow. Large generated outputs are
 workflow artifacts, not tracked source code.
 
 Available experiments:
@@ -20,4 +20,15 @@ Available experiments:
 - [E00 — Synthetic reference data](experiments/e00_synthetic_data/README.md)
 - [E01 — One-step transition convergence](experiments/e01_transition_convergence/README.md)
 
-Both workflows reuse the same test, execution, asset-checking, and artifact-upload workflow.
+- [E02 — Uniform policy sensitivity](experiments/e02_uniform_sensitivity/README.md)
+
+All workflows reuse the same test, execution, optional asset-checking, and
+artifact-upload workflow. All experiment and PDF workflows are manual-only.
+
+The reusable exact evaluator builds feature-wise transitions in
+`imc.graph`, selects features with `imc.policy`, computes per-step label
+distributions and capped coefficients in `imc.walk`, and uses
+`imc.metrics` and `imc.evaluation` for center geometry and inference.
+A single graph and trajectory cache can be reused for all walk-length
+parameters. This is a fixed-policy forward engine; future training
+requires a differentiable or analytic-gradient implementation.

@@ -7,8 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from imc.data import GaussianSpec, load_config, population_one_step, sample_split
-from imc.data.config import SPLITS
+from imc.data import GaussianSpec, load_config, population_one_step, sample_named_splits, sample_split
 from imc.evaluation import transition_error_summary
 from imc.graph import finite_one_step
 from imc.reporting import sha256_file, write_csv, write_json, write_manifest
@@ -68,10 +67,8 @@ def aggregate(raw: list[dict], sizes: list[int]) -> list[dict]:
 
 def analyze(spec: GaussianSpec, sizes: list[int], seeds: list[int]) -> dict:
     # Preserve the E00 substream order. No test split is sampled or accessed.
-    children = dict(zip(SPLITS, np.random.SeedSequence(spec.seed).spawn(len(SPLITS))))
-    queries, mask, _ = sample_split(
-        spec, spec.split_sizes["validation"], np.random.default_rng(children["validation"])
-    )
+    splits = sample_named_splits(spec, ("train", "validation"))
+    queries, mask, _ = splits["validation"]
     truth = population_one_step(spec, queries)
     raw = []
     for trial, seed in enumerate(seeds):
@@ -85,9 +82,7 @@ def analyze(spec: GaussianSpec, sizes: list[int], seeds: list[int]) -> dict:
                 **measure(spec, queries, mask, truth, reference[:n], labels[:n]),
             })
 
-    original, _, labels = sample_split(
-        spec, spec.split_sizes["train"], np.random.default_rng(children["train"])
-    )
+    original, _, labels = splits["train"]
     baseline = measure(spec, queries, mask, truth, original, labels)
     # A finite collection of reference prefixes need not converge monotonically.
     nonmonotone_trials = 0
