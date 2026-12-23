@@ -32,8 +32,12 @@ class ProtocolTests(unittest.TestCase):
         self.assertAlmostEqual(base["validation_balanced_accuracy"], .9676870748299321, places=12)
         self.assertFalse(self.result["historical_test_accessed"])
         self.assertFalse(self.result["training_performed"])
-        for row in summary_rows(self.result):
+        rows = summary_rows(self.result)
+        for row in rows:
             self.assertAlmostEqual(row["validation_balanced_accuracy"], .9676870748299321, places=12)
+            self.assertEqual(row["validation_prediction_changes_from_baseline"], 0)
+        self.assertEqual([r["train_prediction_changes_from_baseline"] for r in rows],
+                         [0, 1, 0, 0, 0, 0, 0, 0, 0])
 
     def test_calls_single_trajectory_per_split(self):
         with (patch.object(ExactWalk, "training_steps", autospec=True,
@@ -49,7 +53,8 @@ class ProtocolTests(unittest.TestCase):
     def test_output_contract(self):
         with tempfile.TemporaryDirectory() as output:
             save(self.result, self.snapshots, Path(output))
-            for filename in ("summary.csv", "metrics.json", "per_class.csv", "representations.npz"):
+            for filename in ("summary.csv", "metrics.json", "per_class.csv", "representations.npz",
+                             "geometry_rows.tex", "performance_rows.tex", "geometry_depth.tex"):
                 self.assertTrue((Path(output) / filename).is_file())
             with np.load(Path(output) / "representations.npz") as arrays:
                 self.assertEqual(len(arrays.files), 27)

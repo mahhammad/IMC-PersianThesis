@@ -1,4 +1,4 @@
-# E02 — Exact uniform-policy sensitivity (planned Section 4.3)
+# E02 — Exact uniform-policy sensitivity (Section 4.3)
 
 From the repository root:
 
@@ -10,8 +10,8 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/experiments/e02_uniform_sen
 
 Alternatively run **E02 - Uniform policy sensitivity** manually in GitHub
 Actions. It uses the common workflow, tests the package and uploads the
-complete output directory. No manuscript assets are required until the
-section is written.
+complete output directory. The generated numerical table rows and TikZ
+figure are compared with the tracked manuscript assets.
 
 The E00 configuration provides exactly the original training and validation
 splits. The historical test split is neither sampled nor scored. The
@@ -36,12 +36,13 @@ vertical mass after exclusion is handled by direct log-weight normalization.
 - `summary.csv`: one row per setting; expected length, effective depth,
   information separation, trace/assignment metrics, pairwise center
   distances, train/validation accuracy, balanced accuracy, center radii,
-  margin and tie diagnostics.
+  margin and tie diagnostics, and prediction changes relative to the baseline.
 - `per_class.csv`: class-specific recall, precision and three radii.
 - `metrics.json`: the complete evaluation, centers, per-sample predictions,
   raw JS and normalized similarity margins, confusion matrices and weights.
 - `representations.npz`: train/validation representations and centers for
   each run; class indices are zero-based.
+- `geometry_rows.tex`, `performance_rows.tex`, `geometry_depth.tex`: deterministic manuscript assets.
 - `manifest.json`: provenance, config hashes, versions and artifact checksums.
 
 All KL/JS quantities use natural logarithms and true zero-support

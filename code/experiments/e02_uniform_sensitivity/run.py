@@ -16,6 +16,8 @@ from imc.policy import SharedPolicy
 from imc.reporting import sha256_file, write_csv, write_json, write_manifest
 from imc.walk import ExactWalk, WalkParameters
 
+from assets import write_assets
+
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
 EXPERIMENT = HERE.name
@@ -111,6 +113,10 @@ def summary_rows(result: dict) -> list[dict]:
             for k in ("R_KL", "R_JS", "R_sqrt_JS"):
                 row[f"{split}_{k}"] = m["compactness"][k]
             row[f"{split}_median_similarity_margin"] = m["margin_similarity_quantiles"]["0.5"]
+            baseline_predictions = result["runs"][0][split]["predictions"]
+            row[f"{split}_prediction_changes_from_baseline"] = sum(
+                a != b for a, b in zip(m["predictions"], baseline_predictions, strict=True)
+            )
         rows.append(row)
     return rows
 
@@ -131,6 +137,7 @@ def save(result: dict, snapshots: dict, outdir: Path) -> None:
     write_json(outdir / "metrics.json", _json_safe(result))
     rows = summary_rows(result)
     write_csv(outdir / "summary.csv", rows, list(rows[0]))
+    write_assets(rows, outdir)
     per_class = []
     for run in result["runs"]:
         for split in ("train", "validation"):
