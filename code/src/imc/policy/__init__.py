@@ -41,3 +41,47 @@ class SharedPolicy:
         return softmax(np.where(
             available[:, None, :], self.logits[None, :-1, :], -np.inf
         ))
+
+
+class GuidedMixturePolicy:
+    """Mix two masked uniform probability laws, not their softmax scores.
+
+    The guided law is uniform over the available informative features.
+    A positive guided weight requires nonempty guided support in each row.
+    The same law is used at the start and from every previous feature.
+    """
+
+    def __init__(self, d: int, informative, guided_weight: float):
+        if type(d) is not int or d < 1:
+            raise ValueError("d must be a positive integer")
+        ids = np.asarray(informative)
+        if (ids.ndim != 1 or not len(ids) or not np.issubdtype(ids.dtype, np.integer)
+                or np.any((ids < 0) | (ids >= d)) or len(np.unique(ids)) != len(ids)):
+            raise ValueError("informative features must be distinct valid indices")
+        if (isinstance(guided_weight, (bool, np.bool_)) or not np.isscalar(guided_weight)
+                or not isinstance(guided_weight, (int, float, np.integer, np.floating))
+                or not 0 <= guided_weight <= 1):
+            raise ValueError("guided_weight must belong to [0,1]")
+        self.guided_weight = float(guided_weight)
+        self.informative = np.zeros(d, dtype=bool)
+        self.informative[ids] = True
+        self.informative.setflags(write=False)
+
+    def start(self, available: np.ndarray) -> np.ndarray:
+        mask = np.asarray(available)
+        if (mask.ndim != 2 or mask.shape[1] != len(self.informative)
+                or mask.dtype != np.bool_ or not mask.any(axis=1).all()):
+            raise ValueError("available must be a boolean (n,d) mask with nonempty rows")
+        uniform = mask / mask.sum(axis=1, keepdims=True)
+        if self.guided_weight == 0:
+            return uniform
+        guided_mask = mask & self.informative
+        counts = guided_mask.sum(axis=1, keepdims=True)
+        if np.any(counts == 0):
+            raise ValueError("positive guided weight requires an available informative feature")
+        guided = guided_mask / counts
+        return (1 - self.guided_weight) * uniform + self.guided_weight * guided
+
+    def intermediate(self, available: np.ndarray) -> np.ndarray:
+        p = self.start(available)
+        return np.broadcast_to(p[:, None, :], (len(p), p.shape[1], p.shape[1]))

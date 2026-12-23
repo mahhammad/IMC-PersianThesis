@@ -5,16 +5,15 @@ import argparse
 import json
 from pathlib import Path
 
-import numpy as np
 import scipy
 
-from imc.data import GaussianSpec, load_config, sample_named_splits
-from imc.evaluation import evaluate_representations
-from imc.graph import FeatureGraph
-from imc.metrics import class_centers, center_separation
+from imc.data import GaussianSpec, load_config
+from imc.evaluation.fixed_policy import (
+    evaluate_policy_run, policy_summary_rows, prepare_reference, save_policy_results,
+)
 from imc.policy import SharedPolicy
-from imc.reporting import sha256_file, write_csv, write_json, write_manifest
-from imc.walk import ExactWalk, WalkParameters
+from imc.reporting import sha256_file, write_manifest
+from imc.walk import WalkParameters
 
 from assets import write_assets
 
@@ -51,105 +50,38 @@ def analyze(spec: GaussianSpec, settings: list[WalkParameters], batch_size: int)
     """Build the graph once and reuse step distributions across all settings."""
     if not settings or len(set(settings)) != len(settings):
         raise ValueError("settings must be nonempty and unique")
-    splits = sample_named_splits(spec, ("train", "validation"))
-    train_x, _, train_y = splits["train"]
-    val_x, _, val_y = splits["validation"]
-    graph = FeatureGraph(train_x, spec.gamma)
-    walk = ExactWalk(graph, train_y, spec.n_classes)
-    policy = SharedPolicy.uniform(graph.d)
+    walk, train_y, val_x, val_y, metadata = prepare_reference(spec)
+    policy = SharedPolicy.uniform(walk.graph.d)
     max_horizon = max(p.horizon for p in settings)
     train_steps = walk.training_steps(policy, max_horizon, batch_size=batch_size)
     val_steps = walk.query_steps(val_x, policy, max_horizon, batch_size=batch_size)
     results, snapshots = [], {}
     for i, params in enumerate(settings):
-        train = params.combine(train_steps)
-        val = params.combine(val_steps)
-        centers = class_centers(train, train_y)
         run_id = f"uniform_{i:02d}"
-        snapshots[run_id] = {"train": train, "validation": val, "centers": centers}
-        results.append({
-            "run_id": run_id,
-            "beta": params.beta,
-            "lambda": params.lam,
-            "horizon": params.horizon,
-            "expected_length": params.expected_length,
-            "effective_depth": params.effective_depth,
-            "alpha": params.coefficients.tolist(),
-            "centers": centers.tolist(),
-            "separation": center_separation(centers),
-            "train": evaluate_representations(train, train_y, centers),
-            "validation": evaluate_representations(val, val_y, centers),
-        })
+        run, snapshots[run_id] = evaluate_policy_run(
+            run_id, params, train_steps, val_steps, train_y, val_y,
+        )
+        results.append(run)
 
     result = {
         "experiment_id": EXPERIMENT,
         "policy": "shared_uniform",
-        "decision": "nearest_center_JS_smallest_class_index_on_exact_tie",
-        "class_weights": "uniform",
-        "data_seed": spec.seed,
-        "n_train": len(train_y),
-        "n_validation": len(val_y),
-        "class_counts_train": np.bincount(train_y, minlength=spec.n_classes).tolist(),
-        "class_counts_validation": np.bincount(val_y, minlength=spec.n_classes).tolist(),
+        **metadata,
         "max_horizon": max_horizon,
         "step_distributions_reused": True,
-        "historical_test_accessed": False,
-        "training_performed": False,
         "runs": results,
     }
     return result, snapshots
 
 
 def summary_rows(result: dict) -> list[dict]:
-    rows = []
-    for run in result["runs"]:
-        row = {k: run[k] for k in ("run_id", "beta", "lambda", "horizon",
-                                   "expected_length", "effective_depth")}
-        row.update(run["separation"])
-        for split in ("train", "validation"):
-            m = run[split]
-            for k in ("accuracy", "balanced_accuracy", "ties", "balanced_hard_margin_error"):
-                row[f"{split}_{k}"] = m[k]
-            for k in ("R_KL", "R_JS", "R_sqrt_JS"):
-                row[f"{split}_{k}"] = m["compactness"][k]
-            row[f"{split}_median_similarity_margin"] = m["margin_similarity_quantiles"]["0.5"]
-            baseline_predictions = result["runs"][0][split]["predictions"]
-            row[f"{split}_prediction_changes_from_baseline"] = sum(
-                a != b for a, b in zip(m["predictions"], baseline_predictions, strict=True)
-            )
-        rows.append(row)
-    return rows
-
-
-def _json_safe(value):
-    """Distinguish mathematically infinite metrics from undefined (null)."""
-    if isinstance(value, dict):
-        return {k: _json_safe(v) for k, v in value.items()}
-    if isinstance(value, list):
-        return [_json_safe(v) for v in value]
-    if isinstance(value, float) and np.isposinf(value):
-        return "Infinity"
-    return value
+    return policy_summary_rows(result)
 
 
 def save(result: dict, snapshots: dict, outdir: Path) -> None:
-    outdir.mkdir(parents=True, exist_ok=True)
-    write_json(outdir / "metrics.json", _json_safe(result))
     rows = summary_rows(result)
-    write_csv(outdir / "summary.csv", rows, list(rows[0]))
+    save_policy_results(result, snapshots, outdir, rows)
     write_assets(rows, outdir)
-    per_class = []
-    for run in result["runs"]:
-        for split in ("train", "validation"):
-            m = run[split]
-            for c, radius in enumerate(m["compactness"]["by_class"]):
-                per_class.append({"run_id": run["run_id"], "split": split, "class_zero_based": c,
-                                  "recall": m["recall"][c], "precision": m["precision"][c], **radius})
-    write_csv(outdir / "per_class.csv", per_class, list(per_class[0]))
-    np.savez_compressed(outdir / "representations.npz", **{
-        f"{run_id}_{name}": array for run_id, arrays in snapshots.items()
-        for name, array in arrays.items()
-    })
 
 
 def main() -> None:

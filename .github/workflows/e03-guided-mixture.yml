@@ -1,0 +1,15 @@
+name: E03 - Guided probability mixture
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e03_guided_mixture
+      thesis_section: section4_4
+      assets: 'mixture_rows.tex'
+      artifact_name: E03-guided-probability-mixture

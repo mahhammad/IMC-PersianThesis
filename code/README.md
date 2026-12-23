@@ -19,8 +19,8 @@ Available experiments:
 
 - [E00 — Synthetic reference data](experiments/e00_synthetic_data/README.md)
 - [E01 — One-step transition convergence](experiments/e01_transition_convergence/README.md)
-
 - [E02 — Uniform policy sensitivity](experiments/e02_uniform_sensitivity/README.md)
+- [E03 — Guided probability mixture](experiments/e03_guided_mixture/README.md)
 
 All workflows reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. All experiment and PDF workflows are manual-only.
