@@ -1,26 +1,28 @@
-% فهرست نمادهای تأییدشده؛ مهاجرت تدریجی پس از تأیید هر بخش (Issue #100)
-% مرجع قدیمی: tex/notations_legacy.tex؛ این فایل به سند اصلی وارد نمی‌شود.
-% فقط نمادهای بررسی‌شده را با مرجع معرفی فعلی به این جدول اضافه کنید.
+% فهرست نمادهای ریاضی با ارجاع به محل معرفی در فصل سوم و پیوست‌های آن.
 \cleardoublepage
-\chapter*{فهرست نمادها}
+\setRTL
+\chapter*{\raggedright فهرست نمادها}
 \phantomsection
 \addcontentsline{toc}{chapter}{فهرست نمادها}
 \markboth{فهرست نمادها}{فهرست نمادها}
-ستون آخر به رابطهٔ معرفی‌کنندهٔ نماد در فصل سوم ارجاع می‌دهد؛ برای قراردادهای صرفاً متنی، شمارهٔ صفحهٔ توضیح درج می‌شود.
+% Longtable continuation pages must not inherit the previous list's running head.
+\fancypagestyle{notations}{\fancyhead[OL,ER]{\small فهرست نمادها}}
+\pagestyle{notations}
+ستون مرجع معرفی به رابطه یا بخش معرفی‌کنندهٔ نماد در فصل سوم یا پیوست‌های آن ارجاع می‌دهد؛ برای قراردادهای صرفاً متنی، شمارهٔ صفحهٔ توضیح درج می‌شود.
 اندیس‌های موقتی و متغیرهای صرفاً اثباتی فهرست نشده‌اند.
-خانهٔ خالی در ستون مرجع معرفی نشان می‌دهد که نماد هنوز در متن اصلی معرفی نشده است و باید در ممیزی بخش مربوط تعیین تکلیف شود.
 ارجاع‌ها با تغییر شمارهٔ معادلات و صفحه‌ها به‌طور خودکار به‌روز می‌شوند.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.5}
-\newcommand{\notationrow}[3]{\(\displaystyle #1\) & #2 & \if\relax\detokenize{#3}\relax\else\eqref{#3}\fi\\ \hline}
-\newcommand{\notationrowalg}[3]{\(\displaystyle #1\) & #2 & \if\relax\detokenize{#3}\relax\elseالگوریتم~\ref{#3}\fi\\ \hline}
-\newcommand{\notationrowsec}[3]{\(\displaystyle #1\) & #2 & \if\relax\detokenize{#3}\relax\elseبخش~\ref{#3}\fi\\ \hline}
-\newcommand{\notationrowpage}[3]{\(\displaystyle #1\) & #2 & \if\relax\detokenize{#3}\relax\elseص.~\pageref{#3}\fi\\ \hline}
+\newcommand{\notationrowrefs}[3]{\(\displaystyle #1\) & #2 & #3\\ \hline}
+\newcommand{\notationrow}[3]{\notationrowrefs{#1}{#2}{\eqref{#3}}}
+\newcommand{\notationrowalg}[3]{\(\displaystyle #1\) & #2 & الگوریتم~\ref{#3}\\ \hline}
+\newcommand{\notationrowsec}[3]{\(\displaystyle #1\) & #2 & بخش~\ref{#3}\\ \hline}
+\newcommand{\notationrowpage}[3]{\(\displaystyle #1\) & #2 & ص.~\pageref{#3}\\ \hline}
 \newcommand{\notationgroup}[1]{\multicolumn{3}{|r|}{\textbf{#1}}\\ \hline}
-\begin{longtable}{|>{\centering\arraybackslash}p{.21\linewidth}|>{\raggedleft\arraybackslash}p{.52\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|}
+\begin{longtable}{|>{\centering\arraybackslash}p{.21\linewidth}|>{\raggedright\arraybackslash}p{.52\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|}
 \hline
 \textbf{نماد} & \textbf{توضیح} & \textbf{مرجع معرفی}\\ \hline
 \endfirsthead
@@ -112,8 +114,8 @@
 \notationrow{\mathcal S_\star}{فضای حالت گشت نمونهٔ جدید، برابر با فضای حالت مرجع}{cmp:eq:ch3-out-of-graph-state-space}
 \notationrow{q_b(j\mid\star)}{احتمال عمودی پایهٔ نخستین انتقال نمونهٔ جدید در گراف کامل}{cmp:eq:ch3-query-base-vertical}
 \notationrow{\rho_\star^{(c)}}{توزیع نخستین گام نمونهٔ جدید تحت فرضیهٔ طبقهٔ $c$}{cmp:eq:ch3-query-first-state}
-\notationrow{V_{ij},\ \Pi_i^{(c)},\ P_{ij}^{(c)}}{بلوک‌های انتقال عمودی، انتخاب ویژگی و انتقال کامل در نمایش کمکی}{}
-\notationrow{\mathsf F^{(c)},\ \mathsf V,\ \mathsf P^{(c)}}{عوامل ضربی و ماتریس سراسری کمکیِ $nd$بعدی}{}
+\notationrowrefs{V_{ij},\ \Pi_i^{(c)},\ P_{ij}^{(c)}}{بلوک‌های انتقال عمودی، انتخاب ویژگی و انتقال کامل در نمایش کمکی}{\eqref{cmp:eq:ch3-block-diagonal-V}\newline\eqref{cmp:eq:ch3-intermediate-policy-matrix}\newline\eqref{cmp:eq:ch3-block-Tij}}
+\notationrow{\mathsf F^{(c)},\ \mathsf V,\ \mathsf P^{(c)}}{عوامل ضربی و ماتریس سراسری کمکیِ $nd$بعدی}{cmp:eq:ch3-block-factorization}
 % Reviewed: Section 3.3.2, observation proof and shared precompute.
 \notationgroup{انتقال چندگامی، امید دقیق و تقریب}
 \notationrow{\Delta_k}{سیمپلکس توزیع‌های احتمال روی $k$ عضو؛ دارای بعد افاین $k-1$؛ $\Delta_n$ برای نمونه‌ها و $\Delta_K$ برای برچسب‌ها}{cmp:eq:ch3-probability-simplex}
