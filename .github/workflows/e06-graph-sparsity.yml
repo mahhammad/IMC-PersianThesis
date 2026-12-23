@@ -1,0 +1,14 @@
+name: E06 - Graph sparsity and reference size
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e06_graph_sparsity
+      artifact_name: E06-graph-sparsity
+      timeout_minutes: 90

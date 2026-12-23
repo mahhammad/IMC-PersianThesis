@@ -23,6 +23,7 @@ Available experiments:
 - [E03 — Guided probability mixture](experiments/e03_guided_mixture/README.md)
 - [E04 — Shared policy training](experiments/e04_shared_training/README.md)
 - [E05 — Paired objective comparison](experiments/e05_loss_comparison/README.md)
+- [E06 — Graph sparsity and reference size](experiments/e06_graph_sparsity/README.md)
 
 All workflows reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. All experiment and PDF workflows are manual-only.

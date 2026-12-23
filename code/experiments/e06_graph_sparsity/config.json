@@ -1,0 +1,10 @@
+{
+  "walk": {"beta": 0.4, "lambda": 0.8, "horizon": 12},
+  "reference_sizes": [300, 1000, 3000, 10000],
+  "deltas": [25, 50, 100, 200, 300],
+  "seeds": [20261102, 20261103, 20261104],
+  "dense_max_n": 3000,
+  "origin_budget": 300,
+  "validation_size": 300,
+  "batch_size": 32
+}

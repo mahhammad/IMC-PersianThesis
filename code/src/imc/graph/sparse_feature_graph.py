@@ -1,0 +1,119 @@
+"""Degree-capped undirected feature graphs with exact sparse propagation."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.sparse import csr_matrix
+
+from imc.graph.feature_graph import validate_reference_mask
+from imc.graph.kernels import gaussian_edge_logits
+from imc.numerics import feature_matrix, feature_vector, softmax
+
+
+def _feature_edges(values: np.ndarray, delta: int):
+    """Undirected rank-band edges plus a closing edge for a spanning cycle.
+
+    Observed reference indices are sorted by (feature value, index). Add all
+    pairs at rank offset <= floor(delta/2), plus the endpoint edge. If the
+    full graph fits the cap keep it. For a fixed data set, supports are nested
+    as delta grows, connected, and have degree in [2, min(delta, m-1)].
+    """
+    ids = np.flatnonzero(np.isfinite(values))
+    ids = ids[np.argsort(values[ids], kind="stable")]
+    m = len(ids)
+    radius = m - 1 if m - 1 <= delta else delta // 2
+    src = np.concatenate([ids[:-k] for k in range(1, radius + 1)])
+    dst = np.concatenate([ids[k:] for k in range(1, radius + 1)])
+    if radius < m - 1:
+        src = np.append(src, ids[0])
+        dst = np.append(dst, ids[-1])
+    return np.concatenate([src, dst]), np.concatenate([dst, src])
+
+
+class SparseFeatureGraph:
+    """CSR vertical kernels for fixed-policy evaluation, not a sparse trainer.
+
+    The stored sparsity pattern is symmetric; normalized probabilities are
+    generally asymmetric. Explicit zero-weight edges are retained so that
+    removing an origin can recover positive mass even after underflow.
+    """
+
+    def __init__(self, x: np.ndarray, gamma, delta: int):
+        x = np.asarray(x, dtype=float)
+        if x.ndim != 2 or not all(x.shape):
+            raise ValueError("reference must be a nonempty feature matrix")
+        if type(delta) is not int or delta <= 3:
+            raise ValueError("delta must be an integer > 3")
+        self.n, self.d = x.shape
+        self.delta = delta
+        self.x = feature_matrix(x, self.d, "reference").copy()
+        self.gamma = feature_vector(gamma, self.d, "gamma").copy()
+        self.available = np.isfinite(self.x)
+        if np.any(self.gamma <= 0):
+            raise ValueError("gamma must be positive")
+        validate_reference_mask(self.available)
+        base = []
+        for a in range(self.d):
+            src, dst = _feature_edges(self.x[:, a], delta)
+            logits = gaussian_edge_logits(self.x[src, a], self.x[dst, a], self.gamma[a])
+            maximum = np.full(self.n, -np.inf)
+            np.maximum.at(maximum, src, logits)
+            weights = np.exp(logits - maximum[src])
+            total = np.bincount(src, weights=weights, minlength=self.n)
+            weights /= total[src]
+            w = csr_matrix((weights, (src, dst)), shape=(self.n, self.n))
+            # Do not eliminate numerical zeros: the structural graph matters.
+            for arr in (w.data, w.indices, w.indptr):
+                arr.setflags(write=False)
+            base.append(w)
+        self.base = tuple(base)
+        for arr in (self.x, self.gamma, self.available):
+            arr.setflags(write=False)
+
+    def training_weights(self, origins: np.ndarray) -> np.ndarray:
+        return np.stack([w[origins].toarray() for w in self.base], axis=-1)
+
+    def query_weights(self, queries: np.ndarray) -> np.ndarray:
+        """Keep at most delta nearest observed destinations per query-feature."""
+        queries = feature_matrix(queries, self.d, "queries")
+        if not np.isfinite(queries).any(axis=1).all():
+            raise ValueError("every query needs at least one observed feature")
+        out = np.zeros((len(queries), self.n, self.d))
+        for a in range(self.d):
+            ids = np.flatnonzero(self.available[:, a])
+            values = self.x[ids, a]
+            for i in np.flatnonzero(np.isfinite(queries[:, a])):
+                # Stable sorting breaks equal distances by reference index.
+                nearest = np.argsort(np.abs(values - queries[i, a]), kind="stable")[:self.delta]
+                dst = ids[nearest]
+                logits = gaussian_edge_logits(queries[i, a], self.x[dst, a], self.gamma[a])
+                out[i, dst, a] = softmax(logits)
+        return out
+
+    def origin_normalizers(self, origins: np.ndarray) -> list[np.ndarray]:
+        return [np.asarray(w.sum(axis=1)).ravel()[None, :] - w[:, origins].toarray().T
+                for w in self.base]
+
+    def advance(self, selected: np.ndarray, origins: np.ndarray | None = None,
+                normalizers: list[np.ndarray] | None = None) -> np.ndarray:
+        """Exact sparse vertical propagation with permanent origin exclusion."""
+        moved = np.empty_like(selected)
+        for a, w in enumerate(self.base):
+            mass = selected[:, :, a]
+            if origins is None:
+                moved[:, :, a] = (w.T @ mass.T).T
+                continue
+            if normalizers is None:
+                raise ValueError("training propagation requires origin normalizers")
+            den = normalizers[a]
+            safe = den > 1e-5
+            scaled = np.divide(mass, den, out=np.zeros_like(mass), where=safe)
+            dest = (w.T @ scaled.T).T
+            dest[np.arange(len(origins)), origins] = 0.0
+            rows, current = np.nonzero((~safe) & (mass > 0))
+            for r, i in zip(rows, current, strict=True):
+                js = w.indices[w.indptr[i]:w.indptr[i + 1]]
+                js = js[js != origins[r]]
+                logits = gaussian_edge_logits(self.x[i, a], self.x[js, a], self.gamma[a])
+                dest[r, js] += mass[r, i] * softmax(logits)
+            moved[:, :, a] = dest
+        return moved

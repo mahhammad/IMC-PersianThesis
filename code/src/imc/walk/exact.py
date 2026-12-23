@@ -4,19 +4,20 @@ from __future__ import annotations
 import numpy as np
 
 from imc.graph.feature_graph import FeatureGraph
+from imc.graph.sparse_feature_graph import SparseFeatureGraph
 from imc.numerics import feature_matrix
 from imc.policy import FeaturePolicy
 
 
 class ExactWalk:
-    """Use one compiled dense graph with any fixed masked feature policy.
+    """Use one compiled graph with any fixed masked feature policy.
 
     Training origins are permanently excluded after departure. Held-out
     queries enter the reference graph once; their labels are never inputs.
     The returned array contains label distributions at every requested step.
     """
 
-    def __init__(self, graph: FeatureGraph, labels: np.ndarray, n_classes: int):
+    def __init__(self, graph: FeatureGraph | SparseFeatureGraph, labels: np.ndarray, n_classes: int):
         labels = np.asarray(labels)
         if (type(n_classes) is not int or n_classes < 2
                 or labels.shape != (graph.n,)
@@ -71,7 +72,7 @@ class ExactWalk:
         return distributions
 
     def _training_initial_state(self, starts, batch):
-        return self.graph.base[:, batch, :].transpose(1, 2, 0) * starts[batch, None, :]
+        return self.graph.training_weights(batch) * starts[batch, None, :]
 
     def training_steps(self, policy: FeaturePolicy, horizon: int, *,
                        batch_size: int = 64, origins=None,

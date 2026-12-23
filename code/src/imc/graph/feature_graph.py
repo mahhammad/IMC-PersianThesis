@@ -52,6 +52,10 @@ class FeatureGraph:
         for arr in (self.x, self.gamma, self.available, self.base):
             arr.setflags(write=False)
 
+    def training_weights(self, origins: np.ndarray) -> np.ndarray:
+        """First-hop vertical matrices for reference origins (batch,n,d)."""
+        return self.base[:, origins, :].transpose(1, 2, 0)
+
     def query_weights(self, queries: np.ndarray) -> np.ndarray:
         """First-hop vertical matrices (m,n,d); no query becomes a reference."""
         queries = feature_matrix(queries, self.d, "queries")

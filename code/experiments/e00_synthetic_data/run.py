@@ -8,7 +8,8 @@ import numpy as np
 
 from imc.data import GaussianSpec, generate, load_config
 from imc.data.config import SPLITS
-from imc.evaluation import classification_scores, validate_probability_rows
+from imc.evaluation import validate_probability_rows
+from imc.evaluation.bayes import bayes_reference
 from imc.graph import validate_reference_mask
 from imc.reporting import write_csv, write_json, write_manifest, write_tex_rows
 
@@ -61,19 +62,14 @@ def build_report(spec: GaussianSpec, directory: Path) -> list[dict]:
             np.load(directory / f"oracle_{split}.npz") as oracle,
         ):
             y, mask, posterior = data["y"], data["mask"], oracle["posterior"]
-            map_scores = classification_scores(y, posterior.argmax(axis=1), spec.n_classes)
-            balanced_scores = classification_scores(
-                y, (posterior / spec.priors).argmax(axis=1), spec.n_classes
-            )
+            scores = bayes_reference(y, posterior, spec.priors)
             rows.append({
                 "split": split,
                 "n": len(y),
-                "class_counts": map_scores["class_counts"],
+                "class_counts": scores["map"]["class_counts"],
                 "observed_fraction": float(mask.mean()),
                 "observed_by_feature": mask.sum(axis=0).tolist(),
-                "bayes_expected_accuracy_estimate": float(posterior.max(axis=1).mean()),
-                "map": map_scores,
-                "balanced_rule": balanced_scores,
+                **scores,
             })
     return rows
 
