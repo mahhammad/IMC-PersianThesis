@@ -9,7 +9,7 @@ on:
       - 'code/pyproject.toml'
       - 'code/requirements-repro.txt'
       - 'code/experiments/e00_synthetic_data/**'
-      - 'tex/chapter4/section4_2/*_rows.tex'
+      - 'tex/chapter4/section4_1/*_rows.tex'
       - '.github/workflows/e00-synthetic-data.yml'
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
       - name: Check printed table against generated data
         run: |
           for table in bayes_rows parameter_rows; do
-            diff -u "tex/chapter4/section4_2/$table.tex" "results/e00_synthetic_data/$table.tex"
+            diff -u "tex/chapter4/section4_1/$table.tex" "results/e00_synthetic_data/$table.tex"
           done
       - name: Upload reproducible artifacts
         uses: actions/upload-artifact@v4

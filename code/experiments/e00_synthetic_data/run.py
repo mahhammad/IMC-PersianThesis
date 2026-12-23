@@ -145,6 +145,8 @@ def write_report(spec: GaussianSpec, rows: list[dict], outdir: Path) -> None:
     def percent(value):
         return "---" if value is None else f"${100 * value:.2f}$"
 
+    # Keep thesis table labels in Persian; all machine-readable split IDs stay English.
+    split_labels = {"train": "آموزش", "validation": "اعتبارسنجی"}
     lines = []
     for row in rows:
         counts = ",".join(map(str, row["class_counts"]))
@@ -153,7 +155,7 @@ def write_report(spec: GaussianSpec, rows: list[dict], outdir: Path) -> None:
             row["balanced_rule"]["balanced_accuracy"], row["bayes_expected_accuracy_estimate"],
         )
         lines.append(
-            rf"\lr{{{row['split'].title()}}} & ${row['n']}$ & $({counts})$ & "
+            f"{split_labels[row['split']]} & ${row['n']}$ & $({counts})$ & "
             + " & ".join(map(percent, values)) + r" \\"
         )
     write_tex_rows(outdir / "bayes_rows.tex", "IMCEZeroBayesRows", lines)

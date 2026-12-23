@@ -1,4 +1,4 @@
-# E00 — Synthetic reference data (Section 4.2)
+# E00 — Synthetic reference data (Section 4.1)
 
 From the repository root (Python 3.12 for the reference run):
 
