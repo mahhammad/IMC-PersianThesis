@@ -10,7 +10,7 @@ import numpy as np
 import scipy
 
 from imc.data import GaussianSpec, bayes_posterior, load_config, sample_named_splits, validate_config
-from imc.evaluation.bayes import bayes_reference
+from imc.evaluation.bayes import bayes_reference, bayes_scalar_fields
 from imc.evaluation.fixed_policy import evaluate_policy_run, policy_summary_rows, save_policy_results
 from imc.graph import FeatureGraph, SparseFeatureGraph
 from imc.metrics import sqrt_jensen_shannon, total_variation
@@ -163,14 +163,6 @@ def analyze(spec: GaussianSpec, cfg: dict, *, progress: bool = False):
     return result, snapshots, inputs
 
 
-def bayes_scalar_fields(scores):
-    """The four agreed Bayes reference metrics, with explicit rule names."""
-    return {
-        "map_accuracy": scores["map"]["accuracy"],
-        "map_balanced_accuracy": scores["map"]["balanced_accuracy"],
-        "balanced_rule_balanced_accuracy": scores["balanced_rule"]["balanced_accuracy"],
-        "bayes_expected_accuracy_estimate": scores["bayes_expected_accuracy_estimate"],
-    }
 
 
 def save(result, snapshots, inputs, outdir):

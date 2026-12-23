@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -24,9 +25,54 @@ class TrainingStep:
     gradient: np.ndarray
 
 
+def compute_training_step(walk: ExactWalk, params: WalkParameters, objective: Objective,
+                          policy: SharedPolicy, index: int, *, batch_size: int = 64,
+                          workers: int = 1) -> TrainingStep:
+    """Evaluate every origin before forming the global, center-dependent objective."""
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    if type(batch_size) is not int or batch_size < 1:
+        raise ValueError("batch_size must be a positive integer")
+
+    def value(distributions):
+        loss, upstream = objective(params.combine(distributions))
+        if not np.isfinite(loss):
+            raise ArithmeticError("nonfinite training objective")
+        return loss, upstream
+
+    if workers == 1:
+        distributions, features = walk.training_steps(
+            policy, params.horizon, batch_size=batch_size, return_features=True,
+        )
+        loss, upstream = value(distributions)
+        gradient = training_vjp(walk, policy, params, upstream, batch_size=batch_size)
+    else:
+        batches = [np.arange(i, min(i + batch_size, walk.graph.n))
+                   for i in range(0, walk.graph.n, batch_size)]
+
+        def forward(ids):
+            return walk.training_steps(policy, params.horizon, batch_size=batch_size,
+                                       origins=ids, return_features=True)
+
+        def backward(ids):
+            return training_vjp(walk, policy, params, upstream[ids],
+                                batch_size=batch_size, origins=ids)
+
+        with ThreadPoolExecutor(max_workers=min(workers, len(batches))) as pool:
+            parts = list(pool.map(forward, batches))
+            distributions = np.concatenate([p[0] for p in parts], axis=1)
+            features = np.concatenate([p[1] for p in parts], axis=1)
+            loss, upstream = value(distributions)
+            gradient = np.zeros_like(policy.logits)
+            # Ordered reduction, the same full-batch sum as the serial engine.
+            for contribution in pool.map(backward, batches):
+                gradient += contribution
+    return TrainingStep(index, policy, distributions, features, loss, gradient)
+
+
 def train_shared(walk: ExactWalk, params: WalkParameters, objective: Objective, *,
                  updates: int, learning_rate: float, batch_size: int = 64,
-                 initial_logits: np.ndarray | None = None) -> Iterator[TrainingStep]:
+                 initial_logits: np.ndarray | None = None, workers: int = 1) -> Iterator[TrainingStep]:
     """Yield the initial state and each fixed-budget iterate without validation.
 
     Gradients are analytical, full-batch and computed at the yielded policy.
@@ -42,14 +88,8 @@ def train_shared(walk: ExactWalk, params: WalkParameters, objective: Objective, 
         raise ValueError("initial logits must match the graph dimension")
     adam = Adam(z.shape, learning_rate)
     for step in range(updates + 1):
-        policy = SharedPolicy(z)
-        distributions, feature_steps = walk.training_steps(
-            policy, params.horizon, batch_size=batch_size, return_features=True,
-        )
-        loss, upstream = objective(params.combine(distributions))
-        if not np.isfinite(loss):
-            raise ArithmeticError("nonfinite training objective")
-        gradient = training_vjp(walk, policy, params, upstream, batch_size=batch_size)
-        yield TrainingStep(step, policy, distributions, feature_steps, loss, gradient)
+        state = compute_training_step(walk, params, objective, SharedPolicy(z), step,
+                                      batch_size=batch_size, workers=workers)
+        yield state
         if step < updates:
-            z = adam.update(z, gradient)
+            z = adam.update(z, state.gradient)

@@ -24,9 +24,10 @@ Available experiments:
 - [E04 — Shared policy training](experiments/e04_shared_training/README.md)
 - [E05 — Paired objective comparison](experiments/e05_loss_comparison/README.md)
 - [E06 — Graph sparsity and reference size](experiments/e06_graph_sparsity/README.md)
+- [E07 — Large-reference paired training](experiments/e07_large_training/README.md)
 
-All workflows reuse the same test, execution, optional asset-checking, and
-artifact-upload workflow. All experiment and PDF workflows are manual-only.
+E00–E06 reuse the same test, execution, optional asset-checking, and
+artifact-upload workflow. E07 uses checkpointed parallel training segments. All experiment and PDF workflows are manual-only.
 
 The reusable exact evaluator builds feature-wise transitions in
 `imc.graph`, selects features with `imc.policy`, computes per-step label

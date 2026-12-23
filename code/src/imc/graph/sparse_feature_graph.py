@@ -5,6 +5,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 
 from imc.graph.feature_graph import validate_reference_mask
+from imc.graph.banded_vertical import BandedVertical
 from imc.graph.kernels import gaussian_edge_logits
 from imc.numerics import feature_matrix, feature_vector, softmax
 
@@ -30,19 +31,21 @@ def _feature_edges(values: np.ndarray, delta: int):
 
 
 class SparseFeatureGraph:
-    """CSR vertical kernels for fixed-policy evaluation, not a sparse trainer.
+    """CSR vertical kernels with optional exact packed-band multiplication.
 
     The stored sparsity pattern is symmetric; normalized probabilities are
     generally asymmetric. Explicit zero-weight edges are retained so that
     removing an origin can recover positive mass even after underflow.
     """
 
-    def __init__(self, x: np.ndarray, gamma, delta: int):
+    def __init__(self, x: np.ndarray, gamma, delta: int, *, block_size: int | None = None):
         x = np.asarray(x, dtype=float)
         if x.ndim != 2 or not all(x.shape):
             raise ValueError("reference must be a nonempty feature matrix")
         if type(delta) is not int or delta <= 3:
             raise ValueError("delta must be an integer > 3")
+        if block_size is not None and (type(block_size) is not int or block_size < 1):
+            raise ValueError("block_size must be a positive integer or None")
         self.n, self.d = x.shape
         self.delta = delta
         self.x = feature_matrix(x, self.d, "reference").copy()
@@ -66,6 +69,15 @@ class SparseFeatureGraph:
                 arr.setflags(write=False)
             base.append(w)
         self.base = tuple(base)
+        self.banded = None
+        if block_size is not None:
+            packed = []
+            for a, w in enumerate(self.base):
+                ids = np.flatnonzero(self.available[:, a])
+                ids = ids[np.argsort(self.x[ids, a], kind="stable")]
+                radius = len(ids) - 1 if len(ids) - 1 <= delta else delta // 2
+                packed.append(BandedVertical(w, ids, radius, block_size))
+            self.banded = tuple(packed)
         for arr in (self.x, self.gamma, self.available):
             arr.setflags(write=False)
 
@@ -93,6 +105,19 @@ class SparseFeatureGraph:
         return [np.asarray(w.sum(axis=1)).ravel()[None, :] - w[:, origins].toarray().T
                 for w in self.base]
 
+    def _multiply(self, a, values, *, adjoint=False):
+        if self.banded is not None:
+            return self.banded[a].apply(values, adjoint=adjoint)
+        w = self.base[a]
+        return ((w if adjoint else w.T) @ values.T).T
+
+    def _conditional_row(self, a, i, origin):
+        w = self.base[a]
+        js = w.indices[w.indptr[i]:w.indptr[i + 1]]
+        js = js[js != origin]
+        logits = gaussian_edge_logits(self.x[i, a], self.x[js, a], self.gamma[a])
+        return js, softmax(logits)
+
     def advance(self, selected: np.ndarray, origins: np.ndarray | None = None,
                 normalizers: list[np.ndarray] | None = None) -> np.ndarray:
         """Exact sparse vertical propagation with permanent origin exclusion."""
@@ -100,20 +125,36 @@ class SparseFeatureGraph:
         for a, w in enumerate(self.base):
             mass = selected[:, :, a]
             if origins is None:
-                moved[:, :, a] = (w.T @ mass.T).T
+                moved[:, :, a] = self._multiply(a, mass)
                 continue
             if normalizers is None:
                 raise ValueError("training propagation requires origin normalizers")
             den = normalizers[a]
             safe = den > 1e-5
             scaled = np.divide(mass, den, out=np.zeros_like(mass), where=safe)
-            dest = (w.T @ scaled.T).T
+            dest = self._multiply(a, scaled)
             dest[np.arange(len(origins)), origins] = 0.0
             rows, current = np.nonzero((~safe) & (mass > 0))
             for r, i in zip(rows, current, strict=True):
-                js = w.indices[w.indptr[i]:w.indptr[i + 1]]
-                js = js[js != origins[r]]
-                logits = gaussian_edge_logits(self.x[i, a], self.x[js, a], self.gamma[a])
-                dest[r, js] += mass[r, i] * softmax(logits)
+                js, probs = self._conditional_row(a, i, origins[r])
+                dest[r, js] += mass[r, i] * probs
             moved[:, :, a] = dest
         return moved
+
+    def advance_adjoint(self, cotangent: np.ndarray, origins: np.ndarray,
+                        normalizers: list[np.ndarray]) -> np.ndarray:
+        """Exact transpose of the origin-conditioned vertical operator."""
+        result = np.empty_like(cotangent)
+        for a in range(self.d):
+            destination = cotangent[:, :, a].copy()
+            destination[np.arange(len(origins)), origins] = 0.
+            den = normalizers[a]
+            safe = den > 1e-5
+            values = np.divide(self._multiply(a, destination, adjoint=True), den,
+                               out=np.zeros_like(destination), where=safe)
+            rows, current = np.nonzero((~safe) & self.available[None, :, a])
+            for r, i in zip(rows, current, strict=True):
+                js, probs = self._conditional_row(a, i, origins[r])
+                values[r, i] = probs @ destination[r, js]
+            result[:, :, a] = values
+        return result

@@ -19,3 +19,14 @@ def bayes_reference(y: np.ndarray, posterior: np.ndarray, priors: np.ndarray) ->
         "map": classification_scores(y, p.argmax(axis=1), k),
         "balanced_rule": classification_scores(y, (p / priors).argmax(axis=1), k),
     }
+
+
+def bayes_scalar_fields(scores):
+    """The four agreed Bayes reference metrics, with explicit rule names."""
+    return {
+        "map_accuracy": scores["map"]["accuracy"],
+        "map_balanced_accuracy": scores["map"]["balanced_accuracy"],
+        "balanced_rule_balanced_accuracy": scores["balanced_rule"]["balanced_accuracy"],
+        "bayes_expected_accuracy_estimate": scores["bayes_expected_accuracy_estimate"],
+    }
+

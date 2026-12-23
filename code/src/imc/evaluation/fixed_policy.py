@@ -83,12 +83,12 @@ def policy_summary_rows(result: dict, extra_fields: tuple[str, ...] = (), *,
     return rows
 
 
-def _json_safe(value):
+def json_safe(value):
     """Distinguish mathematically infinite metrics from undefined (null)."""
     if isinstance(value, dict):
-        return {k: _json_safe(v) for k, v in value.items()}
+        return {k: json_safe(v) for k, v in value.items()}
     if isinstance(value, list):
-        return [_json_safe(v) for v in value]
+        return [json_safe(v) for v in value]
     if isinstance(value, float) and np.isposinf(value):
         return "Infinity"
     return value
@@ -98,7 +98,7 @@ def save_policy_results(result: dict, snapshots: dict, outdir: Path, rows: list[
                         per_class_fields: tuple[str, ...] = ()) -> None:
     """Save complete metrics, compact CSVs and full representations."""
     outdir.mkdir(parents=True, exist_ok=True)
-    write_json(outdir / "metrics.json", _json_safe(result))
+    write_json(outdir / "metrics.json", json_safe(result))
     write_csv(outdir / "summary.csv", rows, list(rows[0]))
     per_class = []
     for run in result["runs"]:
