@@ -45,5 +45,8 @@ python -m unittest discover -s code/experiments/e06_graph_sparsity -v
 Artifacts: metrics.json, summary.csv (including paired TV/root-JS differences,
 geometry, performance, timings, actual degree and stored bytes), per_class.csv,
 bayes.csv, representations.npz, datasets.npz (maximum nested references and
-fixed validation data), and manifest.json. No manuscript assets are required
-until the workflow results have been reviewed.
+fixed validation data), and manifest.json. The workflow also produces and checks the deterministic
+manuscript Bayes, performance, geometry and storage-plot fragments against
+Section 4.7. The measured runtime table is generated but not diffed in CI
+because timings vary with hardware and load. The manuscript timing snapshot
+comes from GitHub Actions run 51445479208 (artifact 17710788492).

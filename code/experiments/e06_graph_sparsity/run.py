@@ -18,6 +18,8 @@ from imc.policy import SharedPolicy
 from imc.reporting import sha256_file, write_csv, write_manifest
 from imc.walk import ExactWalk, WalkParameters
 
+from assets import write_assets
+
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
 EXPERIMENT = HERE.name
@@ -199,6 +201,7 @@ def save(result, snapshots, inputs, outdir):
                         per_class_fields=("data_seed", "n_reference", "graph_kind", "delta"))
     write_csv(outdir / "bayes.csv", bayes_rows, list(bayes_rows[0]))
     np.savez_compressed(outdir / "datasets.npz", **inputs)
+    write_assets(rows, bayes_rows, outdir)
 
 
 def main():

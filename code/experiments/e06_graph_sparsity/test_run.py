@@ -46,7 +46,8 @@ class ProtocolTests(unittest.TestCase):
             path = Path(output)
             save(self.result, self.snapshots, self.inputs, path)
             for filename in ("metrics.json", "summary.csv", "per_class.csv", "representations.npz",
-                             "datasets.npz", "bayes.csv"):
+                             "datasets.npz", "bayes.csv", "bayes_rows.tex", "performance_rows.tex",
+                             "geometry_rows.tex", "runtime_rows.tex", "storage_curve.tex"):
                 self.assertTrue((path / filename).is_file())
             with (path / "bayes.csv").open(newline="") as stream:
                 rows = list(csv.DictReader(stream, delimiter=";"))
