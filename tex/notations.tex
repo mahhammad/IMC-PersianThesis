@@ -16,11 +16,13 @@
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.5}
-\newcommand{\notationrowrefs}[3]{\(\displaystyle #1\) & #2 & #3\\ \hline}
+% Prefer explicit line breaks for long symbol groups; this cap is a final safeguard.
+\newcommand{\notationsymbol}[1]{\adjustbox{max width=\linewidth}{\(\displaystyle #1\)}}
+\newcommand{\notationrowrefs}[3]{\notationsymbol{#1} & #2 & #3\\ \hline}
 \newcommand{\notationrow}[3]{\notationrowrefs{#1}{#2}{\eqref{#3}}}
-\newcommand{\notationrowalg}[3]{\(\displaystyle #1\) & #2 & الگوریتم~\ref{#3}\\ \hline}
-\newcommand{\notationrowsec}[3]{\(\displaystyle #1\) & #2 & بخش~\ref{#3}\\ \hline}
-\newcommand{\notationrowpage}[3]{\(\displaystyle #1\) & #2 & ص.~\pageref{#3}\\ \hline}
+\newcommand{\notationrowalg}[3]{\notationsymbol{#1} & #2 & الگوریتم~\ref{#3}\\ \hline}
+\newcommand{\notationrowsec}[3]{\notationsymbol{#1} & #2 & بخش~\ref{#3}\\ \hline}
+\newcommand{\notationrowpage}[3]{\notationsymbol{#1} & #2 & ص.~\pageref{#3}\\ \hline}
 \newcommand{\notationgroup}[1]{\multicolumn{3}{|r|}{\textbf{#1}}\\ \hline}
 \begin{longtable}{|>{\centering\arraybackslash}p{.21\linewidth}|>{\raggedright\arraybackslash}p{.52\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|}
 \hline
@@ -56,7 +58,7 @@
 \notationrow{L,\ \beta}{طول تصادفی گشت و احتمال توقف پس از هر گام}{cmp:eq:ch3-geometric-length}
 \notationrow{\lambda}{ضریب وزن‌دهی مشاهدات دیرتر در یک گشت}{cmp:eq:ch3-walk-weight-normalizer}
 \notationrow{\mathcal N_\ell(\lambda)}{مجموع وزن‌های گشت با طول $\ell$؛ عامل نرمال‌سازی}{cmp:eq:ch3-walk-weight-normalizer}
-\(\displaystyle e_j\) & بردار سطری یکهٔ استاندارد متناظر با مؤلفهٔ $j$؛ رأس متناظر سیمپلکس $\Delta_n$ در فضای نمونه‌ها و $\Delta_K$ در فضای طبقه‌ها & \eqref{cmp:eq:ch3-walk-vector}\newline\eqref{cmp:eq:ch3-label-simplex-vertex}\\ \hline
+\notationsymbol{e_j} & بردار سطری یکهٔ استاندارد متناظر با مؤلفهٔ $j$؛ رأس متناظر سیمپلکس $\Delta_n$ در فضای نمونه‌ها و $\Delta_K$ در فضای طبقه‌ها & \eqref{cmp:eq:ch3-walk-vector}\newline\eqref{cmp:eq:ch3-label-simplex-vertex}\\ \hline
 \notationrow{J_t,\ W}{اندیس نمونهٔ مشاهده‌شده در گام $t$ و مسیر گشت؛ برای مبدأ ثابت $J_0=s$ و در آزمایش اطلاعاتی مبدأ تصادفی است}{cmp:eq:ch3-walk-vector}
 \notationrow{R(W)}{بردار احتمال همسایگی حاصل از یک گشت}{cmp:eq:ch3-walk-vector}
 % Reviewed: Section 3.1.4 (Issue #100, N04).
@@ -314,9 +316,9 @@
 \notationrow{w_{s,r},\ \boldsymbol w_s,\ \boldsymbol w}{وزن نامنفی قید حاشیه، بردار وزن‌های نمونه و مجموعهٔ وزن‌های تمام نمونه‌ها}{cmp:eq:ch3-geometry-relative-margin-centered-dual}
 \notationrow{\boldsymbol\mu_c,\ \boldsymbol\mu}{بردار ضریب دوگان قید حفظ مرکز طبقه و مجموعهٔ این ضرایب}{cmp:eq:ch3-geometry-relative-margin-centered-dual}
 \notationrow{\mathcal G,\ A_G}{افراز نمونه‌ها به گروه‌های دارای بردار آغاز مشترک و ویژگی‌های موجود مشترک گروه}{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term}
-\notationrow{E_{\mathrm{unattainable}},\ E_{\mathrm{unattainable}}^{\mathrm{bal}}}{نسبت معمول و متوازن نمونه‌های هندسی اصلاح‌ناپذیر با مرزهای ثابت}{cmp:eq:ch3-geometry-unattainable-fraction}
-\notationrow{\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma),\ \mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)}{پوشش حاشیهٔ نسبی در سیاست مرجع و پوشش دست‌یافتنی مستقل در سطح هدف}{cmp:eq:ch3-geometry-individual-margin-coverage}
-\notationrow{\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(\widetilde\gamma),\ \mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(\widetilde\gamma)}{پوشش متوازن طبقه‌ای حاشیهٔ نسبی در سیاست مرجع و پوشش متوازن دست‌یافتنی مستقل}{cmp:eq:ch3-geometry-balanced-margin-coverage}
+\notationrow{\begin{gathered}E_{\mathrm{unattainable}},\\ E_{\mathrm{unattainable}}^{\mathrm{bal}}\end{gathered}}{نسبت معمول و متوازن نمونه‌های هندسی اصلاح‌ناپذیر با مرزهای ثابت}{cmp:eq:ch3-geometry-unattainable-fraction}
+\notationrow{\begin{gathered}\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma),\\ \mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)\end{gathered}}{پوشش حاشیهٔ نسبی در سیاست مرجع و پوشش دست‌یافتنی مستقل در سطح هدف}{cmp:eq:ch3-geometry-individual-margin-coverage}
+\notationrow{\begin{gathered}\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(\widetilde\gamma),\\ \mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(\widetilde\gamma)\end{gathered}}{پوشش متوازن طبقه‌ای حاشیهٔ نسبی در سیاست مرجع و پوشش متوازن دست‌یافتنی مستقل}{cmp:eq:ch3-geometry-balanced-margin-coverage}
 \notationrow{\mathrm{Acc}_{\mathrm{ref}},\ \mathrm{BA}_{\mathrm{ref}}}{دقت و دقت متوازن قاعدهٔ نزدیک‌ترین مرکز در سیاست مرجع}{cmp:eq:ch3-geometry-reference-accuracy-coverage}
 \notationrow{\mathrm{Acc}^{\mathrm{opt}},\ \mathrm{BA}^{\mathrm{opt}}}{بیشترین دقت و دقت متوازن در خانوادهٔ آزاد آغاز، در قرارداد بسته و بدون قید حفظ مراکز، با مرزهای تصمیم مرجع}{cmp:eq:ch3-geometry-optimal-accuracy-coverage}
 % Section 3.9.3: geometric degrees of freedom and effective Jacobians.
