@@ -1,9 +1,20 @@
 name: Build thesis PDF
 on:
   workflow_dispatch:
+    inputs:
+      rebuild_image:
+        description: Rebuild and publish the TeX Live image (normally leave off)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  packages: write
+
+# Avoid concurrent builds of the same dependency image.
+concurrency:
+  group: thesis-pdf
+  cancel-in-progress: false
 
 jobs:
   compile:
@@ -11,15 +22,27 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install XeLaTeX dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            texlive-xetex texlive-lang-arabic texlive-latex-extra texlive-fonts-recommended \
-            texlive-pictures texlive-science texlive-bibtex-extra texlive-lang-other \
-            fonts-dejavu-core poppler-utils xindy
+        with:
+          persist-credentials: false
+      - name: Log in to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Resolve cached TeX Live image
+        id: texlive
+        timeout-minutes: 22
+        env:
+          REBUILD_IMAGE: ${{ inputs.rebuild_image }}
+        run: bash .github/scripts/ensure-texlive-image.sh
       - name: Compile PDF
-        run: bash build.sh
+        env:
+          TEXLIVE_IMAGE: ${{ steps.texlive.outputs.image }}
+        run: |
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp --env XDG_CACHE_HOME=/tmp/.cache \
+            --volume "${GITHUB_WORKSPACE}:/work" --workdir /work \
+            "$TEXLIVE_IMAGE" bash build.sh
       - name: Upload PDF and compilation logs
         if: always()
         uses: actions/upload-artifact@v4
