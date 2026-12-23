@@ -1,6 +1,6 @@
-# IMC Thesis — Chapter 3 (working typeset snapshot)
+# IMC Thesis — Method and experimental evaluation
 
-This is the public, build-only snapshot of the thesis method chapter and its active appendices. Chapters 1 and 2 are placeholders to keep the third chapter and its section numbering intact. Chapter 4 (results), Chapter 5 (conclusion), experiment code, unpublished research notes, legacy files, and previous Git history are not included.
+This public working repository contains the thesis method chapter, its active appendices, and the progressively migrated experimental evaluation chapter. Chapters 1 and 2 are placeholders. Unpublished research notes, legacy files, and previous Git history are not included.
 
 The source is typeset using XeLaTeX, BibTeX, and the Persian University of Tehran template. The font directory includes the nine font files needed by the current template settings, preserving the existing typography. See `font/README.md` for the template font notes.
 
@@ -13,5 +13,9 @@ bash build.sh
 ```
 
 The generated PDF is at `build/main.pdf`. GitHub Actions also builds and uploads the PDF as an artifact. This build performs no training or experimental computation.
+
+## Experiments
+
+See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data workflow. Results are generated independently of the PDF build.
 
 See `README.upstream.md` and `LICENSE` for the template's original attribution and license.

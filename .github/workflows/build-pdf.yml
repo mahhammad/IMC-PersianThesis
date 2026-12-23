@@ -1,4 +1,4 @@
-name: Build thesis PDF (Chapter 3)
+name: Build thesis PDF
 on:
   push:
     branches: [main]

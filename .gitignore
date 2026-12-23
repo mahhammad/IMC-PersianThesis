@@ -48,3 +48,13 @@ Thumbs.db
 
 /build/
 *.blo
+
+# Python package and generated research outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+/results/
+/code/build/
+/code/dist/
