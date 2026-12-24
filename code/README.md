@@ -29,7 +29,7 @@ Available experiments:
 - [E09 — Sensitivity to independent feature noise](experiments/e09_independent_noise/README.md)
 
 E00–E06 and E08 reuse the same test, execution, optional asset-checking, and
-artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel noise-level shards and verified aggregation. All experiment and PDF workflows are manual-only.
+artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel balanced noise-subset shards and two-stage verified aggregation. All experiment and PDF workflows are manual-only.
 
 The reusable exact evaluator builds feature-wise transitions in
 `imc.graph`, selects features with `imc.policy`, computes per-step label

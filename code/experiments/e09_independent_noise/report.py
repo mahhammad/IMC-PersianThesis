@@ -1,13 +1,13 @@
-"""Paired over-noise-level reports, including selection shares and Bayes checks."""
+"""Compact shard outputs and nested subset/seed averaging for E09."""
 from __future__ import annotations
 
 import numpy as np
 
 from imc.evaluation.bayes import bayes_scalar_fields
-from imc.evaluation.fixed_policy import policy_summary_rows, save_policy_results
+from imc.evaluation.fixed_policy import policy_summary_rows, per_class_rows, json_safe
 from imc.evaluation.paired_training import COMMON_METRICS, OBJECTIVES
 from imc.evaluation.training import TRAINING_FIELDS
-from imc.reporting import write_csv, write_step_panels
+from imc.reporting import write_csv, write_json, write_step_panels
 
 SPLITS = ("train", "validation")
 GROUP_FIELDS = tuple(f"{split}_{group}_share" for split in SPLITS
@@ -21,130 +21,148 @@ UNIFORM_STYLE = "gray!80,densely dotted"
 BAYES_STYLE = "black,dash dot"
 
 
-def verify_complete(result, snapshots):
-    """Reject missing/duplicate states, unmatched base data and non-nested noise."""
-    seeds, counts = result["data_seeds"], result["noise_counts"]
-    if not counts or counts[0] != 0:
-        raise ValueError("the complete experiment requires the zero-added-noise reference")
-    datasets = {(d["data_seed"], d["noise_count"]): d for d in result["datasets"]}
-    expected = {(seed, q) for seed in seeds for q in counts}
-    if set(datasets) != expected or len(datasets) != len(result["datasets"]):
-        raise ValueError("incomplete or duplicate datasets")
-    by_state = {(r["data_seed"], r["noise_count"], r["objective"], r["step"]): r
-                for r in result["runs"]}
-    required = {(seed,q,obj,t) for seed,q in expected for obj in OBJECTIVES
-                for t in range(result["selected_step"] + 1)}
-    if set(by_state) != required or len(by_state) != len(result["runs"]):
-        raise ValueError("missing or duplicate training states")
-    run_ids = {r["run_id"] for r in result["runs"]}
-    if len(run_ids) != len(by_state) or set(snapshots) != run_ids:
-        raise ValueError("missing or duplicate run snapshots")
-    for seed in seeds:
-        base = datasets[seed, 0]
-        largest = datasets[seed, counts[-1]]
-        for q in counts:
-            data = datasets[seed, q]
-            if (data["base_fingerprint"] != base["base_fingerprint"] or data["bayes"] != base["bayes"]
-                    or data["n_features"] != result["base_feature_count"] + q):
-                raise ArithmeticError("base draws, dimension or Bayes benchmark changed")
-            for split in SPLITS:
-                files = data["added_column_fingerprints"][split]
-                if (len(files) != q or files != largest["added_column_fingerprints"][split][:q]
-                        or data["bayes_posterior_max_abs_difference"][split] > 1e-12):
-                    raise ArithmeticError("noise columns are not nested or Bayes invariance failed")
-                a,b = [by_state[seed,q,obj,0][split]["predictions"] for obj in OBJECTIVES]
-                if a != b:
-                    raise ArithmeticError("the objectives disagree at the uniform initialization")
-    return datasets
-
-
 def summary_rows(result):
     return policy_summary_rows(result, (
-        "data_seed", "noise_count", "objective", "n_features", "parameter_count",
+        "data_seed", "noise_count", "subset_id", "objective", "n_features", "parameter_count",
         *TRAINING_FIELDS, "gradient_rms", *GROUP_FIELDS,
-    ), baseline_group_fields=("data_seed", "noise_count", "objective"))
+    ), baseline_group_fields=("data_seed", "noise_count", "subset_id", "objective"))
 
 
-def paired_rows(result, rows):
-    """Within the same seed and objective, compare each level to zero added noise."""
-    lookup = {(r["data_seed"], r["noise_count"], r["objective"], r["step"]):r for r in rows}
-    states = {(r["data_seed"], r["noise_count"], r["objective"], r["step"]):r
-              for r in result["runs"]}
-    selected = result["selected_step"]
-    pairs = []
-    for seed in result["data_seeds"]:
-        for objective in OBJECTIVES:
-            base = lookup[seed,0,objective,selected]
-            initial_base = lookup[seed,0,objective,0]
-            for q in result["noise_counts"]:
-                initial = lookup[seed,q,objective,0]
-                final = lookup[seed,q,objective,selected]
-                pair = {"data_seed": seed, "objective": objective, "noise_count": q}
-                for metric in METRICS:
-                    pair[f"uniform_{metric}"] = initial[metric]
-                    pair[f"uniform_no_added_{metric}"] = initial_base[metric]
-                    pair[f"trained_{metric}"] = final[metric]
-                    pair[f"trained_no_added_{metric}"] = base[metric]
-                    pair[f"delta_{metric}"] = final[metric] - base[metric]
-                    pair[f"training_change_{metric}"] = final[metric] - initial[metric]
-                for split in SPLITS:
-                    ref = states[seed,0,objective,selected][split]["predictions"]
-                    pred = states[seed,q,objective,selected][split]["predictions"]
-                    pair[f"{split}_prediction_changes_vs_no_added_noise"] = sum(
-                        x != y for x,y in zip(ref,pred,strict=True))
-                pairs.append(pair)
-    return pairs
-
-
-def aggregate_rows(result, pairs):
-    """Descriptive means and sample SDs; deltas computed within seeds first."""
-    rows = []
-    for objective in OBJECTIVES:
-        for q in result["noise_counts"]:
-            group = [p for p in pairs if p["noise_count"] == q and p["objective"] == objective]
-            for metric in METRICS:
-                row = {"objective": objective, "noise_count": q, "metric": metric,
-                       "n_seeds": len(group)}
-                for prefix in ("uniform", "uniform_no_added", "trained", "trained_no_added",
-                               "delta", "training_change"):
-                    values = np.asarray([p[f"{prefix}_{metric}"] for p in group], dtype=float)
-                    row[f"{prefix}_mean"] = float(values.mean())
-                    row[f"{prefix}_sd"] = float(values.std(ddof=1))
-                rows.append(row)
-    return rows
-
-
-def bayes_rows(datasets):
-    return [{"data_seed": seed, "noise_count": q, "split": split,
-             **bayes_scalar_fields(data["bayes"][split]),
-             "posterior_max_abs_difference": data["bayes_posterior_max_abs_difference"][split]}
-            for (seed,q),data in datasets.items() for split in SPLITS]
-
-
-def feature_rows(result, datasets):
-    """All learned per-feature shares, with class-balanced ranks and group identity."""
+def feature_rows(result):
+    datasets = {d["data_seed"]:d for d in result["datasets"]}
     rows = []
     for run in result["runs"]:
-        data = datasets[run["data_seed"], run["noise_count"]]
+        data = datasets[run["data_seed"]]
         for split in SPLITS:
             features = run[split]["feature_selection"]
             expected = np.asarray(features["expected_share"])
-            order = np.argsort(-expected, kind="stable")
-            ranks = np.empty(len(order), dtype=int)
-            ranks[order] = np.arange(1, len(order)+1)
-            for j, share in enumerate(expected):
+            order = np.argsort(-expected,kind="stable")
+            ranks = np.empty(len(order),dtype=int)
+            ranks[order] = np.arange(1,len(order)+1)
+            for j,share in enumerate(expected):
                 group = ("added_noise" if j in data["added_noise_features_zero_based"] else
                          "base_noise" if j in data["base_noise_features_zero_based"] else "informative")
-                rows.append({**{k:run[k] for k in ("data_seed", "noise_count", "objective", "step")},
-                             "split":split, "feature_zero_based":j, "group":group,
-                             "expected_share":float(share), "rank":int(ranks[j]),
+                rows.append({**{k:run[k] for k in ("data_seed","noise_count","subset_id","objective","step")},
+                             "split":split,"feature_zero_based":j,
+                             "pool_feature_zero_based":data["selected_feature_ids"][j],"group":group,
+                             "expected_share":float(share),"rank":int(ranks[j]),
                              "first_step_share":features["first_step_share"][j],
                              "observation_share":features["observation_share"][j]})
     return rows
 
 
+def save_shard(result,snapshots,out):
+    """Keep scalar trajectories, class/feature summaries and full endpoints."""
+    out.mkdir(parents=True,exist_ok=True)
+    endpoints = [r for r in result["runs"] if r["step"] in (0,result["selected_step"])]
+    if {r["run_id"] for r in endpoints} != set(snapshots):
+        raise ValueError("incomplete endpoint snapshots")
+    for name,rows in (("summary",summary_rows(result)),
+                      ("per_class",per_class_rows(result,per_class_fields=(
+                          "data_seed","noise_count","subset_id","objective","step"))),
+                      ("feature_shares",feature_rows(result))):
+        write_csv(out/f"{name}.csv",rows,list(rows[0]))
+    write_json(out/"metrics.json",json_safe({**result,"runs":endpoints}))
+    np.savez_compressed(out/"snapshots.npz",**{
+        f"{run_id}_{name}":array for run_id,snap in snapshots.items() for name,array in snap.items()
+    })
+
+
+def seed_means(result,rows):
+    """Average subsets within each seed; retain within-seed subset SD separately."""
+    buckets = {}
+    for r in rows:
+        key = (r["data_seed"],r["noise_count"],r["objective"],r["step"])
+        buckets.setdefault(key,[]).append(r)
+    averaged = []
+    for (seed,q,obj,step),group in sorted(buckets.items()):
+        row = dict(data_seed=seed,noise_count=q,objective=obj,step=step,n_subsets=len(group))
+        for metric in METRICS:
+            values = np.asarray([r[metric] for r in group],dtype=float)
+            row[metric] = float(values.mean())
+            row[f"subset_sd_{metric}"] = float(values.std(ddof=1)) if len(values)>1 else 0.
+        averaged.append(row)
+    return averaged
+
+
+def trajectory_means(seed_rows):
+    """Across-seed means and SDs of seed means, not 18 independent observations."""
+    groups = {}
+    for r in seed_rows:
+        groups.setdefault((r["noise_count"],r["objective"],r["step"]),[]).append(r)
+    result = []
+    for (q,obj,step),group in sorted(groups.items()):
+        row = dict(noise_count=q,objective=obj,step=step,n_seeds=len(group),n_subsets=group[0]["n_subsets"])
+        for m in METRICS:
+            values = np.asarray([r[m] for r in group])
+            row[f"mean_{m}"] = float(values.mean())
+            row[f"seed_sd_{m}"] = float(values.std(ddof=1))
+            row[f"within_seed_subset_sd_rms_{m}"] = float(np.sqrt(np.mean(
+                [r[f"subset_sd_{m}"]**2 for r in group])))
+        result.append(row)
+    return result
+
+
+def paired_rows(result,rows,endpoints):
+    """Compare every subset to the truly noise-free baseline of the same seed."""
+    lookup = {(r["data_seed"],r["noise_count"],r["subset_id"],r["objective"],r["step"]):r for r in rows}
+    states = {(r["data_seed"],r["noise_count"],r["subset_id"],r["objective"],r["step"]):r
+              for r in endpoints}
+    t = result["selected_step"]
+    pairs = []
+    for seed in result["data_seeds"]:
+        for obj in OBJECTIVES:
+            base = lookup[seed,0,0,obj,t]
+            for v in result["design"]["variants"]:
+                q,g = v["noise_count"],v["subset_id"]
+                initial,final = lookup[seed,q,g,obj,0],lookup[seed,q,g,obj,t]
+                pair = dict(data_seed=seed,noise_count=q,subset_id=g,objective=obj)
+                for m in METRICS:
+                    pair[f"uniform_{m}"] = initial[m]
+                    pair[f"trained_{m}"] = final[m]
+                    pair[f"trained_noise_free_{m}"] = base[m]
+                    pair[f"delta_{m}"] = final[m]-base[m]
+                    pair[f"training_change_{m}"] = final[m]-initial[m]
+                for split in SPLITS:
+                    a = states[seed,0,0,obj,t][split]["predictions"]
+                    b = states[seed,q,g,obj,t][split]["predictions"]
+                    pair[f"{split}_prediction_changes_vs_noise_free"] = sum(x!=y for x,y in zip(a,b,strict=True))
+                pairs.append(pair)
+    return pairs
+
+
+def aggregate_rows(result,pairs):
+    """Paired endpoint differences: average subset effects first, then seeds."""
+    grouped = {}
+    for p in pairs:
+        grouped.setdefault((p["noise_count"],p["objective"],p["data_seed"]),[]).append(p)
+    rows = []
+    for q in result["design"]["noise_counts"]:
+        for obj in OBJECTIVES:
+            seed_groups = [grouped[q,obj,seed] for seed in result["data_seeds"]]
+            for m in METRICS:
+                row = dict(noise_count=q,objective=obj,metric=m,n_seeds=len(seed_groups),
+                           n_subsets=len(seed_groups[0]))
+                for stage in ("uniform","trained","trained_noise_free","delta","training_change"):
+                    values = [np.asarray([p[f"{stage}_{m}"] for p in group]) for group in seed_groups]
+                    means = np.asarray([a.mean() for a in values])
+                    row[f"{stage}_mean"] = float(means.mean())
+                    row[f"{stage}_seed_sd"] = float(means.std(ddof=1))
+                    row[f"{stage}_within_seed_subset_sd_rms"] = float(np.sqrt(np.mean(
+                        [a.var(ddof=1) if len(a)>1 else 0. for a in values])))
+                rows.append(row)
+    return rows
+
+
+def bayes_rows(datasets):
+    return [{"data_seed":seed,"noise_count":q,"subset_id":g,"split":split,
+             **bayes_scalar_fields(data["bayes"][split]),
+             "posterior_max_abs_difference":data["bayes_posterior_max_abs_difference"][split]}
+            for (seed,q,g),data in datasets.items() for split in SPLITS]
+
+
 def write_curves(result, rows, datasets, out):
-    counts, seeds = result["noise_counts"], result["data_seeds"]
+    counts, seeds = result["design"]["noise_counts"], result["data_seeds"]
     lookup = {(r["data_seed"],r["noise_count"],r["objective"],r["step"]):r for r in rows}
     x = np.arange(len(counts))
     tick_labels = tuple(str(q) for q in counts)
@@ -163,7 +181,7 @@ def write_curves(result, rows, datasets, out):
                                for s in seeds], axis=0))
         styles.append(UNIFORM_STYLE)
         if bayes_split is not None:
-            curves.append(np.mean([[100*datasets[s,q]["bayes"][bayes_split]["balanced_rule"]["balanced_accuracy"]
+            curves.append(np.mean([[100*datasets[s,0,0]["bayes"][bayes_split]["balanced_rule"]["balanced_accuracy"]
                                     for q in counts] for s in seeds],axis=0))
             styles.append(BAYES_STYLE)
         return curves, styles
@@ -185,7 +203,7 @@ def write_curves(result, rows, datasets, out):
                           x_label="q", tick_labels=tick_labels)
 
     # Representative low/middle/high noise levels; all paths remain in CSV.
-    subset = sorted({counts[0], counts[len(counts)//2], counts[-1]})
+    subset = sorted({counts[0], min(counts, key=lambda q: abs(q-4)), counts[-1]})
     bold = ("blue!75!black,solid", "orange!85!black,densely dashed", "green!55!black,densely dotted")
     faint = ("blue!35!white,thin,solid", "orange!55!white,thin,densely dashed", "green!40!white,thin,densely dotted")
     steps = np.arange(t+1)
@@ -206,19 +224,3 @@ def write_curves(result, rows, datasets, out):
         write_step_panels(steps,panels,out/f"{objective}_training_paths.tex",source=SOURCE,
                           checkpoints=(25,),x_tick_intervals=4)
 
-
-def save(result, snapshots, out):
-    datasets = verify_complete(result, snapshots)
-    rows = summary_rows(result)
-    pairs = paired_rows(result, rows)
-    params = ("logits", "gradient")
-    reps = {key:{k:v for k,v in snap.items() if k not in params} for key,snap in snapshots.items()}
-    save_policy_results(result, reps, out, rows,
-                        per_class_fields=("data_seed","noise_count","objective","step"))
-    np.savez_compressed(out/"parameters.npz", **{
-        f"{key}_{name}":snap[name] for key,snap in snapshots.items() for name in params
-    })
-    for name, records in (("bayes",bayes_rows(datasets)), ("paired",pairs),
-                          ("aggregate",aggregate_rows(result,pairs)), ("feature_shares",feature_rows(result,datasets))):
-        write_csv(out/f"{name}.csv",records,list(records[0]))
-    write_curves(result,rows,datasets,out)

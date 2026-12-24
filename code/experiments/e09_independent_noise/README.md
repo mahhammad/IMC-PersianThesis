@@ -1,43 +1,59 @@
-# E09 — Sensitivity to independent feature noise
+# E09 — Sensitivity to the number of uninformative features
 
-The experiment holds the original E00/E05 data draws fixed and appends
-q = 0, 1, 2, 4, 8, 16 independent, standard-normal, fully observed
-columns. The original two noise features remain in the base dataset;
-q=0 means **no additional noise**, not noise-free data. The augmented
-feature count is 5+q. Added features have the same unit variance and
-kernel gamma 1 across classes; their means, variances and missingness
-carry no label information. Original missingness and kernel scales do
-not change.
+The experiment builds one pool per seed and split: the five original E00/E05
+features, plus eleven independent, standard-normal, fully observed columns
+with kernel gamma 1. The original columns 3 and 5 (one-based) are jointly
+independent of the informative features and class, although correlated with
+each other. Together with the new columns, they form a pool of thirteen
+uninformative features. The three informative features are always retained.
 
-Every seed and split uses a deterministic independent stream for each
-new column. A smaller augmented dataset is the exact feature prefix of
-a larger one with the same seed. The code checks the base arrays and
-new-column fingerprints across levels. The extended Gaussian model has
-a block-diagonal covariance with an identity block for the new features.
-The analytic observed-feature Bayes posterior is independently evaluated
-and must agree with the base posterior within 1e-12. Bayes reference
-scores are reported for train and validation at every seed and level
-using the equivalent base posterior, so floating-point tie perturbations
-cannot change the benchmark.
+Noise counts q = 0, 1, 2, 3, 4, 8, 12 denote the **total number of selected
+uninformative columns**, not additional columns. The q=0 baseline has only
+three informative features. For each nonzero q, choose six distinct subsets
+from the same noise pool; the total feature count is 3+q. Every subset uses
+the same observed draws and labels, original masks and kernel scales.
 
-The only trained family is the fixed shared matrix policy. All levels
-use the same three E05 seeds, 300 training and 90 validation observations,
-both Sigmoid–JS and Softplus–JS losses, zero logits, 100 full-batch Adam
-updates, beta=0.4, lambda=0.8, H=12, learning rate 0.12 and temperature
-0.005. The zero-noise-augmentation run is reproduced, rather than loaded
-from a previous workflow, to guarantee paired comparisons. There are
-36 trainings, with states 0–100 recorded. No stopping step or settings
-are selected from validation. The historical test split is not generated
-or accessed.
+## Balanced subset design
 
-The study tests whether policies suppress uninformative added features
-and retain the selection share of informative base features. The share
-statistic is the actual class-balanced expected fraction of selections in
-the capped walk, rather than unmasked softmax weights. Report original
-noise, newly added noise, total noise and informative shares separately,
-with the uniform state as a reference. A change in model accuracy is an
-empirical outcome, not a change in Bayes accuracy or a claim that the
-model necessarily eliminates independent noise.
+A separate fixed subset seed (20261224) permutes the thirteen noise IDs.
+Six approximately evenly spaced cyclic starting positions define six nested
+prefix families. For every q, feature appearance counts differ by at most
+one; the original-versus-new noise composition is additionally constrained to
+the nearest proportional total across the six subsets. This avoids
+systematically omitting the original noise type, without looking at data,
+labels or results. The same index subsets are used on all three seeds.
+The design is a balanced sample of overlapping subsets, not an exhaustive
+or independent sample of all combinations. The complete plan is included in
+the output metadata.
+
+The analytic posterior under each projected Gaussian model is checked against
+the posterior using only informative features (tolerance 1e-12).
+Since the entire noise block is independent of the informative observations
+and class, Bayes accuracy is invariant to subset selection. The equivalent
+noise-free posterior is used for reported Bayes scores to avoid floating-point
+tie perturbations. Pool and informative-draw fingerprints must match across
+every subset of a seed.
+
+## Training and averaging
+
+Train only the fixed shared policy. Preserve the three E05 seeds, 300 training
+and 90 validation observations, both Sigmoid–JS and Softplus–JS losses, zero
+logits, 100 full-batch Adam updates, beta=0.4, lambda=0.8, H=12, learning rate
+0.12 and temperature 0.005. There are 37 subset cases, 111 seed-specific
+datasets and 222 trainings. No stopping step is selected from validation.
+The historical test split is not generated or accessed.
+
+For every metric and objective, average the six subset results **within each
+seed**, then average the three seed means. The q=0 case has just one subset.
+Report separately the across-seed sample SD of seed means and the root mean
+square of the within-seed sample subset SDs (zero at q=0). Paired endpoint
+differences use the same seed's noise-free reference. Overlapping subsets
+are not treated as 18 independent data draws.
+
+The selection statistic is the actual class-balanced expected fraction of
+selections in a capped walk, rather than unmasked softmax weights. Report
+original noise, added noise, total noise and informative-group shares,
+as well as individual feature shares and rankings.
 
 ## Run
 
@@ -47,41 +63,42 @@ From the repository root, after installing the pinned environment:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/experiments/e09_independent_noise/run.py
 ```
 
-Or manually dispatch **E09 - Independent feature noise** in GitHub Actions.
-Six noise-level jobs run in parallel, each with the same three seeds
-and both objectives. An aggregation job checks config/commit/artifact
-hashes, complete trajectories, pairing and nested-column fingerprints,
-then produces one final artifact **E09-independent-noise**. Individually
-executed levels also support the `--noise-count` option and emit shard
-artifacts for `collect.py`. PDF compilation does not execute this workflow.
+Or dispatch **E09 - Independent feature noise** manually. The workflow
+constructs its 37-case matrix from the config, runs at most 12 subset jobs
+concurrently (three seeds, both objectives per job), and checks manifests,
+complete states, pool identity, subset identity and Bayes invariance before
+uploading one final **E09-independent-noise** artifact. Use
+`--noise-count Q --subset-id G` for one configured shard; q=0 has subset ID 0
+and all other counts have IDs 1–6. PDF compilation remains independent.
 
 ## Outputs
 
-- `bayes.csv`: MAP accuracy/BA, balanced-prior rule BA, expected MAP
-  accuracy and posterior-difference check for each seed, level and split.
-- `summary.csv`, `per_class.csv`, `metrics.json`: all iterates, losses,
-  gradient norm and RMS, ordinary and balanced accuracies, precision,
-  recall, center separation, class radii, representation margins,
-  prediction changes and selection shares.
-- `feature_shares.csv`: per-feature expected selection share, first-step
-  share, observation-weighted share, stable descending expected-share rank
-  and membership (informative, original noise, added noise) for both splits.
-  Class-specific expected shares and step marginals remain in metrics.json.
-- `paired.csv`, `aggregate.csv`: final differences from q=0 and changes
-  from the same level's uniform state, each paired by seed and objective;
-  descriptive across-seed sample standard deviations.
-- `representations.npz` and `parameters.npz`: full distribution
-  representations, fitted centers, exact logits and gradient arrays.
-- `accuracy_by_noise.tex`: train/validation BA vs number of added features;
-  `noise_share_by_count.tex` and `added_noise_share_by_count.tex`: class-balanced
-  walk shares for total and added noise; `geometry_by_noise.tex`: center
-  information and train JS dispersion. Counts are equally spaced categories
-  on the horizontal axis, not a linear numeric scale. Blue solid = Sigmoid,
-  orange dashed = Softplus, gray dotted = uniform, black dash-dot = Bayes
-  balanced-prior BA when applicable; faint lines = seeds, bold lines = means.
-- `sigmoid_training_paths.tex`, `softplus_training_paths.tex`: representative
-  q=0,4,16 relative training-loss and raw gradient-norm trajectories.
-  Blue solid = 0, orange dashed = 4, green dotted = 16 added features;
-  faint = individual seeds, bold = seed means. All six levels remain in the CSV.
+- `subset_plan.csv`: all 37 selected subsets with original pool IDs.
+- `bayes.csv`: MAP accuracy/BA, balanced-prior rule BA, expected MAP accuracy
+  and posterior-difference check for each seed/subset/split.
+- `summary.csv`, `per_class.csv`, `feature_shares.csv`: all 101 states for
+  every seed/subset/objective. Include accuracy and BA, geometry, losses,
+  gradient norm and RMS, original/added/informative shares, class precision
+  and recall, feature ranks, and original pool feature IDs.
+- `seed_means.csv`: per-step averages across the subsets within each seed,
+  including subset SDs. `trajectory_mean.csv`: grand per-step means,
+  across-seed SDs and RMS within-seed subset SDs.
+- `paired.csv`, `aggregate.csv`: each subset's final change from the
+  noise-free baseline, improvements over uniform, and two-stage summaries.
+- `metrics.json`, `representations.npz`, `parameters.npz`: full diagnostics,
+  class centers, individual representations, logits and gradients at
+  initialization and the fixed final step. The larger factorial design
+  stores the full-state arrays only at these endpoints to limit artifacts;
+  scalar trajectories and class/feature summaries remain available at all steps.
+- `accuracy_by_noise.tex`, `noise_share_by_count.tex`,
+  `added_noise_share_by_count.tex`, `geometry_by_noise.tex`: final
+  BA, total/added noise shares and center/dispersion metrics by q,
+  with uniform and (for BA) Bayes references. The horizontal axis has
+  equally spaced count categories. Blue solid = Sigmoid, orange dashed =
+  Softplus, gray dotted = uniform, black dash-dot = Bayes balanced-prior BA.
+  Faint lines are individual seed means, bold lines the grand means.
+- `sigmoid_training_paths.tex`, `softplus_training_paths.tex`: relative
+  loss and raw gradient norm for q=0,4,12. Blue solid = 0, orange dashed = 4,
+  green dotted = 12; faint = individual seed means, bold = across-seed means.
 
 No result is pre-populated in the manuscript before the full workflow runs.

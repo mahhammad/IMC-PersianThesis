@@ -1,4 +1,6 @@
-"""Small-budget integration of paired noise levels and independent shard collection."""
+"""Balanced subset selection, Bayes invariance and two-level averaging."""
+from collections import Counter
+import csv
 import json
 import tempfile
 import unittest
@@ -6,83 +8,87 @@ from pathlib import Path
 
 import numpy as np
 
-from imc.data import load_config, validate_config
-from imc.reporting import sha256_file, write_manifest
+from imc.data import load_config,validate_config
+from imc.reporting import sha256_file,write_manifest
 
 from collect import collect
-from report import save, summary_rows, paired_rows, verify_complete
-from run import BASE_CONFIG, EXPERIMENT, HERE, analyze, load_protocol, save_shard
+from design import BASE_CONFIG,EXPERIMENT,HERE,load_protocol,matrix_entries
+from report import save_shard
+from run import analyze
 
 
 class ProtocolTests(unittest.TestCase):
-    def test_nested_experiment_and_aggregation(self):
-        params, settings, seeds, batch, counts, gamma = load_protocol(HERE/"config.json")
-        self.assertEqual(counts,[0,1,2,4,8,16])
+    def test_full_design(self):
+        spec = load_config(BASE_CONFIG)
+        _,settings,seeds,_,design = load_protocol(HERE/"config.json",spec)
+        self.assertEqual(design["noise_counts"],[0,1,2,3,4,8,12])
+        self.assertEqual(len(design["noise_pool_features"]),13)
+        self.assertEqual(len(design["variants"]),37)
+        self.assertEqual(len(matrix_entries(design)["include"]),37)
         self.assertEqual(settings["updates"],100)
         self.assertEqual(len(seeds),3)
-        # One update on smaller draws is a test of code, not the experimental run.
-        seeds, counts = seeds[:2], [0,2,16]
-        settings = {**settings,"updates":1}
+        for q in design["noise_counts"][1:]:
+            groups = [v["selected_noise_features"] for v in design["variants"] if v["noise_count"]==q]
+            self.assertEqual(len({tuple(g) for g in groups}),6)
+            self.assertTrue(all(len(g)==q for g in groups))
+            counts = Counter(j for g in groups for j in g)
+            freqs = [counts[j] for j in design["noise_pool_features"]]
+            self.assertLessEqual(max(freqs)-min(freqs),1)
+            self.assertEqual(sum(counts[j] for j in design["original_noise_features"]),round(6*q*2/13))
+        for g in range(1,7):
+            groups = [set(v["selected_noise_features"]) for v in design["variants"] if v["subset_id"]==g]
+            self.assertTrue(all(a < b for a,b in zip(groups,groups[1:])))
+
+    def test_shards_and_pool_pairing(self):
         base = load_config(BASE_CONFIG)
         spec = validate_config({**base.config,"split_sizes":{"train":45,"validation":30,"test":12}})
-        result,snaps = analyze(spec,params,settings,seeds,batch,counts,gamma,workers=2)
-        self.assertEqual(len(result["runs"]),24)
-        self.assertFalse(result["historical_test_accessed"])
-        ds = verify_complete(result,snaps)
-        self.assertEqual(len(ds),6)
-        for seed in seeds:
-            self.assertEqual(ds[seed,0]["bayes"], ds[seed,16]["bayes"])
-            self.assertEqual(ds[seed,2]["added_column_fingerprints"]["train"],
-                             ds[seed,16]["added_column_fingerprints"]["train"][:2])
-        rows = summary_rows(result)
-        for row in rows:
-            for split in ("train","validation"):
-                self.assertAlmostEqual(row[f"{split}_base_noise_share"] +
-                                       row[f"{split}_added_noise_share"],row[f"{split}_noise_share"])
-                self.assertAlmostEqual(row[f"{split}_informative_share"] +
-                                       row[f"{split}_noise_share"],1.)
-                if row["noise_count"] == 0:
-                    self.assertEqual(row[f"{split}_added_noise_share"],0.)
-        pairs = paired_rows(result,rows)
-        self.assertEqual(len(pairs),12)
-        for p in pairs:
-            self.assertAlmostEqual(p["delta_validation_balanced_accuracy"],
-                                   p["trained_validation_balanced_accuracy"] -
-                                   p["trained_no_added_validation_balanced_accuracy"])
-            if p["noise_count"] == 0:
-                self.assertEqual(p["delta_validation_balanced_accuracy"],0.)
         with tempfile.TemporaryDirectory() as location:
             root = Path(location)
-            cfg = root/"config.json"
-            data_cfg = root/"data.json"
+            cfg,data_cfg = root/"config.json",root/"data.json"
             protocol = json.loads((HERE/"config.json").read_text())
-            protocol.update(train=settings,seeds=seeds,noise_counts=counts)
+            protocol.update(noise_counts=[0,1,12],seeds=protocol["seeds"][:2])
+            protocol["train"]["updates"] = 1
             cfg.write_text(json.dumps(protocol))
             data_cfg.write_text(json.dumps(spec.config))
+            params,settings,seeds,batch,design = load_protocol(cfg,spec)
             shards = root/"shards"
-            for q in counts:
-                shard = {**result,"noise_counts":[q],
-                         "datasets":[d for d in result["datasets"] if d["noise_count"] == q],
-                         "runs":[r for r in result["runs"] if r["noise_count"] == q]}
-                directory = shards/f"q{q}"
-                save_shard(shard,{r["run_id"]:snaps[r["run_id"]] for r in shard["runs"]},directory)
-                write_manifest(directory,experiment_id=EXPERIMENT,seed=spec.seed,config=cfg,
+            for variant in design["variants"]:
+                result,snaps = analyze(spec,params,settings,seeds,batch,design,variant)
+                self.assertEqual(len(result["runs"]),8)
+                for run in result["runs"]:
+                    for split in ("train","validation"):
+                        self.assertAlmostEqual(run[f"{split}_informative_share"] +
+                                               run[f"{split}_noise_share"],1.)
+                        self.assertAlmostEqual(run[f"{split}_base_noise_share"] +
+                                               run[f"{split}_added_noise_share"],run[f"{split}_noise_share"])
+                path = shards/f"q{variant['noise_count']}-g{variant['subset_id']}"
+                save_shard(result,snaps,path)
+                write_manifest(path,experiment_id=EXPERIMENT,seed=spec.seed,config=cfg,
                                data_config_sha256=sha256_file(data_cfg),data_seeds=seeds,
-                               noise_counts=[q],historical_test_accessed=False)
-            reconstructed, arrays = collect(shards,cfg,data_cfg)
-            self.assertEqual(len(reconstructed["runs"]),len(result["runs"]))
-            self.assertEqual(len(arrays),len(snaps))
-            for key in arrays:
-                np.testing.assert_array_equal(arrays[key]["logits"],snaps[key]["logits"])
+                               variant=variant,historical_test_accessed=False)
             out = root/"report"
-            save(reconstructed,arrays,out)
+            final,averaged = collect(shards,cfg,data_cfg,out)
+            self.assertEqual(len(final["datasets"]),26)
+            self.assertEqual(len(final["runs"]),104)
+            self.assertTrue(all(r["n_subsets"]==(1 if r["noise_count"]==0 else 6) for r in averaged))
+            with (out/"summary.csv").open(newline="") as file:
+                summary = list(csv.DictReader(file,delimiter=";"))
+            focus = next(r for r in averaged if r["noise_count"]==12 and r["step"]==1)
+            individual = [float(r["validation_balanced_accuracy"]) for r in summary if
+                          int(r["data_seed"])==focus["data_seed"] and int(r["noise_count"])==12
+                          and r["objective"]==focus["objective"] and int(r["step"])==1]
+            self.assertEqual(len(individual),6)
+            self.assertAlmostEqual(focus["validation_balanced_accuracy"],np.mean(individual))
+            with (out/"aggregate.csv").open(newline="") as file:
+                aggregate = list(csv.DictReader(file,delimiter=";"))
+            self.assertEqual({int(r["n_subsets"]) for r in aggregate},{1,6})
             for filename in ("summary.csv","per_class.csv","metrics.json","representations.npz",
                              "parameters.npz","bayes.csv","paired.csv","aggregate.csv",
-                             "feature_shares.csv","accuracy_by_noise.tex","noise_share_by_count.tex","added_noise_share_by_count.tex",
+                             "feature_shares.csv","seed_means.csv","trajectory_mean.csv","subset_plan.csv",
+                             "accuracy_by_noise.tex","noise_share_by_count.tex","added_noise_share_by_count.tex",
                              "geometry_by_noise.tex","sigmoid_training_paths.tex","softplus_training_paths.tex"):
                 self.assertTrue((out/filename).is_file(),filename)
-            # A corrupted shard cannot silently enter the paired comparison.
-            with (shards/"q2"/"metrics.json").open("a") as file:
+            with (shards/"q1-g1"/"metrics.json").open("a") as file:
                 file.write(" ")
             with self.assertRaisesRegex(ValueError,"checksum"):
-                collect(shards,cfg,data_cfg)
+                collect(shards,cfg,data_cfg,out)

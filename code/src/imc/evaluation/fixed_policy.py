@@ -101,6 +101,16 @@ def save_policy_results(result: dict, snapshots: dict, outdir: Path, rows: list[
     outdir.mkdir(parents=True, exist_ok=True)
     write_json(outdir / "metrics.json", json_safe(result))
     write_csv(outdir / "summary.csv", rows, list(rows[0]))
+    per_class = per_class_rows(result, per_class_fields=per_class_fields)
+    write_csv(outdir / "per_class.csv", per_class, list(per_class[0]))
+    np.savez_compressed(outdir / "representations.npz", **{
+        f"{run_id}_{name}": array for run_id, arrays in snapshots.items()
+        for name, array in arrays.items()
+    })
+
+
+def per_class_rows(result: dict, *, per_class_fields: tuple[str, ...] = ()):
+    """Flatten the class-specific metrics used by all experiment exporters."""
     per_class = []
     for run in result["runs"]:
         for split in ("train", "validation"):
@@ -109,8 +119,4 @@ def save_policy_results(result: dict, snapshots: dict, outdir: Path, rows: list[
                 per_class.append({"run_id": run["run_id"], **{k: run[k] for k in per_class_fields},
                                   "split": split, "class_zero_based": c,
                                   "recall": m["recall"][c], "precision": m["precision"][c], **radius})
-    write_csv(outdir / "per_class.csv", per_class, list(per_class[0]))
-    np.savez_compressed(outdir / "representations.npz", **{
-        f"{run_id}_{name}": array for run_id, arrays in snapshots.items()
-        for name, array in arrays.items()
-    })
+    return per_class

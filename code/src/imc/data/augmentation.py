@@ -50,3 +50,24 @@ def append_independent_noise(spec: GaussianSpec, splits: dict, count: int, *,
             y.copy(),
         )
     return extended, output
+
+
+def select_features(spec: GaussianSpec, splits: dict, indices) -> tuple[GaussianSpec, dict]:
+    """Restrict the observed draws and Gaussian marginal to specified feature IDs."""
+    ids = np.asarray(indices)
+    if (ids.ndim != 1 or not len(ids) or not np.issubdtype(ids.dtype, np.integer)
+            or len(np.unique(ids)) != len(ids)
+            or np.any((ids < 0) | (ids >= spec.n_features))):
+        raise ValueError("invalid feature indices")
+    cfg = {
+        **spec.config,
+        "means": spec.means[:, ids].tolist(),
+        "stds": spec.stds[:, ids].tolist(),
+        "correlation": spec.correlation[np.ix_(ids, ids)].tolist(),
+        "missing_percent": (100 * spec.missing_rates[ids]).tolist(),
+        "kernel_gamma": spec.gamma[ids].tolist(),
+    }
+    return validate_config(cfg), {
+        name: (x[:, ids].copy(), mask[:, ids].copy(), y.copy())
+        for name, (x, mask, y) in splits.items()
+    }

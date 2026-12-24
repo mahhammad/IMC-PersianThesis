@@ -13,6 +13,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +27,10 @@ jobs:
           python -m pip install --no-deps -e code
           python -m unittest discover -s code/tests -v
           python -m unittest discover -s code/experiments/e09_independent_noise -p 'test_*.py' -v
+      - name: Plan balanced noise subsets
+        id: plan
+        run: |
+          echo "matrix=$(python code/experiments/e09_independent_noise/run.py --matrix)" >> "$GITHUB_OUTPUT"
 
   train:
     needs: validate
@@ -32,10 +38,11 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix:
-        noise_count: [0, 1, 2, 4, 8, 16]
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.validate.outputs.matrix) }}
     env:
       NOISE_COUNT: ${{ matrix.noise_count }}
+      SUBSET_ID: ${{ matrix.subset_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,12 +53,12 @@ jobs:
       - run: |
           python -m pip install -r code/requirements-repro.txt
           python -m pip install --no-deps -e code
-      - name: Train both objectives for this noise level
+      - name: Train both objectives for this noise subset
         run: |
-          python -u code/experiments/e09_independent_noise/run.py --noise-count "$NOISE_COUNT" --out results/shard
+          python -u code/experiments/e09_independent_noise/run.py --noise-count "$NOISE_COUNT" --subset-id "$SUBSET_ID" --out results/shard
       - uses: actions/upload-artifact@v4
         with:
-          name: E09-shard-q${{ matrix.noise_count }}
+          name: E09-shard-q${{ matrix.noise_count }}-g${{ matrix.subset_id }}
           path: results/shard/
           if-no-files-found: error
           retention-days: 7
