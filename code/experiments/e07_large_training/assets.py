@@ -10,7 +10,7 @@ import shutil
 import numpy as np
 
 from imc.evaluation.geometry_diagnostics import balanced_weights, local_mixing, score_margins, weighted_quantiles
-from imc.reporting import nice_tick_step, sha256_file, write_csv, write_margin_cdf, write_tex_rows
+from imc.reporting import nice_tick_step, sha256_file, write_csv, write_margin_cdf, write_step_panels, write_tex_rows
 
 SOURCE = "code/experiments/e07_large_training/assets.py"
 POLICIES = ("uniform", "sigmoid", "softplus")
@@ -63,7 +63,31 @@ def write_assets(directory, out):
             values = np.asarray([float(r[metric]) for r in bayes if r["split"]==split])
             cells.append(cell(values.mean(),values.std(ddof=1),100))
     perf.append(row(r"مرجع بیزی \lr{MAP}",*cells))
+    balanced_bayes = {}
+    balanced_cells = []
+    for split in SPLITS:
+        values = np.asarray([float(r["balanced_rule_balanced_accuracy"]) for r in bayes
+                             if r["split"] == split])
+        balanced_bayes[split] = values.mean()
+        balanced_cells.extend(("--", cell(values.mean(), values.std(ddof=1), 100)))
+    perf.append(row("بیزی با پیشین برابر", *balanced_cells))
     write_tex_rows(out/"performance_rows.tex","IMCESevenPerformanceRows",perf,source=SOURCE)
+
+    # Plot absolute mean BA against the empirical oracle for the same metric.
+    steps = np.arange(final+1)
+    panels = []
+    for left, split, title in ((.95, "train", r"\mathrm{BA}_{\mathrm{tr}}"),
+                               (6.7, "validation", r"\mathrm{BA}_{\mathrm{val}}")):
+        metric = f"{split}_balanced_accuracy"
+        uniform = np.full(steps.shape, 100*float(aggregates[metric]["uniform_mean"]))
+        oracle = np.full(steps.shape, 100*balanced_bayes[split])
+        learned = [100*np.asarray([np.mean([float(lookup[s, obj, t][metric])
+                                           for s in seeds]) for t in steps])
+                   for obj in POLICIES[1:]]
+        panels.append((left, [uniform, oracle, *learned],
+                       (STYLES[0], "black,dashdotted", *STYLES[1:]), title+r"\,(\%)"))
+    write_step_panels(steps, panels, out/"comparison_curves.tex", source=SOURCE,
+                      checkpoints=(25,), x_tick_intervals=4)
     geom = []
     for key,label,scale,digits in (
             ("I",r"$I(\mathcal V)$",1,5),("train_R_JS",r"$R_{\mathrm{JS}}$ آموزش",1,5),
@@ -118,7 +142,7 @@ def write_assets(directory, out):
     panels = [(left,[groups[p,split] for p in POLICIES],title) for left,split,title in
               ((.95,"train",r"\mathrm{Train}"),(6.7,"validation",r"\mathrm{Validation}"))]
     write_margin_cdf(out/"margin_cdf.tex",panels,low,high,tick,source=SOURCE,styles=STYLES)
-    for name in FIGURES:
+    for name in FIGURES[1:]:
         shutil.copyfile(directory/name,out/name)
 
 
