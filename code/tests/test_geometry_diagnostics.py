@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from imc.evaluation.geometry_diagnostics import balanced_weights,local_mixing,score_margins
+from imc.evaluation.geometry_diagnostics import balanced_weights,local_mixing,score_margins,confusion_margin_cells
 
 
 class GeometryDiagnosticTests(unittest.TestCase):
@@ -21,3 +21,13 @@ class GeometryDiagnosticTests(unittest.TestCase):
         self.assertTrue(np.all(gap>0))
         gap,pred=score_margins(p,y[::-1],centers)
         self.assertTrue(np.all(gap<0))
+
+    def test_confusion_margin_conditional_mean(self):
+        y = np.array([0,0,0,1,1])
+        pred = np.array([0,1,1,1,1])
+        margins = np.array([.2,-.1,-.3,.4,.6])
+        n, prob, sums = confusion_margin_cells(y,pred,margins,2)
+        np.testing.assert_array_equal(n, [[1,2],[0,2]])
+        np.testing.assert_allclose(prob, [[1/3,2/3],[0,1]])
+        mean = np.divide(sums,prob,out=np.full_like(sums,np.nan),where=prob>0)
+        np.testing.assert_allclose(mean, [[.2,-.2],[np.nan,.5]],equal_nan=True)

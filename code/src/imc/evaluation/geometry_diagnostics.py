@@ -62,3 +62,27 @@ def weighted_quantiles(values, weights, quantiles=(.1, .5, .9)):
     values, weights = np.asarray(values)[order], np.asarray(weights)[order]
     cdf = np.cumsum(weights / weights.sum())
     return values[np.minimum(np.searchsorted(cdf, quantiles, side="left"), len(values)-1)]
+
+
+def confusion_margin_cells(labels, predictions, margins, n_classes):
+    """Counts, row-normalized confusion, and row-normalized margin sums.
+
+    Averaging the last two matrices across paired runs and dividing them
+    cellwise gives the conditional mean margin for the same row-normalized
+    empirical population. Empty cells remain undefined in that division.
+    """
+    y, pred, m = map(np.asarray, (labels, predictions, margins))
+    if (y.ndim != 1 or pred.shape != y.shape or m.shape != y.shape
+            or not np.issubdtype(y.dtype, np.integer)
+            or not np.issubdtype(pred.dtype, np.integer)
+            or not np.isfinite(m).all()
+            or np.any((y < 0) | (y >= n_classes))
+            or np.any((pred < 0) | (pred >= n_classes))):
+        raise ValueError("invalid confusion-margin inputs")
+    index = n_classes*y+pred
+    counts = np.bincount(index, minlength=n_classes**2).reshape(n_classes,n_classes)
+    row_totals = counts.sum(axis=1, keepdims=True)
+    if np.any(row_totals == 0):
+        raise ValueError("all true classes required")
+    sums = np.bincount(index, weights=m, minlength=n_classes**2).reshape(counts.shape)
+    return counts, counts/row_totals, sums/row_totals

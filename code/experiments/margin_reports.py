@@ -16,7 +16,9 @@ from pathlib import Path
 import numpy as np
 
 from imc.data import load_config, sample_named_splits, validate_config
-from imc.evaluation.geometry_diagnostics import balanced_weights, local_mixing, weighted_quantiles
+from imc.evaluation.geometry_diagnostics import balanced_weights, confusion_margin_cells, weighted_quantiles
+from imc.evaluation.hypotheses import hypothesis_scores
+from imc.evaluation.classification import classification_scores
 from imc.evaluation.representations import js_distances
 from imc.reporting import nice_tick_step, sha256_file, write_csv, write_margin_cdf, write_tex_rows
 
@@ -77,7 +79,7 @@ def collect(experiment, artifact, data_config):
         labels = {s: {k: v[2] for k, v in sample_named_splits(
             validate_config({**spec.config, "seed": s}), SPLITS).items()} for s in seeds}
 
-    pools, mixing = defaultdict(list), defaultdict(list)
+    pools, confusions = defaultdict(list), defaultdict(list)
     with np.load(artifact / "representations.npz", allow_pickle=False) as archive:
         for record in rows:
             if int(record["step"]) not in (0, final):
@@ -88,10 +90,16 @@ def collect(experiment, artifact, data_config):
             seed = int(record["data_seed"])
             rid = record["run_id"]
             centers = archive[f"{rid}_centers"]
-            reference = archive[f"{rid}_train"]
             for split in SPLITS:
                 p, y = archive[f"{rid}_{split}"], labels[seed][split]
                 d = js_distances(p, centers)
+                hypotheses = f"{rid}_{split}_hypotheses"
+                pred = (hypothesis_scores(archive[hypotheses],centers)["max_margin"].argmax(axis=1)
+                        if hypotheses in archive else d.argmin(axis=1))
+                scores = classification_scores(y,pred,len(centers))
+                for field in ("accuracy","balanced_accuracy"):
+                    if not np.isclose(scores[field],float(record[f"{split}_{field}"]),atol=1e-12,rtol=0):
+                        raise ArithmeticError(f"saved classification differs: {rid} {split} {field}")
                 own = d[np.arange(len(y)), y].copy()
                 d[np.arange(len(y)), y] = np.inf
                 margin = (d.min(axis=1)-own)/np.log(2)
@@ -102,12 +110,9 @@ def collect(experiment, artifact, data_config):
                                        atol=1e-12, rtol=0)):
                     raise ArithmeticError(f"saved geometric margin differs: {rid} {split}")
                 pools[(*key, split)].append((seed, margin, w))
-                if experiment == "e08" or (experiment == "e07" and split == "validation"):
-                    mix = local_mixing(p, y, reference, labels[seed]["train"],
-                                       neighbors=(5,), same_set=split=="train")
-                    mixing[(*key, split)].append(float(w @ mix[5]))
+                confusions[(*key,split)].append((seed,*confusion_margin_cells(y,pred,margin,len(centers))))
 
-    groups, stats = {}, {}
+    groups, stats, matrices = {}, {}, {}
     for key, items in pools.items():
         counts = {s: sum(t==s for t, _, _ in items) for s in seeds}
         if min(counts.values())==0 or len(set(counts.values()))!=1:
@@ -118,11 +123,18 @@ def collect(experiment, artifact, data_config):
         quantiles = weighted_quantiles(x, w, (.1, .5, .9))
         stats[key] = dict(q10=quantiles[0], median=quantiles[1], q90=quantiles[2],
                           nonpositive=float(w @ (x<=0)))
-    return groups, stats, mixing
+        confusion = confusions[key]
+        n = sum((a for _,a,_,_ in confusion))
+        prob = sum((a/(len(seeds)*counts[s]) for s,_,a,_ in confusion))
+        sums = sum((a/(len(seeds)*counts[s]) for s,_,_,a in confusion))
+        np.testing.assert_allclose(prob.sum(axis=1),1.,atol=1e-12,rtol=0)
+        mean = np.divide(sums,prob,out=np.full_like(sums,np.nan),where=prob>0)
+        matrices[key] = (n,prob,mean)
+    return groups, stats, matrices
 
 
 def write_assets(experiment, artifact, out, data_config):
-    groups, stats, mixing = collect(experiment, artifact, data_config)
+    groups, stats, matrices = collect(experiment, artifact, data_config)
     out.mkdir(parents=True, exist_ok=True)
     if experiment == "e07":
         figures = [("margin_cdf.tex", [(p,) for p in POLICIES], STANDARD_STYLES)]
@@ -152,25 +164,57 @@ def write_assets(experiment, artifact, out, data_config):
         table = []
         def row(label, key):
             q = [f"${stats[(*key,s)]['q10']:.5f}$" for s in SPLITS]
-            if experiment=="e07":
-                m = np.array(mixing[(*key,"validation")])*100
-                cells = [f"${m.mean():.2f}\\pm{m.std(ddof=1):.2f}$"]
-            else:
-                cells = [f"${100*np.mean(mixing[(*key,s)]):.2f}$" for s in SPLITS]
-            return " & ".join([label,*q,*cells])+r" \\"
+            return " & ".join([label,*q])+r" \\"
         if experiment=="e07":
             for label, p in zip(("یکنواخت","سیگموئید","سافت‌پلاس"),POLICIES,strict=True):
                 table.append(row(label,(p,)))
-            write_tex_rows(out/"mixing_rows.tex","IMCESevenMixingRows",table,source=SOURCE)
+            write_tex_rows(out/"margin_quantile_rows.tex","IMCESevenMarginQuantileRows",table,source=SOURCE)
         else:
             table.append(row("مبنای یکنواخت",("uniform",)))
             for o, label in (("sigmoid","سیگموئید"),("softplus","سافت‌پلاس")):
-                table.append(rf"\hline\multicolumn{{5}}{{r}}{{{label}}} \\")
+                table.append(rf"\hline\multicolumn{{3}}{{r}}{{{label}}} \\")
                 for f, name in zip(FAMILIES,("ثابت مشترک","ثابت طبقه‌ای","گره‌محور","گره--طبقه"),strict=True):
                     table.append(row(name,(o,f)))
-            write_tex_rows(out/"margin_mixing_rows.tex","IMCEEightMarginMixingRows",table,source=SOURCE)
+            write_tex_rows(out/"margin_quantile_rows.tex","IMCEEightMarginQuantileRows",table,source=SOURCE)
     records = [dict(group="/".join(map(str,k[:-1])),split=k[-1], **v) for k,v in stats.items()]
     write_csv(out/"geometric_margin_quantiles.csv",records,list(records[0]))
+
+    cells = []
+    for key,(n,prob,mean) in matrices.items():
+        for i,j in np.ndindex(n.shape):
+            cells.append(dict(group="/".join(map(str,key[:-1])),split=key[-1],
+                              true_class=i+1,predicted_class=j+1,pooled_count=int(n[i,j]),
+                              row_percent=100*prob[i,j],
+                              mean_margin=float(mean[i,j]) if np.isfinite(mean[i,j]) else None))
+    write_csv(out/"confusion_cells.csv",cells,list(cells[0]))
+    selections = {
+        "e07": [(p,) for p in POLICIES],
+        "e08": [("sigmoid","shared"),("sigmoid","class")],
+        "e09": [(12,p) for p in POLICIES],
+        "e10": [("duplicate_4",p) for p in POLICIES],
+    }
+    write_confusion_pairs(out/"confusion_matrices.tex", matrices, selections[experiment])
+
+
+def latex_matrix(values, *, percent):
+    """A labeled matrix; empty margin cells use a dash, never zero."""
+    k = values.shape[0]
+    rows = [" & "+" & ".join(str(j+1) for j in range(k))+r" \\ \hline"]
+    for i, row in enumerate(values):
+        cells = [(f"{100*v:.2f}" if percent else f"{v:+.4f}")
+                 if np.isfinite(v) else r"\text{--}" for v in row]
+        rows.append(" & ".join([str(i+1),*cells])+r" \\")
+    return (r"$\begin{array}{c|"+"r"*k+"}\n" + "\n".join(rows)+r"\end{array}$")
+
+
+def write_confusion_pairs(path, matrices, keys):
+    rows = []
+    for key in keys:
+        _,prob,mean = matrices[(*key,"validation")]
+        rows.append(latex_matrix(prob,percent=True)+" & "+latex_matrix(mean,percent=False))
+    path.write_text(f"% Generated by {SOURCE}\n"+r"\begin{tabular}{@{}c@{\hspace{1.5em}}c@{}}"+"\n"
+                    +(r" \\[1.1em]"+"\n").join(rows)+"\n"+r"\end{tabular}"+"\n",
+                    encoding="utf-8")
 
 
 if __name__ == "__main__":

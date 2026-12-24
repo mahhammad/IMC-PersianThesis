@@ -47,7 +47,7 @@ Actual feature-selection shares are provided by `imc.evaluation.feature_selectio
 
 ### Geometric-margin figures in the manuscript
 
-The final Chapter 4 margin figures and the E07/E08 margin-and-mixing tables
+The final Chapter 4 margin figures and the E07/E08 margin-quantile tables
 are reproduced from the existing workflow artifacts, without training:
 
 ```bash
@@ -60,4 +60,13 @@ The script verifies the saved geometric margins, uses equal class/seed weights
 (and equal subset weights in E09), and exports the weighted 10th, 50th and 90th
 percentiles separately in CSV. Earlier artifacts and their decision-score-gap
 diagnostics are preserved but do not define the margin figures in the manuscript.
-The CSV is for inspection and need not be committed.
+The quantile CSV is for inspection and need not be committed.
+
+The same command exports two distinct confusion matrices as a TeX fragment
+for selected validation comparisons and a complete `confusion_cells.csv` for
+all fixed-step conditions on both splits. The latter records pooled counts,
+row-normalized percentages (equal seed and, for E09, subset weights), and
+conditional mean true-class geometric margins using the same weights.
+Empty cells have undefined mean margins. The small checked summaries are in
+`experiments/reports/confusion/`; the original nearest-neighbor mixing
+diagnostics remain reproducible from the archived artifacts and old scripts.
