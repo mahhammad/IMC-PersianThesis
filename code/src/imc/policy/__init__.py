@@ -85,3 +85,20 @@ class GuidedMixturePolicy:
     def intermediate(self, available: np.ndarray) -> np.ndarray:
         p = self.start(available)
         return np.broadcast_to(p[:, None, :], (len(p), p.shape[1], p.shape[1]))
+
+
+class ClassPolicy:
+    """One fixed score matrix per hypothesized origin class.
+
+    This is a family, not a FeaturePolicy: a member must be selected before
+    starting a walk, and the same member is kept throughout that walk.
+    """
+
+    def __init__(self, logits: np.ndarray):
+        z = np.asarray(logits, dtype=float)
+        if (z.ndim != 3 or z.shape[0] < 2 or not z.shape[2]
+                or z.shape[1] != z.shape[2] + 1 or not np.isfinite(z).all()):
+            raise ValueError("class logits must have shape (K,d+1,d), K >= 2")
+        self.logits = z.copy()
+        self.logits.setflags(write=False)
+        self.members = tuple(SharedPolicy(row) for row in z)

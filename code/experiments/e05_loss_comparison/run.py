@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
-import json
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +14,7 @@ from imc.evaluation.fixed_policy import prepare_reference, save_policy_results
 from imc.evaluation.training import TrainingEvaluator
 from imc.evaluation.paired_training import (OBJECTIVES, COMMON_METRICS, summary_rows, paired_rows, aggregate_rows)
 from imc.reporting import sha256_file, write_csv, write_manifest
-from imc.training.config import validate_training_protocol
+from imc.training.config import load_seeded_protocol as load_protocol
 from imc.walk import WalkParameters
 
 from assets import write_assets
@@ -23,16 +22,6 @@ from assets import write_assets
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
 EXPERIMENT = HERE.name
-
-
-def load_protocol(path: Path):
-    cfg = json.loads(path.read_text(encoding="utf-8"))
-    params, settings, batch = validate_training_protocol(cfg)
-    seeds = cfg["seeds"]
-    if (not isinstance(seeds, list) or len(seeds) < 2
-            or any(type(s) is not int or s < 0 for s in seeds) or len(set(seeds)) != len(seeds)):
-        raise ValueError("at least two distinct nonnegative integer data seeds are required")
-    return params, settings, seeds, batch
 
 
 def _analyze_seed(seed: int, *, spec: GaussianSpec, params: WalkParameters,

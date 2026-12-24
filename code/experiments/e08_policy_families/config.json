@@ -1,0 +1,6 @@
+{
+  "walk": {"beta": 0.4, "lambda": 0.8, "horizon": 12},
+  "train": {"updates": 100, "learning_rate": 0.12, "temperature": 0.005},
+  "seeds": [20261102, 20261103, 20261104],
+  "batch_size": 64
+}

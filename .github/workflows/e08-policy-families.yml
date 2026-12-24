@@ -1,0 +1,14 @@
+name: E08 - Shared vs class-conditioned policies
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e08_policy_families
+      artifact_name: E08-policy-families
+      timeout_minutes: 60

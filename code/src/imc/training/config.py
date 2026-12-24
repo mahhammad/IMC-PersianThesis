@@ -1,5 +1,8 @@
-"""Common validation of fixed-budget shared-policy training protocols."""
+"""Common validation of fixed-budget matrix-policy training protocols."""
 from __future__ import annotations
+
+import json
+from pathlib import Path
 
 import numpy as np
 
@@ -16,3 +19,14 @@ def validate_training_protocol(cfg: dict) -> tuple[WalkParameters, dict, int]:
     if type(batch) is not int or batch < 1:
         raise ValueError("batch_size must be positive")
     return params, t, batch
+
+
+def load_seeded_protocol(path):
+    """Read the fixed-budget protocol shared by paired-seed experiments."""
+    cfg = json.loads(Path(path).read_text(encoding="utf-8"))
+    params, settings, batch = validate_training_protocol(cfg)
+    seeds = cfg["seeds"]
+    if (not isinstance(seeds, list) or len(seeds) < 2
+            or any(type(s) is not int or s < 0 for s in seeds) or len(set(seeds)) != len(seeds)):
+        raise ValueError("at least two distinct nonnegative integer data seeds are required")
+    return params, settings, seeds, batch

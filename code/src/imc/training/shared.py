@@ -1,4 +1,4 @@
-"""Full-batch training of a shared score matrix with the exact walk engine."""
+"""Full-batch training of fixed score matrices with the exact walk engine."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-from imc.policy import SharedPolicy
+from imc.policy import ClassPolicy, SharedPolicy
 from imc.walk import ExactWalk, WalkParameters
 from imc.walk.gradient import training_vjp
 from imc.training.optimizer import Adam
@@ -18,7 +18,7 @@ Objective = Callable[[np.ndarray], tuple[float, np.ndarray]]
 @dataclass(frozen=True)
 class TrainingStep:
     index: int
-    policy: SharedPolicy
+    policy: SharedPolicy | ClassPolicy
     train_steps: np.ndarray
     train_feature_steps: np.ndarray
     loss: float
@@ -26,7 +26,7 @@ class TrainingStep:
 
 
 def compute_training_step(walk: ExactWalk, params: WalkParameters, objective: Objective,
-                          policy: SharedPolicy, index: int, *, batch_size: int = 64,
+                          policy: SharedPolicy | ClassPolicy, index: int, *, batch_size: int = 64,
                           workers: int = 1) -> TrainingStep:
     """Evaluate every origin before forming the global, center-dependent objective."""
     if type(workers) is not int or workers < 1:
@@ -40,7 +40,42 @@ def compute_training_step(walk: ExactWalk, params: WalkParameters, objective: Ob
             raise ArithmeticError("nonfinite training objective")
         return loss, upstream
 
-    if workers == 1:
+    if isinstance(policy, ClassPolicy):
+        if len(policy.members) != walk.n_classes or policy.logits.shape[2] != walk.graph.d:
+            raise ValueError("class policy must match the reference graph")
+        # All members contribute to one loss, with one set of training centers.
+        labels = walk.labels.argmax(axis=1)
+        groups = [np.flatnonzero(labels == c) for c in range(walk.n_classes)]
+        if any(not len(ids) for ids in groups):
+            raise ValueError("every training class must be present")
+        distributions = np.empty((params.horizon, walk.graph.n, walk.n_classes))
+        features = np.empty((params.horizon, walk.graph.n, walk.graph.d))
+
+        def forward_class(c):
+            return walk.training_steps(policy.members[c], params.horizon,
+                                       origins=groups[c], batch_size=batch_size,
+                                       return_features=True)
+
+        def backward_class(c):
+            return training_vjp(walk, policy.members[c], params, upstream[groups[c]],
+                                origins=groups[c], batch_size=batch_size)
+
+        def class_step(mapper):
+            for ids, (p, f) in zip(groups, mapper(forward_class, range(walk.n_classes)), strict=True):
+                distributions[:, ids] = p
+                features[:, ids] = f
+            loss, upstream_value = value(distributions)
+            # Backpropagate only after computing the global center-dependent cotangent.
+            return loss, upstream_value
+
+        if workers == 1:
+            loss, upstream = class_step(map)
+            gradient = np.stack(list(map(backward_class, range(walk.n_classes))))
+        else:
+            with ThreadPoolExecutor(max_workers=min(workers, walk.n_classes)) as pool:
+                loss, upstream = class_step(pool.map)
+                gradient = np.stack(list(pool.map(backward_class, range(walk.n_classes))))
+    elif workers == 1:
         distributions, features = walk.training_steps(
             policy, params.horizon, batch_size=batch_size, return_features=True,
         )
@@ -70,9 +105,10 @@ def compute_training_step(walk: ExactWalk, params: WalkParameters, objective: Ob
     return TrainingStep(index, policy, distributions, features, loss, gradient)
 
 
-def train_shared(walk: ExactWalk, params: WalkParameters, objective: Objective, *,
+def train_matrix(walk: ExactWalk, params: WalkParameters, objective: Objective, *,
                  updates: int, learning_rate: float, batch_size: int = 64,
-                 initial_logits: np.ndarray | None = None, workers: int = 1) -> Iterator[TrainingStep]:
+                 initial_logits: np.ndarray | None = None, workers: int = 1,
+                 family: str = "shared") -> Iterator[TrainingStep]:
     """Yield the initial state and each fixed-budget iterate without validation.
 
     Gradients are analytical, full-batch and computed at the yielded policy.
@@ -82,14 +118,27 @@ def train_shared(walk: ExactWalk, params: WalkParameters, objective: Objective, 
     if type(updates) is not int or updates < 1:
         raise ValueError("updates must be a positive integer")
     d = walk.graph.d
-    z = (np.zeros((d + 1, d)) if initial_logits is None
-         else SharedPolicy(initial_logits).logits.copy())
-    if z.shape != (d + 1, d):
+    if family == "shared":
+        shape, factory = (d + 1, d), SharedPolicy
+    elif family == "class":
+        shape, factory = (walk.n_classes, d + 1, d), ClassPolicy
+    else:
+        raise ValueError("family must be shared or class")
+    z = np.zeros(shape) if initial_logits is None else factory(initial_logits).logits.copy()
+    if z.shape != shape:
         raise ValueError("initial logits must match the graph dimension")
     adam = Adam(z.shape, learning_rate)
     for step in range(updates + 1):
-        state = compute_training_step(walk, params, objective, SharedPolicy(z), step,
+        state = compute_training_step(walk, params, objective, factory(z), step,
                                       batch_size=batch_size, workers=workers)
         yield state
         if step < updates:
             z = adam.update(z, state.gradient)
+
+
+def train_shared(walk: ExactWalk, params: WalkParameters, objective: Objective, *,
+                 updates: int, learning_rate: float, batch_size: int = 64,
+                 initial_logits: np.ndarray | None = None, workers: int = 1) -> Iterator[TrainingStep]:
+    """Compatibility entry point for the shared-policy experiments."""
+    return train_matrix(walk, params, objective, updates=updates, learning_rate=learning_rate,
+                        batch_size=batch_size, initial_logits=initial_logits, workers=workers)

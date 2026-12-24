@@ -34,7 +34,7 @@ def prepare_reference(spec: GaussianSpec):
 
 
 def evaluate_policy_run(run_id: str, params: WalkParameters, train_steps, val_steps,
-                        train_y, val_y) -> tuple[dict, dict]:
+                        train_y, val_y, *, validation_scores=None) -> tuple[dict, dict]:
     """Combine step laws; fit arithmetic centers on train only; score both splits."""
     train = params.combine(train_steps)
     val = params.combine(val_steps)
@@ -53,7 +53,7 @@ def evaluate_policy_run(run_id: str, params: WalkParameters, train_steps, val_st
         "center_distances_JS": pairwise_js.tolist(),
         "center_distances_sqrt_JS": np.sqrt(pairwise_js).tolist(),
         "train": evaluate_representations(train, train_y, centers),
-        "validation": evaluate_representations(val, val_y, centers),
+        "validation": evaluate_representations(val, val_y, centers, decision_scores=validation_scores),
     }
     return run, {"train": train, "validation": val, "centers": centers}
 

@@ -30,6 +30,6 @@ package installation and TeX format generation.
 
 ## Experiments
 
-See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data, E01 transition-convergence, E02 uniform-policy sensitivity, E03 guided-probability mixture, E04 shared-policy training, E05 paired-objective comparison and E06 graph-sparsity workflows. Results are generated independently of the PDF build.
+See [the research code documentation](code/README.md) for the importable package, tests, and reproducible E00 synthetic-data, E01 transition-convergence, E02 uniform-policy sensitivity, E03 guided-probability mixture, E04 shared-policy training, E05 paired-objective comparison, E06 graph sparsity, E07 large-reference training and E08 policy-family comparison workflows. Results are generated independently of the PDF build.
 
 See `README.upstream.md` and `LICENSE` for the template's original attribution and license.
