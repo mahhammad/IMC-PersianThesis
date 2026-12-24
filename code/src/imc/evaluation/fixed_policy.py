@@ -13,9 +13,10 @@ from imc.reporting import write_csv, write_json
 from imc.walk import ExactWalk, WalkParameters
 
 
-def prepare_reference(spec: GaussianSpec):
-    """Generate only train/validation and construct the reference graph once."""
-    splits = sample_named_splits(spec, ("train", "validation"))
+def prepare_reference(spec: GaussianSpec, *, splits=None):
+    """Use supplied or generated train/validation data and one reference graph."""
+    if splits is None:
+        splits = sample_named_splits(spec, ("train", "validation"))
     train_x, _, train_y = splits["train"]
     val_x, _, val_y = splits["validation"]
     walk = ExactWalk(FeatureGraph(train_x, spec.gamma), train_y, spec.n_classes)

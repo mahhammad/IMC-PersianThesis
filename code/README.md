@@ -26,9 +26,10 @@ Available experiments:
 - [E06 — Graph sparsity and reference size](experiments/e06_graph_sparsity/README.md)
 - [E07 — Large-reference paired training](experiments/e07_large_training/README.md)
 - [E08 — Fixed and nonparametric policy families](experiments/e08_policy_families/README.md)
+- [E09 — Sensitivity to independent feature noise](experiments/e09_independent_noise/README.md)
 
 E00–E06 and E08 reuse the same test, execution, optional asset-checking, and
-artifact-upload workflow. E07 uses checkpointed parallel training segments. All experiment and PDF workflows are manual-only.
+artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel noise-level shards and verified aggregation. All experiment and PDF workflows are manual-only.
 
 The reusable exact evaluator builds feature-wise transitions in
 `imc.graph`, selects features with `imc.policy`, computes per-step label
