@@ -105,11 +105,13 @@ neither runs training nor depends on generated artifacts.
   are stored losslessly here instead of expanded into JSON.
 - Eight TikZ figures (two metrics per figure): train/validation BA,
   train-minus-validation accuracy and BA gaps (percentage points), relative
-  training loss and absolute gradient norm, train/validation uninformative
+  training loss and log10 of the absolute gradient norm (arithmetic mean before log), train/validation uninformative
   feature share, separately for both objectives. Blue solid = shared;
   orange dashed = fixed class-conditioned; green dotted = node;
   violet dash-dot = node_class. Faint = each seed;
   strong = mean. The vertical line marks step 25, not a selected stopping step.
 
-No historical test split is generated or accessed. Results are not
-pre-populated in the manuscript.
+The manuscript tables are generated from the saved CSVs by `assets.py`.
+The workflow checks those tables and the four included trajectory figures
+against the committed manuscript assets. No historical test split is
+generated or accessed.

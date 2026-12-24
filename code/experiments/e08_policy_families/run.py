@@ -18,6 +18,8 @@ from imc.evaluation.training import TrainingEvaluator, TRAINING_FIELDS
 from imc.reporting import sha256_file, write_csv, write_manifest, write_step_panels
 from imc.training.config import load_seeded_protocol
 
+from assets import write_assets
+
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
 FAMILIES = ("shared", "class", "node", "node_class")
@@ -217,7 +219,7 @@ def write_curves(result, rows, out):
         ("generalization", (("accuracy_gap", r"\Delta\mathrm{Acc}\ (\%)", 100, False),
                             ("balanced_accuracy_gap", r"\Delta\mathrm{BA}\ (\%)", 100, False))),
         ("optimization", (("train_loss", r"\mathcal L_t/\mathcal L_0", 1, True),
-                          ("gradient_norm", r"\|\nabla_Z\mathcal L\|_F", 1, False))),
+                          ("gradient_norm", r"\log_{10}\|\nabla_Z\mathcal L\|_F", 1, False))),
         ("feature_selection", (("train_noise_share", r"s_{A_0,\mathrm{tr}}^{\mathrm{walk}}\ (\%)", 100, False),
                                ("validation_noise_share", r"s_{A_0,\mathrm{val}}^{\mathrm{walk}}\ (\%)", 100, False))),
     )
@@ -232,8 +234,13 @@ def write_curves(result, rows, out):
                         curve = np.asarray([lookup[seed, objective, family, int(t)][field] for t in x])
                         curves.append(factor * (curve / curve[0] if relative else curve))
                     groups.append(np.asarray(curves))
-                panels.append((left, [*(curve for group in groups for curve in group), *(g.mean(axis=0) for g in groups)],
-                               styles, label))
+                curves = [*(curve for group in groups for curve in group),
+                          *(g.mean(axis=0) for g in groups)]
+                if field == "gradient_norm":
+                    # Average the raw norms before plotting their logarithms.
+                    # The floor only protects truly vanishing gradients.
+                    curves = [np.log10(np.maximum(curve, 1e-16)) for curve in curves]
+                panels.append((left, curves, styles, label))
             write_step_panels(x, panels, out / f"{objective}_{filename}.tex",
                               source=SOURCE, checkpoints=(25,), x_tick_intervals=4)
 
@@ -257,6 +264,7 @@ def save(result, snapshots, out):
                               ("inference.csv", inference_rows(result)), ("bayes.csv", bayes)):
         write_csv(out / filename, records, list(records[0]))
     write_curves(result, rows, out)
+    write_assets(out)
 
 
 def main():
