@@ -1,10 +1,10 @@
-# E08 — Shared, class-conditioned and nonparametric matrix policies
+# E08 — Fixed and nonparametric policy families
 
-The experiment compares three policy families under the same paired
+The experiment compares four policy families under the same paired
 reference/validation draws as E05. It is not a large-reference rerun of E07.
 For each of three independent seeds, two objectives (Sigmoid–JS and Softplus–JS)
-and three families are trained from zero logits using 100 full-batch Adam
-updates (18 trainings). Every run records states 0–100; the final step is fixed
+and four families are trained from zero logits using 100 full-batch Adam
+updates (24 trainings). Every run records states 0–100; the final step is fixed
 in advance. Walk and objective settings match E05.
 
 | Family | Score parameterization | Raw count (n=300, d=5, K=3) |
@@ -12,22 +12,28 @@ in advance. Walk and objective settings match E05.
 | `shared` | One matrix, including one start row | 30 |
 | `class` | One matrix per class, including its start row | 90 |
 | `node` | One intermediate matrix per reference node and one shared start row | 7505 |
+| `node_class` | One node policy per class hypothesis, with one shared start row within each member | 22515 |
 
 For the node family, the middle logits are indexed by the **current
 reference node**, previous feature and next feature, with shape (n,d,d).
 A shared trainable start row of shape (d,) is used by every origin, including
 external queries, after masking. In the packed optimizer representation
 (n*d+1,d), each node occupies d rows and the last row is the shared start.
-No query-specific scores are created or interpolated. The count nd^2+d
-includes masked or redundant raw scores; it is not the number of identifiable
-degrees of freedom. All families exclude the training origin throughout a
-training-origin walk.
+The node-class family stacks K independent node policies, with packed
+shape (K,n*d+1,d). Each class member has its own one start row shared
+across origins, and its own intermediate matrices for **all** reference
+nodes, including nodes with other labels. The class hypothesis is the
+origin class and is held fixed throughout the walk; the current node's
+label never switches members. Neither node family creates or interpolates
+query-specific start scores. Raw counts nd^2+d and K(nd^2+d) include
+masked or redundant scores, not identifiable degrees of freedom. All
+families exclude the training origin throughout a training-origin walk.
 
-For fitting the class family, each origin uses the member indexed by its
+For fitting either class-conditioned family, each origin uses the member indexed by its
 known label throughout its walk. All representations jointly determine the
 arithmetic training centers and one class-balanced objective; the derivative
 includes center dependence. No validation labels enter the optimization.
-The node family uses the same exact walk and reverse-mode derivative, but
+Both node families use the same exact walk and reverse-mode derivative, but
 retains separate intermediate gradients rather than summing over nodes.
 In particular, first-step feature selection is not node-specific.
 
@@ -53,14 +59,14 @@ per-coordinate RMS, since the parameter counts differ.
 
 ## Overfitting hypothesis
 
-The node family has many more trainable scores and might obtain higher
+The node families have many more trainable scores and might obtain higher
 in-sample accuracy without a corresponding improvement in validation. This
 is a hypothesis, not a result or a guarantee of perfect training accuracy.
 The experiment retains the same update budget and initialization rather than
 selecting the best validation iterate. Report the train-minus-validation
 accuracy and balanced-accuracy gaps, and validation-minus-training loss gap at
-every step. Compare both split accuracies and the gaps against the shared
-baseline within each seed; a large gap alone may also reflect sampling
+every step. Compare both split accuracies and the gaps between family pairs within
+each seed, especially node_class versus node; a large gap alone may also reflect sampling
 variation. No validation score informs training or the fixed stopping step.
 
 ## Run
@@ -71,7 +77,7 @@ From the repository root:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/experiments/e08_policy_families/run.py
 ```
 
-Or manually dispatch **E08 - Shared, class-conditioned and node policies**
+Or manually dispatch **E08 - Fixed and nonparametric policy families**
 in GitHub Actions. It reuses the common experiment workflow; PDF compilation
 neither runs training nor depends on generated artifacts.
 
@@ -84,21 +90,25 @@ neither runs training nor depends on generated artifacts.
   center separation, losses, gradient norms, feature-selection distributions,
   margins, conditional diagnostic, inference predictions and generalization gaps.
 - `inference.csv`: accuracy and BA of the two label-blind decision rules.
-- `paired.csv`, `aggregate.csv`: final differences from the shared policy,
-  paired within each seed and objective, separately for each comparison family.
-  The `comparison_family` column identifies the family; `delta_*` is
-  comparison minus shared. The uniform baseline is recorded for both.
-  Descriptive sample standard deviations across seeds, not confidence intervals.
+- `paired.csv`, `aggregate.csv`: final paired contrasts within each seed and
+  objective. Compare each larger family against shared, node_class against node
+  (class conditioning within the nonparametric family), and node_class against
+  class (node-specific flexibility within the class-conditioned family).
+  The `reference_family` and `comparison_family` columns identify the pair;
+  `delta_*` is comparison minus reference. The uniform baseline is recorded
+  for both. Descriptive sample standard deviations across seeds, not
+  confidence intervals.
 - `representations.npz`: primary and conditional representations, fitted
   centers, and all class-family hypotheses at every recorded state.
 - `parameters.npz`: exact logits and gradient arrays for every state and all
-  three families, keyed by run ID and array name. The larger node tensors
+  four families, keyed by run ID and array name. The larger node tensors
   are stored losslessly here instead of expanded into JSON.
 - Eight TikZ figures (two metrics per figure): train/validation BA,
   train-minus-validation accuracy and BA gaps (percentage points), relative
   training loss and absolute gradient norm, train/validation uninformative
   feature share, separately for both objectives. Blue solid = shared;
-  orange dashed = class-conditioned; green dotted = node. Faint = each seed;
+  orange dashed = fixed class-conditioned; green dotted = node;
+  violet dash-dot = node_class. Faint = each seed;
   strong = mean. The vertical line marks step 25, not a selected stopping step.
 
 No historical test split is generated or accessed. Results are not

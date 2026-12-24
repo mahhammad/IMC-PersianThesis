@@ -88,20 +88,22 @@ class GuidedMixturePolicy:
 
 
 class ClassPolicy:
-    """One fixed score matrix per hypothesized origin class.
+    """One score-matrix policy per hypothesized origin class.
 
-    This is a family, not a FeaturePolicy: a member must be selected before
-    starting a walk, and the same member is kept throughout that walk.
+    Each member is a shared fixed matrix by default. Subfamilies may
+    replace the member parameterization without changing class inference.
+    Select the member before starting a walk and keep it throughout.
     """
+
+    member_type = SharedPolicy
 
     def __init__(self, logits: np.ndarray):
         z = np.asarray(logits, dtype=float)
-        if (z.ndim != 3 or z.shape[0] < 2 or not z.shape[2]
-                or z.shape[1] != z.shape[2] + 1 or not np.isfinite(z).all()):
-            raise ValueError("class logits must have shape (K,d+1,d), K >= 2")
+        if z.ndim != 3 or z.shape[0] < 2:
+            raise ValueError("class logits must contain K >= 2 two-dimensional score matrices")
+        self.members = tuple(self.member_type(row) for row in z)
         self.logits = z.copy()
         self.logits.setflags(write=False)
-        self.members = tuple(SharedPolicy(row) for row in z)
 
 
 class NodePolicy:
@@ -133,3 +135,14 @@ class NodePolicy:
         return softmax(np.where(
             available[:, None, :], self.logits[:-1].reshape(self.n, self.d, self.d), -np.inf
         ))
+
+
+class ClassNodePolicy(ClassPolicy):
+    """Node-specific intermediate matrices per origin-class hypothesis.
+
+    Shape (K,n*d+1,d), with one start row shared across all origins
+    within each class member. Distinct members have distinct start rows
+    and intermediate matrices, and every member covers all reference nodes.
+    """
+
+    member_type = NodePolicy

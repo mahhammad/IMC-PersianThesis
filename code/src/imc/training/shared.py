@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-from imc.policy import ClassPolicy, NodePolicy, SharedPolicy
+from imc.policy import ClassNodePolicy, ClassPolicy, NodePolicy, SharedPolicy
 from imc.walk import ExactWalk, WalkParameters
 from imc.walk.gradient import training_vjp
 from imc.training.optimizer import Adam
@@ -124,8 +124,10 @@ def train_matrix(walk: ExactWalk, params: WalkParameters, objective: Objective, 
         shape, factory = (walk.n_classes, d + 1, d), ClassPolicy
     elif family == "node":
         shape, factory = (walk.graph.n * d + 1, d), NodePolicy
+    elif family == "node_class":
+        shape, factory = (walk.n_classes, walk.graph.n * d + 1, d), ClassNodePolicy
     else:
-        raise ValueError("family must be shared, class or node")
+        raise ValueError("family must be shared, class, node or node_class")
     z = np.zeros(shape) if initial_logits is None else factory(initial_logits).logits.copy()
     if z.shape != shape:
         raise ValueError("initial logits must match the graph dimension")

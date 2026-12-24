@@ -1,4 +1,4 @@
-"""Paired shared, class-conditioned and nonparametric matrix-policy comparison."""
+"""Paired fixed/nonparametric and shared/class-conditioned matrix policies."""
 from __future__ import annotations
 
 import argparse
@@ -20,8 +20,11 @@ from imc.training.config import load_seeded_protocol
 
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
-FAMILIES = ("shared", "class", "node")
-COMPARISONS = FAMILIES[1:]
+FAMILIES = ("shared", "class", "node", "node_class")
+CLASS_FAMILIES = ("class", "node_class")
+# Direct factorial contrasts and the joint change from the shared fixed policy.
+COMPARISONS = (("shared", "class"), ("shared", "node"), ("shared", "node_class"),
+               ("node", "node_class"), ("class", "node_class"))
 GAP_FIELDS = ("accuracy_gap", "balanced_accuracy_gap", "loss_gap")
 EXPERIMENT = HERE.name
 SOURCE = f"code/experiments/{EXPERIMENT}/run.py"
@@ -32,7 +35,7 @@ def analyze_seed(seed, *, spec, params, settings, batch_size, progress=False):
     walk, y, x_val, y_val, metadata = prepare_reference(seeded)
     metadata.update(
         training_performed=True,
-        decision="shared_and_node_nearest_center_or_class_max_hypothesis_margin",
+        decision="class_independent_nearest_center_or_class_conditioned_max_hypothesis_margin",
         bayes={split: bayes_reference(labels, bayes_posterior(seeded, x), seeded.priors)
                for split, x, labels in (("train", walk.graph.x, y),
                                          ("validation", x_val, y_val))},
@@ -92,11 +95,14 @@ def analyze(spec, params, settings, seeds, batch_size, *, progress=False, worker
         "shared_inference": "nearest_center_equivalent_to_max_margin",
         "node_inference": "shared_start_then_reference_node_specific_intermediate_nearest_center",
         "node_parameter_layout": "(n*d+1,d): node-major intermediate blocks, then one shared start row",
+        "node_class_parameter_layout": "(K,n*d+1,d): one node policy per origin-class hypothesis",
+        "node_class_start": "one shared trainable start row per class member",
+        "comparisons": [{"reference": a, "comparison": b} for a,b in COMPARISONS],
         "parameter_history": "parameters.npz",
         "generalization_gaps": "train_minus_validation_accuracy_and_BA; validation_minus_train_loss",
         "train_evaluation": "all_hypotheses_origin_excluded_centers_fitted_on_train",
         "conditional_train_metrics": "true_class_policy_diagnostic_not_prediction",
-        "loss_evaluation": "true_class_policy_on_both_splits_for_class_family",
+        "loss_evaluation": "true_class_policy_on_both_splits_for_class_conditioned_families",
         "geometry_evaluation": "training_fitted_conditional_centers_and_predicted_hypothesis_representations",
         "ties": "smallest_class_index",
         "class_weights": "uniform",
@@ -123,7 +129,7 @@ def summary_rows(result):
 
 
 def paired_rows(result, rows):
-    """Compare each larger family against shared, paired by seed and objective."""
+    """Paired differences for each prescribed family contrast and objective."""
     indexed = {(r["data_seed"], r["objective"], r["family"], r["step"]): r for r in rows}
     full = {(r["data_seed"], r["objective"], r["family"], r["step"]): r for r in result["runs"]}
     metrics = (*COMMON_METRICS, "train_loss", "validation_loss", "gradient_norm", "gradient_rms",
@@ -132,28 +138,29 @@ def paired_rows(result, rows):
     step = result["selected_step"]
     for seed in result["data_seeds"]:
         for objective in OBJECTIVES:
-            for family in COMPARISONS:
-                a = indexed[seed, objective, "shared", 0]
+            for reference, family in COMPARISONS:
+                a = indexed[seed, objective, reference, 0]
                 b = indexed[seed, objective, family, 0]
-                shared = indexed[seed, objective, "shared", step]
+                base = indexed[seed, objective, reference, step]
                 other = indexed[seed, objective, family, step]
-                pair = {"data_seed": seed, "objective": objective, "comparison_family": family}
+                pair = {"data_seed": seed, "objective": objective,
+                        "reference_family": reference, "comparison_family": family}
                 for m in metrics:
                     if m not in ("gradient_norm", "gradient_rms") and not np.isclose(
                             a[m], b[m], atol=1e-10, rtol=0):
                         raise ArithmeticError(f"uniform baseline disagreement: {seed}, {objective}, {family}, {m}")
-                    pair[f"uniform_shared_{m}"] = a[m]
+                    pair[f"uniform_reference_{m}"] = a[m]
                     pair[f"uniform_comparison_{m}"] = b[m]
-                    pair[f"shared_{m}"] = shared[m]
+                    pair[f"reference_{m}"] = base[m]
                     pair[f"comparison_{m}"] = other[m]
-                    pair[f"delta_{m}"] = other[m] - shared[m]
+                    pair[f"delta_{m}"] = other[m] - base[m]
                 for split in ("train", "validation"):
                     init_a, init_b = [full[seed, objective, f, 0][split]["predictions"]
-                                      for f in ("shared", family)]
+                                      for f in (reference, family)]
                     if init_a != init_b:
                         raise ArithmeticError(f"uniform baseline predictions disagree: {family}")
                     pa, pb = [full[seed, objective, f, step][split]["predictions"]
-                              for f in ("shared", family)]
+                              for f in (reference, family)]
                     pair[f"{split}_paired_prediction_changes"] = sum(x != y for x, y in zip(pa, pb, strict=True))
                 pairs.append(pair)
     return pairs
@@ -163,12 +170,13 @@ def aggregate_rows(pairs):
     metrics = [k.removeprefix("delta_") for k in pairs[0] if k.startswith("delta_")]
     rows = []
     for objective in OBJECTIVES:
-        for family in COMPARISONS:
-            matched = [p for p in pairs if p["objective"] == objective and p["comparison_family"] == family]
+        for reference, family in COMPARISONS:
+            matched = [p for p in pairs if p["objective"] == objective and
+                       p["reference_family"] == reference and p["comparison_family"] == family]
             for metric in metrics:
-                row = {"objective": objective, "comparison_family": family,
-                       "metric": metric, "n_seeds": len(matched)}
-                for group in ("uniform_shared", "uniform_comparison", "shared", "comparison", "delta"):
+                row = {"objective": objective, "reference_family": reference,
+                       "comparison_family": family, "metric": metric, "n_seeds": len(matched)}
+                for group in ("uniform_reference", "uniform_comparison", "reference", "comparison", "delta"):
                     values = np.asarray([p[f"{group}_{metric}"] for p in matched])
                     row[f"{group}_mean"] = float(values.mean())
                     row[f"{group}_sd"] = float(values.std(ddof=1))
@@ -182,7 +190,7 @@ def inference_rows(result):
         for split in ("train", "validation"):
             primary = run[split]
             for rule in RULES:
-                metric = (primary if rule == "max_margin" or run["family"] != "class"
+                metric = (primary if rule == "max_margin" or run["family"] not in CLASS_FAMILIES
                           else run["inference"][split][rule])
                 rows.append({**{k: run[k] for k in ("data_seed", "objective", "family", "step")},
                              "split": split, "rule": rule, "accuracy": metric["accuracy"],
@@ -199,9 +207,9 @@ def write_curves(result, rows, out):
     x = np.arange(result["selected_step"] + 1)
     n = len(result["data_seeds"])
     faint = ("blue!35!white,thin,solid", "orange!55!white,thin,densely dashed",
-             "green!40!white,thin,densely dotted")
+             "green!40!white,thin,densely dotted", "violet!40!white,thin,dash dot")
     bold = ("blue!75!black,solid", "orange!85!black,densely dashed",
-            "green!55!black,densely dotted")
+            "green!55!black,densely dotted", "violet!75!black,dash dot")
     styles = tuple(style for style in faint for _ in range(n)) + bold
     plots = (
         ("accuracy", (("train_balanced_accuracy", r"\mathrm{BA}_{\mathrm{tr}}\ (\%)", 100, False),
