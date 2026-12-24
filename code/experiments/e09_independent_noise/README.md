@@ -120,7 +120,16 @@ reconstructed or labels/masks differ, recovery fails closed.
   Softplus, gray dotted = uniform, black dash-dot = Bayes balanced-prior BA.
   Faint lines are individual seed means, bold lines the grand means.
 - `sigmoid_training_paths.tex`, `softplus_training_paths.tex`: relative
-  loss and raw gradient norm for q=0,4,12. Blue solid = 0, orange dashed = 4,
+  loss and base-10 logarithm of the raw gradient norm for q=0,4,12. Blue solid = 0, orange dashed = 4,
   green dotted = 12; faint = individual seed means, bold = across-seed means.
 
-No result is pre-populated in the manuscript before the full workflow runs.
+- `accuracy_rows.tex`, `precision_summary.csv`, `feature_rank_summary.csv`: ordinary and balanced accuracies, macro precision, and the number and fraction of top-three features that are informative. Average subsets within each seed before taking across-seed statistics.
+- `margin_mixing_by_class.csv`, `margin_mixing_aggregate.csv`, `mixing_rows.tex`: score-gap quantiles and local different-label neighbor fractions for k=1,5,10, at saved endpoints. As in E08, both splits use training representations for neighbors, excluding self for training. Pooled distributions weight seeds, subsets within each seed, and classes equally.
+- `margin_cdf_low.tex`, `margin_cdf_high.tex`: balanced empirical distributions of signed decision-score gaps for the lowest and greatest noise counts, on a common horizontal scale.
+
+The manuscript tables, diagnostic outputs and plots can be reproduced without optimization by running `python code/experiments/e09_independent_noise/postprocess.py RESULTS_DIR` on a verified archived result. Training and aggregation use the same postprocessing functions.
+
+The committed manuscript assets are derived from the verified recovery artifact
+(run 51597467387, artifact 17773047332; ZIP SHA-256
+`ccbb4ae356d99951b4d331cf19eb4759eb1f80543e04ac27f31db3d2a2537e7b`).
+The original training commit is `108ec7e6c278800cea721b9d90aa53876f910d38`.

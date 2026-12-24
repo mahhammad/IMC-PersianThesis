@@ -200,7 +200,8 @@ def write_curves(result, rows, datasets, out):
             curves, styles = across_counts(field, factor=factor, bayes_split=bayes_split)
             panels.append((left, curves, styles, title))
         write_step_panels(x, panels, out / f"{filename}.tex", source=SOURCE,
-                          x_label="q", tick_labels=tick_labels)
+                          x_label="q", tick_labels=tick_labels,
+                          min_y_span=1e-12 if filename=="geometry_by_noise" else .05)
 
     # Representative low/middle/high noise levels; all paths remain in CSV.
     subset = sorted({counts[0], min(counts, key=lambda q: abs(q-4)), counts[-1]})
@@ -210,7 +211,7 @@ def write_curves(result, rows, datasets, out):
     for objective in OBJECTIVES:
         panels = []
         for left, field, title in ((.95,"train_loss",r"\mathcal L_t/\mathcal L_0"),
-                                   (6.70,"gradient_norm",r"\|\nabla_Z\mathcal L\|_F")):
+                                   (6.70,"gradient_norm",r"\log_{10}\|\nabla_Z\mathcal L\|_F")):
             groups = []
             for q in subset:
                 curves = []
@@ -219,8 +220,10 @@ def write_curves(result, rows, datasets, out):
                     curves.append(curve / curve[0] if field == "train_loss" else curve)
                 groups.append(np.asarray(curves))
             styles = tuple(style for style in faint[:len(subset)] for _ in seeds) + bold[:len(subset)]
-            panels.append((left,[*(r for g in groups for r in g),*(g.mean(axis=0) for g in groups)],
-                           styles,title))
+            curves = [*(r for g in groups for r in g),*(g.mean(axis=0) for g in groups)]
+            if field == "gradient_norm":
+                curves = [np.log10(np.maximum(curve,1e-16)) for curve in curves]
+            panels.append((left,curves,styles,title))
         write_step_panels(steps,panels,out/f"{objective}_training_paths.tex",source=SOURCE,
                           checkpoints=(25,),x_tick_intervals=4)
 

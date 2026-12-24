@@ -17,6 +17,7 @@ from imc.reporting import sha256_file,write_csv,write_json,write_manifest
 
 from design import BASE_CONFIG,EXPERIMENT,HERE,SPLITS,load_protocol
 from pool import TOLERANCE,audit_reconstructed_pools
+from postprocess import write_diagnostics,write_tables
 from report import (aggregate_rows,bayes_rows,paired_rows,seed_means,trajectory_means,write_curves)
 
 CSV_FILES = ("summary.csv","per_class.csv","feature_shares.csv")
@@ -172,6 +173,8 @@ def collect(shard_root,config,data_config,out,*,source_commit=None,audit_pools=(
                       ("trajectory_mean",trajectory_means(seed_rows))):
         write_csv(out/f"{name}.csv",recs,list(recs[0]))
     write_curves(result,seed_rows,datasets,out)
+    write_diagnostics(out,data_config,verify_existing=False)
+    write_tables(out)
     write_manifest(out,experiment_id=EXPERIMENT,seed=spec.seed,data_seeds=seeds,
                    config=config,data_config_sha256=sha256_file(data_config),
                    design=design,historical_test_accessed=False,scipy=scipy.__version__,

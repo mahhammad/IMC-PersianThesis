@@ -108,7 +108,10 @@ class ProtocolTests(unittest.TestCase):
                              "parameters.npz","bayes.csv","paired.csv","aggregate.csv",
                              "feature_shares.csv","seed_means.csv","trajectory_mean.csv","subset_plan.csv",
                              "accuracy_by_noise.tex","noise_share_by_count.tex","added_noise_share_by_count.tex",
-                             "geometry_by_noise.tex","sigmoid_training_paths.tex","softplus_training_paths.tex"):
+                             "geometry_by_noise.tex","sigmoid_training_paths.tex","softplus_training_paths.tex",
+                             "accuracy_rows.tex","mixing_rows.tex","margin_cdf_low.tex","margin_cdf_high.tex",
+                             "margin_mixing_aggregate.csv","margin_mixing_by_class.csv",
+                             "feature_rank_summary.csv","precision_summary.csv"):
                 self.assertTrue((out/filename).is_file(),filename)
             with (shards/"q1-g1"/"metrics.json").open("a") as file:
                 file.write(" ")
