@@ -70,3 +70,16 @@ conditional mean true-class geometric margins using the same weights.
 Empty cells have undefined mean margins. The small checked summaries are in
 `experiments/reports/confusion/`; the original nearest-neighbor mixing
 diagnostics remain reproducible from the archived artifacts and old scripts.
+
+For the combined E02/E03 fixed-policy report (Section 4.3), the original
+experiment assets and workflow checks remain independent. Reproduce the unified
+tables, two separate confusion/margin matrices for each split, and nine cell
+plots from the two existing artifacts:
+
+```bash
+PYTHONPATH=code/src python code/experiments/fixed_policy_reports.py /path/to/E02-artifact /path/to/E03-artifact --out tex/chapter4/section4_3
+```
+
+All individual predictions, confusion counts, and geometric margins are checked
+against the original saved metrics. Complete cell and class-balanced quantile
+CSVs are retained under `experiments/reports/confusion/`.

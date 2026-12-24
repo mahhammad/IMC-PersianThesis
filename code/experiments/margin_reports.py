@@ -44,6 +44,10 @@ def read_rows(path):
 
 
 def key_for(experiment, r):
+    if experiment == "e02":
+        return (float(r["beta"]), float(r["lambda"]), int(r["horizon"]))
+    if experiment == "e03":
+        return (float(r["guided_weight"]),)
     step = int(r["step"])
     objective = r["objective"]
     policy = "uniform" if step == 0 else objective
@@ -62,13 +66,17 @@ def key_for(experiment, r):
 
 def collect(experiment, artifact, data_config):
     manifest = json.loads((artifact / "manifest.json").read_text())
+    fixed = experiment in ("e02", "e03")
     for name in ("summary.csv", "representations.npz", *(
+            ("metrics.json",) if fixed else ()), *(
             ("labels.npz",) if "labels.npz" in manifest["artifacts"] else ())):
         if manifest["artifacts"][name] != sha256_file(artifact / name):
             raise ValueError(f"artifact checksum mismatch: {name}")
     rows = read_rows(artifact / "summary.csv")
-    seeds = sorted({int(r["data_seed"]) for r in rows})
-    final = max(int(r["step"]) for r in rows)
+    seeds = [int(manifest["seed"])] if fixed else sorted({int(r["data_seed"]) for r in rows})
+    final = None if fixed else max(int(r["step"]) for r in rows)
+    saved_runs = ({r["run_id"]: r for r in json.loads(
+        (artifact / "metrics.json").read_text())["runs"]} if fixed else {})
     if "labels.npz" in manifest["artifacts"]:
         with np.load(artifact / "labels.npz", allow_pickle=False) as archive:
             labels = {s: {k: archive[f"s{s}_{k}"] for k in SPLITS} for s in seeds}
@@ -82,12 +90,12 @@ def collect(experiment, artifact, data_config):
     pools, confusions = defaultdict(list), defaultdict(list)
     with np.load(artifact / "representations.npz", allow_pickle=False) as archive:
         for record in rows:
-            if int(record["step"]) not in (0, final):
+            if not fixed and int(record["step"]) not in (0, final):
                 continue
             key = key_for(experiment, record)
             if key is None:
                 continue
-            seed = int(record["data_seed"])
+            seed = seeds[0] if fixed else int(record["data_seed"])
             rid = record["run_id"]
             centers = archive[f"{rid}_centers"]
             for split in SPLITS:
@@ -109,6 +117,11 @@ def collect(experiment, artifact, data_config):
                     or not np.isclose(w @ (margin<=0), float(record[f"{split}_balanced_hard_margin_error"]),
                                        atol=1e-12, rtol=0)):
                     raise ArithmeticError(f"saved geometric margin differs: {rid} {split}")
+                if fixed:
+                    saved = saved_runs[rid][split]
+                    np.testing.assert_array_equal(pred, saved["predictions"])
+                    np.testing.assert_allclose(margin, saved["similarity_margins"], atol=1e-12, rtol=0)
+                    np.testing.assert_array_equal(scores["confusion_matrix"], saved["confusion_matrix"])
                 pools[(*key, split)].append((seed, margin, w))
                 confusions[(*key,split)].append((seed,*confusion_margin_cells(y,pred,margin,len(centers))))
 
@@ -179,14 +192,7 @@ def write_assets(experiment, artifact, out, data_config):
     records = [dict(group="/".join(map(str,k[:-1])),split=k[-1], **v) for k,v in stats.items()]
     write_csv(out/"geometric_margin_quantiles.csv",records,list(records[0]))
 
-    cells = []
-    for key,(n,prob,mean) in matrices.items():
-        for i,j in np.ndindex(n.shape):
-            cells.append(dict(group="/".join(map(str,key[:-1])),split=key[-1],
-                              true_class=i+1,predicted_class=j+1,pooled_count=int(n[i,j]),
-                              row_percent=100*prob[i,j],
-                              mean_margin=float(mean[i,j]) if np.isfinite(mean[i,j]) else None))
-    write_csv(out/"confusion_cells.csv",cells,list(cells[0]))
+    write_confusion_csv(out/"confusion_cells.csv", matrices)
     selections = {
         "e07": [(p,) for p in POLICIES],
         "e08": [("sigmoid","shared"),("sigmoid","class")],
@@ -195,6 +201,17 @@ def write_assets(experiment, artifact, out, data_config):
     }
     write_confusion_pairs(out/"confusion_matrices.tex", matrices, selections[experiment])
 
+
+
+def write_confusion_csv(path, matrices):
+    cells = []
+    for key,(n,prob,mean) in matrices.items():
+        for i,j in np.ndindex(n.shape):
+            cells.append(dict(group="/".join(map(str,key[:-1])),split=key[-1],
+                              true_class=i+1,predicted_class=j+1,pooled_count=int(n[i,j]),
+                              row_percent=100*prob[i,j],
+                              mean_margin=float(mean[i,j]) if np.isfinite(mean[i,j]) else None))
+    write_csv(path,cells,list(cells[0]))
 
 def latex_matrix(values, *, percent):
     """A labeled matrix; empty margin cells use a dash, never zero."""
@@ -207,10 +224,10 @@ def latex_matrix(values, *, percent):
     return (r"$\begin{array}{c|"+"r"*k+"}\n" + "\n".join(rows)+r"\end{array}$")
 
 
-def write_confusion_pairs(path, matrices, keys):
+def write_confusion_pairs(path, matrices, keys, *, split="validation"):
     rows = []
     for key in keys:
-        _,prob,mean = matrices[(*key,"validation")]
+        _,prob,mean = matrices[(*key,split)]
         rows.append(latex_matrix(prob,percent=True)+" & "+latex_matrix(mean,percent=False))
     path.write_text(f"% Generated by {SOURCE}\n"+r"\begin{tabular}{@{}c@{\hspace{1.5em}}c@{}}"+"\n"
                     +(r" \\[1.1em]"+"\n").join(rows)+"\n"+r"\end{tabular}"+"\n",

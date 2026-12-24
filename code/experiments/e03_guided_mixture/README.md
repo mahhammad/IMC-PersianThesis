@@ -1,4 +1,4 @@
-# E03 — Guided probability mixture
+# E03 — Guided probability mixture (Section 4.3)
 
 Evaluate a fixed policy that mixes the uniform law with a law uniform over
 the known informative features of the E00 synthetic generator. The mixture

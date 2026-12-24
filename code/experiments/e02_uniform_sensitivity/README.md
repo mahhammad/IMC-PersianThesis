@@ -1,4 +1,4 @@
-# E02 — Exact uniform-policy sensitivity (Section 4.2.2)
+# E02 — Exact uniform-policy sensitivity (Section 4.3)
 
 From the repository root:
 

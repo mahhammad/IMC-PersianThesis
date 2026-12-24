@@ -1,4 +1,4 @@
-# E01 — One-step transition convergence (Section 4.2.1)
+# E01 — One-step transition convergence (Section 4.2)
 
 From the repository root, using the shared NumPy package:
 
