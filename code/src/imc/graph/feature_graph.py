@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from imc.graph.kernels import gaussian_logits
+from imc.graph.kernels import feature_logits
 from imc.numerics import feature_matrix, feature_vector, softmax
 
 
@@ -25,18 +25,24 @@ def validate_reference_mask(mask: np.ndarray) -> None:
 
 
 class FeatureGraph:
-    """Dense Gaussian graph under the Chapter 3 feature-coverage assumptions.
+    """Dense feature graph under the Chapter 3 feature-coverage assumptions.
 
     Base matrices have shape (d,n,n), no self-loops and zero missing rows.
     The origin-dependent correction is applied on demand, not stored for
     every origin. Class labels and kernel weights remain independent.
     """
 
-    def __init__(self, x: np.ndarray, gamma):
+    def __init__(self, x: np.ndarray, gamma, *, categorical=()):
         x = np.asarray(x, dtype=float)
         if x.ndim != 2 or not all(x.shape):
             raise ValueError("reference must be a nonempty feature matrix")
         self.n, self.d = x.shape
+        categorical = tuple(categorical)
+        if (len(set(categorical)) != len(categorical)
+                or any(not isinstance(a, (int, np.integer)) or isinstance(a, (bool, np.bool_))
+                       or not 0 <= a < self.d for a in categorical)):
+            raise ValueError("categorical indices must be distinct valid column indices")
+        self.categorical = frozenset(categorical)
         self.x = feature_matrix(x, self.d, "reference").copy()
         self.gamma = feature_vector(gamma, self.d, "gamma").copy()
         self.available = np.isfinite(self.x)
@@ -45,12 +51,16 @@ class FeatureGraph:
         validate_reference_mask(self.available)
         self.base = np.empty((self.d, self.n, self.n))
         for a in range(self.d):
-            logits = gaussian_logits(self.x[:, a], self.x[:, a], self.gamma[a])
+            logits = self._logits(a, self.x[:, a], self.x[:, a])
             np.fill_diagonal(logits, -np.inf)
             self.base[a] = softmax(logits, allow_empty=True)
         # Prevent stale cached transitions caused by mutation.
         for arr in (self.x, self.gamma, self.available, self.base):
             arr.setflags(write=False)
+
+    def _logits(self, a, source, destination):
+        return feature_logits(source, destination, self.gamma[a],
+                              categorical=a in self.categorical)
 
     def training_weights(self, origins: np.ndarray) -> np.ndarray:
         """First-hop vertical matrices for reference origins (batch,n,d)."""
@@ -62,7 +72,7 @@ class FeatureGraph:
         if not np.isfinite(queries).any(axis=1).all():
             raise ValueError("every query needs at least one observed feature")
         return np.stack([
-            softmax(gaussian_logits(queries[:, a], self.x[:, a], self.gamma[a]), allow_empty=True)
+            softmax(self._logits(a, queries[:, a], self.x[:, a]), allow_empty=True)
             for a in range(self.d)
         ], axis=-1)
 
@@ -72,7 +82,7 @@ class FeatureGraph:
 
     def _conditional_weights(self, a, rows, current, origins):
         """Stable fallback for rows whose retained mass is numerically tiny."""
-        logits = gaussian_logits(self.x[current, a], self.x[:, a], self.gamma[a])
+        logits = self._logits(a, self.x[current, a], self.x[:, a])
         logits[np.arange(len(rows)), current] = -np.inf
         logits[np.arange(len(rows)), origins[rows]] = -np.inf
         return softmax(logits, allow_empty=True)

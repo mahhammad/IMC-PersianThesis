@@ -1,0 +1,14 @@
+name: E11 - Categorical and mixed features
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e11_categorical_features
+      artifact_name: E11-categorical-features
+      timeout_minutes: 60

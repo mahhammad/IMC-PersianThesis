@@ -28,8 +28,9 @@ Available experiments:
 - [E08 — Fixed and nonparametric policy families](experiments/e08_policy_families/README.md)
 - [E09 — Sensitivity to independent feature noise](experiments/e09_independent_noise/README.md)
 - [E10 — Redundant and composite features](experiments/e10_redundant_features/README.md)
+- [E11 — Categorical and mixed features](experiments/e11_categorical_features/README.md)
 
-E00–E06, E08 and E10 reuse the same test, execution, optional asset-checking, and
+E00–E06, E08, E10 and E11 reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel balanced noise-subset shards and two-stage verified aggregation. All experiment and PDF workflows are manual-only.
 
 The reusable exact evaluator builds feature-wise transitions in
@@ -43,6 +44,10 @@ this forward propagation, differentiates the capped walk analytically through
 nonparametric family, it retains separate intermediate score gradients and
 one shared start gradient per policy member.
 Actual feature-selection shares are provided by `imc.evaluation.feature_selection`.
+The dense `FeatureGraph` accepts explicitly declared nominal column indices
+via `categorical=(...)`; its default remains the original numeric Gaussian
+kernel. Mixed-data generation and exact class-conditional Bayes reference
+are in `imc.data.mixed`. The rank-banded sparse graph remains numerical.
 
 
 ### Geometric-margin figures in the manuscript
