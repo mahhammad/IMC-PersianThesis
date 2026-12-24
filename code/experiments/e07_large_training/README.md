@@ -85,3 +85,20 @@ and per-split fingerprints, and includes the fingerprints in the dataset
 metadata and optimizer checkpoint identity. This prevents regenerating
 paired observations on different CPU/BLAS profiles. Expected Bayes
 accuracy alone retains the narrowly scoped numerical tolerance.
+
+## Reproduce the manuscript assets without training
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/experiments/e07_large_training/assets.py ARTIFACT_DIR --out MANUSCRIPT_ASSET_DIR
+```
+
+The endpoint tables use all three seeds, class-balanced pooled score-gap CDFs
+use equal seed and class weights, and exact validation mixing uses all 10,000
+training representations as candidate neighbors (k=1,5,10). No train-to-train
+local mixing is computed. The three trajectory plots are copied unchanged from
+the verified artifact. The manuscript assets come from recovery run
+51616407870, artifact 17781350275, ZIP SHA-256
+`d6f159c6929b4c19bc8fedcec3a4fe181f194281371a5563113f83629d0cf0cd`.
+All artifact checksums were verified; the saved summary, aggregate, paired,
+per-class, Bayes and representation files match the independent local recovery
+byte for byte.
