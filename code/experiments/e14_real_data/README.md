@@ -76,3 +76,19 @@ confusion and separate mean-margin matrices, and original endpoint
 representations. Trajectory plots use common achieved steps within each
 dataset/variant; endpoint tables also display the achieved step range.
 No manuscript results are inserted before the run.
+
+## Additional matched boosting benchmarks
+
+The separate **E14 - CatBoost and XGBoost benchmarks** manual workflow reads
+`E14-input` from the exact selected E14 run ID. It needs that short-lived
+artifact to be available (after the E14 preparation job succeeds). No IMC
+training is repeated. The baseline uses 500 fixed trees, depth 6, learning
+rate 0.05, no test-selected early stopping, for standard and class-balanced
+variants of each model. CatBoost consumes nominal columns natively with an
+explicit missing token; XGBoost uses training-fitted one-hot encoding for
+nominal columns and native numeric missing values. Both see precisely the
+same rows/features/ordinal variant as the original E14 IMC benchmark.
+The output includes per-class metrics, confusion counts, aggregate metrics
+and original data split fingerprints to verify the match with IMC artifacts.
+The model packages are isolated from the IMC workflow requirements, and
+the CPU-only XGBoost distribution avoids unnecessary GPU packages.
