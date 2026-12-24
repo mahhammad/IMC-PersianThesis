@@ -2,26 +2,16 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 from pathlib import Path
 
 import numpy as np
 
 from imc.data import append_independent_noise, load_config, sample_named_splits, validate_config
-from imc.reporting import sha256_file
+from imc.reporting import array_fingerprint as fingerprint, sha256_file
 
 from design import BASE_CONFIG, HERE, SPLITS, load_protocol
 
 TOLERANCE = 1e-12
-
-
-def fingerprint(*arrays):
-    digest = hashlib.sha256()
-    for array in arrays:
-        a = np.ascontiguousarray(array)
-        digest.update(str((a.shape, a.dtype.str)).encode("ascii"))
-        digest.update(a.tobytes())
-    return digest.hexdigest()
 
 
 def generate_pool(base, design, seed):

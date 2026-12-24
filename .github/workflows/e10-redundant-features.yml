@@ -1,0 +1,14 @@
+name: E10 - Redundant and composite features
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e10_redundant_features
+      artifact_name: E10-redundant-features
+      timeout_minutes: 120

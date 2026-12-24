@@ -16,6 +16,16 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def array_fingerprint(*arrays) -> str:
+    """Hash ordered numeric arrays including shape and dtype, not just bytes."""
+    digest = hashlib.sha256()
+    for array in arrays:
+        a = np.ascontiguousarray(array)
+        digest.update(str((a.shape, a.dtype.str)).encode("ascii"))
+        digest.update(a.tobytes())
+    return digest.hexdigest()
+
+
 def write_json(path: Path, payload: dict) -> None:
     path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
