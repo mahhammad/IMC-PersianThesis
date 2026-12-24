@@ -1,4 +1,4 @@
-# E11 — Categorical and mixed features (planned Section 4.10)
+# E11 — Categorical and mixed features (Section 4.10)
 
 Test whether the same sample–feature random-walk model accepts unordered
 nominal features and mixtures of nominal and numerical features without
