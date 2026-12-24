@@ -62,7 +62,9 @@ class ProtocolTests(unittest.TestCase):
             for filename in ("metrics.json", "summary.csv", "per_class.csv", "representations.npz",
                              "paired.csv", "aggregate.csv", "inference.csv", "bayes.csv", "parameters.npz",
                              "sigmoid_accuracy.tex", "softplus_optimization.tex", "sigmoid_feature_selection.tex",
-                             "sigmoid_generalization.tex", "bayes_rows.tex", "performance_rows.tex", "geometry_rows.tex"):
+                             "sigmoid_generalization.tex", "bayes_rows.tex", "performance_rows.tex", "geometry_rows.tex",
+                             "sample_margin_diagnostics.csv", "class_margin_mixing.csv",
+                             "margin_mixing_rows.tex", "sigmoid_margin_cdf.tex", "softplus_margin_cdf.tex"):
                 self.assertTrue((Path(output) / filename).is_file())
             with np.load(Path(output) / "parameters.npz") as parameters:
                 for run in (node, nc):

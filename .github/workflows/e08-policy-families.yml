@@ -12,5 +12,5 @@ jobs:
       experiment: e08_policy_families
       artifact_name: E08-policy-families
       thesis_section: section4_9
-      assets: 'bayes_rows.tex performance_rows.tex geometry_rows.tex sigmoid_accuracy.tex softplus_accuracy.tex sigmoid_optimization.tex softplus_optimization.tex'
+      assets: 'bayes_rows.tex performance_rows.tex geometry_rows.tex sigmoid_accuracy.tex softplus_accuracy.tex sigmoid_optimization.tex softplus_optimization.tex margin_mixing_rows.tex sigmoid_margin_cdf.tex softplus_margin_cdf.tex'
       timeout_minutes: 90

@@ -111,7 +111,10 @@ neither runs training nor depends on generated artifacts.
   violet dash-dot = node_class. Faint = each seed;
   strong = mean. The vertical line marks step 25, not a selected stopping step.
 
+- `sample_margin_diagnostics.csv`, `class_margin_mixing.csv`: signed decision-score gaps, geometric margins and different-label nearest-neighbor fractions at steps 0, 25 and 100. Every class and seed has equal weight in the pooled empirical CDFs; both splits use training representations as neighbor references, excluding self in train. Neighborhood sizes 1, 5 and 10 are reported. Class-conditioned gaps compare hypotheses while geometric margins use the selected representation.
+- Two additional margin CDF figures and a compact median-gap/mixing table. These can be regenerated from the original saved representations and summary without training (`python code/experiments/e08_policy_families/diagnostics.py RESULTS_DIR`).
+
 The manuscript tables are generated from the saved CSVs by `assets.py`.
-The workflow checks those tables and the four included trajectory figures
+The workflow checks those tables, the included trajectory figures and the margin CDF assets
 against the committed manuscript assets. No historical test split is
 generated or accessed.

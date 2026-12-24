@@ -31,6 +31,14 @@ jobs:
         id: plan
         run: |
           echo "matrix=$(python code/experiments/e09_independent_noise/run.py --matrix)" >> "$GITHUB_OUTPUT"
+      - name: Materialize the exact common observed pool
+        run: python code/experiments/e09_independent_noise/pool.py --out results/e09-common-pool/pool.npz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: E09-common-pool
+          path: results/e09-common-pool/pool.npz
+          if-no-files-found: error
+          retention-days: 7
 
   train:
     needs: validate
@@ -53,9 +61,13 @@ jobs:
       - run: |
           python -m pip install -r code/requirements-repro.txt
           python -m pip install --no-deps -e code
+      - uses: actions/download-artifact@v4
+        with:
+          name: E09-common-pool
+          path: results/e09-common-pool
       - name: Train both objectives for this noise subset
         run: |
-          python -u code/experiments/e09_independent_noise/run.py --noise-count "$NOISE_COUNT" --subset-id "$SUBSET_ID" --out results/shard
+          python -u code/experiments/e09_independent_noise/run.py --noise-count "$NOISE_COUNT" --subset-id "$SUBSET_ID" --out results/shard --pool-archive results/e09-common-pool/pool.npz
       - uses: actions/upload-artifact@v4
         with:
           name: E09-shard-q${{ matrix.noise_count }}-g${{ matrix.subset_id }}

@@ -16,6 +16,7 @@ from imc.evaluation.paired_training import OBJECTIVES
 from imc.reporting import sha256_file,write_csv,write_json,write_manifest
 
 from design import BASE_CONFIG,EXPERIMENT,HERE,SPLITS,load_protocol
+from pool import TOLERANCE,audit_reconstructed_pools
 from report import (aggregate_rows,bayes_rows,paired_rows,seed_means,trajectory_means,write_curves)
 
 CSV_FILES = ("summary.csv","per_class.csv","feature_shares.csv")
@@ -43,7 +44,19 @@ def append_csv(source,destination,first):
     return records
 
 
-def collect(shard_root,config,data_config,out):
+def bayes_matches(actual, reference):
+    """Only the continuous posterior-maximum mean may differ by roundoff."""
+    for split in SPLITS:
+        a,b = actual[split],reference[split]
+        if (a["map"] != b["map"] or a["balanced_rule"] != b["balanced_rule"]
+                or not np.isclose(a["bayes_expected_accuracy_estimate"],
+                                  b["bayes_expected_accuracy_estimate"],atol=TOLERANCE,rtol=0)):
+            return False
+    return True
+
+
+def collect(shard_root,config,data_config,out,*,source_commit=None,audit_pools=()):
+    source_commit = os.environ.get("GITHUB_SHA") if source_commit is None else source_commit
     spec = load_config(data_config)
     _,settings,seeds,_,design = load_protocol(config,spec)
     planned = {(v["noise_count"],v["subset_id"]):v for v in design["variants"]}
@@ -60,7 +73,7 @@ def collect(shard_root,config,data_config,out):
                 or manifest["data_seeds"]!=seeds or manifest["experiment_id"]!=EXPERIMENT
                 or manifest["config_sha256"]!=sha256_file(config)
                 or manifest["data_config_sha256"]!=sha256_file(data_config)
-                or manifest["commit"]!=os.environ.get("GITHUB_SHA")
+                or manifest["commit"]!=source_commit
                 or manifest["historical_test_accessed"]):
             raise ValueError(f"incompatible shard: {path}")
         for name in (*CSV_FILES,"metrics.json","snapshots.npz"):
@@ -110,16 +123,24 @@ def collect(shard_root,config,data_config,out):
                 snapshots[rid] = {name:archive[f"{rid}_{name}"]
                                   for name in ("train","validation","centers","logits","gradient")}
 
-    # All variants use the exact same pool and informative observations per seed.
+    # For new runs, all shards must use the exact same observed pool.
+    # Legacy recovery requires exact reconstruction of every original hash
+    # before allowing numerically equivalent (not bit-identical) observations.
+    audit = None
+    if audit_pools:
+        audit = audit_reconstructed_pools(datasets,spec,design,seeds,audit_pools,config,data_config)
     for seed in seeds:
         clean = datasets[seed,0,0]
         for (q,g),variant in planned.items():
             d = datasets[seed,q,g]
-            if (d["pool_fingerprint"]!=clean["pool_fingerprint"]
-                    or d["informative_fingerprint"]!=clean["informative_fingerprint"]
-                    or d["bayes"]!=clean["bayes"] or d["n_features"]!=len(design["informative_features"])+q
-                    or any(d["bayes_posterior_max_abs_difference"][s]>1e-12 for s in SPLITS)):
-                raise ArithmeticError("paired data or Bayes invariance failed")
+            if (audit is None and (d["pool_fingerprint"]!=clean["pool_fingerprint"]
+                                   or d["informative_fingerprint"]!=clean["informative_fingerprint"])):
+                raise ArithmeticError(f"pool fingerprint mismatch: seed={seed}, q={q}, g={g}")
+            if (not bayes_matches(d["bayes"],clean["bayes"])
+                    or d["n_features"]!=len(design["informative_features"])+q
+                    or any(not np.isfinite(d["bayes_posterior_max_abs_difference"][s])
+                           or d["bayes_posterior_max_abs_difference"][s]>TOLERANCE for s in SPLITS)):
+                raise ArithmeticError(f"Bayes invariance failed: seed={seed}, q={q}, g={g}")
     indexed = {(r["data_seed"],r["noise_count"],r["subset_id"],r["objective"],r["step"]):r
                for r in endpoints}
     for seed in seeds:
@@ -130,6 +151,7 @@ def collect(shard_root,config,data_config,out):
                     raise ArithmeticError("uniform initialization predictions disagree")
     result = {**common,"datasets":list(datasets.values()),"runs":endpoints,
               "history":"summary.csv contains all states; metrics and arrays contain states 0 and final",
+              "source_training_commit":source_commit,"pool_reconstruction_audit":audit,
               "averaging":"six subsets within each seed, then three equally weighted seed means"}
     write_json(out/"metrics.json",json_safe(result))
     for filename,names in (("representations.npz",("train","validation","centers")),
@@ -152,7 +174,8 @@ def collect(shard_root,config,data_config,out):
     write_curves(result,seed_rows,datasets,out)
     write_manifest(out,experiment_id=EXPERIMENT,seed=spec.seed,data_seeds=seeds,
                    config=config,data_config_sha256=sha256_file(data_config),
-                   design=design,historical_test_accessed=False,scipy=scipy.__version__)
+                   design=design,historical_test_accessed=False,scipy=scipy.__version__,
+                   source_training_commit=source_commit,pool_reconstruction_audit=audit)
     return result,seed_rows
 
 
@@ -162,8 +185,12 @@ def main():
     parser.add_argument("--config",type=Path,default=HERE/"config.json")
     parser.add_argument("--data-config",type=Path,default=BASE_CONFIG)
     parser.add_argument("--out",type=Path,default=Path("results")/EXPERIMENT)
+    parser.add_argument("--source-commit",help="commit of the original training run (default GITHUB_SHA)")
+    parser.add_argument("--audit-pool",action="append",type=Path,default=[],
+                        help="legacy reconstructed pool archive; repeat for each numerical profile")
     args = parser.parse_args()
-    collect(args.shards,args.config,args.data_config,args.out)
+    collect(args.shards,args.config,args.data_config,args.out,
+            source_commit=args.source_commit,audit_pools=args.audit_pool)
 
 
 if __name__=="__main__":

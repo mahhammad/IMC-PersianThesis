@@ -10,7 +10,7 @@ from imc.reporting import write_tex_rows
 
 SOURCE = "code/experiments/e08_policy_families/assets.py"
 OBJECTIVES = (("sigmoid", "سیگموئید"), ("softplus", "سافت‌پلاس"))
-FAMILIES = (("shared", "مشترک"), ("class", "طبقه‌محور"),
+FAMILIES = (("shared", "ثابت مشترک"), ("class", "ثابت طبقه‌ای"),
             ("node", "گره‌محور"), ("node_class", "گره--طبقه"))
 
 
@@ -72,7 +72,7 @@ def write_assets(directory: Path) -> None:
     performance = []
     geometry = []
     pfields = ("train_accuracy", "train_balanced_accuracy", "validation_accuracy",
-               "validation_balanced_accuracy", "train_conditional_balanced_accuracy")
+               "validation_balanced_accuracy")
     prev = ""
     for label, objective_label, matched in groups:
         if len(matched) != len(seeds):
@@ -81,8 +81,18 @@ def write_assets(directory: Path) -> None:
             performance.append(_group(objective_label, 6))
             geometry.append(_group(objective_label, 7))
             prev = objective_label
-        performance.append(_row(label, [_mean(matched, k, 100, spread=k.endswith("balanced_accuracy"))
-                                        for k in pfields]))
+        values = [_mean(matched, k, 100, spread=k.endswith("balanced_accuracy")) for k in pfields]
+        first = matched[0]
+        if objective_label:
+            trajectory = [r for r in rows if (r["objective"], r["family"]) ==
+                          (first["objective"], first["family"])]
+            step_means = {t: np.mean([float(r["validation_balanced_accuracy"]) for r in trajectory
+                                     if int(r["step"]) == t]) for t in range(final+1)}
+            peak = max(step_means, key=step_means.get)
+        else:
+            peak, step_means = 0, {0: np.mean([float(r["validation_balanced_accuracy"]) for r in matched])}
+        values.append(rf"${100*step_means[peak]:.2f}\,({peak})$")
+        performance.append(_row(label, values))
         run_ids = {r["run_id"] for r in matched}
         precisions = []
         for split in ("train", "validation"):

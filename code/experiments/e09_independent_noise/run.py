@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
-import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -12,8 +11,7 @@ import tempfile
 import numpy as np
 import scipy
 
-from imc.data import (append_independent_noise, bayes_posterior, load_config,
-                      sample_named_splits, select_features, validate_config)
+from imc.data import bayes_posterior, load_config, select_features, validate_config
 from imc.evaluation.bayes import bayes_reference
 from imc.evaluation.fixed_policy import prepare_reference
 from imc.evaluation.paired_training import OBJECTIVES
@@ -23,20 +21,12 @@ from imc.reporting import sha256_file, write_manifest
 from design import BASE_CONFIG, EXPERIMENT, HERE, SPLITS, load_protocol, matrix_entries
 
 
-def fingerprint(*arrays):
-    digest = hashlib.sha256()
-    for array in arrays:
-        a = np.ascontiguousarray(array)
-        digest.update(str((a.shape,a.dtype.str)).encode("ascii"))
-        digest.update(a.tobytes())
-    return digest.hexdigest()
+from pool import fingerprint, shared_pool, validate_archive
 
 
-def analyze_seed(seed, *, spec, params, settings, batch_size, design, variant, progress=False):
+def analyze_seed(seed, *, spec, params, settings, batch_size, design, variant, pool_archive=None, progress=False):
     base = validate_config({**spec.config,"seed":seed})
-    base_splits = sample_named_splits(base,SPLITS)
-    pool,pool_splits = append_independent_noise(base,base_splits,design["added_noise_pool"],
-                                               gamma=design["added_noise_gamma"])
+    pool,pool_splits = shared_pool(spec,design,seed,pool_archive)
     informative = design["informative_features"]
     selected = sorted(informative + variant["selected_noise_features"])
     clean,clean_splits = select_features(pool,pool_splits,informative)
@@ -85,11 +75,11 @@ def analyze_seed(seed, *, spec, params, settings, batch_size, design, variant, p
     return runs,snapshots,meta
 
 
-def analyze(spec,params,settings,seeds,batch_size,design,variant,*,workers=1,progress=False):
+def analyze(spec,params,settings,seeds,batch_size,design,variant,*,workers=1,progress=False,pool_archive=None):
     if type(workers) is not int or workers<1:
         raise ValueError("workers must be positive")
     one = partial(analyze_seed,spec=spec,params=params,settings=settings,batch_size=batch_size,
-                  design=design,variant=variant,progress=progress)
+                  design=design,variant=variant,progress=progress,pool_archive=pool_archive)
     runs,snapshots,datasets = [],{},[]
 
     def combine(items):
@@ -120,6 +110,7 @@ def main():
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--noise-count",type=int)
     parser.add_argument("--subset-id",type=int)
+    parser.add_argument("--pool-archive",type=Path,help="shared observed pool from the planning job")
     parser.add_argument("--matrix",action="store_true",help="emit the planned GitHub matrix without training")
     args = parser.parse_args()
     spec = load_config(args.data_config)
@@ -130,11 +121,14 @@ def main():
     if (args.noise_count is None) != (args.subset_id is None):
         parser.error("--noise-count and --subset-id must be supplied together")
 
+    if args.pool_archive is not None:
+        validate_archive(args.pool_archive,args.config,args.data_config)
+
     from report import save_shard
 
     def execute(variant,out):
         result,snaps = analyze(spec,params,settings,seeds,batch,design,variant,
-                               workers=args.workers,progress=True)
+                               workers=args.workers,progress=True,pool_archive=args.pool_archive)
         save_shard(result,snaps,out)
         write_manifest(out,experiment_id=EXPERIMENT,seed=spec.seed,data_seeds=seeds,
                        variant=variant,config=args.config,data_config_sha256=sha256_file(args.data_config),

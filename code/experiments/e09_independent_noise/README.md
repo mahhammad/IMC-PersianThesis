@@ -32,7 +32,10 @@ Since the entire noise block is independent of the informative observations
 and class, Bayes accuracy is invariant to subset selection. The equivalent
 noise-free posterior is used for reported Bayes scores to avoid floating-point
 tie perturbations. Pool and informative-draw fingerprints must match across
-every subset of a seed.
+every subset of a seed. The Actions planning job writes one exact shared
+pool archive, downloaded by all training shards; the continuous Bayes
+expected-accuracy estimate is compared with absolute tolerance 1e-12,
+while the discrete MAP and balanced-rule scores must agree exactly.
 
 ## Training and averaging
 
@@ -70,6 +73,25 @@ complete states, pool identity, subset identity and Bayes invariance before
 uploading one final **E09-independent-noise** artifact. Use
 `--noise-count Q --subset-id G` for one configured shard; q=0 has subset ID 0
 and all other counts have IDs 1–6. PDF compilation remains independent.
+
+## Recover the original completed training run
+
+The first E09 run (51586427320) produced all 37 shards but aggregation
+failed: two OpenBLAS CPU profiles produced byte-distinct observations.
+The original pools were reconstructed exactly with Haswell and SkylakeX;
+all labels and missing-value masks match, and the maximum observed
+absolute difference is 1.3322676295501878e-15. Recovery accepts a shard
+only after reproducing **both original fingerprints** exactly and
+checking the reconstructed values against the common numerical tolerance.
+It does not waive the data-invariance or artifact-checksum checks.
+
+Manually dispatch **E09 - Recover existing aggregation** with the original
+run ID. It downloads the completed artifacts and aggregates only, with no
+training. The two exact reconstructed, synthetic train/validation pools are archived
+under `recovery/` (about 290 KiB together) to avoid depending on the CPU
+assigned to the recovery job. The source training commit and reconstruction evidence are
+recorded in the aggregated manifest. If any original hash cannot be
+reconstructed or labels/masks differ, recovery fails closed.
 
 ## Outputs
 

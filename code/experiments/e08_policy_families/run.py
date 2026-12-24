@@ -19,6 +19,7 @@ from imc.reporting import sha256_file, write_csv, write_manifest, write_step_pan
 from imc.training.config import load_seeded_protocol
 
 from assets import write_assets
+from diagnostics import write_diagnostics
 
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
@@ -245,7 +246,7 @@ def write_curves(result, rows, out):
                               source=SOURCE, checkpoints=(25,), x_tick_intervals=4)
 
 
-def save(result, snapshots, out):
+def save(result, snapshots, out, *, data_config=BASE_CONFIG):
     rows = summary_rows(result)
     pairs = paired_rows(result, rows)
     # Large node-policy tensors are stored losslessly as NumPy arrays instead
@@ -265,6 +266,7 @@ def save(result, snapshots, out):
         write_csv(out / filename, records, list(records[0]))
     write_curves(result, rows, out)
     write_assets(out)
+    write_diagnostics(out, data_config, verify_existing=False)
 
 
 def main():
@@ -278,7 +280,7 @@ def main():
     spec = load_config(args.data_config)
     result, snapshots = analyze(spec, params, settings, seeds, batch,
                                 progress=True, workers=args.workers)
-    save(result, snapshots, args.out)
+    save(result, snapshots, args.out, data_config=args.data_config)
     write_manifest(args.out, experiment_id=EXPERIMENT, seed=spec.seed, data_seeds=seeds,
                    config=args.config, data_config_sha256=sha256_file(args.data_config),
                    workers=args.workers, historical_test_accessed=False, scipy=scipy.__version__)
