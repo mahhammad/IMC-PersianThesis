@@ -43,3 +43,21 @@ this forward propagation, differentiates the capped walk analytically through
 nonparametric family, it retains separate intermediate score gradients and
 one shared start gradient per policy member.
 Actual feature-selection shares are provided by `imc.evaluation.feature_selection`.
+
+
+### Geometric-margin figures in the manuscript
+
+The final Chapter 4 margin figures and the E07/E08 margin-and-mixing tables
+are reproduced from the existing workflow artifacts, without training:
+
+```bash
+PYTHONPATH=code/src python code/experiments/margin_reports.py e07 /path/to/E07-artifact --out tex/chapter4/section4_8
+```
+
+Use `e08`, `e09`, or `e10` with that experiment's artifact and corresponding
+section directory (`section4_9`, `section4_10`, or `section4_11`).
+The script verifies the saved geometric margins, uses equal class/seed weights
+(and equal subset weights in E09), and exports the weighted 10th, 50th and 90th
+percentiles separately in CSV. Earlier artifacts and their decision-score-gap
+diagnostics are preserved but do not define the margin figures in the manuscript.
+The CSV is for inspection and need not be committed.

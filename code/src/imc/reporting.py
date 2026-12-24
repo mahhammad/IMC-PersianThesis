@@ -141,7 +141,7 @@ def _ecdf(x, weight, grid):
     return cumulative[np.searchsorted(x[order], grid, side="right")]
 
 
-def write_margin_cdf(path, panels, low, high, tick, *, source, styles):
+def write_margin_cdf(path, panels, low, high, tick, *, source, styles, x_label="g"):
     """Same signed-score horizontal scale in all panels, with a zero marker."""
     bottom, width, height = .85, 4.25, 3.40
     grid = np.unique(np.r_[np.linspace(low, high, 201), 0.])
@@ -161,7 +161,7 @@ def write_margin_cdf(path, panels, low, high, tick, *, source, styles):
             lines += [rf"\draw[thin] ({coord:.4f},{bottom:.4f})--({coord:.4f},{bottom-.09:.4f});",
                       rf"\node[anchor=north,font=\scriptsize] at ({coord:.4f},{bottom-.13:.4f}) {{${axis_label(x)}$}};"]
         lines += [rf"\draw[gray!65,thin,densely dotted] ({xp(0):.4f},{bottom:.4f})--({xp(0):.4f},{bottom+height:.4f});",
-                  rf"\node[font=\small] at ({left+width/2:.4f},0.12) {{$g$}};",
+                  rf"\node[font=\small] at ({left+width/2:.4f},0.12) {{${x_label}$}};",
                   rf"\node[font=\small,anchor=south] at ({left+width/2:.4f},{bottom+height+.30:.4f}) {{${title}$}};"]
         for (x,w),style in zip(groups,styles,strict=True):
             cdf = _ecdf(x,w,grid)
