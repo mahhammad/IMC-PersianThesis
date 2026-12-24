@@ -10,6 +10,6 @@ jobs:
     uses: ./.github/workflows/reproduce-experiment.yml
     with:
       experiment: e03_guided_mixture
-      thesis_section: section4_4
+      thesis_section: section4_3
       assets: 'mixture_rows.tex'
       artifact_name: E03-guided-probability-mixture

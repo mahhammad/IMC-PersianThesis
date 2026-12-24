@@ -51,11 +51,11 @@ The final Chapter 4 margin figures and the E07/E08 margin-quantile tables
 are reproduced from the existing workflow artifacts, without training:
 
 ```bash
-PYTHONPATH=code/src python code/experiments/margin_reports.py e07 /path/to/E07-artifact --out tex/chapter4/section4_8
+PYTHONPATH=code/src python code/experiments/margin_reports.py e07 /path/to/E07-artifact --out tex/chapter4/section4_7
 ```
 
 Use `e08`, `e09`, or `e10` with that experiment's artifact and corresponding
-section directory (`section4_9`, `section4_10`, or `section4_11`).
+section directory (`section4_8`, `section4_9`, or `section4_10`).
 The script verifies the saved geometric margins, uses equal class/seed weights
 (and equal subset weights in E09), and exports the weighted 10th, 50th and 90th
 percentiles separately in CSV. Earlier artifacts and their decision-score-gap
