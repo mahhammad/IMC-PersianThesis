@@ -10,6 +10,6 @@ jobs:
     uses: ./.github/workflows/reproduce-experiment.yml
     with:
       experiment: e01_transition_convergence
-      thesis_section: section4_2
+      thesis_section: section4_1
       assets: 'convergence_rows.tex feature_tv.tex'
       artifact_name: E01-transition-convergence

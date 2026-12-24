@@ -10,6 +10,6 @@ jobs:
     uses: ./.github/workflows/reproduce-experiment.yml
     with:
       experiment: e04_shared_training
-      thesis_section: section4_4
+      thesis_section: section4_3
       assets: 'endpoints_rows.tex learning_curves.tex behavior_curves.tex'
       artifact_name: E04-shared-policy-training
