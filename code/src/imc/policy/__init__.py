@@ -102,3 +102,34 @@ class ClassPolicy:
         self.logits = z.copy()
         self.logits.setflags(write=False)
         self.members = tuple(SharedPolicy(row) for row in z)
+
+
+class NodePolicy:
+    """Reference-node-specific intermediate scores, one shared start row.
+
+    Packed logits have shape (n*d+1,d): n blocks of d intermediate rows
+    followed by the single trainable start row. A new query only needs the
+    start row; its walk subsequently uses the original reference nodes.
+    """
+
+    def __init__(self, logits: np.ndarray):
+        z = np.asarray(logits, dtype=float)
+        if (z.ndim != 2 or not z.shape[1] or z.shape[0] <= 1
+                or (z.shape[0] - 1) % z.shape[1] or not np.isfinite(z).all()):
+            raise ValueError("node logits must have shape (n*d+1,d)")
+        self.n = (z.shape[0] - 1) // z.shape[1]
+        self.d = z.shape[1]
+        self.logits = z.copy()
+        self.logits.setflags(write=False)
+
+    def start(self, available: np.ndarray) -> np.ndarray:
+        if available.ndim != 2 or available.shape[1] != self.d:
+            raise ValueError("start mask must have d feature columns")
+        return softmax(np.where(available, self.logits[-1], -np.inf))
+
+    def intermediate(self, available: np.ndarray) -> np.ndarray:
+        if available.shape != (self.n, self.d):
+            raise ValueError("intermediate mask must match the reference nodes")
+        return softmax(np.where(
+            available[:, None, :], self.logits[:-1].reshape(self.n, self.d, self.d), -np.inf
+        ))

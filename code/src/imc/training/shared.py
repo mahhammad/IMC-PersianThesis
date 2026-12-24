@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-from imc.policy import ClassPolicy, SharedPolicy
+from imc.policy import ClassPolicy, NodePolicy, SharedPolicy
 from imc.walk import ExactWalk, WalkParameters
 from imc.walk.gradient import training_vjp
 from imc.training.optimizer import Adam
@@ -18,7 +18,7 @@ Objective = Callable[[np.ndarray], tuple[float, np.ndarray]]
 @dataclass(frozen=True)
 class TrainingStep:
     index: int
-    policy: SharedPolicy | ClassPolicy
+    policy: SharedPolicy | ClassPolicy | NodePolicy
     train_steps: np.ndarray
     train_feature_steps: np.ndarray
     loss: float
@@ -26,7 +26,7 @@ class TrainingStep:
 
 
 def compute_training_step(walk: ExactWalk, params: WalkParameters, objective: Objective,
-                          policy: SharedPolicy | ClassPolicy, index: int, *, batch_size: int = 64,
+                          policy: SharedPolicy | ClassPolicy | NodePolicy, index: int, *, batch_size: int = 64,
                           workers: int = 1) -> TrainingStep:
     """Evaluate every origin before forming the global, center-dependent objective."""
     if type(workers) is not int or workers < 1:
@@ -122,8 +122,10 @@ def train_matrix(walk: ExactWalk, params: WalkParameters, objective: Objective, 
         shape, factory = (d + 1, d), SharedPolicy
     elif family == "class":
         shape, factory = (walk.n_classes, d + 1, d), ClassPolicy
+    elif family == "node":
+        shape, factory = (walk.graph.n * d + 1, d), NodePolicy
     else:
-        raise ValueError("family must be shared or class")
+        raise ValueError("family must be shared, class or node")
     z = np.zeros(shape) if initial_logits is None else factory(initial_logits).logits.copy()
     if z.shape != shape:
         raise ValueError("initial logits must match the graph dimension")

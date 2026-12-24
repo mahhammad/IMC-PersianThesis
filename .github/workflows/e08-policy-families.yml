@@ -1,4 +1,4 @@
-name: E08 - Shared vs class-conditioned policies
+name: E08 - Shared, class-conditioned and node policies
 on:
   workflow_dispatch:
 

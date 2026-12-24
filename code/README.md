@@ -25,7 +25,7 @@ Available experiments:
 - [E05 — Paired objective comparison](experiments/e05_loss_comparison/README.md)
 - [E06 — Graph sparsity and reference size](experiments/e06_graph_sparsity/README.md)
 - [E07 — Large-reference paired training](experiments/e07_large_training/README.md)
-- [E08 — Shared and class-conditioned policies](experiments/e08_policy_families/README.md)
+- [E08 — Shared, class-conditioned and node policies](experiments/e08_policy_families/README.md)
 
 E00–E06 and E08 reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. E07 uses checkpointed parallel training segments. All experiment and PDF workflows are manual-only.
@@ -35,7 +35,9 @@ The reusable exact evaluator builds feature-wise transitions in
 distributions and capped coefficients in `imc.walk`, and uses
 `imc.metrics` and `imc.evaluation` for center geometry and inference.
 A single graph and trajectory cache can be reused for all walk-length
-parameters. The fixed-matrix training engine in `imc.training` reuses
+parameters. The matrix-policy training engine in `imc.training` reuses
 this forward propagation, differentiates the capped walk analytically through
-`imc.walk.gradient`, and includes the derivative of the arithmetic centers.
+`imc.walk.gradient`, and includes the derivative of the arithmetic centers. For the node-specific
+nonparametric family, it retains separate intermediate score gradients and
+one shared start gradient.
 Actual feature-selection shares are provided by `imc.evaluation.feature_selection`.

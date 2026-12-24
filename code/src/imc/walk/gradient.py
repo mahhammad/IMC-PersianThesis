@@ -1,15 +1,15 @@
-"""Analytical reverse-mode differentiation of the shared exact walk."""
+"""Analytical reverse-mode differentiation of the exact walk."""
 from __future__ import annotations
 
 import numpy as np
 
 from imc.numerics import softmax_vjp
-from imc.policy import SharedPolicy
+from imc.policy import NodePolicy, SharedPolicy
 from imc.walk.exact import ExactWalk
 from imc.walk.weights import WalkParameters
 
 
-def training_vjp(walk: ExactWalk, policy: SharedPolicy, params: WalkParameters,
+def training_vjp(walk: ExactWalk, policy: SharedPolicy | NodePolicy, params: WalkParameters,
                  cotangent: np.ndarray, *, batch_size: int = 64, origins=None) -> np.ndarray:
     """Differentiate the combined training representations with respect to Z.
 
@@ -48,10 +48,16 @@ def training_vjp(walk: ExactWalk, policy: SharedPolicy, params: WalkParameters,
             adjoint = alpha[t] * reward + np.einsum(
                 "mjb,jab->mja", selected_adjoint, middle, optimize=True,
             )
-        gradient[:-1] += softmax_vjp(middle, middle_adjoint).sum(axis=0)
+        # Only the shared family ties intermediate scores across nodes.
+        # The nonparametric family keeps each node's masked VJP separately.
+        middle_grad = softmax_vjp(middle, middle_adjoint)
+        if isinstance(policy, NodePolicy):
+            gradient[:-1] += middle_grad.reshape(-1, g.d)
+        else:
+            gradient[:-1] += middle_grad.sum(axis=0)
         base = g.training_weights(batch)
         start_adjoint = (adjoint * base).sum(axis=1)
         gradient[-1] += softmax_vjp(starts[batch], start_adjoint).sum(axis=0)
     if not np.isfinite(gradient).all():
-        raise ArithmeticError("nonfinite shared-policy gradient")
+        raise ArithmeticError("nonfinite policy gradient")
     return gradient

@@ -36,7 +36,7 @@ class TrainingEvaluator:
         self.batch_size = batch_size
 
     def record(self, run_id, step, policy, train_steps, train_features, *,
-               loss_function, temperature, loss=None, gradient=None):
+               loss_function, temperature, loss=None, gradient=None, parameter_arrays=False):
         if isinstance(policy, ClassPolicy):
             run, snap, train_features, val_features = self._class_record(
                 run_id, policy, train_steps, train_features,
@@ -68,8 +68,12 @@ class TrainingEvaluator:
             run[split]["feature_selection"] = summary
             run[f"{split}_noise_share"] = float(np.asarray(summary["expected_share"])[self.noise].sum())
         if gradient is not None:
-            run["logits"] = policy.logits.tolist()
-            run["gradient"] = gradient.tolist()
+            if parameter_arrays:
+                snap["logits"] = policy.logits
+                snap["gradient"] = gradient
+            else:
+                run["logits"] = policy.logits.tolist()
+                run["gradient"] = gradient.tolist()
         return run, snap
 
     def _class_record(self, run_id, policy, train_steps, train_features):
@@ -119,7 +123,7 @@ class TrainingEvaluator:
         return run, snap, tr_features, va_features
 
     def trajectory(self, objective: str, settings: dict, prefix: str = "shared", *,
-                   family: str = "shared"):
+                   family: str = "shared", parameter_arrays: bool = False):
         """Yield metrics/snapshots for step zero and every fixed-budget iterate."""
         loss_function, value_grad = js_objective(objective)
         tau = settings["temperature"]
@@ -135,4 +139,5 @@ class TrainingEvaluator:
                 f"{prefix}_{state.index:03d}", state.index, state.policy,
                 state.train_steps, state.train_feature_steps, loss_function=loss_function,
                 temperature=tau, loss=state.loss, gradient=state.gradient,
+                parameter_arrays=parameter_arrays,
             )
