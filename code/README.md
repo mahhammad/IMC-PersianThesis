@@ -29,6 +29,7 @@ Available experiments:
 - [E09 — Sensitivity to independent feature noise](experiments/e09_independent_noise/README.md)
 - [E10 — Redundant and composite features](experiments/e10_redundant_features/README.md)
 - [E11 — Categorical and mixed features](experiments/e11_categorical_features/README.md)
+- [E14 — Four public datasets](experiments/e14_real_data/README.md)
 
 E00–E06, E08, E10 and E11 reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel balanced noise-subset shards and two-stage verified aggregation. All experiment and PDF workflows are manual-only.

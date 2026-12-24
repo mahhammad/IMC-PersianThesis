@@ -1,0 +1,78 @@
+# E14 — Four public datasets
+
+Fixed selection (no dataset substitution):
+
+| Dataset | Rows | Purpose |
+| --- | ---: | --- |
+| [Credit Approval](https://doi.org/10.24432/C5FS30) | 690 | Anonymous mixed features, naturally missing values |
+| [Car Evaluation](https://doi.org/10.24432/C5JP48) | 1,728 | Four classes; same observations/splits with discrete nominal versus ordinal rank metric |
+| [Predict Students' Dropout and Academic Success](https://doi.org/10.24432/C5MC89) | 4,424 | Imbalanced three-class prediction, per-class confusion and representation geometry |
+| [Adult](https://doi.org/10.24432/C5XW20) | 48,842 | Full-data scale; selection shares of education and education-num |
+
+Original data: UCI Machine Learning Repository, CC BY 4.0, according to
+the linked dataset pages. Credit: Quinlan (1987); Car: Bohanec (1988);
+Student: Realinho, Vieira Martins, Machado and Baptista (2021);
+Adult: Becker and Kohavi (1996). Source URLs and SHA-256 are recorded.
+No source data are committed. These are historical classification
+benchmarks, not recommendations for deploying decision systems.
+
+## Protocol
+
+- Credit, Car and Student: three fixed, stratified 80/20 splits. Car has
+  two matched metric variants, with class labels and row indices identical.
+  Ordinal ranks are the explicitly documented orders of all six Car attributes.
+- Adult: use the **entire official 32,561-row training and 16,281-row test split**,
+  once (the original split is fixed). No subsampling, no removal of missing
+  rows, no random replacement train/test splits. Test labels are evaluation
+  only; no validation or test-selected checkpoint.
+- Numeric features are standardized from observed training values only,
+  nominal codes preserve equality without requiring semantic names.
+  Missing feature values are masked. Numeric kernel gamma = 0.5 and nominal
+  gamma = log(10). The Car ordinal variant uses rank distance directly.
+- Credit and Car: complete feature graphs. Student and Adult: numeric
+  rank-band graph (delta=32; connected cycle support as in E06), with
+  **complete** categorical subgraphs implemented by exact grouped sums.
+  This is a declared sparsification of numerical edges, not an exact
+  reproduction of the complete numeric graph. The compact query recurrence
+  is exact for those constructed graphs.
+- Shared fixed matrix, zero logits, beta=0.4/lambda=0.8/H=12,
+  sigmoid-JS and softplus-JS, tau=0.005, Adam learning rate=0.12.
+  Requested maximum 100 updates for both objectives.
+- A timing-only probe on a small number of origins of the **full** graph
+  estimates full-origin training cost. Every actual forward pass and
+  optimization update uses **all training origins**; held-out evaluation
+  uses **all held-out rows**. No training or reference subset is selected.
+  The paired update cap is set using runtime, not accuracy; a safety check
+  between paired steps may stop both objectives early. The artifact records
+  the requested, planned and achieved step counts, runtime, graph
+  configuration and data counts. Zero achieved updates means uniform
+  only and must not be reported as a learned policy. Runtime feasibility
+  on hosted runners is not guaranteed until measured in the full experiment.
+- Comparators are majority, fitted mixed Naive Bayes (MAP and equal-prior),
+  unweighted and balanced logistic regression and random forest, plus
+  decision tree, trained and evaluated on the *same* rows. Baseline
+  categorical encoding and imputation are fitted on training only. Exact
+  population Bayes accuracy is unknown for these real data; fitted Naive
+  Bayes is an empirical comparator, not an oracle or theoretical ceiling.
+- Published benchmark numbers must be linked to their original evaluation
+  protocols; they are contextual, not a directly matched comparison when
+  splits or preprocessing differ. The newly fitted baselines provide the
+  controlled comparison.
+
+## Manual workflow and reports
+
+Run **E14 - Four public datasets** manually. Inputs are maximum updates
+(1–100) and per-shard target compute budget (1–4 hours). It checks unit tests,
+downloads official source files into a short-lived artifact, executes 13
+independent shards, and validates source checksums, complete split coverage,
+matched Car splits, complete paired trajectories and confusion counts.
+Failed jobs do not invalidate successful shards; the final report explicitly
+marks partial coverage on a failed matrix job.
+
+Output includes endpoint and aggregate accuracy, balanced accuracy, macro-F1
+and macro precision, class-level recall/precision/F1, full scalar training
+paths and gradient norms, timing, feature shares, weighted margin quantiles,
+confusion and separate mean-margin matrices, and original endpoint
+representations. Trajectory plots use common achieved steps within each
+dataset/variant; endpoint tables also display the achieved step range.
+No manuscript results are inserted before the run.

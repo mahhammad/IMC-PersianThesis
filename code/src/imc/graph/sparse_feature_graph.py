@@ -7,6 +7,7 @@ from scipy.sparse import csr_matrix
 from imc.graph.feature_graph import validate_reference_mask
 from imc.graph.banded_vertical import BandedVertical
 from imc.graph.kernels import gaussian_edge_logits
+from imc.graph.grouped_vertical import GroupedVertical
 from imc.numerics import feature_matrix, feature_vector, softmax
 
 
@@ -38,7 +39,7 @@ class SparseFeatureGraph:
     removing an origin can recover positive mass even after underflow.
     """
 
-    def __init__(self, x: np.ndarray, gamma, delta: int, *, block_size: int | None = None):
+    def __init__(self, x: np.ndarray, gamma, delta: int, *, block_size: int | None = None, categorical=()):
         x = np.asarray(x, dtype=float)
         if x.ndim != 2 or not all(x.shape):
             raise ValueError("reference must be a nonempty feature matrix")
@@ -47,6 +48,12 @@ class SparseFeatureGraph:
         if block_size is not None and (type(block_size) is not int or block_size < 1):
             raise ValueError("block_size must be a positive integer or None")
         self.n, self.d = x.shape
+        categorical = tuple(categorical)
+        if (len(set(categorical)) != len(categorical)
+                or any(not isinstance(a, (int, np.integer)) or isinstance(a, (bool, np.bool_))
+                       or not 0 <= a < self.d for a in categorical)):
+            raise ValueError("invalid categorical indices")
+        self.categorical = frozenset(categorical)
         self.delta = delta
         self.x = feature_matrix(x, self.d, "reference").copy()
         self.gamma = feature_vector(gamma, self.d, "gamma").copy()
@@ -56,6 +63,9 @@ class SparseFeatureGraph:
         validate_reference_mask(self.available)
         base = []
         for a in range(self.d):
+            if a in self.categorical:
+                base.append(GroupedVertical(self.x[:, a], self.gamma[a]))
+                continue
             src, dst = _feature_edges(self.x[:, a], delta)
             logits = gaussian_edge_logits(self.x[src, a], self.x[dst, a], self.gamma[a])
             maximum = np.full(self.n, -np.inf)
@@ -73,6 +83,9 @@ class SparseFeatureGraph:
         if block_size is not None:
             packed = []
             for a, w in enumerate(self.base):
+                if a in self.categorical:
+                    packed.append(None)
+                    continue
                 ids = np.flatnonzero(self.available[:, a])
                 ids = ids[np.argsort(self.x[ids, a], kind="stable")]
                 radius = len(ids) - 1 if len(ids) - 1 <= delta else delta // 2
@@ -82,7 +95,8 @@ class SparseFeatureGraph:
             arr.setflags(write=False)
 
     def training_weights(self, origins: np.ndarray) -> np.ndarray:
-        return np.stack([w[origins].toarray() for w in self.base], axis=-1)
+        return np.stack([w.rows(origins) if a in self.categorical else w[origins].toarray()
+                         for a,w in enumerate(self.base)], axis=-1)
 
     def query_weights(self, queries: np.ndarray) -> np.ndarray:
         """Keep at most delta nearest observed destinations per query-feature."""
@@ -91,6 +105,9 @@ class SparseFeatureGraph:
             raise ValueError("every query needs at least one observed feature")
         out = np.zeros((len(queries), self.n, self.d))
         for a in range(self.d):
+            if a in self.categorical:
+                out[:,:,a] = self.base[a].query_rows(queries[:,a])
+                continue
             ids = np.flatnonzero(self.available[:, a])
             values = self.x[ids, a]
             for i in np.flatnonzero(np.isfinite(queries[:, a])):
@@ -101,11 +118,48 @@ class SparseFeatureGraph:
                 out[i, dst, a] = softmax(logits)
         return out
 
+    def query_projectors(self, queries):
+        """Compact first-hop operators for inference without dense query states.
+
+        Numeric nearest ties follow the same stable index convention as
+        query_weights. Categorical projections retain all observed destinations.
+        """
+        projectors = []
+        for a in range(self.d):
+            if a in self.categorical:
+                w, q = self.base[a], queries[:, a].copy()
+                projectors.append(lambda rewards, w=w, q=q: w.query_project(q, rewards))
+                continue
+            ids = np.flatnonzero(self.available[:,a])
+            vals = self.x[ids,a]
+            src, dst, weight = [], [], []
+            k = min(self.delta,len(ids))
+            for i in np.flatnonzero(np.isfinite(queries[:,a])):
+                dist = np.abs(vals-queries[i,a])
+                if k == len(ids):
+                    selected = np.arange(k)
+                else:
+                    boundary = np.partition(dist,k-1)[k-1]
+                    strict = np.flatnonzero(dist<boundary)
+                    ties = np.flatnonzero(dist==boundary)[:k-len(strict)]
+                    selected = np.concatenate((strict,ties))
+                js = ids[selected]
+                raw = softmax(gaussian_edge_logits(queries[i,a],self.x[js,a],self.gamma[a]))
+                src.extend([i]*len(js))
+                dst.extend(js)
+                weight.extend(raw)
+            matrix = csr_matrix((weight,(src,dst)),shape=(len(queries),self.n))
+            projectors.append(lambda rewards, matrix=matrix: matrix @ rewards)
+        return projectors
+
     def origin_normalizers(self, origins: np.ndarray) -> list[np.ndarray]:
-        return [np.asarray(w.sum(axis=1)).ravel()[None, :] - w[:, origins].toarray().T
-                for w in self.base]
+        return [w.origin_normalizers(origins) if a in self.categorical
+                else np.asarray(w.sum(axis=1)).ravel()[None, :] - w[:, origins].toarray().T
+                for a,w in enumerate(self.base)]
 
     def _multiply(self, a, values, *, adjoint=False):
+        if a in self.categorical:
+            return self.base[a].apply(values, adjoint=adjoint)
         if self.banded is not None:
             return self.banded[a].apply(values, adjoint=adjoint)
         w = self.base[a]
@@ -135,6 +189,8 @@ class SparseFeatureGraph:
             dest = self._multiply(a, scaled)
             dest[np.arange(len(origins)), origins] = 0.0
             rows, current = np.nonzero((~safe) & (mass > 0))
+            if a in self.categorical and len(rows):
+                raise ArithmeticError("unexpected unstable grouped transition")
             for r, i in zip(rows, current, strict=True):
                 js, probs = self._conditional_row(a, i, origins[r])
                 dest[r, js] += mass[r, i] * probs
@@ -153,6 +209,8 @@ class SparseFeatureGraph:
             values = np.divide(self._multiply(a, destination, adjoint=True), den,
                                out=np.zeros_like(destination), where=safe)
             rows, current = np.nonzero((~safe) & self.available[None, :, a])
+            if a in self.categorical and len(rows):
+                raise ArithmeticError("unexpected unstable grouped adjoint")
             for r, i in zip(rows, current, strict=True):
                 js, probs = self._conditional_row(a, i, origins[r])
                 values[r, i] = probs @ destination[r, js]

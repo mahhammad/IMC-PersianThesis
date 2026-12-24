@@ -29,6 +29,7 @@ class ExactWalk:
         self.n_classes = n_classes
         self.labels = np.eye(n_classes)[labels]
         self.labels.setflags(write=False)
+        self._query_cache = None
 
     @staticmethod
     def _checked_policy(p, mask: np.ndarray) -> np.ndarray:
@@ -96,6 +97,45 @@ class ExactWalk:
                 state, middle, horizon, batch, feature_output=feature_output)
         return (result, features) if return_features else result
 
+    def _compact_query_steps(self, queries, middle, starts, horizon, return_features):
+        """Exact reverse reward propagation on the common query graph.
+
+        External queries never become reference nodes, so all of them share
+        the same continuation operator. Evaluate the K (+ d) state rewards
+        once per horizon instead of propagating a state vector per query.
+        """
+        g = self.graph
+        k = self.n_classes
+        width = k + (g.d if return_features else 0)
+        reward = np.empty((g.n,g.d,width))
+        reward[:,:,:k] = self.labels[:,None,:]
+        if return_features:
+            reward[:,:,k:] = np.eye(g.d)[None,:,:]
+        # A fixed held-out split is evaluated repeatedly during training.
+        # Cache only one immutable query set; different values rebuild it.
+        cached = self._query_cache
+        if cached is None or not np.array_equal(cached[0],queries,equal_nan=True):
+            frozen = queries.copy()
+            frozen.setflags(write=False)
+            cached = (frozen,g.query_projectors(frozen))
+            self._query_cache = cached
+        projectors = cached[1]
+        steps = np.empty((horizon,len(queries),width))
+        for t in range(horizon):
+            values = np.zeros((len(queries),width))
+            for a,project in enumerate(projectors):
+                values += starts[:,a,None]*project(reward[:,a,:])
+            if not np.allclose(values[:,:k].sum(axis=1),1.,atol=1e-10,rtol=0):
+                raise ArithmeticError("compact query lost label mass")
+            if return_features and not np.allclose(values[:,k:].sum(axis=1),1.,atol=1e-10,rtol=0):
+                raise ArithmeticError("compact query lost feature mass")
+            steps[t] = values
+            if t+1 < horizon:
+                vertical = np.stack([g._multiply(a,reward[:,a,:].T,adjoint=True).T
+                                     for a in range(g.d)],axis=1)
+                reward = np.einsum("jab,jbr->jar",middle,vertical,optimize=True)
+        return (steps[:,:,:k],steps[:,:,k:]) if return_features else steps
+
     def query_steps(self, queries: np.ndarray, policy: FeaturePolicy, horizon: int, *,
                     batch_size: int = 64, return_features: bool = False) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
         """Label distributions for external queries, optionally feature marginals."""
@@ -107,6 +147,8 @@ class ExactWalk:
             raise ValueError("queries require at least one observed feature")
         middle = self._middle(policy)
         starts = self._checked_policy(policy.start(available), available)
+        if isinstance(g,SparseFeatureGraph) and g.categorical:
+            return self._compact_query_steps(queries,middle,starts,horizon,return_features)
         result = np.empty((horizon, len(queries), self.n_classes))
         features = np.empty((horizon, len(queries), g.d)) if return_features else None
         for first in range(0, len(queries), batch_size):
