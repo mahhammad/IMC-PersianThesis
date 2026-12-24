@@ -24,6 +24,14 @@ jobs:
           python -m pip install --no-deps -e code
           python -m unittest discover -s code/tests -v
           python -m unittest discover -s code/experiments/e07_large_training -p 'test_*.py' -v
+      - name: Materialize one immutable observed dataset for every seed
+        run: python code/experiments/e07_large_training/paired_data.py --out results/e07-input/paired-data.npz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: E07-paired-data
+          path: results/e07-input/paired-data.npz
+          if-no-files-found: error
+          retention-days: 7
   s00:
     needs: validate
     uses: ./.github/workflows/e07-train-segment.yml
@@ -105,8 +113,12 @@ jobs:
         with:
           pattern: E07-*-next-*
           path: results/e07_segments
+      - uses: actions/download-artifact@v4
+        with:
+          name: E07-paired-data
+          path: results/e07-input
       - run: |
-          python code/experiments/e07_large_training/collect.py --segments results/e07_segments --out results/e07_large_training
+          python code/experiments/e07_large_training/collect.py --segments results/e07_segments --out results/e07_large_training --data-archive results/e07-input/paired-data.npz --source-commit "$GITHUB_SHA" --source-run-id "$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@v4
         with:
           name: E07-large-training

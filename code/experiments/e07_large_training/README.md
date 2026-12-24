@@ -47,3 +47,41 @@ and bold curves show the across-seed means in the diagnostic and gradient
 plots. Raw norms and losses remain available in the CSV; unlike the relative
 curves, numerical loss values across the two different objectives are not on
 a common scale.
+
+## Recovery of the completed legacy training run
+
+The original run 51456418635 (training commit
+`413ef6c3dd62084d8619f2bc075fd8cd690adb26`) completed all 60 segment
+artifacts, but its final collection used exact Python dictionary equality
+for Bayes metadata. Four segments differed only in the continuous train
+expected MAP accuracy estimate (maximum absolute difference
+1.1102230246251565e-16). Every discrete Bayes score, confusion matrix, and
+other dataset metadata field matched.
+
+Manually dispatch **E07 - Recover existing aggregation**, leaving
+`source_run_id=51456418635`. No optimization or random walks are rerun.
+The collector requires the original training commit, verifies artifact
+checksums and protocol/manifest identities, checks all 606 states, replays
+the entire Adam chain from saved gradients (including both moments and
+every checkpoint), independently regenerates the observed data and Bayes
+references, and verifies saved nearest-center predictions, true-label
+confusion matrices, centers and every signed margin. Uniform step-zero
+representations must agree between objectives. Only the two continuous
+Bayes expected-accuracy fields have an absolute comparison tolerance
+of 1e-12; no other metadata discrepancy is waived. The saved metrics
+and representations are not changed.
+
+Legacy segments did not store observation fingerprints, so bitwise
+equality of their raw observations cannot be established retrospectively.
+The recovery establishes the available consistency checks, not a byte
+identity claim for unarchived data. `aggregation_audit.json` records this
+limitation and the measured discrepancies, and `labels.npz` retains
+the reconstructed labels for further geometric analysis.
+
+For new E07 runs, the initial validation job now creates one observed-data
+archive containing all three paired train/validation draws. Every segment
+and the collector consumes that same archive, validates the configuration
+and per-split fingerprints, and includes the fingerprints in the dataset
+metadata and optimizer checkpoint identity. This prevents regenerating
+paired observations on different CPU/BLAS profiles. Expected Bayes
+accuracy alone retains the narrowly scoped numerical tolerance.

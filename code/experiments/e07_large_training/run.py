@@ -9,8 +9,7 @@ from time import perf_counter
 import numpy as np
 import scipy
 
-from imc.data import bayes_posterior, load_config, sample_named_splits, validate_config
-from imc.evaluation.bayes import bayes_reference
+from imc.data import load_config
 from imc.evaluation.fixed_policy import json_safe
 from imc.evaluation.paired_training import OBJECTIVES
 from imc.evaluation.training import TrainingEvaluator
@@ -22,6 +21,8 @@ from imc.training.config import validate_training_protocol
 from imc.training.optimizer import Adam
 from imc.training.shared import compute_training_step
 from imc.walk import ExactWalk
+
+from paired_data import load_data, metadata
 
 HERE = Path(__file__).resolve().parent
 BASE_CONFIG = HERE.parent / "e00_synthetic_data" / "config.json"
@@ -43,23 +44,13 @@ def load_protocol(path):
     return cfg
 
 
-def prepare(spec, cfg, seed):
-    seeded = validate_config({**spec.config, "seed": seed, "split_sizes": {
-        **spec.split_sizes, "train": cfg["reference_size"], "validation": cfg["validation_size"]}})
-    data = sample_named_splits(seeded, ("train", "validation"))
+def prepare(spec, cfg, seed, archive=None, *, config_path=None, data_path=None):
+    seeded, data = load_data(spec, cfg, seed, archive, config_path=config_path, data_path=data_path)
     x, _, y = data["train"]
     val_x, _, val_y = data["validation"]
     graph = SparseFeatureGraph(x, seeded.gamma, cfg["delta"], block_size=cfg["block_size"])
     walk = ExactWalk(graph, y, seeded.n_classes)
-    metadata = {
-        "data_seed": seed, "n_train": len(y), "n_validation": len(val_y),
-        "n_train_origins": len(y), "noise_features_zero_based": list(seeded.marginal_noise),
-        "bayes": {
-            name: bayes_reference(labels, bayes_posterior(seeded, features), seeded.priors)
-            for name, features, labels in (("train", x, y), ("validation", val_x, val_y))
-        },
-    }
-    return walk, y, val_x, val_y, metadata
+    return walk, y, val_x, val_y, metadata(seeded, data)
 
 
 def checkpoint_identity(config_path, data_path, seed, objective):
@@ -88,7 +79,7 @@ def start_optimizer(shape, learning_rate, start, resume, identity):
 
 
 def run_segment(config_path, data_path, *, seed, objective, start, stop, out, resume=None,
-                progress=False):
+                progress=False, data_archive=None):
     cfg = load_protocol(config_path)
     params, settings, batch = validate_training_protocol(cfg)
     if seed not in cfg["seeds"] or objective not in OBJECTIVES:
@@ -96,8 +87,9 @@ def run_segment(config_path, data_path, *, seed, objective, start, stop, out, re
     if not 0 <= start < stop <= settings["updates"] + 1:
         raise ValueError("invalid half-open segment bounds")
     spec = load_config(data_path)
-    walk, y, val_x, val_y, metadata = prepare(spec, cfg, seed)
+    walk, y, val_x, val_y, metadata = prepare(spec, cfg, seed, data_archive, config_path=config_path, data_path=data_path)
     identity = checkpoint_identity(config_path, data_path, seed, objective)
+    identity["data_fingerprints"] = metadata["data_fingerprints"]
     shape = (walk.graph.d + 1, walk.graph.d)
     z, adam = start_optimizer(shape, settings["learning_rate"], start, resume, identity)
     loss_fn, value_grad = js_objective(objective)
@@ -146,11 +138,12 @@ def main():
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--stop", type=int, default=None)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--data-archive", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     stop = load_protocol(args.config)["train"]["updates"] + 1 if args.stop is None else args.stop
     run_segment(args.config, args.data_config, seed=args.seed, objective=args.objective,
-                start=args.start, stop=stop, out=args.out, resume=args.resume, progress=True)
+                start=args.start, stop=stop, out=args.out, resume=args.resume, progress=True, data_archive=args.data_archive)
 
 
 if __name__ == "__main__":

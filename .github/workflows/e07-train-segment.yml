@@ -40,13 +40,17 @@ jobs:
           python -m pip install -r code/requirements-repro.txt
           python -m pip install --no-deps -e code
       - uses: actions/download-artifact@v4
+        with:
+          name: E07-paired-data
+          path: input-data
+      - uses: actions/download-artifact@v4
         if: inputs.start > 0
         with:
           name: E07-${{ matrix.seed }}-${{ matrix.objective }}-next-${{ inputs.start }}
           path: previous
       - name: Train full reference and save segment
         run: |
-          args=(--seed "$SEED" --objective "$OBJECTIVE" --start "$START" --stop "$STOP" --out results/segment)
+          args=(--seed "$SEED" --objective "$OBJECTIVE" --start "$START" --stop "$STOP" --out results/segment --data-archive input-data/paired-data.npz)
           if [[ "$START" != 0 ]]; then
             args+=(--resume previous/checkpoint.json)
           fi
