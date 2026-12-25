@@ -113,3 +113,61 @@ python code/experiments/e14_real_data/report.py \
 The compact original summaries and provenance are committed without raw input
 data or per-origin snapshots. See the time-budget limitations in the manuscript:
 the Student shards finished at steps 8, 8, and 5, and Adult at step 0 only.
+
+### E14 calibrated full training (v2)
+
+Start **E14 - Calibrated full training** manually with all three recovery
+fields empty. The old budget-limited E14 workflow, data and thesis report are
+preserved as the historical preliminary experiment. The new configuration
+is `config-calibrated.json`:
+
+- Car is evaluated only with its known ordinal metric. The same three
+  stratified seeds and the official complete Adult split are retained.
+- Walk parameters: beta 0.25, lambda 0.9, H 8 (effective depth 2.1449);
+  100 full-batch Adam updates per objective, learning rate 0.12.
+- No fixed numerical/categorical gamma: use only the reference features
+  and the candidate vertical support. Calibrate mean row entropy halfway
+  between uniform-row entropy and the nearest-distance (tie-aware) entropy.
+  The grouped kernel has a numerical stability cap; achieved and target
+  entropy, all bandwidths, and effective neighbor counts are reported even
+  where the target is unreachable under that cap.
+- Nominal and numeric/ordinal columns with at most 128 distinct training
+  values use exact grouped complete vertical kernels (no Delta). Other
+  numeric columns use the rank band with Delta 32. Grouping does not turn
+  a numeric metric into a nominal metric. Missing values and origin
+  exclusion use the same exact contracts.
+- Freeze a common temperature for both losses at the class-balanced 75th
+  percentile of absolute normalized JS true-class margins under the
+  initial uniform policy (floor 1e-8). No held-out labels enter calibration.
+- Keep the same matched empirical baselines; CatBoost and XGBoost run once
+  on the frozen input. The final collector verifies all ten reference and
+  held-out data identities and all 100 updates for both objectives.
+- Grouped shared-policy horizontal products and adjoints are mathematically
+  equivalent to the original dense operators; tests compare the forward
+  laws and VJP, including missing features and ordered values.
+
+**Continuation:** A GitHub-hosted job cannot run indefinitely. Each active
+job works for up to approximately five hours, then uploads an atomic
+checkpoint (including a partially processed origin range within a forward
+or backward pass, the full-batch gradient accumulator, the current policy,
+Adam moments, RNG-independent data identities, temperature and history).
+The next run only schedules incomplete objectives, with a consolidated
+checkpoint for completed tasks. There is no total training time budget,
+and no validation-selected stopping rule. The workflow dispatches the next
+segment automatically by default; automatic continuation is opt-out at
+initial dispatch. If a job fails, fix the failure or use GitHub's rerun
+failed jobs option rather than dispatching a fresh experiment. If automatic
+dispatch is blocked by repository settings, manually dispatch with the
+original run ID, the latest successful incomplete checkpoint run ID, and
+the frozen source commit from its status artifact. The workflow refuses
+mismatched data, code/config or a previous segment with no progress.
+The `E14-calibrated-status` artifact records each objective's phase, step
+and origin cursor; **only a complete status** and `E14-calibrated-data`
+mean the full experiment has finished. The matched boosting artifact
+`E14-calibrated-boosting` lives on the initial run. Adult may require
+multiple continuation runs; no duration or convergence improvement is
+guaranteed.
+
+The report includes `bandwidth_calibration.csv` and
+`temperature_calibration.csv` alongside the usual paths, endpoint metrics,
+confusion/margin matrices, gradients and verified per-pair shards.

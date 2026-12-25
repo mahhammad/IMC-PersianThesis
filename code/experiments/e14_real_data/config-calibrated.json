@@ -1,0 +1,16 @@
+{
+  "walk": {"beta": 0.25, "lambda": 0.9, "horizon": 8},
+  "train": {"updates": 100, "learning_rate": 0.12},
+  "seeds": [20261102, 20261103, 20261104],
+  "batch_size": 16,
+  "validation_fraction": 0.20,
+  "delta": 32,
+  "datasets": ["credit", "car", "student", "adult"],
+  "calibrated": {
+    "entropy_fraction": 0.5,
+    "max_grouped_levels": 128,
+    "temperature_quantile": 0.75,
+    "temperature_floor": 1e-8,
+    "origin_chunk": 128
+  }
+}

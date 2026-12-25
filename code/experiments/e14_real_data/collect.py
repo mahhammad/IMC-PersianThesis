@@ -106,6 +106,8 @@ def collect(root,config,out,*,partial=False):
         if not plan:
             raise ValueError("no finished shards")
     found=validate(root,config,plan)
+    if "calibrated" in cfg and any(shard["selected_step"] != settings["updates"] for shard,_,_ in found.values()):
+        raise ValueError("calibrated experiment requires all planned updates")
     out.mkdir(parents=True,exist_ok=True)
     endpoints,per_class,features,trajectory,timing,quantiles,cells=[],[],[],[],[],[],[]
     pools=defaultdict(list)

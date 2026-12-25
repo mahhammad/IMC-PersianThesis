@@ -19,7 +19,7 @@ from imc.reporting import write_manifest,write_json
 from imc.training import js_objective
 from imc.training.optimizer import Adam
 from imc.training.shared import compute_training_step
-from imc.training.config import load_seeded_protocol
+from imc.training.config import load_seeded_protocol, validate_training_protocol
 from imc.walk import ExactWalk
 from imc.walk.gradient import training_vjp
 from data import DATASETS,split_dataset
@@ -30,12 +30,26 @@ EXPERIMENT=HERE.name
 
 
 def protocol(path):
-    params,settings,seeds,batch=load_seeded_protocol(path)
     config=json.loads(Path(path).read_text())
+    if "calibrated" in config:
+        nominal={**config, "train":{**config["train"],"temperature":config["calibrated"]["temperature_floor"]}}
+        params,settings,batch=validate_training_protocol(nominal)
+        seeds=config["seeds"]
+        if len(seeds)<2 or len(set(seeds))!=len(seeds) or any(type(s) is not int or s<0 for s in seeds):
+            raise ValueError("invalid seeds")
+    else:
+        params,settings,seeds,batch=load_seeded_protocol(path)
     if set(config["datasets"])!=set(DATASETS):
         raise ValueError("unexpected dataset protocol")
     if not 0<config["validation_fraction"]<1:
         raise ValueError("invalid validation fraction")
+    if "calibrated" in config:
+        c=config["calibrated"]
+        if (not 0<c["entropy_fraction"]<1 or not 0<c["temperature_quantile"]<1
+                or not c["temperature_floor"]>0 or c["max_grouped_levels"]<2
+                or c["origin_chunk"]<1 or config["delta"]<=3):
+            raise ValueError("invalid calibration protocol")
+        return config,params,settings,seeds,batch
     for key in ("numeric_gamma","categorical_gamma","budget_seconds"):
         if not np.isfinite(config[key]) or config[key]<=0:
             raise ValueError(f"invalid {key}")
@@ -46,7 +60,8 @@ def protocol(path):
 
 def matrix(cfg,seeds):
     return [{"dataset":d,"variant":v,"seed":s} for d in cfg["datasets"]
-            for v in (("nominal","ordinal") if d=="car" else ("main",))
+            for v in (("ordinal",) if "calibrated" in cfg and d=="car" else
+                      ("nominal","ordinal") if d=="car" else ("main",))
             for s in (seeds[:1] if d=="adult" else seeds)]
 
 
@@ -233,6 +248,8 @@ def main():
         return
     if {"dataset":a.dataset,"variant":a.variant,"seed":a.seed} not in plan or not a.out or not a.data_dir or a.workers<1:
         parser.error("dataset, variant, configured seed, data-dir, positive workers and out are required")
+    if "calibrated" in cfg:
+        parser.error("use resume.py to train the calibrated protocol")
     spec=DATASETS[a.dataset]
     test=(a.data_dir/spec.test_file).read_bytes() if spec.test_file else None
     if a.dataset=="adult":

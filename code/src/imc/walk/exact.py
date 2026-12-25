@@ -6,7 +6,8 @@ import numpy as np
 from imc.graph.feature_graph import FeatureGraph
 from imc.graph.sparse_feature_graph import SparseFeatureGraph
 from imc.numerics import feature_matrix
-from imc.policy import FeaturePolicy
+from imc.policy import FeaturePolicy, SharedPolicy
+from imc.walk.shared_horizontal import SharedHorizontal
 
 
 class ExactWalk:
@@ -17,7 +18,7 @@ class ExactWalk:
     The returned array contains label distributions at every requested step.
     """
 
-    def __init__(self, graph: FeatureGraph | SparseFeatureGraph, labels: np.ndarray, n_classes: int):
+    def __init__(self, graph: FeatureGraph | SparseFeatureGraph, labels: np.ndarray, n_classes: int, *, packed_shared: bool = False):
         labels = np.asarray(labels)
         if (type(n_classes) is not int or n_classes < 2
                 or labels.shape != (graph.n,)
@@ -30,6 +31,7 @@ class ExactWalk:
         self.labels = np.eye(n_classes)[labels]
         self.labels.setflags(write=False)
         self._query_cache = None
+        self.packed_shared = packed_shared
 
     @staticmethod
     def _checked_policy(p, mask: np.ndarray) -> np.ndarray:
@@ -46,6 +48,11 @@ class ExactWalk:
             policy.intermediate(g.available),
             np.broadcast_to(g.available[:, None, :], (g.n, g.d, g.d))
         )
+
+    def _training_middle(self, policy):
+        if self.packed_shared and isinstance(policy, SharedPolicy):
+            return SharedHorizontal(self, policy)
+        return self._middle(policy)
 
     @staticmethod
     def _check_sizes(horizon: int, batch_size: int) -> None:
@@ -68,7 +75,8 @@ class ExactWalk:
             if feature_output is not None:
                 feature_output[t] = state.sum(axis=1)
             if t + 1 < horizon:
-                selected = np.einsum("mja,jab->mjb", state, middle, optimize=True)
+                selected = (middle.forward(state) if isinstance(middle, SharedHorizontal) else
+                            np.einsum("mja,jab->mjb", state, middle, optimize=True))
                 state = g.advance(selected, origins, normalizers)
         return distributions
 
@@ -85,7 +93,7 @@ class ExactWalk:
         if (ids.ndim != 1 or not len(ids) or not np.issubdtype(ids.dtype, np.integer)
                 or np.any((ids < 0) | (ids >= g.n))):
             raise ValueError("invalid origin indices")
-        middle = self._middle(policy)
+        middle = self._training_middle(policy)
         starts = self._checked_policy(policy.start(g.available), g.available)
         result = np.empty((horizon, len(ids), self.n_classes))
         features = np.empty((horizon, len(ids), g.d)) if return_features else None
@@ -147,7 +155,7 @@ class ExactWalk:
             raise ValueError("queries require at least one observed feature")
         middle = self._middle(policy)
         starts = self._checked_policy(policy.start(available), available)
-        if isinstance(g,SparseFeatureGraph) and g.categorical:
+        if isinstance(g,SparseFeatureGraph) and g.grouped:
             return self._compact_query_steps(queries,middle,starts,horizon,return_features)
         result = np.empty((horizon, len(queries), self.n_classes))
         features = np.empty((horizon, len(queries), g.d)) if return_features else None
