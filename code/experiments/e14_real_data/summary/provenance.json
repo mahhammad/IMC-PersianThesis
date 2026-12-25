@@ -1,0 +1,228 @@
+{
+  "imc_run_id": "51667069560",
+  "imc_commit": "5bf938df5b411ec9075b54a202135ecb9378e4ee",
+  "boosting_commit": "2a6919b33a122ee9023aa618698b12ba284b526c",
+  "config_sha256": "d9438b49721b2d62559fc5309fa584e952f37adf0f890bbea3b84343771ab5bc",
+  "matched_data_identities": 13,
+  "pairs": [
+    {
+      "dataset": "adult",
+      "variant": "main",
+      "seed": 20261102,
+      "selected_step": 0,
+      "fingerprints": {
+        "train": "62db0c0ced48d57b8cbdd6b9380110ca4a6e9891b1df1ad43fbdd25d514f2443",
+        "validation": "a16bdf42e4aed3f5f60495263a869969c1da860c7366b40bb68720976a2bbe71"
+      }
+    },
+    {
+      "dataset": "car",
+      "variant": "nominal",
+      "seed": 20261102,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "8b154ca2088a044108a096cb5dba0ce0dcf0917bdfaedeadb71cd1030e37a1c0",
+        "validation": "33a029e2515437c3e6fc34b75fb0c10a5b316f1e4cdba90e2a3d947ea71a6263"
+      }
+    },
+    {
+      "dataset": "car",
+      "variant": "nominal",
+      "seed": 20261103,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "b0699ec1d4e779c6f7c32f0dc85be56ba548328f70c812549f8b0e73763ddea1",
+        "validation": "a11f1e3d1a4a517bcd77d7437c7728cfdbece915bc704a6929aa9049bc9ad54a"
+      }
+    },
+    {
+      "dataset": "car",
+      "variant": "nominal",
+      "seed": 20261104,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "0294222e3e1cb9c1bab34fd7837c9cda3bb7ee740f7f9bbfdc423af38c44ed5c",
+        "validation": "3f9843d562e619dd2d39bd255d8f4a44f8f1be1dec55bd5e71d611dd6a34b591"
+      }
+    },
+    {
+      "dataset": "car",
+      "variant": "ordinal",
+      "seed": 20261102,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "ed9b92acc772c4969cd75af15ad0481b21eb43e84e0524d7bf0eb70536c385e2",
+        "validation": "13a740d90b9670aac2aec4871a6b34c2926f5ffe2949aed7d217ecc90839d16a"
+      }
+    },
+    {
+      "dataset": "car",
+      "variant": "ordinal",
+      "seed": 20261103,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "56d37650234fa3eb2bdf9283d5a951294f3a4d47fde758935f69dbeca0f2a46e",
+        "validation": "31b96b520f7a52bfa02f36bc3db6abfd3b2fa6ea7dadd413401fde87bce74581"
+      }
+    },
+    {
+      "dataset": "car",
+      "variant": "ordinal",
+      "seed": 20261104,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "69d19d98b2ec78c2d39047307c23fcfc6863340e8a5a1bea8817da4f5bc6252e",
+        "validation": "7a79431227d7818096de6f36f3240d88ae47bc6b1e6b1e3f9276d5b70b374c0d"
+      }
+    },
+    {
+      "dataset": "credit",
+      "variant": "main",
+      "seed": 20261102,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "deb91992e445c527c93bc613636e526b93720239df21bd415d56ab021084d5a1",
+        "validation": "dd0ae9bf91f65c8b30ba817c13317ce793cd38669f87bfb30a4627cf3b2fd2d4"
+      }
+    },
+    {
+      "dataset": "credit",
+      "variant": "main",
+      "seed": 20261103,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "be3d92abdb4489203f5dda8bac188e28b704c2e275e519c90d7244a2d01621d2",
+        "validation": "eda9b5748131cc6e16cd4fad55779de6b4ef32cf92cd4c1821d6dc8c29437d7b"
+      }
+    },
+    {
+      "dataset": "credit",
+      "variant": "main",
+      "seed": 20261104,
+      "selected_step": 100,
+      "fingerprints": {
+        "train": "b461c4d33d63809f4090c6528f49d745036ad8c2cac6d1f6facf9d2970b602a3",
+        "validation": "231cd06838e902d63aaca296555d7947d6a895244c95b93f8847295b2ca5e1d1"
+      }
+    },
+    {
+      "dataset": "student",
+      "variant": "main",
+      "seed": 20261102,
+      "selected_step": 8,
+      "fingerprints": {
+        "train": "4f1d78e6f525c4190f05c3fb46ce49044801003244224e98611bd871e3b71363",
+        "validation": "1c83cd4b72d58ee0830e691f6a38763621b15879425978f240d55cc8e8f0035f"
+      }
+    },
+    {
+      "dataset": "student",
+      "variant": "main",
+      "seed": 20261103,
+      "selected_step": 8,
+      "fingerprints": {
+        "train": "f849fe36a0ce9ffc45b54649000271fe11380879776c5f31f6c37f16e4263eb1",
+        "validation": "a5e9f2406032163ab7cd787741ff02cf2c819a299d734092908f7cfe3246a73d"
+      }
+    },
+    {
+      "dataset": "student",
+      "variant": "main",
+      "seed": 20261104,
+      "selected_step": 5,
+      "fingerprints": {
+        "train": "0bc70c0e7682c879df66d409b82a82e213f82d39f18b840c9fae98cd464ab5f4",
+        "validation": "0e81515ecd2c845741231f232c9de7580219ca4cf3290d6fc587237831f43833"
+      }
+    }
+  ],
+  "imc_source_manifest": {
+    "experiment_id": "e14_real_data",
+    "seed": 20261102,
+    "config_sha256": "d9438b49721b2d62559fc5309fa584e952f37adf0f890bbea3b84343771ab5bc",
+    "commit": "5bf938df5b411ec9075b54a202135ecb9378e4ee",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "complete": true,
+    "historical_test_accessed": true,
+    "artifacts": {
+      "adult_main_confusion_train.tex": "baff0e9adc627f48325d5866bc491892d1afc6aa2bae9a92b80ff7f9f38c1d4f",
+      "adult_main_confusion_validation.tex": "be2c6eb4b5583da56d97c25779757c31dc054be32aaad07fc9cacb997beb68d4",
+      "adult_main_margin_cdf.tex": "75b4d00c810bfea14af2f59231d4399f5c7036cc6c5d1f41835f2bedd056c6ff",
+      "aggregate.csv": "b5524732dbdc2d18545f3d12331d215ca099c5eb5f04226023a69d05ca5e5f66",
+      "car_nominal_accuracy.tex": "79955b1d445c31e1db93006781d87c561437d4c78df826195c0bb99f0409fecf",
+      "car_nominal_confusion_train.tex": "1d8fc9c314a876634ce065a3f9fd8944be1374bc30efa3c154c69a39565515ab",
+      "car_nominal_confusion_validation.tex": "b1ac958f66d9e8a12be08378497e9fc867f582b0770b4e366571aa6d32657c30",
+      "car_nominal_gradient.tex": "f4f899481011ae2fd79aebb4a52291c0939af049392fac68cc6c304547995317",
+      "car_nominal_margin_cdf.tex": "9164fd7c0af9104b08e4d92f793f64aeb25ad4b1b60580a6e556c297bb51580d",
+      "car_ordinal_accuracy.tex": "b571a581f86f12cb6bc4eb75d2586adb5a0965d746833c539894f858f0084399",
+      "car_ordinal_confusion_train.tex": "ab09855184cbeb7ddfa6cc7bdbb9cb0e649c8092b2256faccb6768c8dddf0fdf",
+      "car_ordinal_confusion_validation.tex": "5afe33a1476953163bc5f6406aed231ae44f7e4c12dec2fb1ce541b310e4553f",
+      "car_ordinal_gradient.tex": "7248c61e46ea581eadc2bd63260ae3dece5645045bdd92255331c7206ed0ae2d",
+      "car_ordinal_margin_cdf.tex": "2a6f9481eaed3308e8354bb603d37ec6aa81c36adc6c6de9e7c759c085d842fb",
+      "confusion_cells.csv": "08e567db72ca276dc87fb897caff0d94e45b2e98f2fe3a512a3ea5fa3c10e1e9",
+      "coverage.json": "5dacd57e9becbb8200885471c154de0b6239eaa3d30428cc768335e4d54af291",
+      "credit_main_accuracy.tex": "72de49a9112a6d4fcd7b5e5c49b8f2f8609d49a3bd8ce9904eb6a726fea2a202",
+      "credit_main_confusion_train.tex": "675d7f3dfd078fc3417dcac4371458b8a57e0cbe2a35b209af3cccb93ec4f3f5",
+      "credit_main_confusion_validation.tex": "d7c35b910bd49e0c63248f5bed60ce107b3af8423857e293dcfe73817b3ccb71",
+      "credit_main_gradient.tex": "4bcd6eeaeea7af9c236c2dbb013b82c35136bfda254c298f3a671cbaa5170681",
+      "credit_main_margin_cdf.tex": "df5fba46dc2330e7d0ea354382b020bd020bd38514f87be91fcb9ebded87785f",
+      "endpoints.csv": "0f0a4b40e01c016a660d2688f891d3734fce231a7d210117be361fe182b8eff3",
+      "feature_shares.csv": "0881a9050d946fdf60e1768f6dd3c1ddd13cf5e2b80c2a0e0bd958887ee9d966",
+      "margin_quantiles.csv": "a9f2bacec62ca12f74eaf49047a3b8c5f4b243b649392a8af9d12dfd2fa4a08e",
+      "per_class.csv": "58bc0303858057bd3296953134c1570754a105faed44189540131919f501336c",
+      "shards/adult-main-20261102/shard.json": "4f94fc6573f0a08887ac24f871eee54cedc7f2da0257997d2429140f90e95a9a",
+      "shards/adult-main-20261102/snapshots.npz": "7e9d4af61a6c7c7f862ce9c77bcdd7b6cee29be2d6e77d100cb082419e216715",
+      "shards/car-nominal-20261102/shard.json": "5313e219eff3bbc087061f5a68201a00b0bf70f0009524c44b4bca7527c96da6",
+      "shards/car-nominal-20261102/snapshots.npz": "d1dd5f3cff8c752978efa2c7dca3b54e7b51860943fba0d0d99249a2ff6846e7",
+      "shards/car-nominal-20261103/shard.json": "6165b0221514972f98217f3b5d54d58668e5ae743313f84a7c25dcc7771e5653",
+      "shards/car-nominal-20261103/snapshots.npz": "962bf7add33c321dba166aa3ee19f35aca8f792de6171037925167cbab8822ca",
+      "shards/car-nominal-20261104/shard.json": "4d214f7cd7c85080008b33b704019a455bd5bf7b840bed68a0d9b90e137dcbea",
+      "shards/car-nominal-20261104/snapshots.npz": "09271fd6a7e22da47c79e3f1f79cf3cb019b7d70bda7ea46da2aac40dffbc13f",
+      "shards/car-ordinal-20261102/shard.json": "fe786729ed3336e52917dfa4a2ae3eaa1623946ca72744f6cb24046f0e0f1a6b",
+      "shards/car-ordinal-20261102/snapshots.npz": "7824ddb18e95ba519d822bb514f225cd920d64b88fba1c8e2f184259937daf0f",
+      "shards/car-ordinal-20261103/shard.json": "3c37e6cb5724a36fc2220942b1c8c7d6881e5fec17c8e04484b841b52df8a991",
+      "shards/car-ordinal-20261103/snapshots.npz": "43ace01f06e8c3d8945a2ba6459dae7b3da58651d527dbff5aa3af9383b6b196",
+      "shards/car-ordinal-20261104/shard.json": "e296856a1d42495278335bcebe5e99532ca83591b09cee7661bdb3cfc4e44a01",
+      "shards/car-ordinal-20261104/snapshots.npz": "a3882afda1b6bd8371d269e2c89e459383adc0e05220adcf3b3944dfc5cd3dc3",
+      "shards/credit-main-20261102/shard.json": "f12925df00c50bb7627e6eeb30652ec5136b11cd8a9b70bdb1bcec482b461e1d",
+      "shards/credit-main-20261102/snapshots.npz": "23f228785e7dec3873cb64348b6e6606957f70dc4445350c3f7b003264a8c9d4",
+      "shards/credit-main-20261103/shard.json": "a46471e7e8ffafdad65dce1558e9f254d52a6bedbb900e0db3454f7ea19c7e1d",
+      "shards/credit-main-20261103/snapshots.npz": "740b8924890ea05217b6b69d8a19d68413455388789441c1dc96059d3ad57109",
+      "shards/credit-main-20261104/shard.json": "6c4d6a8d7807140077da8cdbecb2bf5311006be7c7557bdeaa60fdbc6ce6d2d9",
+      "shards/credit-main-20261104/snapshots.npz": "1e5d75ef322e1d5f986e2d2b331d3e00928612b1eed151dd98bf2f21c127067e",
+      "shards/student-main-20261102/shard.json": "950e911ad2fa02ddb36c4410c2d36ebb948b190a18b312585f0f778e8616f853",
+      "shards/student-main-20261102/snapshots.npz": "c3d13445239e81df0b34f3bdea9086802c116073090add5e501c0fabf34b619c",
+      "shards/student-main-20261103/shard.json": "6ba7f23f1e5995389aabc3c1752aa92b64460b7ef380b2df3213b5962092516e",
+      "shards/student-main-20261103/snapshots.npz": "b2142117d67677dc7c50e81ce401bdfd8dca5d29395b6853adce8511afc66de2",
+      "shards/student-main-20261104/shard.json": "53010ac0314bddefcef007556bc8a4d67552b71d5727c2f2b6bb75711ce48ffd",
+      "shards/student-main-20261104/snapshots.npz": "b39b0cac381de5455f4f7413988164c1cbdaaec9a2e70f52ee865473976c4fc8",
+      "student_main_accuracy.tex": "e6550b13dd6a3b13cc9ff1a1d748d2052dfbcd554b1868a5dd9fe6dc6659b0e7",
+      "student_main_confusion_train.tex": "dea0788a35f65af2d82ed4ef5a98c6c5d95f5ac0a683f9cf36b716b197adaae0",
+      "student_main_confusion_validation.tex": "a8a4e534ca2d4d82e58bf63df49d5fd4416eea6604a62af0916de48b8ef8ded0",
+      "student_main_gradient.tex": "c910b97cba51efbb5029e3df1313c1fcabb6495c3894ffd6017ad63077d31213",
+      "student_main_margin_cdf.tex": "28fe455ca71a662c64adba67810d7a56b3f2531bc7623c692b06c14251824e4e",
+      "timing.csv": "7dd96a460d162713dfe580c23f6d9e493f7ba0c61beb11c089147ff07ab5eb79",
+      "trajectory.csv": "b898d2cd4f19b5a7034d3e4fa297fa96a4cd794aaf783968b2ac519d3cfe6378"
+    }
+  },
+  "boosting_source_manifest": {
+    "experiment_id": "e14_boosting",
+    "seed": 20261102,
+    "config_sha256": "d9438b49721b2d62559fc5309fa584e952f37adf0f890bbea3b84343771ab5bc",
+    "commit": "2a6919b33a122ee9023aa618698b12ba284b526c",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "source_run_id": "51667069560",
+    "catboost": "1.2.10",
+    "xgboost": "3.1.3",
+    "iterations": 500,
+    "artifacts": {
+      "aggregate.csv": "779ac05e89b262b85463dfbebb67bc00e6b6f1517d8a7f07fac171439197516a",
+      "confusion_cells.csv": "5b920602a95f9df4ff4912eaabe2b9b9a3bbb5b92d60d45d8d33aee762eb7134",
+      "endpoints.csv": "dd2ebf976e2f817711f562492aef3c2983dcdfba5ec8a87ea3f5e7b7c2356f1d",
+      "metrics.json": "fd4842c76fd98089f0dcbd5a91e0f7ebb1358dac6bbd21f1f818988e0be67a2b",
+      "per_class.csv": "c06a09db37261a98f1b2f5bc7e88da9efa58050fe7d132a5bfc4259421f0407b"
+    }
+  }
+}

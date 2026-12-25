@@ -92,3 +92,24 @@ The output includes per-class metrics, confusion counts, aggregate metrics
 and original data split fingerprints to verify the match with IMC artifacts.
 The model packages are isolated from the IMC workflow requirements, and
 the CPU-only XGBoost distribution avoids unnecessary GPU packages.
+
+### Thesis report
+
+The manuscript in `tex/chapter4/section4_11` uses the completed
+[IMC run 51667069560](https://github.com/mahhammad/IMC-PersianThesis/actions/runs/51667069560)
+and [boosting run 51737616076](https://github.com/mahhammad/IMC-PersianThesis/actions/runs/51737616076).
+Download and extract `E14-real-data` and `E14-boosting` into separate directories,
+then regenerate tables and selected figures, checking all artifact hashes and
+the 13 complete dataset identities:
+
+```bash
+python code/experiments/e14_real_data/report.py \
+  --imc results/e14_real_data --boosting results/e14_boosting \
+  --out tex/chapter4/section4_11 \
+  --summary code/experiments/e14_real_data/summary \
+  --source-run-id 51667069560
+```
+
+The compact original summaries and provenance are committed without raw input
+data or per-origin snapshots. See the time-budget limitations in the manuscript:
+the Student shards finished at steps 8, 8, and 5, and Adult at step 0 only.
