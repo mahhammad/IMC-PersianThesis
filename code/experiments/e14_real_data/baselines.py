@@ -51,6 +51,14 @@ def predictions(train, y, validation, categorical, seed, k):
         result["majority"][split] = np.full(len(x), counts.argmax(), dtype=int)
         result["naive_bayes_map"][split] = (scores+np.log(prior)).argmax(axis=1)
         result["naive_bayes_balanced"][split] = scores.argmax(axis=1)
+    result.update(sklearn_predictions(train,y,validation,categorical,seed))
+    return result
+
+
+def sklearn_predictions(train,y,validation,categorical,seed,methods=None):
+    """Fit only the predeclared scikit-learn comparators requested by the caller."""
+    splits={"train":train,"validation":validation}
+    result={}
     numeric = [a for a in range(train.shape[1]) if a not in categorical]
     for name, model in (
         ("logistic", LogisticRegression(C=1., max_iter=1000, random_state=seed)),
@@ -60,6 +68,9 @@ def predictions(train, y, validation, categorical, seed, k):
         ("random_forest_balanced", RandomForestClassifier(n_estimators=200, class_weight="balanced",
                                                 random_state=seed, n_jobs=1)),
     ):
+        if methods is not None and name not in methods:
+            continue
+        result[name]={}
         steps = []
         if numeric:
             steps.append(("numeric", SimpleImputer(strategy="median", add_indicator=True), numeric))

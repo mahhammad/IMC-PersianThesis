@@ -8,7 +8,7 @@ import io
 from pathlib import Path
 from urllib.request import urlopen
 import numpy as np
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, train_test_split
 from imc.graph.feature_graph import validate_reference_mask
 from imc.reporting import array_fingerprint
 
@@ -101,20 +101,39 @@ def fetch_all(directory: Path, keys=None):
             parse(dest.read_bytes(),spec,test=test)
 
 
-def split_dataset(raw,spec,seed,validation_fraction,*,test_raw=None,ordinal=False):
+def split_dataset(raw,spec,seed,validation_fraction,*,test_raw=None,ordinal=False,
+                  classes=None,fold=None,n_splits=4):
+    """Prepare official or predeclared stratified folds, fitting scales on training."""
     tokens,y,missing = parse(raw,spec)
+    labels = tuple(spec.labels if classes is None else classes)
+    if len(labels)<2 or len(set(labels))!=len(labels) or not set(labels)<=set(spec.labels):
+        raise ValueError("invalid class subset")
     if spec.test_file:
         if test_raw is None:
             raise ValueError("official Adult test file required")
         tx,ty,tm = parse(test_raw,spec,test=True)
-        tr,va = np.arange(len(y)),np.arange(len(y),len(y)+len(ty))
+        official_train = np.arange(len(y))
+        official_test = np.arange(len(y),len(y)+len(ty))
         tokens,y,missing = np.concatenate((tokens,tx)),np.concatenate((y,ty)),np.concatenate((missing,tm))
+    elif test_raw is not None:
+        raise ValueError("unexpected external test file")
+    selected = np.flatnonzero(np.isin(y,[spec.labels.index(c) for c in labels]))
+    if classes is not None:
+        label_map = np.full(len(spec.labels),-1,dtype=int)
+        for i,c in enumerate(labels):
+            label_map[spec.labels.index(c)] = i
+        y = label_map[y]
+    if fold is not None:
+        if type(fold) is not int or type(n_splits) is not int or not 0<=fold<n_splits or n_splits<2:
+            raise ValueError("invalid cross-validation fold")
+        cv=StratifiedKFold(n_splits=n_splits,shuffle=True,random_state=seed)
+        ti,vi=list(cv.split(selected,y[selected]))[fold]
+        tr,va=selected[ti],selected[vi]
+    elif spec.test_file:
+        tr,va=np.intersect1d(selected,official_train),np.intersect1d(selected,official_test)
     else:
-        if test_raw is not None:
-            raise ValueError("unexpected external test file")
-        tr,va = train_test_split(np.arange(len(y)),test_size=validation_fraction,
-                                 random_state=seed,stratify=y)
-        tr,va = np.sort(tr),np.sort(va)
+        tr,va=train_test_split(selected,test_size=validation_fraction,random_state=seed,stratify=y[selected])
+    tr,va=np.sort(tr),np.sort(va)
     if missing.all(axis=1).any():
         raise ValueError("all-missing record requires an explicit protocol decision")
     if ordinal and spec.file!="car.data":
@@ -145,7 +164,7 @@ def split_dataset(raw,spec,seed,validation_fraction,*,test_raw=None,ordinal=Fals
             z[obs_va,a] = (tokens[obs_va,a].astype(float)-mu)/sd
             scales[str(a)] = {"mean":mu,"scale":sd}
     validate_reference_mask(np.isfinite(z[tr]))
-    k = len(spec.labels)
+    k = len(labels)
     for ix in (tr,va):
         if set(y[ix])!=set(range(k)):
             raise ValueError("all classes required in both splits")
@@ -153,14 +172,17 @@ def split_dataset(raw,spec,seed,validation_fraction,*,test_raw=None,ordinal=Fals
         "source_url": spec.url,"source_test_url":spec.test_url,"source_doi":spec.doi,
         "license":"CC BY 4.0","source_sha256":hashlib.sha256(raw).hexdigest(),
         "test_sha256":hashlib.sha256(test_raw).hexdigest() if test_raw is not None else None,
-        "source_rows":spec.rows+spec.test_rows,"classes":list(spec.labels),
+        "source_rows":spec.rows+spec.test_rows,"classes":list(labels),
         "categorical":list(categorical),"ordinal":ordinal,"numeric_scale":scales,
-        "category_vocabulary":vocab,"official_split":bool(spec.test_file),
+        "category_vocabulary":vocab,"official_split":bool(spec.test_file and fold is None),
         "split_indices":{"train":tr.tolist(),"validation":va.tolist()},
         "class_counts":{s:np.bincount(y[ix],minlength=k).tolist() for s,ix in (("train",tr),("validation",va))},
         "missing_counts":{s:missing[ix].sum(axis=0).tolist() for s,ix in (("train",tr),("validation",va))},
         "fingerprints":{s:array_fingerprint(z[ix],np.isfinite(z[ix]),y[ix]) for s,ix in (("train",tr),("validation",va))},
     }
+    if classes is not None or fold is not None:
+        meta.update(selected_rows=len(selected),class_subset=list(labels),cv_fold=fold,
+                    cv_n_splits=n_splits if fold is not None else None,cv_seed=seed)
     return z[tr],y[tr],z[va],y[va],meta
 
 

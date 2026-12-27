@@ -16,7 +16,57 @@ Adult: Becker and Kohavi (1996). Source URLs and SHA-256 are recorded.
 No source data are committed. These are historical classification
 benchmarks, not recommendations for deploying decision systems.
 
-## Protocol
+## Final thesis protocol (E14-final)
+
+Use the manual **E14 - Final public-data evaluation** workflow. This is the
+reporting protocol; the experiments and workflows below are retained as
+historical runs and should not be mixed into the final tables.
+
+| Dataset | Evaluation | Classes | Training size | Evaluation size |
+| --- | --- | ---: | ---: | ---: |
+| Credit | Four stratified folds | 2 | 517–518 | 172–173 |
+| Car | Four stratified folds; ordinal features only | 4 | 1,296 | 432 |
+| Student | Four stratified folds; exclude Enrolled (1,421 Dropout, 2,209 Graduate) | 2 | 2,722–2,723 | 907–908 |
+| Adult | Official split (all original rows) | 2 | 32,561 | 16,281 |
+
+- Fixed shared score matrix, uniform initialization, 100 full-batch Adam
+  updates at learning rate 0.12 for each of Sigmoid-JS and Softplus-JS.
+  Credit, Car and Student retain the calibrated E14 walk (`H=8`, beta=0.25,
+  lambda=0.9). Adult is limited to fixed-length one- and two-hop walks
+  (`H=1`, beta=1, lambda=1; `H=2`, beta=0, lambda=0.5). Both include
+  the matching uniform baseline. Only the initial row is trainable at H=1.
+- Graph bandwidths and loss temperature are calibrated from training alone
+  using the existing E14 calibration. Numeric preprocessing is fitted on
+  training only; missing values use the existing mask. Each limited-support
+  feature is grouped exactly; other numeric graphs retain the declared
+  rank-band sparsification (`Delta=32`). The Adult short-walk implementation
+  precomputes the exact first- and second-hop contractions and their VJP;
+  it preserves origin exclusion and checks against the existing walk engine.
+- Reference models: logistic regression, CatBoost, XGBoost, each with and
+  without class balancing. Use the fixed existing E14 settings (logistic
+  C=1; boosting 500 iterations, depth 6, learning rate 0.05). No outer-fold
+  hyperparameter search, early stopping, test-selected checkpoint or Bayes
+  surrogate. These fixed-setting comparisons are not claims of individually
+  optimized state-of-the-art performance.
+- Every method uses the same rows within a fold. Student objectives run in
+  separate jobs to avoid a combined-job time limit; all final endpoints must
+  reach exactly step 100. No elapsed-time stopping rule is used. Hosted-runner
+  duration is not guaranteed. The workflow is manual only.
+- The collector checks provenance, fold identity, complete task and endpoint
+  coverage, and exactly-once out-of-fold evaluation. Report files include
+  train/evaluation accuracy and balanced accuracy (mean and sample SD across
+  folds), confusion counts and signed geometric-margin means in separate
+  files, margin quantiles, class centers, train loss/gradient/accuracy paths,
+  calibration, timing and short-walk parity checks. Test confusion counts
+  pool held-out predictions; pooled train counts repeat samples across folds.
+  The official Adult partition has one result, not a fold SD. TeX row
+  fragments are generated only after all jobs pass.
+
+The final workflow does not modify the manuscript. Incorporate the verified
+`E14-final-report` artifact into section 4.11 after the manual run finishes.
+
+
+## Historical protocol
 
 - Credit, Car and Student: three fixed, stratified 80/20 splits. Car has
   two matched metric variants, with class labels and row indices identical.
