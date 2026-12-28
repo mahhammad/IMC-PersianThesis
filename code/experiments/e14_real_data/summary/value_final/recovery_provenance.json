@@ -1,0 +1,181 @@
+{
+  "origin": "local measured value-conditioned runs; references from verified paired artifacts",
+  "source_commit": null,
+  "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+  "config_sha256": "a7b833f74966a0b3e733d094fb6e5f50c1ee3446aa43912b1baf18b1e5cefe10",
+  "folds": [
+    {
+      "dataset": "credit",
+      "fold": 0,
+      "local_result_sha256": "404ed9024b4451ebe595b852467a32528bb401f59e6139e6cba81e909c2839a4",
+      "reference_zip_sha256": "669f408e34afc720e93ab2175bba0dec7061bc5ae388e2869c7aeeaae3f11428",
+      "reference_shard_sha256": "b8dc6a6f4d3ebd7cef9d81273d219ff4ec0603d51e08b172d1470c13932bc7c6",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "1f88b5ea667eaf19c54818826a770441ad60661f2ffeb2fdeceabe8739058e88",
+        "validation": "6ad97421482d0c50b9f3412f2e37e652343448b66cf3fb3a196ceebf468f78bb"
+      }
+    },
+    {
+      "dataset": "credit",
+      "fold": 1,
+      "local_result_sha256": "43f395ec39bb024732abd3d19119c59ba9ba9b36010c691bea9229445e9bad22",
+      "reference_zip_sha256": "536e73e76812cabde9a4570db26fe93bcbbb0996434637118af0bde2bcb9d6b0",
+      "reference_shard_sha256": "98911c6a91d65007cc2abfd11014bef7cafcbe3726f6fe1be92d1b2c4e44d374",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "945e753ae88bb08283e372f4831140da4b69008ea6e044ccc9401f8264afa9f8",
+        "validation": "c85a2b62aa071429308773ccab8fff431dd6f6e74efc9c3ece8eb4214fd14f66"
+      }
+    },
+    {
+      "dataset": "credit",
+      "fold": 2,
+      "local_result_sha256": "a8819d8383450f720d6ab96ff0de724e4c6fc79d354f8d828ec8f44ef5144c71",
+      "reference_zip_sha256": "c17a0cab1c148615a50511e5db8003cbbc2a354568943861a87aaa0bc50833ce",
+      "reference_shard_sha256": "fc90a3bb2dd6f186e341d30c2cfd89e1c56f1125b37f773a7228e7944154fb0d",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "218738333accf1883cfbd733086aa31c27f22c4a91bc23b40145d396a0d0e9e8",
+        "validation": "ce9808c0f569028d333611d7cda7dbffac7d81d29b3eeeaf5656051727d4d35f"
+      }
+    },
+    {
+      "dataset": "credit",
+      "fold": 3,
+      "local_result_sha256": "362771226a8afbdfb617b3c11255bcfe7136fad0e66b5f559362edf81ccd15f8",
+      "reference_zip_sha256": "cdea805a17c7fe449fd02b4dd9fba8295fc948d5a28ec5eeade995441e6426a1",
+      "reference_shard_sha256": "ab500b548da8deb51ea21452d33f6d501f2ec586a56f0b9d9114fa661ccbb6f9",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "31bc8afb2444dc79bd5907c638eaefd4bbb1e463a80c0259a7d3a1b352e7d9ab",
+        "validation": "3bfdd2e44ab39cdc26e0d51d2d8bcc9d5e1494b75e013435f47d6eb8f8c21083"
+      }
+    },
+    {
+      "dataset": "car",
+      "fold": 0,
+      "local_result_sha256": "f5c47e1f229a8871b08b1c299b9c196f202f5db49fb9b4b0d2af5af2c43afd4c",
+      "reference_zip_sha256": "78297a52579005946fc8eb3222657316a8a453303a448cf3473678339ef96a1e",
+      "reference_shard_sha256": "750540c6ab4798179812fa9a5f7dc8887466b5e42f064382c17ddb73e01081ad",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "32e0f1453eec0766056d25975e7fa94c8a6eaaf47cce9882f74c3ce9c7da3d3e",
+        "validation": "13394b9d4d1b9637e45f209bed539fb6d25182ee7ca3a45d62f0c217b21173fc"
+      }
+    },
+    {
+      "dataset": "car",
+      "fold": 1,
+      "local_result_sha256": "9739479f6edfe973146e38737cfa3a4c8269fffd5cc43aeec399dcd11aab3be3",
+      "reference_zip_sha256": "8623890427d4f4950589099356c4e36aa9345102bf1a687dbcfa92f71412d7b1",
+      "reference_shard_sha256": "7c943b04b2647188f1ba0e1fdc0ff942c62659c9cd10253852ab008b7a6eaec3",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "c1b073b918921dec8c5d253499274f8ccfd07c760c48dded7a1c7b64b27dbb9e",
+        "validation": "d11680f1f7b1f1781aa82104d3b63a2a655752813ba6eab3f0e35254a7b8eb5c"
+      }
+    },
+    {
+      "dataset": "car",
+      "fold": 2,
+      "local_result_sha256": "15ea6100291d885a18d34290a7aded07dad94174ca88118f74237ba8a1145162",
+      "reference_zip_sha256": "98f41be8f5393bc66b760b22ed9ad8ad820c2e09dd7fa07b7567bcab953ed32a",
+      "reference_shard_sha256": "168429b2633e54c6184daf854f3f2224b43d711a83930d7321029a0f6006c35c",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "91103661f4e2cf0142f6d63c12e709f6ddcdefbae9e853f07e03530fb14be161",
+        "validation": "f2f6b682c54bbd898e38cc5e05f1b69f452203f774d28de40c83763ebca51613"
+      }
+    },
+    {
+      "dataset": "car",
+      "fold": 3,
+      "local_result_sha256": "714b81f3ccb3d657f2c5505fbd385a94364112d632f2a5d16c091fbd05dde6ab",
+      "reference_zip_sha256": "e36acc4cfa53729b521f2e3ee17d14ec7064275ad8524a5aaf5d152598d21808",
+      "reference_shard_sha256": "61b2f61bb24724143f5063b3eb080c6d25d7319c5c1e515bf6866b2675445eec",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "4936aaa1eaf99c7f5527f65f7741f7a0ef51e3f896681cb04df4823d5471ba40",
+        "validation": "352e76be011aa12885995c93aa1a29959bebe6688fd293da7d9fee1da481cf75"
+      }
+    },
+    {
+      "dataset": "student",
+      "fold": 0,
+      "local_result_sha256": "e03bf0023ea3a75b179db4b5761c102ca5568f7776ed7b812a3197a65aaf587b",
+      "reference_zip_sha256": "8ecb88ee920296946f588ed31280e2096b5890e454142ba85b053d498a28ea16",
+      "reference_shard_sha256": "854070b4222dfb691ef5913cd924c8b9ba8f31ca285247ca7e8710fe1ca6c33e",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "b43cb138782e9557902d0577f5a53eb9da34aa0c4c00eeb74e2a0487de063ac4",
+        "validation": "43bd66d8897c8e01ee3d88a2ca9d445bdbcfabe3b18f57f2d39ce4ab0a2df381"
+      }
+    },
+    {
+      "dataset": "student",
+      "fold": 1,
+      "local_result_sha256": "8906c39c0192102561d1a12603a2ce96094a9828b86dd04661e2c62e39a74045",
+      "reference_zip_sha256": "4095ff405cb28da7ac8542323b773ed510cbdec35d238767ebc3a4717e83ea60",
+      "reference_shard_sha256": "820692a667602ab993b1e86f819191137d9f8dffe1cb42495d5dde1ded819f09",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "f587798dc0685f3a6f4d2ed9ec4450ae0cd85c22dd3a566ea3793741398321f6",
+        "validation": "444955499fbb4e0fedbe2aa62f9153741c19dab660f48937134b04bfb610e0a6"
+      }
+    },
+    {
+      "dataset": "student",
+      "fold": 2,
+      "local_result_sha256": "fb2637d739864420693bab493272c8d64f2650afd5bec0b7e31f71dc6cfc9d5b",
+      "reference_zip_sha256": "f031ea45153113548be14969991cfde1cfc1d4f95321d55db985b37dd81cb31d",
+      "reference_shard_sha256": "0246c67d3c061ac5b1d693d2d0eb1fae8c998ce04f5ba4a07325d4c3f2de35d9",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "68a3cbe0dc1e5df076643333ba70d36d49fdb61ee03fa303795a94010d3a4126",
+        "validation": "acd694d7b5ed67ed123b54903b13c4edbd8caa2af4617bc0caf6ea1121a0fe00"
+      }
+    },
+    {
+      "dataset": "student",
+      "fold": 3,
+      "local_result_sha256": "c10670271e2f06f44eb3ee05f2fb91653c98c448fe4cf122ce1b35c3c445d769",
+      "reference_zip_sha256": "71878ad277f8b76857a017c081a4ee896211ac2fa0de4318057bd291cadb9f7d",
+      "reference_shard_sha256": "fecb7747418f185dea81586286b2ec026a8d400297ebee2536b99748c5910715",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "f861032b918f2a644dc25980d01fa15286b8e647d419d23d58f649a2d709d4ab",
+        "validation": "18153417610eb65b3941388e27d1cf9a6bec002bffe172846ada73298575810e"
+      }
+    },
+    {
+      "dataset": "adult",
+      "fold": -1,
+      "local_result_sha256": "c1f7ed2e93b628f4f454b98a09591ef960cf938302629c5a59c0b931bddbf479",
+      "reference_zip_sha256": "e5702fc25bc5a4114a306d530a858ac06fe026fa3cafcfb0c3a0db3e851161b0",
+      "reference_shard_sha256": "e72e56693a529e755857b3cd9420e6c07d092e01b7a290a3b8d3bfbbce4351e4",
+      "reference_commit": "b79d110583df1212ed5786993370a25e64eef824",
+      "reference_config_sha256": "48c3b371cd5e8ab9e3ce2455fd00fff2cafa9e2d6188c6489a65b26797e5d86a",
+      "dataset_fingerprints": {
+        "train": "62db0c0ced48d57b8cbdd6b9380110ca4a6e9891b1df1ad43fbdd25d514f2443",
+        "validation": "a16bdf42e4aed3f5f60495263a869969c1da860c7366b40bb68720976a2bbe71"
+      }
+    }
+  ],
+  "local_source_sha256": {
+    "run.py": "7d12d76352a61c7f93bb85d3f74614a2810802624506bba5d1767dc1f66d6d98",
+    "value_walk.py": "f7383293afd15f52a9069a5bf3fbea2f62942a4847d3e4459136c71b1483195c"
+  }
+}

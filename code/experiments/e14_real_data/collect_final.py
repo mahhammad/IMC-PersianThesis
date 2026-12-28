@@ -15,7 +15,7 @@ from imc.reporting import write_csv,write_json,write_manifest,write_tex_rows
 
 
 def expected_methods(cfg,dataset):
-    depths=(1,2) if dataset=="adult" else (cfg["walk"]["horizon"],)
+    depths=tuple(w["horizon"] for w in cfg["walks"]) if "walks" in cfg else ((1,2) if dataset=="adult" else (cfg["walk"]["horizon"],))
     return {(m,h) for h in depths for m in ("uniform",*OBJECTIVES)}|{(m,None) for m in REFERENCE_METHODS}
 
 
@@ -73,9 +73,14 @@ def verify_row(row,labels,k):
                 raise ValueError("margin sign contradicts score decision")
 
 
-def collect(shards,config_path,out):
-    cfg=protocol(config_path);digest=hashlib.sha256(config_path.read_bytes()).hexdigest()
-    plan={(r["dataset"],r["fold"],r["task"]) for r in matrix(cfg)}
+def collect(shards,config_path,out,*,value_mode=False):
+    if value_mode:
+        from value_final import protocol as value_protocol, matrix as value_matrix
+        cfg=value_protocol(config_path);plan_fn=value_matrix
+    else:
+        cfg=protocol(config_path);plan_fn=matrix
+    digest=hashlib.sha256(config_path.read_bytes()).hexdigest()
+    plan={(r["dataset"],r["fold"],r["task"]) for r in plan_fn(cfg)}
     found={};identities={};runs=defaultdict(dict);trajectory=[];timing=[];audits=[];graphs=[];commits=set()
     for path in sorted(shards.rglob("shard.json")):
         manifest=verify_manifest(path,digest);s=json.loads(path.read_text());key=s["dataset"],s["fold"],s["task"]
@@ -89,12 +94,24 @@ def collect(shards,config_path,out):
             for row in s["graph"]["calibration"]:
                 graphs.append(dict(dataset=base[0],fold=base[1],task=key[2],**row))
         if s["audit"] is not None:audits.extend(dict(dataset=base[0],fold=base[1],**a) for a in s["audit"])
+        if value_mode:
+            if {a["horizon"] for a in (s["audit"] or [])}!={1,2} or any(
+                max(a["forward_train"],a["forward_validation"])>1e-9 or a["directional_fd"]>2e-6
+                for a in s["audit"]):
+                raise ValueError("missing or failed value-walk audit")
         timing.append(dict(dataset=base[0],fold=base[1],task=key[2],elapsed_seconds=s["elapsed_seconds"]))
         for row in s["runs"]:
             rk=row["method"],row["horizon"]
             if rk in runs[base] or rk not in expected_methods(cfg,base[0]):raise ValueError("unexpected or duplicate endpoint")
             wanted=0 if rk[0]=="uniform" else cfg["train"]["updates"] if rk[0] in OBJECTIVES else None
             if row["step"]!=wanted:raise ValueError("endpoint is not the fixed registered update count")
+            if value_mode and rk[1] is not None:
+                if row["walk"]!=next(w for w in cfg["walks"] if w["horizon"]==rk[1]):
+                    raise ValueError("incorrect value-walk settings")
+                if len(row["parameters"])!=row["parameters_count"]:
+                    raise ValueError("incorrect value parameter count")
+                if rk[0]=="uniform" and any(row["parameters"]):
+                    raise ValueError("uniform baseline must have zero parameters")
             verify_row(row,s["labels"],len(s["data"]["classes"]));runs[base][rk]=row
         for row in s["trajectory"]:trajectory.append(dict(dataset=base[0],fold=base[1],**row))
     if set(found)!=plan or len(commits)!=1:raise ValueError(f"incomplete run or inconsistent commit: missing {sorted(plan-set(found))}")
@@ -151,7 +168,7 @@ def collect(shards,config_path,out):
         return rf"\shortstack{{${a:.2f}$\\${b:.2f}"+(rf"\pm{100*s:.2f}" if s is not None else "")+"$}"
     imc_rows=[]
     for d in cfg["datasets"]:
-        for h in ((1,2) if d=="adult" else (cfg["walk"]["horizon"],)):
+        for h in (tuple(w["horizon"] for w in cfg["walks"]) if value_mode else ((1,2) if d=="adult" else (cfg["walk"]["horizon"],))):
             for m in ("uniform",*OBJECTIVES):
                 imc_rows.append(" & ".join([labels[d],f"${h}$",methods[m],*[cell(index[d,m,h,s]) for s in ("train","validation")]])+r" \\")
     ref_rows=[]
@@ -162,9 +179,9 @@ def collect(shards,config_path,out):
     write_json(out/"coverage.json",dict(complete=True,expected_tasks=len(plan),observed_tasks=len(found),
                matched_folds=len(identities),fixed_updates=cfg["train"]["updates"],adult_split=cfg["adult_split"],
                source_commit=next(iter(commits)),config_sha256=digest))
-    write_manifest(out,experiment_id="e14_final",seed=cfg["seed"],config=config_path,complete=True,source_commit=next(iter(commits)))
+    write_manifest(out,experiment_id="e14_value" if value_mode else "e14_final",seed=cfg["seed"],config=config_path,complete=True,source_commit=next(iter(commits)))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--shards",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--config",type=Path,default=HERE/"config-final.json");a=p.parse_args();collect(a.shards,a.config,a.out)
+    p.add_argument("--config",type=Path,default=HERE/"config-final.json");p.add_argument("--value",action="store_true");a=p.parse_args();collect(a.shards,a.config,a.out,value_mode=a.value)

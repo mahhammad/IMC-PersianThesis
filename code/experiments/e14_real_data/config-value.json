@@ -1,0 +1,41 @@
+{
+  "seed": 20261102,
+  "folds": 4,
+  "datasets": [
+    "credit",
+    "car",
+    "student",
+    "adult"
+  ],
+  "student_classes": [
+    "Dropout",
+    "Graduate"
+  ],
+  "adult_split": "official",
+  "train": {
+    "updates": 100,
+    "learning_rate": 0.12
+  },
+  "delta": 32,
+  "calibrated": {
+    "max_grouped_levels": 128,
+    "entropy_fraction": 0.5,
+    "temperature_quantile": 0.75,
+    "temperature_floor": 1e-08
+  },
+  "boosting_iterations": 500,
+  "walks": [
+    {
+      "beta": 1.0,
+      "lambda": 1.0,
+      "horizon": 1
+    },
+    {
+      "beta": 0.0,
+      "lambda": 0.5,
+      "horizon": 2
+    }
+  ],
+  "policy": "value_conditioned_tensor_product",
+  "ordered_transform": "training_mid_cdf"
+}

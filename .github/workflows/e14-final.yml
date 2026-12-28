@@ -1,11 +1,11 @@
-name: E14 - Final public-data evaluation
+name: E14 - Value-conditioned public-data evaluation
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
 concurrency:
-  group: e14-final-${{ github.ref }}
+  group: e14-value-${{ github.ref }}
   cancel-in-progress: false
 env:
   OPENBLAS_NUM_THREADS: '1'
@@ -35,13 +35,13 @@ jobs:
           python -m unittest discover -s code/experiments/e14_real_data -v
           mkdir -p results/input
           python code/experiments/e14_real_data/data.py --out results/input/data
-          cp code/experiments/e14_real_data/config-final.json results/input/config.json
+          cp code/experiments/e14_real_data/config-value.json results/input/config.json
           git rev-parse HEAD > results/input/commit.txt
       - id: plan
-        run: echo "matrix=$(python code/experiments/e14_real_data/final.py --matrix)" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(python code/experiments/e14_real_data/value_final.py --matrix)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: E14-final-input
+          name: E14-value-input
           path: results/input/
           if-no-files-found: error
           retention-days: 30
@@ -49,7 +49,6 @@ jobs:
   evaluate:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 12
@@ -69,21 +68,19 @@ jobs:
             code/experiments/e14_real_data/requirements.txt
             code/experiments/e14_real_data/requirements-boosting.txt
       - run: |
-          extra=()
-          if [ "$TASK" = all ] || [ "$TASK" = reference ]; then extra+=(-r code/experiments/e14_real_data/requirements-boosting.txt); fi
-          python -m pip install -r code/requirements-repro.txt -r code/experiments/e14_real_data/requirements.txt "${extra[@]}"
+          python -m pip install -r code/requirements-repro.txt -r code/experiments/e14_real_data/requirements.txt -r code/experiments/e14_real_data/requirements-boosting.txt
           python -m pip install --no-deps -e code
       - uses: actions/download-artifact@v4
         with:
-          name: E14-final-input
+          name: E14-value-input
           path: results/input
       - name: Exact fixed-protocol fold
         run: |
           test "$(git rev-parse HEAD)" = "$(cat results/input/commit.txt)"
-          python -u code/experiments/e14_real_data/final.py --config results/input/config.json --data-dir results/input/data --dataset "$DATASET" --fold "$FOLD" --task "$TASK" --out results/shard --workers 2
+          python -u code/experiments/e14_real_data/value_final.py --config results/input/config.json --data-dir results/input/data --dataset "$DATASET" --fold "$FOLD" --out results/shard --workers 2
       - uses: actions/upload-artifact@v4
         with:
-          name: E14-final-shard-${{ matrix.dataset }}-${{ matrix.fold }}-${{ matrix.task }}
+          name: E14-value-shard-${{ matrix.dataset }}-${{ matrix.fold }}-${{ matrix.task }}
           path: results/shard/
           if-no-files-found: error
           retention-days: 30
@@ -105,18 +102,20 @@ jobs:
           python -m pip install --no-deps -e code
       - uses: actions/download-artifact@v4
         with:
-          name: E14-final-input
+          name: E14-value-input
           path: results/input
       - uses: actions/download-artifact@v4
         with:
-          pattern: E14-final-shard-*
+          pattern: E14-value-shard-*
           path: results/shards
           merge-multiple: false
       - name: Verify complete paired folds and aggregate
-        run: python code/experiments/e14_real_data/collect_final.py --shards results/shards --config results/input/config.json --out results/report
+        run: |
+          python code/experiments/e14_real_data/collect_final.py --value --shards results/shards --config results/input/config.json --out results/report
+          python code/experiments/e14_real_data/value_report_tex.py --report results/report --out results/report/tex
       - uses: actions/upload-artifact@v4
         with:
-          name: E14-final-report
+          name: E14-value-report
           path: results/report/
           if-no-files-found: error
           retention-days: 90

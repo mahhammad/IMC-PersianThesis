@@ -5,8 +5,8 @@ Fixed selection (no dataset substitution):
 | Dataset | Rows | Purpose |
 | --- | ---: | --- |
 | [Credit Approval](https://doi.org/10.24432/C5FS30) | 690 | Anonymous mixed features, naturally missing values |
-| [Car Evaluation](https://doi.org/10.24432/C5JP48) | 1,728 | Four classes; same observations/splits with discrete nominal versus ordinal rank metric |
-| [Predict Students' Dropout and Academic Success](https://doi.org/10.24432/C5MC89) | 4,424 | Imbalanced three-class prediction, per-class confusion and representation geometry |
+| [Car Evaluation](https://doi.org/10.24432/C5JP48) | 1,728 | Four classes; six features of known ordinal type |
+| [Predict Students' Dropout and Academic Success](https://doi.org/10.24432/C5MC89) | 4,424 | Binary final-outcome prediction (exclude students still enrolled) |
 | [Adult](https://doi.org/10.24432/C5XW20) | 48,842 | Full-data scale; selection shares of education and education-num |
 
 Original data: UCI Machine Learning Repository, CC BY 4.0, according to
@@ -16,55 +16,67 @@ Adult: Becker and Kohavi (1996). Source URLs and SHA-256 are recorded.
 No source data are committed. These are historical classification
 benchmarks, not recommendations for deploying decision systems.
 
-## Final thesis protocol (E14-final)
+## Final thesis protocol (E14 — value-conditioned short walks)
 
-Use the manual **E14 - Final public-data evaluation** workflow. This is the
-reporting protocol; the experiments and workflows below are retained as
-historical runs and should not be mixed into the final tables.
+The report in section 4.11 uses **only** this protocol for IMC. The older
+IMC experiments are retained below as historical work, not as results in
+the final manuscript.
 
 | Dataset | Evaluation | Classes | Training size | Evaluation size |
 | --- | --- | ---: | ---: | ---: |
 | Credit | Four stratified folds | 2 | 517–518 | 172–173 |
-| Car | Four stratified folds; ordinal features only | 4 | 1,296 | 432 |
+| Car | Four stratified folds; known ordinal feature orders | 4 | 1,296 | 432 |
 | Student | Four stratified folds; exclude Enrolled (1,421 Dropout, 2,209 Graduate) | 2 | 2,722–2,723 | 907–908 |
 | Adult | Official split (all original rows) | 2 | 32,561 | 16,281 |
 
-- Fixed shared score matrix, uniform initialization, 100 full-batch Adam
-  updates at learning rate 0.12 for each of Sigmoid-JS and Softplus-JS.
-  Credit, Car and Student retain the calibrated E14 walk (`H=8`, beta=0.25,
-  lambda=0.9). Adult is limited to fixed-length one- and two-hop walks
-  (`H=1`, beta=1, lambda=1; `H=2`, beta=0, lambda=0.5). Both include
-  the matching uniform baseline. Only the initial row is trainable at H=1.
-- Graph bandwidths and loss temperature are calibrated from training alone
-  using the existing E14 calibration. Numeric preprocessing is fitted on
-  training only; missing values use the existing mask. Each limited-support
-  feature is grouped exactly; other numeric graphs retain the declared
-  rank-band sparsification (`Delta=32`). The Adult short-walk implementation
-  precomputes the exact first- and second-hop contractions and their VJP;
-  it preserves origin exclusion and checks against the existing walk engine.
-- Reference models: logistic regression, CatBoost, XGBoost, each with and
-  without class balancing. Use the fixed existing E14 settings (logistic
-  C=1; boosting 500 iterations, depth 6, learning rate 0.05). No outer-fold
-  hyperparameter search, early stopping, test-selected checkpoint or Bayes
-  surrogate. These fixed-setting comparisons are not claims of individually
-  optimized state-of-the-art performance.
-- Every method uses the same rows within a fold. Student objectives run in
-  separate jobs to avoid a combined-job time limit; all final endpoints must
-  reach exactly step 100. No elapsed-time stopping rule is used. Hosted-runner
-  duration is not guaranteed. The workflow is manual only.
-- The collector checks provenance, fold identity, complete task and endpoint
-  coverage, and exactly-once out-of-fold evaluation. Report files include
-  train/evaluation accuracy and balanced accuracy (mean and sample SD across
-  folds), confusion counts and signed geometric-margin means in separate
-  files, margin quantiles, class centers, train loss/gradient/accuracy paths,
-  calibration, timing and short-walk parity checks. Test confusion counts
-  pool held-out predictions; pooled train counts repeat samples across folds.
-  The official Adult partition has one result, not a fold SD. TeX row
-  fragments are generated only after all jobs pass.
+- Train-only empirical mid-CDF transformation for numeric and ordinal
+  features; equality-based nominal graph kernels. Numerical distance is
+  squared mid-CDF difference. Calibrate graph bandwidths from training
+  features, use exact grouped complete kernels for nominal and
+  limited-support ordered features (at most 128 levels), and rank-band
+  sparsification (Delta=32) for other numeric features.
+- Shared parametric initial scores and directed tensor-product middle scores
+  depend on the current feature value and, for middle scores, the candidate
+  feature value. Use the basis (1, percentile) for ordered columns and
+  a one-hot category basis for nominal columns. Unseen categories have
+  zero score contributions. Missing states are masked.
+- One-hop (H=1, beta=lambda=1) and two-hop (H=2, beta=0, lambda=0.5;
+  coefficients 2/3 and 1/3) for all four datasets. Uniform initialization
+  and uniform baseline; 100 full-batch Adam updates at learning rate 0.12
+  for each of Sigmoid-JS and Softplus-JS. Freeze the temperature at the
+  class-balanced 75th percentile of the absolute normalized JS margins
+  under the initial policy. Exact grouped contractions and analytic VJP,
+  including origin exclusion; independent direct checks and finite
+  differences are recorded for every fold.
+- Logistic regression, CatBoost and XGBoost, each with and without class
+  balancing, use identical split identities and their standard original
+  preprocessing. Fixed settings (logistic C=1; boosting 500 iterations,
+  depth 6, learning rate 0.05). No evaluation-selected checkpoint or
+  hyperparameter search. These datasets informed earlier design decisions;
+  this is a controlled comparison, not a fully independent final test of
+  all model-development choices.
+- The manual **E14 - Value-conditioned public-data evaluation** workflow
+  (e14-final.yml) freezes source data, runs 13 independent folds, verifies
+  complete results at update 100, and exports E14-value-report. It does
+  not modify the manuscript. To reproduce the manuscript fragments:
 
-The final workflow does not modify the manuscript. Incorporate the verified
-`E14-final-report` artifact into section 4.11 after the manual run finishes.
+```bash
+python code/experiments/e14_real_data/value_report_tex.py \
+  --report results/report --out tex/chapter4/section4_11
+```
 
+The committed compact summaries in `summary/value_final` were collected
+from the completed local value-conditioned run and matched reference-model
+endpoints from [GitHub run 52152661157](https://github.com/mahhammad/IMC-PersianThesis/actions/runs/52152661157).
+`recover_value.py` checks the source hashes and identical dataset/fold
+identities; no old IMC scores are included. The new workflow reruns both
+IMC and reference methods from scratch. The provenance and manifest
+distinguish the existing local run from the reference run. Reports include
+fold and aggregate accuracies, separate confusion counts and geometric
+margin means, quantiles, centers, training trajectories (gzip-compressed in the committed summary), calibration and
+numerical audits. Held-out confusion counts pool exactly-once predictions;
+pooled training counts repeat samples across folds. Adult has one official
+split and no fold SD.
 
 ## Historical protocol
 
@@ -143,9 +155,9 @@ and original data split fingerprints to verify the match with IMC artifacts.
 The model packages are isolated from the IMC workflow requirements, and
 the CPU-only XGBoost distribution avoids unnecessary GPU packages.
 
-### Thesis report
+### Historical preliminary report (not used in the final thesis)
 
-The manuscript in `tex/chapter4/section4_11` uses the completed
+The original preliminary manuscript report used the completed
 [IMC run 51667069560](https://github.com/mahhammad/IMC-PersianThesis/actions/runs/51667069560)
 and [boosting run 51737616076](https://github.com/mahhammad/IMC-PersianThesis/actions/runs/51737616076).
 Download and extract `E14-real-data` and `E14-boosting` into separate directories,
@@ -155,13 +167,13 @@ the 13 complete dataset identities:
 ```bash
 python code/experiments/e14_real_data/report.py \
   --imc results/e14_real_data --boosting results/e14_boosting \
-  --out tex/chapter4/section4_11 \
-  --summary code/experiments/e14_real_data/summary \
+  --out results/historical-e14-tex \
+  --summary results/historical-e14-summary \
   --source-run-id 51667069560
 ```
 
 The compact original summaries and provenance are committed without raw input
-data or per-origin snapshots. See the time-budget limitations in the manuscript:
+data or per-origin snapshots. The historical time-budget limitation was:
 the Student shards finished at steps 8, 8, and 5, and Adult at step 0 only.
 
 ### E14 calibrated full training (v2)

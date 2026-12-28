@@ -1,0 +1,25 @@
+{
+  "experiment_id": "e14_value",
+  "seed": 20261102,
+  "config_sha256": "a7b833f74966a0b3e733d094fb6e5f50c1ee3446aa43912b1baf18b1e5cefe10",
+  "commit": null,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "complete": true,
+  "source_commit": null,
+  "artifacts": {
+    "aggregate.csv": "fddf4b83de7e48493247eb31f703daf3841c8e22d774d3ba61d8d439d7568af7",
+    "centers.csv": "f5879f905720e271324b116b518104e1887b40376c8738b6e9f520f4d5a7fce7",
+    "confusion_counts.csv": "64a064447dfd9e804354dd0c8274f637c325a3856fc3cc898fb19cf07ec32fce",
+    "coverage.json": "84f0863467540f41060fb573966757faeccd2c657fdc4bd5bcc031173884aa18",
+    "endpoints.csv": "5db20cc1789a5331e717e6e94e4223146a88450f152b69550fbf56a9e2cc3847",
+    "folds.csv": "89fa20cf6bc39c2aed1389c2467559b393ae80703098c6b353f3c14b2ae94bb0",
+    "graph_calibration.csv": "5b4be6da02ee5b9ab3e4cc1273c2916170d584f09e654eef82a0909354ab79c7",
+    "margin_means.csv": "07357102118cc7ea5a54460b7349f30182a63b7a0dee105fca52f8ea0bea37dc",
+    "margin_quantiles.csv": "845d0f9e64b5327dc649b101a6f9dfc1dfb6fe00734b0b74a92e8b5cc8025834",
+    "recovery_provenance.json": "712017357b70171eafd3e0632d96a2eb16c0ecea6534f83fce995f59f1243a43",
+    "short_walk_audit.csv": "67ec13d64e5ec6e3cc3226f19e7ddfe35a3ccba4582b5d49a1b6313902fd30a7",
+    "timing.csv": "f10fed498e04ebff83c39d8f07968a87fc1c31064fab351a1df83e28717c89d5",
+    "trajectory.csv.gz": "1b3aeec27afac5d601060b23143b9e8f0dcb85ebee28d605590de3ca61853bb9"
+  }
+}
