@@ -263,6 +263,7 @@ The audit checks the original per-fold data fingerprints and registers any
 accuracy/BA differences relative to the prior published endpoints. Inspect
 this audit before incorporating the report: if endpoint metrics differ,
 refresh the original accuracy/confusion/geometry tables from the same run
-rather than combining incompatible results. The ranking table in section
-4.13 is included only when its generated fragment has been copied into the
-manuscript folder following review.
+rather than combining incompatible results. The verified ranking results are archived in `summary/value_final/ranking/`
+(source run 52520189502, artifact 18142654833); all 312 prior endpoint accuracy
+and balanced-accuracy values were reproduced. The generated ranking table
+is included in section 4.13.

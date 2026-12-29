@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "expected_tasks": 13,
+  "observed_tasks": 13,
+  "matched_folds": 13,
+  "fixed_updates": 100,
+  "adult_split": "official",
+  "ranking_complete": true,
+  "source_commit": "72d0f674a0389cd9193b81cfb6e529f189eaa63a",
+  "config_sha256": "a7b833f74966a0b3e733d094fb6e5f50c1ee3446aa43912b1baf18b1e5cefe10"
+}

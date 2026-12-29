@@ -1,0 +1,16 @@
+{
+  "workflow_run_id": 52520189502,
+  "artifact_id": 18142654833,
+  "source_commit": "72d0f674a0389cd9193b81cfb6e529f189eaa63a",
+  "config_sha256": "a7b833f74966a0b3e733d094fb6e5f50c1ee3446aa43912b1baf18b1e5cefe10",
+  "archive_sha256": "79a67c605350050cb64b114afc0292ab48647119bea2b0b03a2ab2c01b938f10",
+  "files_sha256": {
+    "ranking_aggregate.csv": "3c83c192720303d5eb1966575d53205c2bba3209316e45b5c611dcd7df3991ed",
+    "ranking_folds.csv": "b9baf887414557cda15be54bbfc861810c4a4fed6b28bbadd7c7fb7e4177ec42",
+    "ranking_per_class.csv": "ac4b681e13d17dd7726b08dd5ca5d732178751a0e0f800f93641e00a105bca27",
+    "ranking_reproduction_audit.json": "3e28c301cceacd01091fef5e0cbdf85e94663a3a806fb01439dae9b02b8fc0e2",
+    "coverage.json": "81900db5a9824ba01e225ea24a15c75d3ade5e6ca93f493a62578ef21bd5a167",
+    "source_manifest.json": "afe3b3b03749a6fcebe84515e1d6c4e40ace4d92a1efd743526beb634b684ae4"
+  },
+  "manuscript_fragment_sha256": "75d51b911321ea66b22936945a9b4be5472fb821dddd9bfc4c0d6f1c215e86db"
+}

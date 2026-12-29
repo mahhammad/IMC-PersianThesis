@@ -1,0 +1,30 @@
+{
+  "experiment_id": "e14_value",
+  "seed": 20261102,
+  "config_sha256": "a7b833f74966a0b3e733d094fb6e5f50c1ee3446aa43912b1baf18b1e5cefe10",
+  "commit": "72d0f674a0389cd9193b81cfb6e529f189eaa63a",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "complete": true,
+  "source_commit": "72d0f674a0389cd9193b81cfb6e529f189eaa63a",
+  "artifacts": {
+    "aggregate.csv": "fddf4b83de7e48493247eb31f703daf3841c8e22d774d3ba61d8d439d7568af7",
+    "benchmark_rows.tex": "851f55ddcf735f459e844575ee8c750759d4dcbc754e4fb60477dac89892c1dc",
+    "centers.csv": "226c269d22eb84c50badad48e1bd76d3a5694cf667cf4d67b027811fed8ed721",
+    "confusion_counts.csv": "64a064447dfd9e804354dd0c8274f637c325a3856fc3cc898fb19cf07ec32fce",
+    "coverage.json": "81900db5a9824ba01e225ea24a15c75d3ade5e6ca93f493a62578ef21bd5a167",
+    "endpoints.csv": "5db20cc1789a5331e717e6e94e4223146a88450f152b69550fbf56a9e2cc3847",
+    "folds.csv": "89fa20cf6bc39c2aed1389c2467559b393ae80703098c6b353f3c14b2ae94bb0",
+    "graph_calibration.csv": "72440d6b1b044991d90e8d7c5042be0bf77b48ce5714ee7ce57e096891d71b14",
+    "imc_rows.tex": "09e9b712827d17b913169f43d6bf62ea689d217fbf86e39ae40f178a67b72dcf",
+    "margin_means.csv": "d247229e094826af2f23b02fb06308dc3afc16f57c162ca9e6a934e72ec6914e",
+    "margin_quantiles.csv": "d870399cdc9f6ddcd1b3428a6f7c71aa59c53375978955843530c5cf74fcb95e",
+    "ranking_aggregate.csv": "3c83c192720303d5eb1966575d53205c2bba3209316e45b5c611dcd7df3991ed",
+    "ranking_folds.csv": "b9baf887414557cda15be54bbfc861810c4a4fed6b28bbadd7c7fb7e4177ec42",
+    "ranking_per_class.csv": "ac4b681e13d17dd7726b08dd5ca5d732178751a0e0f800f93641e00a105bca27",
+    "ranking_reproduction_audit.json": "3e28c301cceacd01091fef5e0cbdf85e94663a3a806fb01439dae9b02b8fc0e2",
+    "short_walk_audit.csv": "d95647b4fe83f671a8401097203c41b104f167aef35c66fcdf6740934eba66f4",
+    "timing.csv": "90db6c25a98d1318a3f80a3f413b08edc00e1bdbdfbd58775d9560835b6b676a",
+    "trajectory.csv": "ed37475b8f47b17acbf26cc4698f85b7106303c3f0be31664e81b70ca7c0a9c3"
+  }
+}
