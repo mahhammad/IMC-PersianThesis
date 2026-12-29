@@ -3,7 +3,8 @@
 Use saved E11/E12 artifacts, donor observations only, and exact walk marginals.
 E11 endpoint policies are frozen from complete-data training; E12 endpoints
 were trained on their corresponding masks. Compare common uniform policies
-across data types, and compare masked versus reconstructed graphs under uniform.
+across data types. The graph comparison includes a matched-availability
+control using the true hidden informative values, solely for diagnosis.
 """
 from __future__ import annotations
 
@@ -23,6 +24,8 @@ from imc.graph import FeatureGraph
 from imc.metrics import class_centers
 from imc.policy import SharedPolicy
 from imc.walk import ExactWalk, WalkParameters
+from imc.walk.gradient import training_vjp
+from imc.training.objectives import sigmoid_js_value_grad
 
 HERE = Path(__file__).resolve().parent
 SPLITS = ("train", "validation")
@@ -127,6 +130,64 @@ def accuracy(train_rep, val_rep, labels, val_labels):
                                                 for k in np.unique(labels)]))
 
 
+def restored_truth(x, truth, signal):
+    """Simulation-only control: restore true informative values, not noise."""
+    control = x.copy()
+    control[:, signal] = truth[:, signal]
+    return control
+
+
+def mean_tv(left, right):
+    return float(np.abs(left-right).sum(axis=1).mean()/2)
+
+
+def compare_graphs(policy, params, batch, spec, categorical, labels,
+                   masked, representations, fills, truth, signal, temperature):
+    """Isolate value errors at identical availability and policy.
+
+    Estimates are held fixed when differentiating the classifier. The true-fill
+    graph is a diagnostic control, not a practical imputation procedure.
+    """
+    control = {sp: restored_truth(masked[sp], truth[sp], signal) for sp in SPLITS}
+
+    def evaluate(data):
+        model = ExactWalk(FeatureGraph(data["train"], spec.gamma, categorical=categorical),
+                          labels["train"], spec.n_classes)
+        tr = params.combine(model.training_steps(policy, params.horizon, batch_size=batch))
+        va = params.combine(model.query_steps(data["validation"], policy, params.horizon,
+                                             batch_size=batch))
+        loss, upstream = sigmoid_js_value_grad(tr, labels["train"], temperature)
+        gradient = training_vjp(model, policy, params, upstream, batch_size=batch)
+        return {"train": tr, "validation": va}, loss, gradient
+
+    control_rep, control_loss, control_grad = evaluate(control)
+    control_norm = np.linalg.norm(control_grad)
+    if control_norm <= 0:
+        raise ArithmeticError("undefined relative gradient deviation")
+    result = []
+    for method, filled in fills.items():
+        for sp in SPLITS:
+            np.testing.assert_array_equal(np.isfinite(filled[sp]), np.isfinite(control[sp]))
+            observed = np.isfinite(masked[sp])
+            np.testing.assert_array_equal(filled[sp][observed], masked[sp][observed])
+        filled_rep, loss, grad = evaluate(filled)
+        row = dict(method=method, true_loss=control_loss, filled_loss=loss,
+                   relative_gradient_error=float(np.linalg.norm(grad-control_grad)/control_norm),
+                   gradient_cosine=float(np.vdot(grad, control_grad)/(np.linalg.norm(grad)*control_norm)),
+                   center_tv=mean_tv(class_centers(filled_rep["train"], labels["train"]),
+                                     class_centers(control_rep["train"], labels["train"])))
+        for sp in SPLITS:
+            for tag, rep in (("masked", representations), ("true", control_rep), ("filled", filled_rep)):
+                acc, ba = accuracy(rep["train"], rep[sp], labels["train"], labels[sp])
+                row[f"{tag}_{sp}_acc"] = acc
+                row[f"{tag}_{sp}_ba"] = ba
+            row[f"{sp}_tv_from_true"] = mean_tv(filled_rep[sp], control_rep[sp])
+            row[f"masked_{sp}_tv_from_true"] = mean_tv(representations[sp], control_rep[sp])
+            row[f"{sp}_tv_from_masked"] = mean_tv(filled_rep[sp], representations[sp])
+        result.append(row)
+    return result
+
+
 def summarize(rows):
     groups = {}
     for row in rows:
@@ -204,10 +265,10 @@ def run(e11, e12, out):
                         np.testing.assert_array_equal(x[sp], obs12[f"s{seed}_{mask}_{sp}_x"])
                 walk = ExactWalk(FeatureGraph(x["train"], spec.gamma, categorical=categorical),
                                  labels["train"], spec.n_classes)
+                oracle = {sp: oracle_imputation(spec, dataset, x[sp], signal) for sp in SPLITS}
                 for sp in SPLITS:
-                    oracle = oracle_imputation(spec, dataset, x[sp], signal)
                     rows.extend(metrics_rows(dataset, mask, seed, "bayes", sp, x[sp], truth[sp],
-                                             oracle, signal, categorical))
+                                             oracle[sp], signal, categorical))
                 for method, loss, step in POLICIES:
                     key = f"s{seed}_{mask}_{loss}_{step:03d}" if gaussian else f"{prefix}_{loss}_{step:03d}"
                     policy = SharedPolicy((rep12 if gaussian else rep11)[key + "_logits"])
@@ -222,21 +283,13 @@ def run(e11, e12, out):
                         rows.extend(metrics_rows(dataset, mask, seed, method, sp, x[sp], truth[sp],
                                                  reconstructed[sp], signal, categorical))
                     if method == "uniform":
-                        # Only formerly hidden informative cells are replaced. All
-                        # observed values and masks on noise columns remain intact.
-                        filled = ExactWalk(FeatureGraph(reconstructed["train"], spec.gamma,
-                                                        categorical=categorical),
-                                           labels["train"], spec.n_classes)
-                        tr = params.combine(filled.training_steps(policy, params.horizon, batch_size=batch))
-                        va = params.combine(filled.query_steps(reconstructed["validation"], policy,
-                                                               params.horizon, batch_size=batch))
-                        before = accuracy(representations["train"], representations["validation"],
-                                          labels["train"], labels["validation"])
-                        after = accuracy(tr, va, labels["train"], labels["validation"])
-                        graph_rows.append(dict(dataset=dataset, mask=mask, seed=seed,
-                                               masked_acc=before[0], masked_ba=before[1],
-                                               filled_acc=after[0], filled_ba=after[1],
-                                               mean_tv=float(np.abs(va-representations["validation"]).sum(axis=1).mean()/2)))
+                        # Identical feature availability for estimated and true
+                        # reconstructions isolates perturbations due to value errors.
+                        graph_rows.extend(dict(dataset=dataset, mask=mask, seed=seed, **r) for r in
+                                          compare_graphs(policy, params, batch, spec, categorical,
+                                                         labels, x, representations,
+                                                         {"neighborhood": reconstructed, "bayes": oracle},
+                                                         truth, signal, cfg["train"]["temperature"]))
                 print(dataset, seed, mask, "verified", flush=True)
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "imputation_cells.csv", rows)

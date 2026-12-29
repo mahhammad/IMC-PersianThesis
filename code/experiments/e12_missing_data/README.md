@@ -57,9 +57,15 @@ python code/experiments/e12_missing_data/imputation.py \
 ```
 
 The script verifies input artifact fingerprints and exports per-feature error
-sums, pooled R² and category-error rates, and paired validation accuracy/BA
-and representation TV before/after inserting estimates under the identical
-uniform policy. Only masked informative cells are filled in that final
-comparison and all noise masks are preserved. No reconstructed cell serves
-as a donor during estimation. Results used for the thesis are archived in
-`imputation_results/`.
+sums, pooled R² and category-error rates. The graph diagnostic compares
+masked, neighborhood-filled, Bayes-filled and true-filled data under the
+identical uniform policy. Only hidden informative values are filled; all noise
+masks are preserved. The true-fill simulation control gives the two estimated
+graphs identical availability and isolates the effect of reconstruction errors.
+The script exports train/validation accuracy, BA, representation TV (relative
+to both masked and true-filled graphs), center TV, loss, and the relative
+deviation and cosine of the exact Sigmoid-JS gradient at the shared starting
+policy. The filled values are fixed when differentiating the classifier; no
+new training or gradient through the imputer is performed. No reconstructed
+cell serves as a donor during estimation. Results used for the thesis are
+archived in `imputation_results/`.

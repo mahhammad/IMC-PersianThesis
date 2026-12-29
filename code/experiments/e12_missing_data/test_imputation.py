@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from imputation import impute, summarize
+from imputation import impute, restored_truth, summarize
 
 
 class TestImputation(unittest.TestCase):
@@ -18,6 +18,14 @@ class TestImputation(unittest.TestCase):
         x[1, 1] = 300
         pred = impute(h, ref, x, (0, 1), (1,))
         np.testing.assert_allclose(pred, [[2.2, -20., np.nan], [4., 300., np.nan]])
+
+    def test_matched_availability_control_preserves_noise_mask(self):
+        full = np.array([[1., 40., 7.], [3., 10., 9.]])
+        masked = np.array([[np.nan, 40., np.nan], [3., np.nan, 9.]])
+        control = restored_truth(masked, full, [0, 1])
+        np.testing.assert_array_equal(control, [[1., 40., np.nan], [3., 10., 9.]])
+        np.testing.assert_array_equal(control[np.isfinite(masked)], masked[np.isfinite(masked)])
+        np.testing.assert_array_equal(np.isfinite(control[:, 2]), np.isfinite(masked[:, 2]))
 
     def test_pooled_feature_centering(self):
         common = dict(dataset="mixed", mask="mcar_25", method="uniform",
