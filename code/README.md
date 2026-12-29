@@ -29,9 +29,11 @@ Available experiments:
 - [E09 — Sensitivity to independent feature noise](experiments/e09_independent_noise/README.md)
 - [E10 — Redundant and composite features](experiments/e10_redundant_features/README.md)
 - [E11 — Categorical and mixed features](experiments/e11_categorical_features/README.md)
+- [E12 — Structural masks and missing data](experiments/e12_missing_data/README.md)
+- [E13 — Attainable geometry and representation capacity](experiments/e13_attainable_geometry/README.md)
 - [E14 — Four public datasets](experiments/e14_real_data/README.md)
 
-E00–E06, E08, E10 and E11 reuse the same test, execution, optional asset-checking, and
+E00–E06, E08 and E10–E13 reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel balanced noise-subset shards and two-stage verified aggregation. All experiment and PDF workflows are manual-only.
 
 The reusable exact evaluator builds feature-wise transitions in
@@ -89,3 +91,18 @@ PYTHONPATH=code/src python code/experiments/fixed_policy_reports.py /path/to/E02
 All individual predictions, confusion counts, and geometric margins are checked
 against the original saved metrics. Complete cell and class-balanced quantile
 CSVs are retained under `experiments/reports/confusion/`.
+
+For the E12/E13 manuscript sections (4.11 and 4.12), the original run
+artifacts contain all trajectories, per-class and margin diagnostics, and LP
+certificates. Compact supplementary tables and the exact KL simplex drawing
+can be reproduced without training:
+
+```bash
+PYTHONPATH=code/src python code/experiments/structural_geometry_reports.py e12 /path/to/E12-artifact --out tex/chapter4/section4_11
+PYTHONPATH=code/src python code/experiments/structural_geometry_reports.py e13 /path/to/E13-artifact --out tex/chapter4/section4_12
+```
+
+Source artifacts: E12 run 52470608710 (artifact 18124697674), E13 run
+52470650188 (artifact 18123562602), both from commit
+2557441b842ba38e44b1ba6f304cf896636afdbb. The script verifies every artifact
+checksum before generating the supplemental figures and rows.

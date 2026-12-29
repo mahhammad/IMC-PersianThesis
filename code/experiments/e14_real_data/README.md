@@ -18,7 +18,7 @@ benchmarks, not recommendations for deploying decision systems.
 
 ## Final thesis protocol (E14 — value-conditioned short walks)
 
-The report in section 4.11 uses **only** this protocol for IMC. The older
+The report in section 4.13 uses **only** this protocol for IMC. The older
 IMC experiments are retained below as historical work, not as results in
 the final manuscript.
 
@@ -62,7 +62,7 @@ the final manuscript.
 
 ```bash
 python code/experiments/e14_real_data/value_report_tex.py \
-  --report results/report --out tex/chapter4/section4_11
+  --report results/report --out tex/chapter4/section4_13
 ```
 
 The committed compact summaries in `summary/value_final` were collected
