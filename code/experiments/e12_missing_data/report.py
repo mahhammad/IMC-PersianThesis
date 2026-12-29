@@ -11,7 +11,7 @@ from design import SPLITS
 POLICIES=("uniform","sigmoid","softplus")
 SOURCE="code/experiments/e12_missing_data/report.py"
 NAMES=dict(mcar_0="$0$",mcar_10="$10$",mcar_25="$25$",mcar_50="$50$",mcar_75="$75$",
-           target_informative="حذف اطلاع‌دار",target_noise="حذف بی‌اطلاع",complementary="مکمل")
+           target_informative="حذف اطلاع‌رسان",target_noise="حذف بی‌اطلاع",complementary="مکمل")
 
 
 def csv(out,name,rows):
