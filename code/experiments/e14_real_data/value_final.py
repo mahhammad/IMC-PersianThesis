@@ -20,6 +20,7 @@ from imc.reporting import write_json, write_manifest
 from imc.training import js_objective
 from imc.training.optimizer import Adam
 from value_walk import ValueWalk, percentile_data
+from ranking import margin_scores
 
 
 def protocol(path):
@@ -80,6 +81,7 @@ def endpoint(method, walk, alpha, t, w, tr, va, y, vy, tau, seconds):
     for split, data, labels in (("train", tr, y), ("validation", va, vy)):
         scores = evaluate_representations(data, labels, centers)
         scores.pop("js_margins", None)
+        scores["ranking_scores"] = margin_scores(data, centers).tolist()
         result[split] = scores
     return result
 
@@ -132,7 +134,7 @@ def run(cfg, config_path, data_dir, dataset, fold, out, workers=2, progress=True
     if progress:
         print(f"{dataset} fold {fold}: exact audit {audit}", flush=True)
     rows, paths = train_value(cfg, model, y, vy, progress)
-    rows.extend(reference_scores(cfg, x, y, v, vy, identity, workers))
+    rows.extend(reference_scores(cfg, x, y, v, vy, identity, workers, ranking=True))
     out.mkdir(parents=True, exist_ok=True)
     shard = dict(dataset=dataset, fold=fold, task="all", data=identity,
                  labels={"train":y.tolist(), "validation":vy.tolist()}, graph=info,

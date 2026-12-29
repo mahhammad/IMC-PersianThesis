@@ -26,9 +26,14 @@ class BoostingTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("catboost") and importlib.util.find_spec("xgboost"),
                          "optional boosting libraries not installed")
     def test_real_model_smoke(self):
-        results=list(fit_models(self.x,self.y,self.q,(0,),42,iterations=2,threads=1))
+        scores={}
+        results=list(fit_models(self.x,self.y,self.q,(0,),42,iterations=2,threads=1,score_output=scores))
         self.assertEqual(tuple(r[0] for r in results),MODELS)
-        for _,pred,_ in results:
+        for method,pred,_ in results:
             self.assertEqual(len(pred["train"]),len(self.y))
             self.assertEqual(len(pred["validation"]),len(self.q))
             self.assertTrue(np.isin(pred["validation"],[0,1]).all())
+            p=scores[method]["validation"]
+            self.assertEqual(p.shape,(len(self.q),2))
+            np.testing.assert_allclose(p.sum(axis=1),1.,atol=1e-6)
+            self.assertTrue(np.all(p.max(axis=1)-p[np.arange(len(p)),pred["validation"]] <= 1e-10))

@@ -166,19 +166,22 @@ def train_regular(cfg,walk,va,y,vy,objectives,workers,progress):
     return rows,paths
 
 
-def reference_scores(cfg,tr,y,va,vy,identity,workers):
+def reference_scores(cfg,tr,y,va,vy,identity,workers,*,ranking=False):
     cat=identity["categorical"];seed=cfg["seed"];k=len(identity["classes"])
+    score_output={} if ranking else None
     def row(name,pred,seconds):
         result=dict(method=name,horizon=None,step=None,seconds=seconds)
         for split,labels in (("train",y),("validation",vy)):
             result[split]=dict(predictions=pred[split].tolist(),**classification_scores(labels,pred[split],k))
+            if ranking:
+                result[split]["ranking_scores"] = score_output[name][split].tolist()
         return result
     rows=[]
     for name in ("logistic","logistic_balanced"):
         start=perf_counter()
-        pred=sklearn_predictions(tr,y,va,cat,seed,methods=(name,))[name]
+        pred=sklearn_predictions(tr,y,va,cat,seed,methods=(name,),score_output=score_output)[name]
         rows.append(row(name,pred,perf_counter()-start))
-    for name,pred,seconds in fit_models(tr,y,va,cat,seed,iterations=cfg["boosting_iterations"],threads=workers):
+    for name,pred,seconds in fit_models(tr,y,va,cat,seed,iterations=cfg["boosting_iterations"],threads=workers,score_output=score_output):
         rows.append(row(name,pred,seconds))
     return rows
 

@@ -111,7 +111,7 @@ jobs:
           merge-multiple: false
       - name: Verify complete paired folds and aggregate
         run: |
-          python code/experiments/e14_real_data/collect_final.py --value --shards results/shards --config results/input/config.json --out results/report
+          python code/experiments/e14_real_data/collect_final.py --value --require-ranking --shards results/shards --config results/input/config.json --out results/report
           python code/experiments/e14_real_data/value_report_tex.py --report results/report --out results/report/tex
       - uses: actions/upload-artifact@v4
         with:

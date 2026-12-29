@@ -233,3 +233,36 @@ guaranteed.
 The report includes `bandwidth_calibration.csv` and
 `temperature_calibration.csv` alongside the usual paths, endpoint metrics,
 confusion/margin matrices, gradients and verified per-pair shards.
+
+
+## ROC-AUC and PR-AUC supplement
+
+Run the existing manual E14 value-conditioned workflow
+(`.github/workflows/e14-final.yml`) with the unchanged `config-value.json`.
+The historical summary contains neither the final parameter vectors nor the
+per-class ranking scores, so an exact rerun is necessary unless the original
+unaggregated value shards become available. Every new shard retains learned
+parameters and all class scores for training and held-out examples.
+
+For IMC the ranking score for candidate class c is the normalized JS margin
+against its nearest rival (computed independently of the true label).
+For logistic regression, CatBoost and XGBoost use the estimator's per-class
+probabilities from the same fitted model, including its original class
+weighting. The collector verifies that the scores yield the recorded decision
+and, for IMC, recover the original true-class margin. Each class is evaluated
+one-vs-rest; ROC-AUC and trapezoidal area under the precision-recall curve
+(PR-AUC) are macro-averaged over classes in each fold, then averaged equally
+over the four folds. Adult uses its original official held-out split.
+Average precision is also saved separately, because it is not identical to
+trapezoidal PR-AUC. Never compute AUC from hard predictions or pool ranks
+across independently fitted folds.
+
+Outputs: `ranking_per_class.csv`, `ranking_folds.csv`, `ranking_aggregate.csv`,
+`ranking_reproduction_audit.json`, and `tex/value_ranking_rows.tex`.
+The audit checks the original per-fold data fingerprints and registers any
+accuracy/BA differences relative to the prior published endpoints. Inspect
+this audit before incorporating the report: if endpoint metrics differ,
+refresh the original accuracy/confusion/geometry tables from the same run
+rather than combining incompatible results. The ranking table in section
+4.13 is included only when its generated fragment has been copied into the
+manuscript folder following review.

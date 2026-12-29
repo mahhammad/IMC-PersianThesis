@@ -55,7 +55,7 @@ def predictions(train, y, validation, categorical, seed, k):
     return result
 
 
-def sklearn_predictions(train,y,validation,categorical,seed,methods=None):
+def sklearn_predictions(train,y,validation,categorical,seed,methods=None,*,score_output=None):
     """Fit only the predeclared scikit-learn comparators requested by the caller."""
     splits={"train":train,"validation":validation}
     result={}
@@ -79,6 +79,11 @@ def sklearn_predictions(train,y,validation,categorical,seed,methods=None):
                           OneHotEncoder(handle_unknown="ignore")), list(categorical)))
         pipe = make_pipeline(ColumnTransformer(steps), model)
         pipe.fit(train, y)
+        if score_output is not None:
+            np.testing.assert_array_equal(pipe.classes_, np.arange(len(np.unique(y))))
+            score_output[name] = {}
         for split, x in splits.items():
             result[name][split] = pipe.predict(x)
+            if score_output is not None:
+                score_output[name][split] = pipe.predict_proba(x)
     return result

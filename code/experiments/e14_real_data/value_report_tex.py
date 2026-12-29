@@ -62,6 +62,23 @@ def generate(report,out):
         write_tex_rows(out/f"value_confusion_{d}.tex","IMCEFourteenValueConfusion"+d.capitalize(),rows,source="value_report_tex.py")
 
 
+    ranking_path = report/"ranking_aggregate.csv"
+    if ranking_path.is_file():
+        ranking = {(r["dataset"],r["method"],r["horizon"],r["split"]): r
+                   for r in read(ranking_path)}
+        rows = []
+        for h, m in [(h,m) for h in ("1","2") for m in ("uniform","sigmoid","softplus")] + [
+            ("",m) for m in METHODS if m not in ("uniform","sigmoid","softplus")]:
+            cells = []
+            for d in DATASETS:
+                r = ranking[d,m,h,"validation"]
+                roc, pr = 100*float(r["roc_auc_mean"]), 100*float(r["pr_auc_mean"])
+                cells.append(rf"\shortstack{{${roc:.2f}$\\${pr:.2f}$}}")
+            rows.append(" & ".join([METHODS[m], f"${h}$" if h else r"\text{--}", *cells])+r" \\")
+        write_tex_rows(out/"value_ranking_rows.tex","IMCEFourteenValueRankingRows",rows,
+                       source="value_report_tex.py")
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--report",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True);a=p.parse_args();generate(a.report,a.out)

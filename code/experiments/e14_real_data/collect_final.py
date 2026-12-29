@@ -12,6 +12,7 @@ from data import DATASETS
 from final import HERE, OBJECTIVES, REFERENCE_METHODS, matrix, protocol
 from imc.evaluation.classification import classification_scores
 from imc.reporting import write_csv,write_json,write_manifest,write_tex_rows
+from ranking import collect_ranking, audit_previous_value
 
 
 def expected_methods(cfg,dataset):
@@ -73,7 +74,7 @@ def verify_row(row,labels,k):
                 raise ValueError("margin sign contradicts score decision")
 
 
-def collect(shards,config_path,out,*,value_mode=False):
+def collect(shards,config_path,out,*,value_mode=False,require_ranking=False):
     if value_mode:
         from value_final import protocol as value_protocol, matrix as value_matrix
         cfg=value_protocol(config_path);plan_fn=value_matrix
@@ -158,6 +159,9 @@ def collect(shards,config_path,out,*,value_mode=False):
                       ("margin_means",margins),("margin_quantiles",quantiles),("centers",centers),("trajectory",trajectory),
                       ("timing",timing),("graph_calibration",graphs),("short_walk_audit",audits)):
         if rows:write_csv(out/f"{name}.csv",rows,list(rows[0]))
+    ranking_complete = collect_ranking(runs, identities, out, required=require_ranking)
+    if ranking_complete and value_mode:
+        audit_previous_value(identities, ends, digest, HERE/"summary/value_final", out)
     index={(r["dataset"],r["method"],r["horizon"],r["split"]):r for r in aggregate}
     labels={"credit":r"اعتبار","car":r"خودرو","student":r"دانشجو","adult":r"بزرگسالان"}
     methods={"uniform":r"یکنواخت","sigmoid":r"سیگموئید","softplus":r"سافت‌پلاس","logistic":r"لجستیک",
@@ -178,10 +182,12 @@ def collect(shards,config_path,out,*,value_mode=False):
     write_tex_rows(out/"benchmark_rows.tex","IMCEFourteenFinalBenchmarkRows",ref_rows,source="collect_final.py")
     write_json(out/"coverage.json",dict(complete=True,expected_tasks=len(plan),observed_tasks=len(found),
                matched_folds=len(identities),fixed_updates=cfg["train"]["updates"],adult_split=cfg["adult_split"],
+               ranking_complete=ranking_complete,
                source_commit=next(iter(commits)),config_sha256=digest))
     write_manifest(out,experiment_id="e14_value" if value_mode else "e14_final",seed=cfg["seed"],config=config_path,complete=True,source_commit=next(iter(commits)))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--shards",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--config",type=Path,default=HERE/"config-final.json");p.add_argument("--value",action="store_true");a=p.parse_args();collect(a.shards,a.config,a.out,value_mode=a.value)
+    p.add_argument("--config",type=Path,default=HERE/"config-final.json");p.add_argument("--value",action="store_true");p.add_argument("--require-ranking",action="store_true")
+    a=p.parse_args();collect(a.shards,a.config,a.out,value_mode=a.value,require_ranking=a.require_ranking)

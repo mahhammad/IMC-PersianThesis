@@ -46,7 +46,7 @@ def xgb_features(train,validation,categorical):
     return transform.fit_transform(train),transform.transform(validation)
 
 
-def fit_models(train,y,validation,categorical,seed,*,iterations=ITERATIONS,threads=2):
+def fit_models(train,y,validation,categorical,seed,*,iterations=ITERATIONS,threads=2,score_output=None):
     """No early stopping or hyperparameter selection on the evaluation data."""
     from catboost import CatBoostClassifier
     from xgboost import XGBClassifier
@@ -76,6 +76,10 @@ def fit_models(train,y,validation,categorical,seed,*,iterations=ITERATIONS,threa
             model.fit(xt,y,sample_weight=weights if balanced else None)
             tr=np.asarray(model.predict(xt),dtype=int)
             va=np.asarray(model.predict(xv),dtype=int)
+        if score_output is not None:
+            np.testing.assert_array_equal(model.classes_, np.arange(k))
+            a, b = (ct, cv) if name.startswith("catboost") else (xt, xv)
+            score_output[name] = {"train": model.predict_proba(a), "validation": model.predict_proba(b)}
         yield name,{"train":tr,"validation":va},perf_counter()-started
 
 
