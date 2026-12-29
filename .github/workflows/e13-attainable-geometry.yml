@@ -1,0 +1,14 @@
+name: E13 - Attainable geometry and representation capacity
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e13_attainable_geometry
+      artifact_name: E13-attainable-geometry
+      timeout_minutes: 60

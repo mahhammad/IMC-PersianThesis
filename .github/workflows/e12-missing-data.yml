@@ -1,0 +1,14 @@
+name: E12 - Structural masks and missing data
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    uses: ./.github/workflows/reproduce-experiment.yml
+    with:
+      experiment: e12_missing_data
+      artifact_name: E12-missing-data
+      timeout_minutes: 360
