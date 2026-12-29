@@ -1,0 +1,31 @@
+{
+  "e11": {
+    "experiment_id": "e11_categorical_features",
+    "config_sha256": "d4898ca5b2ea3f3976c1547dc6739ef5ed4a6693697398e6c52f8dbb779738ee",
+    "commit": "aacc4a89997a7be80f37433e3dc62548d40f772a",
+    "data_seeds": [
+      20261102,
+      20261103,
+      20261104
+    ],
+    "inputs_sha256": {
+      "labels.npz": "2def43ed8500f67b4b8463d7d9297d13cb495c177f80780da6773da014df24fc",
+      "observations.npz": "8d7eeaf036ee0b92f4968847e1eff8100d930ec32193ea43c0f25dfda6331cc9",
+      "representations.npz": "ae1b5b34f13c9d6aa2914fc7f00302923df7745995d0c936c13f8a6307456f78"
+    }
+  },
+  "e12": {
+    "experiment_id": "e12_missing_data",
+    "config_sha256": "5482631eb43119c7f13acc892b6851057781e86457df6978bf02999f46401d0e",
+    "commit": "2557441b842ba38e44b1ba6f304cf896636afdbb",
+    "data_seeds": [
+      20261102,
+      20261103,
+      20261104
+    ],
+    "inputs_sha256": {
+      "observations.npz": "dc29f4e52b26157db105e8cef713bbb42f4e9d00b3066fc2d72debadc912e707",
+      "representations.npz": "e75c64945956a0747fc5027763c9c8173ba72f58c3b7dcb6d7629eb45e18fe5e"
+    }
+  }
+}

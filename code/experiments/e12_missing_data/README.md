@@ -37,3 +37,29 @@ Run from repository root after installing the project's pinned dependencies:
 python code/experiments/e12_missing_data/run.py --out results/e12_missing_data
 ```
 Or use the manual E12 GitHub workflow.
+
+## Optional reconstruction supplement
+
+The following analysis uses the E11 and E12 artifacts (extract both archives
+first), with the original masked walks and no new training. It uses the same
+nested masks and the targeted informative mask in all three synthetic
+distributions. Only informative hidden cells are scored; numerical estimates
+use normalized weighted means and nominal estimates use weighted modes.
+The exact oracle uses only observed query values. E11 learned policies
+are frozen at the clean-data endpoint; E12 learned policies use their original
+mask-specific endpoints. Uniform is the common comparison across data types.
+
+```sh
+python code/experiments/e12_missing_data/imputation.py \
+  --e11 results/e11_categorical_features \
+  --e12 results/e12_missing_data \
+  --out results/e12_imputation
+```
+
+The script verifies input artifact fingerprints and exports per-feature error
+sums, pooled R² and category-error rates, and paired validation accuracy/BA
+and representation TV before/after inserting estimates under the identical
+uniform policy. Only masked informative cells are filled in that final
+comparison and all noise masks are preserved. No reconstructed cell serves
+as a donor during estimation. Results used for the thesis are archived in
+`imputation_results/`.
