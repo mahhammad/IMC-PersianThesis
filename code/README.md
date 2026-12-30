@@ -32,6 +32,7 @@ Available experiments:
 - [E12 — Structural masks and missing data](experiments/e12_missing_data/README.md)
 - [E13 — Attainable geometry and representation capacity](experiments/e13_attainable_geometry/README.md)
 - [E14 — Four public datasets](experiments/e14_real_data/README.md)
+- [E15 — Monte Carlo versus exact walk expectation (archival comparison)](experiments/e15_monte_carlo_comparison/README.md)
 
 E00–E06, E08 and E10–E13 reuse the same test, execution, optional asset-checking, and
 artifact-upload workflow. E07 uses checkpointed parallel training segments; E09 uses parallel balanced noise-subset shards and two-stage verified aggregation. All experiment and PDF workflows are manual-only.
