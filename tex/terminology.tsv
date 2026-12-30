@@ -1,0 +1,245 @@
+id	persian	english	meaning	usage_rule	anchor	variants	forbidden
+sample	نمونه	sample / instance	واحد داده دربارهٔ یک موجودیت یا رویداد؛ در نمونه‌گیری آماری عضو نمونهٔ آماری نیز به اقتضای متن.	برای illustration از مثال استفاده شود؛ نمونهٔ پرس‌وجو، مرجع و آزمون از هم متمایزند.	sec:ch2-data-learning		برای نمونه،;به‌عنوان نمونه،
+observation	مشاهده	observation	مقدار ثبت‌شده یا رخداد مشاهدهٔ متغیر مشخص.	موضوع مشاهده تعیین شود؛ مشاهدهٔ برچسب مقصد، مشاهدهٔ مقدار ویژگی و مشاهدهٔ خود نمونه یکی نیستند.	sec:ch2-data-learning		
+feature	ویژگی	feature	متغیر توصیف‌کنندهٔ نمونه، نه مقدار آن.	در بحث فقدان، ناموجود بودن مقدار ویژگی از موضوعیت نداشتن ویژگی تفکیک شود.	sec:ch2-data-learning		
+feature-value	مقدار ویژگی	feature value	مقدار مشاهده‌شده یا بالقوهٔ ویژگی در نمونهٔ مشخص.	با خود ویژگی یا ستون اشتباه نشود.	sec:ch2-data-learning	مقادیر ویژگی;مقادیر ویژگی‌ها;مقدارهای ویژگی	
+feature-space	فضای ویژگی	feature space	فضای مقادیر یا قرارداد ویژگی‌های تعریف‌شده در مسئله.	تفاوت مجموعهٔ ویژگی‌های مشاهده‌شده لزوماً تغییر فضای ویژگی نیست.	sec:ch2-data-learning	فضای ویژگی‌ها	
+dataset	مجموعه‌داده	dataset	مجموعهٔ نمونه‌های مورد مطالعه.	با توزیع مولد یکی نیست.	sec:ch2-data-learning	مجموعهٔ داده;مجموعهٔ داده‌ها;مجموعه‌داده‌ها	
+reference-set	مجموعهٔ مرجع	reference set	مجموعهٔ نمونه‌های برچسب‌دار که گشت و پیش‌بینی به آن‌ها متکی است.	تغییر مرجع با ورود نمونهٔ آزمون به گراف مرجع ثابت متفاوت است.	sec:ch1-scope	مجموعه مرجع;مرجع آموزشی	
+reference-sample	نمونهٔ مرجع	reference instance	نمونه‌ای از مجموعهٔ مرجع.	با مبدأ آزمون یکی نشود.	sec:ch1-scope	نمونه‌های مرجع	
+source-sample	نمونهٔ مبدأ	source instance	نمونه‌ای که گشت برای آن شروع می‌شود.	مبدأ در مسئلهٔ گشت؛ در نثر عمومی از منشأ یا خاستگاه استفاده شود.	cmp:sec:ch3-interwoven	نمونه‌های مبدأ;نمونه مبدا;مبدأ گشت	
+test-sample	نمونهٔ آزمون	test instance	نمونه‌ای که برای ارزیابی خارج از آموزش استفاده می‌شود.	مرجع آموزشی و دادهٔ آزمون تفکیک شوند.	sec:ch1-scope	نمونه‌های آزمون	
+query-sample	نمونهٔ پرس‌وجو	query instance	نمونه‌ای که برچسب آن باید پیش‌بینی شود.	در بافت یادگیری متریک و شبکه‌های نمونه‌وار؛ الزاماً عضو آزمون نهایی نیست.	sec:ch2-literature-review		
+class	طبقه	class	یکی از گروه‌های ممکن در مسئلهٔ طبقه‌بندی.	برای category غیرهدف از دسته استفاده شود.	def:ch2-classification	طبقه‌ها;طبقات	
+label	برچسب	label	مقدار متغیر هدف یا انتساب به طبقه.	برچسب همسایه با برچسب مبدأ یکی نیست.	def:ch2-classification	برچسب‌ها	
+class-label	برچسب طبقه	class label	مقدار مشخص‌کنندهٔ طبقهٔ نمونه.	با شاخص ساختاری یا پیش‌بینی اشتباه نشود.	def:ch2-classification	برچسب طبقه‌ها;برچسبِ طبقه	
+classification	طبقه‌بندی	classification	پیش‌بینی طبقهٔ نمونه بر اساس داده و قاعدهٔ تصمیم.	برای مرتب کردن پژوهش‌ها از دسته‌بندی استفاده شود.	def:ch2-classification		
+classifier	طبقه‌بند	classifier	تابع یا سازوکار انتساب طبقه به ورودی.	از روش و معیار ارزیابی متمایز است.	def:ch2-classification	طبقه‌بندها;طبقه‌بندهای	
+supervised-learning	یادگیری نظارت‌شده	supervised learning	یادگیری با بهره‌گیری از هدف‌های معلوم در دادهٔ آموزش.	آموزش مشروط به طبقه معنای دقیق دیگری دارد.	def:ch2-classification	یادگیری نظارتی	
+semi-supervised	یادگیری نیمه‌نظارتی	semi-supervised learning	بهره‌گیری از دادهٔ برچسب‌دار و بدون برچسب در یادگیری.	در پیشینه؛ قابلیت اثبات‌شدهٔ مدل حاضر تلقی نشود.	sec:ch2-literature-review	نیمه‌نظارتی	
+training	آموزش	training	تنظیم پارامترها یا ساخت مدل با دادهٔ آموزش.	با مرحلهٔ پیش‌بینی و ارزیابی تفکیک شود.	sec:ch2-representation-decision		
+validation	اعتبارسنجی	validation	ارزیابی برای انتخاب یا تنظیم مدل مستقل از آزمون نهایی.	با آموزش و آزمون خلط نشود.	sec:ch1-scope		
+test	آزمون	test / testing	ارزیابی مدل روی دادهٔ آزمون یا آزمودن تجربی فرضیه با تصریح بافت.	آزمایش، کل طرح تجربی است؛ آزمون مرحله یا فرایند سنجش است.	sec:ch1-scope	دادهٔ آزمون;داده‌های آزمون	
+prediction	پیش‌بینی	prediction	تولید خروجی یا برچسب تخمینی برای ورودی.	توزیع برچسب همسایگی خود الزاماً احتمال پسین برچسب مبدأ نیست.	def:ch2-classification		
+inference	استنتاج	inference	محاسبهٔ خروجی با مدل و دادهٔ معلوم.	در متن روش، مرحلهٔ استنتاج از آموزش جدا است.	sec:ch1-scope		
+representation	بازنمایی	representation	نمایش ریاضی اطلاعات یک نمونه؛ در IMC بردار احتمال برچسب همسایگی.	بازنمایی دیگر روش‌ها ممکن است بردار نهفته غیر احتمالی باشد.	def:ch2-center-based-decision	بازنمایی‌ها	
+embedding	بازنمایی کم‌بعد	embedding	نمایش داده در فضای برداری کم‌بعد یا نهفته.	بازنمایی IMC الزاماً هم‌تعریف با embedding مدل‌های دیگر نیست.	sec:ch2-literature-review	بازنمایی نهفته;تعبیه	
+numeric-feature	ویژگی عددی	numerical feature	ویژگی دارای مقادیر عددی با قرارداد مقایسهٔ مناسب.	کد عددی برای ویژگی اسمی آن را عددی نمی‌کند.	sec:ch2-data-learning	ویژگی‌های عددی	
+nominal-feature	ویژگی اسمی	nominal feature	ویژگی دسته‌ای بدون ترتیب ذاتی.	از ترتیبی و عددی تفکیک شود.	sec:ch2-data-learning	ویژگی‌های اسمی	
+ordinal-feature	ویژگی ترتیبی	ordinal feature	ویژگی دسته‌ای با ترتیب معنایی.	ترتیب لزوماً فاصلهٔ مساوی میان دسته‌ها نیست.	sec:ch2-data-learning	ویژگی‌های ترتیبی	
+categorical-feature	ویژگی دسته‌ای	categorical feature	ویژگی با مجموعهٔ دسته‌های متمایز، اسمی یا ترتیبی.	دسته‌بندی نوع ویژگی با طبقه‌بندی برچسب متفاوت است.	sec:ch2-data-learning	متغیر دسته‌ای;ویژگی‌های دسته‌ای	
+feature-engineering	مهندسی ویژگی	feature engineering	ساخت یا تبدیل ویژگی‌ها برای یادگیری مدل.	کاهش وابستگی به مهندسی دستی ادعای حذف نیاز به تعریف روابط نیست.	sec:ch2-data-learning		
+feature-selection	انتخاب ویژگی	feature selection	انتخاب ویژگی یا در IMC تصمیم موضعی دربارهٔ ویژگی قابل استفاده در گشت.	انتخاب زیرمجموعهٔ سراسری با سیاست انتخاب ویژگی در هر گام متفاوت است.	cmp:sec:ch3-feature-selection-policy		
+preprocessing	پیش‌پردازش	preprocessing	تبدیل داده پیش از کاربرد مدل.	با تعریف روابط اولیه در گراف یکی نیست.	sec:ch2-data-learning		
+missing-data	دادهٔ ناموجود	missing data	مقدار یا مشاهده‌ای که در دسترس نیست.	صفر مشاهده‌شده، نبود مشاهده و فقدان ساختاری متمایزند.	def:ch2-missing-mechanisms	داده‌های ناموجود;دادهٔ ناقص;داده‌های ناقص	داده‌های گمشده
+missing-value	مقدار ناموجود	missing value	مقدار ویژگی که ثبت یا مشاهده نشده است.	ناموجود بودنِ مقدار، لزوماً ناموجود بودن خود ویژگی نیست.	def:ch2-missing-mechanisms	مقادیر ناموجود;فقدان مقدار	
+missingness	فقدان مشاهده	missingness	مشاهده نشدن مقدار داده در قرارداد مشخص.	با مقدار صفر یکی نیست.	def:ch2-missing-mechanisms	فقدان داده;الگوی فقدان	
+structural-absence	ناموجود بودن ساختاری	structural absence	موضوعیت نداشتن ویژگی برای یک نمونه در ساختار مسئله.	با خرابی یا ثبت نشدن مقدار تعریف‌شده متفاوت است.	par:ch2-structural-absence	فقدان ساختاری	
+missingness-mechanism	سازوکار فقدان	missingness mechanism	قانون احتمالی الگوی فقدان به شرط داده.	MCAR، MAR و MNAR تحت تعریف رسمی متمایزند.	def:ch2-missing-mechanisms		
+mcar	فقدان کاملاً تصادفی	missing completely at random (MCAR)	فقدان مستقل از دادهٔ کامل در قرارداد رسمی.	تنها طبق تعریف روبین.	def:ch2-missing-mechanisms	MCAR	
+mar	فقدان تصادفی مشروط بر مشاهدات در دسترس	missing at random (MAR)	وابستگی الگوی فقدان تحت قرارداد رسمی به دادهٔ مشاهده‌شده، نه بخش ناموجود.	تعبیر محاوره‌ای تصادفی کافی نیست.	def:ch2-missing-mechanisms	MAR;فقدان تصادفی مشروط;فقدان تصادفی	
+mnar	فقدان غیرتصادفی	missing not at random (MNAR)	سازوکاری که شرط MAR را ارضا نمی‌کند.	ادعای نوع سازوکار نیازمند فرض است.	def:ch2-missing-mechanisms	MNAR	
+imputation	جایگذاری	imputation	پرکردن مقدار ناموجود با مقدار برآوردی یا قراردادی.	با صرف حذف حالت ناموجود از گراف متفاوت است.	sec:ch2-data-learning	جای‌گذاری	
+presence-mask	شاخص حضور	presence indicator / mask	شاخص دودویی مشاهده یا حضور مؤلفه.	ماسک گزینه‌های مجاز در softmax کاربرد دیگری است؛ موضوع ماسک ذکر شود.	sec:ch2-data-learning	بردار حضور;شاخص‌های حضور;ماسک حضور	
+graph	گراف	graph	ساختار رأس‌ها و یال‌های میان آن‌ها.	در متن علمی برابر شبکه به‌طور نامقید نیست.	def:ch2-graph-walk	گراف‌ها;گراف‌های	
+vertex	رأس	vertex / node	عضو مجموعهٔ رأس‌های گراف یا رأس چندوجهی در بافت هندسی.	گره فقط در نام تثبیت‌شدهٔ گره‌محور فعلاً مجاز است؛ رأس گراف با رأس سیمپلکس متمایز شود.	def:ch2-graph-walk	رأس‌ها;رأس‌های;گره‌محور	گره‌ها;گره‌های;گره
+edge	یال	edge	رابطهٔ گرافی میان رأس‌ها.	در چندگراف یا گراف جهت‌دار نوع یال تصریح شود.	def:ch2-graph-walk	یال‌ها;یال‌های	
+adjacency	مجاورت	adjacency	وجود رابطهٔ یالی میان رأس‌ها طبق تعریف گراف.	از همسایگی چندگامی متمایز است.	def:ch2-graph-walk	ماتریس مجاورت	
+neighbor	همسایه	neighbor	رأسی مرتبط با رأس دیگر طبق قرارداد همسایگی.	همسایهٔ مستقیم و همسایگی حاصل از گشت متمایزند.	def:ch2-graph-walk	همسایگان;همسایه‌ها	
+neighborhood	همسایگی	neighborhood	مجموعه یا توزیع رابطهٔ پیرامون مبدأ طبق قرارداد.	نوع مستقیم یا گشتی و موضوع توزیع ذکر شود.	cmp:sec:ch3-neighborhood-to-label-prediction		
+weighted-graph	گراف وزن‌دار	weighted graph	گراف دارای وزن روی یال‌ها طبق قرارداد.	وزن خام یال لزوماً احتمال گذار نیست.	def:ch2-graph-walk	گراف‌های وزن‌دار	
+directed-graph	گراف جهت‌دار	directed graph	گراف که یال‌های آن جهت دارند.	تقارن وزن اولیه جهت‌دار نبودن گذار نهایی را تضمین نمی‌کند.	def:ch2-graph-walk	گراف‌های جهت‌دار	
+bipartite-graph	گراف دوبخشی	bipartite graph	گرافی با افراز رأس‌ها به دو بخش که هر یال میان دو بخش است.	ساختار GRAPE با رأس نمونه و ویژگی، نه زوج نمونه--ویژگی.	def:ch2-graph-walk	گراف‌های دوبخشی	
+multilayer-graph	گراف چندلایه	multilayer graph	گراف با چند لایهٔ رابطه یا نمایش رأس‌ها.	به قرارداد خاص هر مقاله توجه شود.	sec:ch2-literature-review	شبکهٔ چندلایه;شبکه‌های چندلایه;گراف‌های چندلایه	
+heterogeneous-graph	گراف ناهمگن	heterogeneous graph	گراف با چند نوع رأس یا یال.	با ناهمگونی معنایی داده یکسان نیست.	sec:ch2-literature-review	شبکه‌های اطلاعاتی ناهمگن;شبکهٔ ناهمگن	
+hypergraph	ابرگراف	hypergraph	ساختار گرافی با ابر‌یال‌های شامل چند رأس.	فقط در پیشینهٔ مرتبط.	sec:ch2-literature-review	ابرگراف‌ها	
+hyperedge	ابریال	hyperedge	زیرمجموعهٔ رأس‌ها در ساختار ابرگراف.	با یال دوتایی معمول متفاوت است.	sec:ch2-literature-review	ابر‌یال;ابر‌یال‌ها;ابریال‌ها	
+line-graph	گراف خطی	line graph	گرافی که رأس‌هایش یال‌های گراف نخست و مجاورتش اشتراک رأس است.	هم‌ریختی فقط برای زیرساخت ساده و کامل پیش از محدودسازی بیان می‌شود.	sec:ch2-literature-review		
+isomorphism	هم‌ریختی	graph isomorphism	تناظر یک‌به‌یک رأس‌ها که مجاورت را حفظ می‌کند.	هم‌ریختی گراف ساده به معنی یکسانی قوانین گشت نیست.	sec:ch2-literature-review	هم‌ریخت	
+subgraph	زیرگراف	subgraph	گراف ساخته‌شده از زیرمجموعه‌ای از رأس‌ها و یال‌های گراف.	محدودسازی ساختاری با ماسک وابسته به مبدأ تفکیک شود.	def:ch2-graph-walk	زیرگراف‌ها	
+sparsification	تنک‌سازی	sparsification	کاهش یال‌ها یا روابط مجاز با قرارداد مشخص.	تنکی گراف با فقدان داده یکی نیست.	cmp:sec:ch3-exact-walk-calculation	تنکی	
+sample-feature	نمونه--ویژگی	sample–feature pair	زوج نمونه و ویژگی مشاهده‌شده؛ واحد حالت IMC.	از نمونه و مقدار مستقل ویژگی متمایز شود.	cmp:sec:ch3-interwoven	نمونه‌–ویژگی;زوج نمونه--ویژگی;زوج‌های نمونه--ویژگی	
+vertical-relation	رابطهٔ عمودی	vertical relation	رابطه میان نمونه‌های مختلف در ویژگی ثابت.	وزن و گذار عمودی مفاهیم جداگانه‌اند.	cmp:sec:ch3-interwoven	روابط عمودی	
+horizontal-relation	رابطهٔ افقی	horizontal relation	رابطه میان ویژگی‌های موجود در یک نمونه.	انتخاب ویژگی در نمونهٔ جاری.	cmp:sec:ch3-interwoven	روابط افقی	
+walk	گشت	walk	دنبالهٔ متوالی حرکت‌ها روی گراف که تکرار رأس ممکن است.	با مسیر ساده یا روند پژوهش جایگزین نشود.	def:ch2-graph-walk	گشت‌ها;گشت‌های	
+random-walk	گشت تصادفی	random walk	گشت با قانون احتمال حرکت.	مقید بودن، وزن و افق در بافت ذکر شود.	def:ch2-graph-walk	گشت‌های تصادفی	
+walk-path	مسیر گشت	walk trajectory	تحقق یک دنبالهٔ حرکت تصادفی.	در معنای مسیر سادهٔ گراف استفاده نشود؛ مسیر پژوهش به روند پژوهش تبدیل شود.	def:ch2-graph-walk	مسیرهای گشت;مسیر تصادفی;مسیرهای تصادفی	مسیر پژوهش
+step	گام	step	واحد شمردن حرکت گشت یا تکرار الگوریتم با تصریح بافت.	یک گام IMC از انتخاب افقی و انتقال عمودی تشکیل می‌شود.	cmp:sec:ch3-interwoven	گام‌ها;گام‌های	
+horizon	افق گشت	walk horizon	حد شمار گام‌های گشت طبق قرارداد.	با تعداد مسیرهای مونت‌کارلو متفاوت است.	subsec:ch2-finite-walk	افق متناهی;افق محدود;افق‌های گشت	
+state	حالت	state	عضو فضای حالت یک فرایند تصادفی؛ در IMC زوج نمونه--ویژگی.	معنی عمومی case ممنوع؛ از صورت، وضعیت، شرایط، شرط، پیکربندی یا مورد استفاده شود.	def:ch2-finite-markov	حالت‌ها;حالت‌های;حالتِ;حالتهای;حالت ها;حالت های	در حالت کلی;در حالت عمومی;در حالت تساوی;در این حالت;در چنین حالتی;حالت خاصی;حالت خاص;حالت خاص;سه‌حالته
+state-space	فضای حالت	state space	مجموعهٔ مقادیر ممکن حالت فرایند.	مجموعهٔ پیامدهای یک متغیر لزوماً فضای حالت گشت نیست.	def:ch2-finite-markov	فضای حالت‌ها;فضای حالت گسترش‌یافته	
+markov-chain	زنجیرهٔ مارکوف	Markov chain	فرایند تصادفی مارکوفی با قانون گذار تعریف‌شده.	همگنی زمانی و متناهی بودن طبق فرض تصریح شوند.	def:ch2-finite-markov	زنجیره‌های مارکوف;زنجیره مارکوف	
+markov-property	خاصیت مارکوفی	Markov property	استقلال شرطی آینده از گذشته با معلوم بودن حالت جاری.	حفظ اندیس ویژگی قبلی برای IMC اهمیت دارد.	def:ch2-finite-markov	مارکوفی	
+transition	گذار	transition	حرکت احتمالی از یک حالت به حالت دیگر.	در نثر عمومی از تغییر یا انتقال ایده استفاده شود.	def:ch2-finite-markov	گذارها;گذارهای	گذار از توصیه‌گری
+transition-probability	احتمال گذار	transition probability	احتمال شرطی حرکت به مقصد طبق حالت جاری.	با وزن خام یا احتمال پسین طبقه یکی نیست.	def:ch2-finite-markov	احتمال‌های گذار;احتمالات گذار	
+transition-matrix	ماتریس انتقال	transition matrix	ماتریس احتمال‌های گذار با قرارداد سطری مدل.	در متن فرمول، قرارداد سطری حفظ شود.	def:ch2-finite-markov	ماتریس‌های انتقال;ماتریس گذار	
+row-stochastic	سطری--تصادفی	row-stochastic	ماتریس نامنفی با مجموع هر سطر برابر یک.	در متن معادل ماتریس تصادفی سطری.	def:ch2-finite-markov	سطری‌تصادفی;تصادفی سطری	
+stationary-distribution	توزیع مانا	stationary distribution	توزیع احتمال ثابت تحت اعمال ماتریس انتقال.	وجود، یکتایی و همگرایی به آن سه گزارهٔ متفاوت‌اند.	def:ch2-stationary-reachability	توزیع مانای	توزیع ماندگار
+reachability	دست‌یافتنی	reachable / attainable	در زنجیره، مقصد با احتمال مثبت در گامی متناهی؛ در هندسه خروجی حاصل از پارامتر مجاز.	بافت حالت یا بازنمایی دست‌یافتنی مشخص شود.	def:ch2-stationary-reachability	دست‌یافتنی‌ها;دست‌یابی;قابل دسترسی	
+irreducibility	تحویل‌ناپذیری	irreducibility	دست‌یافتنی بودن متقابل هر دو حالت زنجیره.	ویژگی زنجیره نه شرط لازم محاسبهٔ افق متناهی.	def:ch2-stationary-reachability	تحویل‌ناپذیر	
+aperiodicity	بی‌دوره بودن	aperiodicity	برابر یک بودن دورهٔ بازگشت حالت‌ها در قرارداد زنجیره.	شرط همگرایی در قضیهٔ متناهی تحویل‌ناپذیر.	def:ch2-stationary-reachability	بی‌دوره	
+absorbing-state	حالت جذب‌کننده	absorbing state	حالتی که پس از ورود، فرایند از آن خارج نمی‌شود.	در پیشینهٔ انتشار هارمونیک؛ IMC عموماً جذب‌کننده نیست.	sec:ch2-literature-review	حالت‌های جذب‌کننده;حالت جاذب	
+restart	بازآغاز	restart	بازگشت تصادفی به مبدأ یا توزیع مشخص طبق قانون گشت.	با ممنوعیت بازگشت IMC یکی نیست.	def:ch2-ppr		
+pagerank	پیج‌رنک	PageRank	رتبه‌بندی مبتنی بر توزیع مانای قانون حرکت و بازآغاز.	کاربرد و نسخهٔ شخصی‌سازی‌شده جداگانه بیان شود.	subsec:ch2-pagerank	PageRank	
+ppr	پیج‌رنک شخصی‌سازی‌شده	personalized PageRank (PPR)	پیج‌رنک با توزیع بازآغاز شخصی‌سازی‌شده.	معادل بازنمایی IMC نیست.	def:ch2-ppr	PPR;Personalized PageRank	
+monte-carlo	مونت‌کارلو	Monte Carlo	برآورد عددی کمیت با نمونه‌گیری تصادفی طبق قانون معلوم.	در قیاس با امید دقیق، خطای نمونه‌گیری مسیر مطرح است.	def:ch2-monte-carlo	مونت کارلو;Monte Carlo	
+exact-computation	محاسبهٔ دقیق	exact computation	محاسبهٔ امید یا کمیت طبق رابطهٔ تحلیلی روی گراف تعریف‌شده، بدون خطای نمونه‌گیری مسیر.	دقیق به معنای حذف خطای آماری، مدل‌سازی یا گردکردن نیست.	par:ch2-walk-estimation	محاسبات دقیق;محاسبه دقیق	
+estimator	برآوردگر	estimator	تابعی از داده یا نمونه‌های تصادفی برای تخمین کمیت.	برآورد مقدار حاصل است نه لزوماً خود برآوردگر.	def:ch2-monte-carlo	برآوردگرها	
+unbiasedness	نااریبی	unbiasedness	برابری امید برآوردگر با کمیت هدف تحت فرض‌ها.	به معنی خطای صفر یک تحقق نیست.	def:ch2-monte-carlo	نااریب	
+random-variable	متغیر تصادفی	random variable	نگاشت اندازه‌پذیر پیامد به فضای مقادیر.	با تحقق آن اشتباه نشود.	sec:ch2-information	متغیرهای تصادفی	
+probability	احتمال	probability	اندازهٔ احتمال رخداد در مدل مشخص.	برای احتمال به معنای امکان عمومی ترجیحاً امکان به کار رود.	sec:ch2-information	احتمال‌ها;احتمالات	
+probability-distribution	توزیع احتمال	probability distribution	قانون احتمال یک متغیر یا مجموعهٔ پیامدها.	موضوع توزیع تصریح شود.	def:ch2-simplex	توزیع‌های احتمال;توزیع احتمالی	
+conditional-probability	احتمال شرطی	conditional probability	احتمال رخداد به شرط اطلاعات یا رخداد دیگر.	شرط و رخداد هدف مشخص شوند.	def:ch2-classification	احتمال‌های شرطی	
+posterior	احتمال پسین	posterior probability	احتمال طبقه به شرط مشاهده یا داده تحت مدل.	با توزیع برچسب همسایگی خلط نشود.	def:ch2-bayes-classifier	توزیع پسین;احتمال‌های پسین	
+generative-distribution	توزیع مولد	data-generating distribution	قانون احتمالی تولید داده و هدف در مسئله.	مرجع بیزی فقط با آگاهی از قانون یا تقریب آن محاسبه می‌شود.	def:ch2-bayes-classifier	سازوکار تولید	
+expectation	امید ریاضی	expectation	میانگین نظری متغیر تصادفی تحت توزیع مشخص.	امید گشت با یک مسیر گشت متفاوت است.	def:ch2-monte-carlo	امید;امید گشت;امید حقیقی	
+empirical-mean	میانگین تجربی	empirical mean	میانگین محاسبه‌شده از تحقق‌های نمونه‌گیری‌شده.	با امید نظری یکی نیست.	def:ch2-monte-carlo		
+frequency	بسامد	frequency	شمار یا نسبت مشاهده طبق قرارداد نرمال‌سازی.	در تفسیر گشت، خام و نرمال‌شده متمایزند.	def:ch2-monte-carlo	بسامدها;فراوانی	
+simplex	سیمپلکس احتمال	probability simplex	مجموعهٔ بردارهای نامنفی با مجموع مؤلفه‌ها یک.	از فضای حالت متمایز؛ مؤلفه‌ها به پیامدهای مشخص مربوط‌اند.	def:ch2-simplex	سیمپلکس;سیمپلکس احتمال	
+probability-vector	بردار احتمال	probability vector	بردار نامنفی با مجموع یک.	معنای هر مؤلفه و بعد بردار روشن باشد.	def:ch2-simplex	بردارهای احتمال	
+norm	نرم	norm	تابع سنجش اندازهٔ بردار با خواص نرم.	برچسب نرم اصطلاح جداگانه‌ای است؛ واژهٔ نرم عمومی به‌جای هموار به کار نرود.	subsec:ch2-geometric-tools	نرم اقلیدسی;نرم گرادیان	
+distance	فاصله	distance	سنجهٔ فاصله در قرارداد هندسی یا متریک مشخص.	KL و JSD را بدون قید فاصلهٔ متریک ننامیم؛ اختلاف عملکرد نه فاصلهٔ عملکرد.	def:ch2-metric	فاصله‌ها;فاصله‌های	فاصلهٔ عملکرد
+metric	متریک	metric	تابع فاصلهٔ نامنفی، متقارن، صفر تنها روی نقاط برابر و دارای نامساوی مثلثی.	از سنجهٔ ارزیابی و ناهمانندی متمایز است.	def:ch2-metric	متریک‌ها;فاصلهٔ متریک	
+dissimilarity	ناهمانندی	dissimilarity	تابع مقایسهٔ تفاوت که لزوماً تمام خواص متریک را ندارد.	تابع کلی ψ در تصمیم مرکزمحور؛ فاصله فقط در مورد متریک.	subsec:ch2-dissimilarities	ناهمانندی‌ها;ناهمانندی‌های	
+similarity	شباهت	similarity	تابع یا سنجهٔ معینی برای همانندی داده یا توزیع.	برای مقایسهٔ کیفی پژوهش‌ها از وجه اشتراک یا هم‌پوشانی استفاده شود.	def:ch2-js-similarity	شباهت‌ها	شباهت ساختاری این دو روش
+divergence	واگرایی	divergence	تابع اختلاف توزیع‌ها؛ لزوماً متریک نیست.	از فاصلهٔ متریک تفکیک شود.	subsec:ch2-dissimilarities	واگرایی‌ها;واگرایی‌های	
+kl	واگرایی کولبک--لایبلر	Kullback–Leibler divergence (KL)	واگرایی جهت‌دار اطلاعاتی با قرارداد KL(P∥Q).	در تعریف KL و پس از آن d_KL مطابق جدول نمادها؛ تقارن یا متریک بودن ادعا نشود.	def:ch2-entropy-kl	KL;کولبک--لایبلر	
+jsd	واگرایی جنسن--شنون	Jensen–Shannon divergence (JSD)	میانگین واگرایی‌های KL دو توزیع نسبت به مخلوط برابر آن‌ها.	خود JSD متریک نیست؛ جذر آن متریک است.	def:ch2-jsd	JSD;جنسن--شنون	
+sqrt-js	جذر جنسن--شنون	Jensen–Shannon distance	جذر واگرایی جنسن--شنون؛ متریک.	با JSD یا شباهت متناظر یکسان نیست.	def:ch2-sqrt-jsd	متریک جذر جنسن--شنون;جذر واگرایی جنسن--شنون	
+js-similarity	شباهت متناظر با جنسن--شنون	Jensen–Shannon similarity	شباهت نرمال‌شده طبق تعریف پایان‌نامه.	با تعریف واگرایی و متریک تفکیک شود.	def:ch2-js-similarity		
+entropy	آنتروپی	entropy	سنجهٔ عدم قطعیت توزیع طبق تعریف شانون.	پایهٔ لگاریتم و قرارداد صفر در تعریف رعایت شوند.	def:ch2-entropy-kl		
+conditional-entropy	آنتروپی شرطی	conditional entropy	میانگین آنتروپی توزیع شرطی.	جهت شرط روشن باشد.	def:ch2-joint-conditional-entropy		
+joint-entropy	آنتروپی مشترک	joint entropy	آنتروپی توزیع مشترک متغیرها.	با مجموع آنتروپی‌ها یکی نیست مگر با شرط مناسب.	def:ch2-joint-conditional-entropy		
+mutual-information	اطلاعات متقابل	mutual information	میزان وابستگی اطلاعاتی دو متغیر طبق تعریف نظریهٔ اطلاعات.	با هم‌بستگی خطی یا شباهت عمومی برابر نیست.	def:ch2-mutual-information		
+conditional-mi	اطلاعات متقابل شرطی	conditional mutual information	اطلاعات متقابل دو متغیر با شرط متغیر دیگر.	شرط از تعریف حذف نشود.	def:ch2-conditional-mi		
+data-processing	نامساوی پردازش داده	data processing inequality	عدم افزایش اطلاعات متقابل طبق زنجیرهٔ مارکوف مناسب.	فرض ساختار مارکوفی ذکر شود.	def:ch2-conditional-mi		
+independence	استقلال	independence	فاکتور شدن قانون توزیع مشترک طبق تعریف احتمال.	استقلال حاشیه‌ای و شرطی تفکیک شوند.	def:ch2-feature-information	مستقل;استقلال شرطی	
+uninformative-feature	ویژگی بی‌اطلاع	uninformative feature	ویژگی بدون اطلاعات متقابل با هدف تحت قرارداد حاشیه‌ای یا شرطی مشخص.	نوع بی‌اطلاعی تصریح شود؛ با نویز مستقل یا زائد یکسان نیست.	def:ch2-feature-information	ویژگی‌های بی‌اطلاع;بی‌اطلاعی	نامطلع
+marginal-uninformative	بی‌اطلاعی حاشیه‌ای	marginal uninformative feature	صفر بودن اطلاعات متقابل ویژگی و برچسب.	به معنی بی‌اطلاعی شرطی یا زائد بودن نیست.	def:ch2-feature-information	بی‌اطلاع حاشیه‌ای	
+conditional-uninformative	بی‌اطلاعی شرطی	conditionally uninformative feature	صفر بودن اطلاعات متقابل شرطی ویژگی و هدف، به شرط مجموعهٔ معلوم.	شرط ذکر شود.	def:ch2-feature-information	بی‌اطلاع شرطی	
+redundancy	افزونگی	redundancy	زائد بودن اطلاعات ویژگی نسبت به مجموعه‌ای از ویژگی‌های دیگر دربارهٔ هدف.	افزونگی ویژگی‌های منفرد مجوز حذف هم‌زمان همه نیست.	def:ch2-feature-redundancy	ویژگی زائد;ویژگی‌های زائد;زائد بودن	
+duplicate-feature	ویژگی تکراری	duplicate feature	ویژگی که مقدار آن برابر مقدار ویژگی دیگر طبق قرارداد است.	نوع خاص ویژگی ترکیبی؛ در فقدان داده، قرارداد مشاهده اهمیت دارد.	def:ch2-feature-redundancy	ویژگی‌های تکراری	
+combined-feature	ویژگی ترکیبی	derived / composite feature	ویژگی ساخته‌شده از ترکیب قطعی سایر ویژگی‌ها در قرارداد بحث.	افزونگی نسبت به مجموعهٔ سازنده است؛ نه الزاماً برعکس.	def:ch2-feature-redundancy	ویژگی‌های ترکیبی;ویژگی ترکیبی قطعی	
+noise	نویز	noise	اختلال یا ویژگی افزوده با سازوکار تصادفی مشخص؛ نوع آن وابسته به آزمایش است.	هر ویژگی بی‌اطلاع لزوماً نویز مستقل نیست.	cmp:sec:ch3-noise-feature-analysis	نویزها;ویژگی نویزی	
+independent-noise	نویز مستقل	independent noise	نویز با استقلال از متغیرهای مشخص در قرارداد آزمایش.	موضوع استقلال تصریح شود.	cmp:sec:ch3-noise-feature-analysis	ویژگی نویز مستقل;ویژگی‌های نویز مستقل	
+outlier	نمونهٔ پرت	outlier	نمونه‌ای دورافتاده یا نامعمول با تعریف معیار مناسب.	با نمونهٔ دشوار یا برچسب نادرست یکی نیست.	sec:ch2-literature-review	نمونه‌های پرت	
+policy	سیاست	policy	قانون احتمالی انتخاب ویژگی در فرایند گشت.	در کاربرد IMC با کل ماتریس انتقال یا راهبرد عمومی پژوهش یکسان نیست.	cmp:sec:ch3-feature-selection-policy	سیاست‌ها;سیاست‌های	
+feature-selection-policy	سیاست انتخاب ویژگی	feature-selection policy	قانون احتمالی انتخاب ویژگی بعدی به شرط اطلاعات تعریف‌شده.	نه ویژگی‌گزینی سراسری و نه یادگیری وزن عمودی در قرارداد اصلی.	cmp:sec:ch3-feature-selection-policy	سیاست‌های انتخاب ویژگی	
+shared-policy	سیاست مشترک	shared policy	خانوادهٔ سیاست با اشتراک قرارداد پارامترها میان طبقه‌ها یا مبدأها طبق تعریف فصل سوم.	از سیاست طبقه‌محور تفکیک شود.	cmp:sec:ch3-feature-selection-policy	سیاست‌های مشترک	
+class-policy	سیاست طبقه‌محور	class-dependent policy	خانوادهٔ سیاست وابسته به طبقهٔ آزموده‌شده.	با استفاده از برچسب واقعی نمونهٔ آزمون اشتباه نشود.	cmp:sec:ch3-feature-selection-policy	سیاست‌های طبقه‌محور;سیاست شرطی به طبقه	
+node-policy	سیاست گره‌محور	node-specific policy	نام خانوادهٔ سیاست آزاد وابسته به رأس یا گره در فصل سوم.	موقتاً مطابق نام تثبیت‌شدهٔ خانواده؛ دیگر کاربرد graph node از رأس استفاده کند.	cmp:sec:ch3-feature-selection-policy	گره‌محور;سیاست‌های گره‌محور	
+uniform-policy	سیاست یکنواخت	uniform policy	سیاست با احتمال برابر روی گزینه‌های مجاز.	با توزیع یکنواخت نهایی همهٔ نمونه‌ها یکی نیست.	cmp:sec:ch3-feature-selection-policy	انتخاب یکنواخت	
+parametric	پارامتری	parametric	خانوادهٔ مدل یا سیاست با پارامتردهی مشخص.	اندازه و اشتراک پارامترها طبق قرارداد بیان شود.	cmp:sec:ch3-feature-selection-policy	پارامتردهی;پارامترگذاری	
+nonparametric	ناپارامتری	nonparametric	نام خانوادهٔ سیاست آزاد در قرارداد مدل؛ پارامترهای مستقل‌تر به اجزای گراف وابسته‌اند.	معنای آن در این پایان‌نامه با ادعاهای کلی دربارهٔ مدل‌های ناپارامتری آماری خلط نشود.	cmp:sec:ch3-feature-selection-policy		
+parameter	پارامتر	parameter	کمیت قابل تنظیم یا ثابت مدل که نقش آن تعیین شده است.	پارامتر آموختنی و ابرپارامتر متمایزند.	sec:ch2-representation-decision	پارامترها;پارامترهای	
+neighborhood-distribution	توزیع همسایگی	neighborhood distribution	توزیع احتمال بر هویت نمونه‌های مرجع طی گشت IMC.	در IMC بدون قید برچسب به هویت نمونه مربوط است؛ در پیشینه، موضوع توزیع مشخص شود.	cmp:sec:ch3-neighborhood-to-label-prediction	توزیع‌های همسایگی;توزیع همسایگی نمونه‌ها	
+neighborhood-label-distribution	توزیع برچسب همسایگی	neighborhood label distribution	تصویر توزیع همسایگی روی برچسب نمونه‌های مرجع؛ بازنمایی IMC.	احتمال تعلق مبدأ به طبقه نیست.	cmp:sec:ch3-neighborhood-to-label-prediction	توزیع‌های برچسب همسایگی;توزیع برچسبِ همسایگی;توزیع نرمال‌شدهٔ مشاهدهٔ برچسب‌های مرجع	
+center	مرکز طبقه	class center	نمایندهٔ بازنمایی‌های اعضای یک طبقه با قرارداد فصل سوم.	با مرکز هندسی دلخواه یا مرکز ویژگی خام خلط نشود.	cmp:sec:ch3-neighborhood-to-label-prediction	مراکز طبقه;مراکز طبقه‌ها;مرکز طبقهٔ	
+center-based	تصمیم مرکزمحور	center-based decision	تصمیم‌گیری بر مبنای مقایسهٔ بازنمایی با مرکزهای طبقه.	در سیاست‌های شرطی، قاعده لزوماً نزدیک‌ترین مرکز خود نیست.	def:ch2-center-based-decision	تصمیم‌گیری مرکزمحور;طبقه‌بندی مرکزمحور;قاعدهٔ تصمیم مرکزمحور;مرکزمحور	
+homophily	هم‌برچسبی	label homophily	تمایل ساختاری به اتصال رأس‌ها با برچسب یکسان.	جدایی الگوهای برچسب همسایگی مستقل از بالا بودن هم‌برچسبی است.	sec:ch2-literature-review	هم‌برچسب بودن;هم‌برچسب	
+heterophily	ناهم‌برچسبی	label heterophily	تمایل به اتصال رأس‌ها با برچسب‌های متفاوت.	با فقدان اطلاعات برچسب همسایگی یکی نیست.	sec:ch2-literature-review	ناهم‌برچسب	
+soft-label	برچسب نرم	soft label	بردار امتیاز یا احتمال انتساب به طبقه‌ها طبق قرارداد روش.	با برچسب واقعی یا توزیع مشاهدهٔ مقصد یکی نیست.	sec:ch2-literature-review	برچسب‌های نرم	
+label-propagation	انتشار برچسب	label propagation	انتشار اطلاعات برچسب در ساختار گراف.	با گشت IMC یا مدل انتشار مولد یکی نیست.	sec:ch2-literature-review		
+diffusion	انتشار	diffusion / propagation	گسترش مقادیر یا اطلاعات تحت قانون مشخص.	نوع انتشار گرافی، انتشار برچسب یا انتشار مولد تصریح شود.	sec:ch2-literature-review		
+gnn	شبکهٔ عصبی گرافی	graph neural network (GNN)	خانوادهٔ شبکه‌های عصبی با پردازش روابط گرافی.	روش IMC لزوماً GNN نیست.	sec:ch2-literature-review	شبکه‌های عصبی گرافی;GNN	
+message-passing	پیام‌رسانی	message passing	تجمیع پیام‌های همسایگان طبق قانون مدل گرافی.	با حرکت احتمال گشت یکی نیست.	sec:ch2-literature-review	انتقال پیام;تبادل پیام	
+metric-learning	یادگیری معیار	metric learning	یادگیری تابع مقایسه یا بازنمایی جهت سنجش نزدیکی نمونه‌ها.	در IMC یادگیری سیاست جایگزین یادگیری یک متریک جامع خام است.	sec:ch2-literature-review	یادگیری متریک	
+nearest-neighbor	نزدیک‌ترین همسایه	nearest neighbor	قاعدهٔ استفاده از نزدیک‌ترین نمونه یا نمونه‌ها بر حسب معیار معلوم.	همسایهٔ مستقیم گراف لزوماً نزدیک‌ترین همسایه نیست.	sec:ch2-literature-review	نزدیک‌ترین همسایگان;نزدیک‌ترین همسایه‌ها	
+prototype	نمونه‌وار	prototype	نمایندهٔ طبقه در قرارداد مدل‌های نمونه‌وار.	در پیشینه؛ مرکز IMC قرارداد مشخص خود را دارد.	sec:ch2-literature-review	شبکه‌های نمونه‌وار;نمونه‌وارها	
+score	امتیاز	score	کمیت مورد استفاده برای رتبه‌بندی یا قاعدهٔ تصمیم.	امتیاز لزوماً احتمال کالیبره‌شده نیست.	def:ch2-center-based-decision	امتیازها;امتیازهای	
+softmax	بیشینهٔ هموار	softmax	نرمال‌سازی نمایی امتیازها به بردار احتمال.	با بیشینهٔ واقعی یا احتمال پسین یکسان نیست.	def:ch2-softmax	softmax;Softmax	
+masked-softmax	بیشینهٔ هموار ماسک‌دار	masked softmax	نرمال‌سازی نمایی تنها روی گزینه‌های مجاز.	وجود دست‌کم یک گزینهٔ مجاز لازم است.	def:ch2-masked-softmax	بیشینهٔ هموارِ ماسک‌دار;Masked Softmax	
+temperature	دما	temperature	پارامتر مثبت مقیاس امتیازها در softmax.	درست مطابق قرارداد τ در فرمول تعریف.	def:ch2-softmax	پارامتر دما	
+loss	زیان	loss	تابع سنجش هزینه یا خطای تصمیم طبق تعریف؛ در زیان‌های فصل سوم نامنفی است.	زیان آموزش با معیار عملکرد آزمون یکی نیست.	subsec:ch2-loss-margin	زیان‌ها;تابع زیان;توابع زیان	
+objective	تابع هدف	objective function	تابعی که در فرایند بهینه‌سازی کمینه یا بیشینه می‌شود.	با هدف پژوهش یکی نیست؛ جهت بهینه‌سازی ذکر شود.	subsec:ch2-loss-margin	توابع هدف	
+margin	حاشیه	margin	اختلاف امتیازها یا ناهمانندی‌ها برای سنجش برتری تصمیم طبق تعریف.	حاشیهٔ تصمیم و حاشیهٔ هندسی نرمال‌شده جداگانه تعریف شوند.	def:ch2-margin	حاشیه‌ها;حاشیهٔ تصمیم	
+optimization	بهینه‌سازی	optimization	جست‌وجوی پارامترهای مجاز برای بهبود تابع هدف.	موفقیت آموزشی تضمین بهینگی سراسری نیست.	subsec:ch2-loss-margin		
+gradient	گرادیان	gradient	بردار مشتق‌های یک تابع اسکالر نسبت به متغیرها.	از ژاکوبین نگاشت برداری تفکیک شود.	subsec:ch2-loss-margin	گرادیان‌ها;گرادیان‌های	
+sigmoid	سیگموید	sigmoid	تابع سیگموید به‌کاررفته در قرارداد زیان.	نام زیان Sigmoid--JS مطابق فصل سوم باقی بماند.	cmp:sec:ch3-training-losses	Sigmoid;Sigmoid--JS	
+softplus	سافت‌پلاس	softplus	تابع نرم log(1+exp(x)) با قرارداد مقیاس.	نام زیان Softplus--JS مطابق فصل سوم باقی بماند.	cmp:sec:ch3-training-losses	Softplus;Softplus--JS	
+accuracy	دقت معمول	accuracy	احتمال یا نسبت کل پیش‌بینی‌های صحیح.	دقت مثبت، دقت متوازن و دقیق بودن محاسبه متفاوت‌اند.	def:ch2-accuracy	دقت معمول طبقه‌بندی	دقت معمولی
+balanced-accuracy	دقت متوازن	balanced accuracy (BA)	میانگین حسابی بازخوانی طبقه‌ها با وزن برابر.	BA از دقت معمول و دقت مثبت تفکیک شود.	def:ch2-accuracy	BA;Balanced Accuracy	
+precision	دقت مثبت	precision	نسبت مثبت‌های واقعی در میان موارد پیش‌بینی‌شده به‌عنوان مثبت.	در چندطبقه قرارداد میانگین‌گیری مشخص شود.	def:ch2-ranking-curves	Precision	
+recall	بازخوانی	recall	نسبت موارد درست شناسایی‌شده در میان موارد واقعاً متعلق به طبقه.	در چارچوب فصل دو معادل Recall؛ فراخوانی در فصل‌های دیگر بعداً یکدست شود.	def:ch2-accuracy	Recall;نرخ مثبت واقعی	
+roc-auc	مساحت زیر منحنی ROC	area under ROC curve (ROC-AUC)	سنجهٔ رتبه‌بندی مبتنی بر منحنی نرخ مثبت واقعی و نرخ مثبت کاذب.	در چندطبقه قرارداد میانگین‌گیری و یک‌در‌برابر‌بقیه تعیین شود.	def:ch2-ranking-curves	ROC-AUC;AUC-ROC;ROC;منحنی ROC	
+pr-auc	مساحت زیر منحنی دقت مثبت--بازخوانی	area under precision–recall curve (PR-AUC)	مساحت تحت منحنی دقت مثبت نسبت به بازخوانی طبق قرارداد.	با AP یا ROC-AUC بدون تصریح روش ادغام یکی نیست.	def:ch2-ranking-curves	PR-AUC;منحنی PR;مساحت زیر منحنی PR	
+bayes-classifier	طبقه‌بند بیزی	Bayes classifier	قاعدهٔ بهینه تحت توزیع مولد معلوم و معیار زیان مشخص.	بهینگی برای BA لزوماً همان MAP برای accuracy نیست.	def:ch2-bayes-classifier	قاعدهٔ بیزی;مرجع بیزی	
+bayes-accuracy	دقت بیزی	Bayes-optimal accuracy	بیشینهٔ دقت قابل حصول تحت توزیع مولد و معیار مشخص.	نوع دقت ذکر شود.	def:ch2-bayes-classifier	دقت بهینهٔ بیزی	
+class-imbalance	نامتوازنی طبقه‌ها	class imbalance	تفاوت فراوانی طبقه‌ها در داده یا توزیع.	با نامتوازنی عملکرد پیش‌بینی یکسان نیست.	def:ch2-accuracy	داده‌های نامتوازن;نامتوازن	
+convexity	تحدب	convexity	خاصیت محدب بودن مجموعه یا تابع طبق تعریف مربوط.	تحدب مشترک و جداگانه تفکیک شوند.	def:ch2-convex-affine-hull	محدب;تحدب مشترک	
+concavity	تقعر	concavity	تحدب تابع منفی یک تابع در دامنهٔ محدب.	تقعر مشترک و جداگانه متمایزند.	subsec:ch2-dissimilarities	مقعر	
+convex-hull	پوش محدب	convex hull	مجموعهٔ تمام ترکیب‌های محدب نقاط.	با پوش آفین یکی نیست.	def:ch2-convex-affine-hull	پوش محدب نقاط;ترکیب محدب;ترکیب‌های محدب	
+affine-hull	پوش آفین	affine hull	مجموعهٔ همهٔ ترکیب‌های آفین نقاط.	ضرایب مجموع یک دارند ولی الزاماً نامنفی نیستند.	def:ch2-convex-affine-hull	ترکیب آفین;ترکیب‌های آفین	
+affine-dimension	بعد آفین	affine dimension	بعد زیر‌فضای متناظر با پوش آفین.	با تعداد مؤلفه‌های بردار یکی نیست.	def:ch2-convex-affine-hull	بُعد آفین	
+polytope	چندوجهی محدب	convex polytope	پوش محدب شمار متناهی نقاط.	در تحلیل ظرفیت سیاست تحت فرض‌های فصل سوم.	cmp:sec:ch3-policy-geometry	چندوجهی‌های محدب;چندوجهی	
+degree-of-freedom	درجهٔ آزادی	degree of freedom	تعداد ابعاد مستقل تغییر در قرارداد مدل یا نگاشت.	ظرفیت پارامتر با ظرفیت تغییر خروجی خلط نشود.	cmp:sec:ch3-policy-geometry	درجات آزادی;درجه‌های آزادی	
+linear-map	نگاشت خطی	linear map	نگاشت حافظ ترکیب خطی.	در تحلیل مشتق موضعی با نگاشت غیرخطی کامل متمایز شود.	def:ch2-kernel-image-rank	نگاشت‌های خطی	
+kernel	هسته	kernel / null space	مجموعهٔ بردارهایی که نگاشت خطی به صفر می‌فرستد.	در یادگیری ماشین kernel ممکن است تابع هسته باشد؛ بافت ذکر شود.	def:ch2-kernel-image-rank	هستهٔ نگاشت;فضای پوچ	
+image	تصویر	image / range	مجموعهٔ خروجی‌های یک نگاشت.	در متن هندسی با دادهٔ تصویری یا شکل اشتباه نشود.	def:ch2-kernel-image-rank	تصویر نگاشت	
+rank	رتبه	rank	بعد تصویر نگاشت خطی یا ماتریس.	رتبه‌بندی شبکه و رتبهٔ ماتریس دو مفهوم متفاوت‌اند.	def:ch2-kernel-image-rank	رتبهٔ ماتریس;رتبهٔ ژاکوبین	
+jacobian	ژاکوبین	Jacobian	ماتریس مشتق‌های جزئی نگاشت برداری.	جهت و شکل ماتریس طبق قرارداد نمادها.	def:ch2-jacobian	ماتریس ژاکوبین;ژاکوبین‌ها	
+projection	فرافکن متعامد	orthogonal projector	عملگر تصویر متعامد روی زیرفضای خطی.	فرافکنی عمل است، فرافکن عملگر.	def:ch2-projection-pseudoinverse	فرافکنی متعامد;فرافکن	
+pseudoinverse	شبه‌وارون	pseudoinverse (Moore–Penrose)	شبه‌وارون مور--پنروز ماتریس.	با وارون معمول برای ماتریس غیرمربعی یکی نیست.	def:ch2-projection-pseudoinverse	شبه‌وارون مور--پنروز;وارون تعمیم‌یافته	
+svd	تجزیهٔ مقادیر تکین	singular value decomposition (SVD)	تجزیهٔ ماتریس به عوامل متعامد و مقادیر تکین.	قرارداد ابعاد طبق تعریف.	def:ch2-svd	تجزیهٔ فشردهٔ مقادیر تکین;SVD	
+singular-value	مقدار تکین	singular value	مقادیر نامنفی حاصل از SVD.	با مقدار ویژهٔ ماتریس کلی یکسان نیست.	def:ch2-svd	مقادیر تکین	
+computational-complexity	پیچیدگی محاسباتی	computational complexity	مرتبهٔ هزینهٔ اجرای الگوریتم با پارامترهای ورودی مشخص.	زمان، فضا و عملیات موازی جدا گزارش شوند.	cmp:sec:ch3-gradient-calculation	هزینهٔ محاسبه;هزینهٔ محاسباتی	
+parallelization	موازی‌سازی	parallelization	اجرای هم‌زمان محاسبات مستقل طبق قرارداد منابع.	با محاسبهٔ توزیع‌شده یکسان نیست.	cmp:sec:ch3-gradient-calculation	اجرای موازی;محاسبات موازی	
+distributed-computation	محاسبهٔ توزیع‌شده	distributed computation	تقسیم محاسبه میان واحدهای مستقل با تبادل داده در صورت نیاز.	با اجرای موازی در یک سامانه یکسان نیست.	cmp:sec:ch3-gradient-calculation	محاسبات توزیع‌شده	
+online-learning	یادگیری برخط	online learning	یادگیری یا سازگاری مدل با جریان ورودی طبق قرارداد.	قابلیت اثبات‌شدهٔ IMC در تغییر مرجع نیست.	sec:ch1-scope	یادگیری افزایشی;برخط	
+concept-drift	تغییر مفهوم	concept drift	تغییر رابطهٔ آماری ورودی و هدف در طول زمان.	با افزودن صرف نمونه به مرجع ثابت یکی نیست.	sec:ch2-literature-review		
+baseline	خط‌مبنا	baseline	روش یا قرارداد مرجع برای مقایسهٔ تجربی.	با مجموعهٔ مرجع در گشت متفاوت است.	sec:ch2-literature-review	خط‌مبناها;خط مبنا	
+data-leakage	نشت اطلاعات	data leakage	استفادهٔ ناخواسته از اطلاعاتی که در زمان پیش‌بینی مجاز نیست.	نشت هدف و نشت آزمون به آموزش تفکیک شود.	sec:ch2-literature-review	نشت اطلاعات هدف	
+meta-path	فرامسیر	meta-path	دنبالهٔ انواع روابط در شبکهٔ ناهمگن.	با تحقق مسیر گشت یا وزن مستقل هر مسیر در IMC یکی نیست.	sec:ch2-literature-review	فرامسیرها	
+multiview-learning	یادگیری چندنما	multi-view learning	یادگیری از چند گروه ویژگی یا چند نمایش داده.	هر نما لزوماً یک ویژگی منفرد نیست.	sec:ch2-literature-review	چندنما	
+imc	زنجیره‌های مارکوف درهم‌تنیده	Interwoven Markov Chains (IMC)	نام مدل پیشنهادی پایان‌نامه.	مخفف IMC مطابق قرارداد متن؛ سایر زنجیره‌ها به‌خودی‌خود IMC نیستند.	sec:ch1-objectives	IMC	
+conditional-distribution	توزیع شرطی	conditional distribution	توزیع یک متغیر به شرط مقدار یا اطلاعات متغیر دیگر.	متغیر هدف و شرط مشخص شوند.	def:ch2-conditional-mi	توزیع‌های شرطی	
+joint-distribution	توزیع مشترک	joint distribution	قانون احتمال مشترک دو یا چند متغیر.	با مخلوط توزیع‌ها متفاوت است.	def:ch2-joint-conditional-entropy	توزیع‌های مشترک	
+uniform-distribution	توزیع یکنواخت	uniform distribution	در مجموعهٔ متناهی، توزیع با احتمال برابر تمام اعضا.	یکنواختی سیاست، توزیع نهایی یکنواخت را تضمین نمی‌کند.	def:ch2-simplex		
+normalization	نرمال‌سازی	normalization	تبدیل کمیت‌ها به مقیاس یا قرارداد مشخص؛ در این مدل غالباً مجموع یک.	موضوع و دامنهٔ نرمال‌سازی تعیین شوند.	def:ch2-softmax	نرمال‌شده;نرمال سازی	
+weight	وزن	weight	ضریب عددی یک رابطه، مؤلفه یا گام در قرارداد مشخص.	وزن خام را پیش از نرمال‌سازی احتمال ننامیم.	def:ch2-graph-walk	وزن‌ها;وزن‌های;وزن‌دهی	
+correlation	هم‌بستگی	correlation	سنجه یا رابطهٔ وابستگی آماری طبق تعریف منبع.	با استقلال یا اطلاعات متقابل یکی نیست.	sec:ch2-literature-review	همبستگی	
+risk	ریسک	risk	امید زیان تحت توزیع داده و مدل مشخص.	ریسک آماری از خطر یا احتمال عمومی متفاوت است.	def:ch2-bayes-classifier	ریسک بیزی;خطر بیزی	
+density	چگالی	density	چگالی احتمال یا سنجهٔ تراکم طبق تعیین صریح بافت.	چگالی توزیع مولد با تراکم بازنمایی طبقه خلط نشود.	def:ch2-bayes-classifier	تابع چگالی	
+likelihood	درست‌نمایی	likelihood	تابع دادهٔ مشاهده‌شده به‌عنوان تابع پارامتر یا مدل.	با احتمال پسین اشتباه نشود.	sec:ch2-literature-review	درست‌نمایی‌ها	
+prior	احتمال پیشین	prior probability	احتمال متغیر هدف پیش از مشاهدهٔ دادهٔ مورد شرط.	با پسین متمایز شود.	def:ch2-bayes-classifier	پیشین طبقه‌ها;توزیع پیشین	
+calibration	کالیبراسیون	calibration	سازگاری امتیاز احتمالی پیش‌بینی با بسامد وقوع واقعی تحت قرارداد.	امتیازهای softmax لزوماً کالیبره نیستند.	def:ch2-ranking-curves	کالیبره;کالیبره بودن	
+threshold	آستانه	threshold	مقدار مرزی برای تصمیم، تنک‌سازی یا معیار تعریف‌شده.	بافت و جهت نامساوی مشخص شود.	def:ch2-ranking-curves	آستانه‌ها;آستانه‌های	
+tpr	نرخ مثبت واقعی	true positive rate (TPR)	احتمال پیش‌بینی مثبت به شرط مثبت بودن واقعی.	همان بازخوانی دودویی.	def:ch2-ranking-curves	TPR	
+fpr	نرخ مثبت کاذب	false positive rate (FPR)	احتمال پیش‌بینی مثبت به شرط منفی بودن واقعی.	با یک منهای دقت مثبت متفاوت است.	def:ch2-ranking-curves	FPR	
+average-precision	میانگین دقت مثبت	average precision (AP)	تجمیع دقت مثبت با وزن افزایش بازخوانی طبق قرارداد.	بدون تعیین روش محاسبه با PR-AUC یکی دانسته نشود.	def:ch2-ranking-curves	AP	
+law-of-large-numbers	قانون اعداد بزرگ	law of large numbers	قضیهٔ همگرایی میانگین تجربی به امید تحت فرض‌های مناسب.	نوع قوی یا ضعیف و فرض‌های لازم بیان شود.	def:ch2-monte-carlo	قانون قوی اعداد بزرگ	
+convergence	همگرایی	convergence	نزدیک‌شدن دنباله به حد در معنای مشخص ریاضی.	همگرایی گام‌ها، نمونه‌گیری و آموزش متفاوت است.	subsec:ch2-finite-walk	همگرا;همگرا شدن	
+finite-horizon	افق متناهی	finite horizon	گشت با شمار گام‌های محدود و مشخص.	با توزیع مانا یا حد گشت نامتناهی یکی نیست.	subsec:ch2-finite-walk		
+graph-laplacian	لاپلاسین گراف	graph Laplacian	عملگر لاپلاسین بر اساس مجاورت و درجه طبق قرارداد.	نسخهٔ نرمال‌شده یا غیرنرمال بنا بر منبع.	sec:ch2-literature-review	لاپلاسین	
+attention	سازوکار توجه	attention	سازوکار تخصیص وزن وابسته به داده در مدل مشخص.	توجه در نثر عادی علامت اصطلاح مدل نیست؛ برای مفهوم تخصصی از ترکیب صریح استفاده شود.	sec:ch2-literature-review	وزن‌های توجه;وزن توجه;توجه چندگامی	
+aggregation	تجمیع	aggregation	ترکیب چند مقدار با عملگر تعریف‌شده.	تجمیع پیام و تجمیع برچسب‌های همسایگی یکسان فرض نشوند.	sec:ch2-representation-decision	عملگر تجمیع;تابع تجمیع	
+class-separation	جدایی طبقه‌ها	class separation	میزان متمایز بودن ساختار مربوط به طبقه‌ها طبق سنجهٔ مشخص.	معنای دقیق سنجه در فصل سوم؛ جدایی خطی ادعای جداگانه است.	cmp:sec:ch3-interclass-geometry	جداپذیری;جدایی مراکز	
+dispersion	پراکندگی	dispersion	سنجهٔ تغییر یا پراکندگی بازنمایی‌های یک گروه طبق تعریف.	تعبیر اطلاعاتی KL با سایر سنجه‌ها تفکیک شود.	cmp:sec:ch3-quality-criteria	پراکندگی درون‌طبقه‌ای	
+capacity	ظرفیت	capacity	توان تغییرپذیری یا مجموعهٔ آرایش‌های مجاز تحت خانوادهٔ سیاست.	ظرفیت هندسی با ظرفیت تعمیم یا VC dimension معادل فرض نشود.	cmp:sec:ch3-policy-geometry	ظرفیت مدل;ظرفیت سیاست;ظرفیت هندسی	
+gradient-descent	نزول گرادیان	gradient descent	روش تکراری به‌روزرسانی با جهت منفی گرادیان تابع هدف.	در آموزش قرارداد نرخ یادگیری و نوع بهینه‌ساز اهمیت دارد.	subsec:ch2-loss-margin	گرادیان تصادفی;نزول گرادیان تصادفی	
+generalization	تعمیم	generalization	توان عملکرد مناسب مدل روی داده‌ای خارج از آموزش یا گسترش ریاضی با تصریح بافت.	بهینگی آموزش تضمین تعمیم نیست.	sec:ch1-objectives	تعمیم‌پذیری	
+undirected-graph	گراف بدون جهت	undirected graph	گرافی با یال‌های بدون جهت.	با گراف جهت‌دار متفاوت است.	def:ch2-graph-walk	گراف بدون جهتی	
+simple-graph	گراف ساده	simple graph	گراف بدون حلقه و بدون یال‌های موازی در قرارداد معمول.	گراف سادهٔ زیرساخت و گراف گذار جهت‌دار تفکیک شوند.	def:ch2-graph-walk		
+graph-degree	درجهٔ رأس	vertex degree	شمار یال‌های مجاور رأس طبق قرارداد.	با درجهٔ آزادی هندسی یکسان نیست.	def:ch2-graph-walk	درجهٔ گراف	
+anonymous-walk	گشت ناشناس	anonymous walk	نمایش گشت که هویت رأس‌ها را با الگوی نخستین مشاهده جایگزین می‌کند.	در ND-GCN؛ با گشت برچسبی IMC متفاوت است.	sec:ch2-literature-review	گشت‌های تصادفی ناشناس;گشت تصادفی ناشناس	
+bregman-divergence	واگرایی برگمن	Bregman divergence	واگرایی تعریف‌شده از تابع محدب مشتق‌پذیر و تقریب مرتبهٔ اول آن.	بهینگی مرکز میانگین تحت جهت و فرض‌های مشخص مفروض است.	sec:ch2-literature-review	واگرایی‌های برگمن	
+class-compatibility	ماتریس سازگاری طبقه‌ها	class compatibility matrix	ماتریس توصیف الگوی ارتباط میان طبقه‌ها در منبع مشخص.	ماتریس مرکزهای IMC فقط در قرارداد ذکرشده تعبیر مرتبط دارد.	sec:ch2-literature-review	ماتریس سازگاری	
+ccns	شباهت همسایگی بین طبقات	cross-class neighborhood similarity (CCNS)	سنجهٔ شباهت میان الگوهای برچسبی همسایگی طبق تعریف مقالهٔ ما و همکاران.	با ناهمانندی میان مرکزهای IMC یکی نیست.	sec:ch2-literature-review	CCNS	
+spectral-clustering	خوشه‌بندی طیفی	spectral clustering	خوشه‌بندی مبتنی بر ساختار طیفی ماتریس گراف.	با طبقه‌بندی نظارت‌شده یکی نیست.	sec:ch2-literature-review		
+transductive-inference	استنتاج انتقالی	transductive inference	پیش‌بینی هدف برای نمونه‌های مشخص با استفاده از داده و ساختار همان مجموعه.	با استنتاج استقرایی برای نمونهٔ جدید یکسان نیست.	sec:ch2-literature-review	یادگیری انتقالی	
+link-prediction	پیش‌بینی پیوند	link prediction	پیش‌بینی وجود یا ارتباط یال میان موجودیت‌ها.	هدف SRW با طبقه‌بندی IMC متمایز است.	sec:ch2-literature-review		
+contrastive-loss	زیان تقابلی	contrastive loss	زیان مقایسه‌ای برای نزدیک‌کردن و دورکردن بازنمایی‌ها طبق جفت‌های تعریف‌شده.	نوع مثبت و منفی و قرارداد منبع اهمیت دارد.	sec:ch2-literature-review		
+graph-convolution	کانولوشن گرافی	graph convolution	عملگر تجمیع گرافی در شبکه‌های عصبی مطابق مدل.	با محاسبهٔ انتقال Markov برابر فرض نشود.	sec:ch2-literature-review	شبکه‌های کانولوشنی گرافی	
+information-label	اطلاع‌رسانی برچسب	label informativeness	میزان اطلاع‌رسان بودن روابط برچسبی طبق تعریف مقالهٔ مورد بحث.	با میزان هم‌برچسبی یا اطلاعات متقابل دلخواه یکی نیست.	sec:ch2-literature-review		
+max-a-posteriori	بیشینهٔ احتمال پسین	maximum a posteriori (MAP)	قاعدهٔ انتخاب طبقه با بیشترین احتمال پسین.	با قاعدهٔ بهینهٔ دقت متوازن تحت پیشین نابرابر یکی نیست.	def:ch2-bayes-classifier	MAP;بیشینه‌سازی احتمال پسین	
+euclidean-distance	فاصلهٔ اقلیدسی	Euclidean distance	نرم اقلیدسی تفاضل دو بردار.	از مربع فاصلهٔ اقلیدسی به‌عنوان متریک تفکیک شود.	def:ch2-metric		
+triangle-inequality	نامساوی مثلثی	triangle inequality	شرط مقایسهٔ فاصلهٔ مستقیم با مجموع دو فاصلهٔ واسط.	برای ناهمانندی‌های غیرمتریک الزامی نیست.	def:ch2-metric		
+squared-distance	مربع فاصلهٔ اقلیدسی	squared Euclidean distance	مربع فاصلهٔ اقلیدسی.	در حالت کلی متریک نیست.	def:ch2-metric	فاصلهٔ مربعی	
+decision-rule	قاعدهٔ تصمیم	decision rule	نگاشت اطلاعات یا امتیازها به خروجی طبقه‌بندی.	از شیوهٔ آموزش و توزیع برچسب همسایگی متمایز است.	def:ch2-center-based-decision	قواعد تصمیم;قاعدهٔ پیش‌بینی	
+tie-breaking	شکستن تساوی	tie-breaking	انتخاب طبق قرارداد در صورت امتیاز برابر.	قرارداد فصل سوم ثابت بماند.	def:ch2-center-based-decision	قرارداد تساوی;قاعدهٔ رفع تساوی	
+cross-entropy	آنتروپی متقاطع	cross entropy	امید منفی لگاریتم احتمال مدل تحت توزیع هدف.	با آنتروپی شانون و KL یکی نیست.	def:ch2-entropy-kl		
+mass-function	تابع جرم احتمال	probability mass function	احتمال هر مقدار در توزیع گسسته.	با چگالی پیوسته متفاوت است.	def:ch2-bayes-classifier	تابع جرم شرطی	
+support	تکیه‌گاه	support	مجموعهٔ مقادیر دارای جرم مثبت یا تکیه‌گاه توزیع طبق بافت.	با مجموعهٔ مرجع support set در یادگیری چندنمونه‌ای متمایز شود.	sec:ch2-information		
+sample-support	مجموعهٔ پشتیبان	support set	مجموعهٔ نمونه‌های برچسب‌دار در یک وظیفهٔ شبکهٔ نمونه‌وار.	در پیشینه؛ مرجع IMC قرارداد دیگری دارد.	sec:ch2-literature-review	مجموعهٔ حمایت;مجموعهٔ پشتیبان	
+projection-space	زیرفضای خطی	linear subspace	زیرمجموعهٔ پایدار تحت ترکیب خطی.	با پوش آفین جابه‌جاشده متمایز است.	def:ch2-kernel-image-rank	زیرفضا;زیرفضای	
+local-linearization	تقریب مرتبهٔ اول	first-order approximation	تقریب تغییر نگاشت به وسیلهٔ مشتق موضعی.	نتیجهٔ محلی به معنی خاصیت سراسری نیست.	def:ch2-jacobian	مرتبهٔ اول	
