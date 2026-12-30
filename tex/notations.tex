@@ -43,7 +43,7 @@
 \notationrow{\mathcal S}{مجموعهٔ تمام زوج‌های نمونه--ویژگی موجود}{cmp:eq:ch3-sample-feature-set}
 \notationrow{\mathcal S_{X_i}}{مجموعهٔ نمونه--ویژگی‌های متعلق به نمونهٔ $X_i$}{cmp:eq:ch3-sample-feature-partitions}
 \notationrow{\mathcal S_a}{مجموعهٔ نمونه--ویژگی‌های متعلق به ویژگی $a$}{cmp:eq:ch3-sample-feature-partitions}
-\notationrowpage{\mu_a}{متریک فضای مقادیر ویژگی $a$}{cmp:ass:ch3-feature-metric}
+\notationrowrefs{\mu,\ \mu_a}{متریک عمومی و متریک فضای مقادیر ویژگی $a$ در مدل}{تعریف~\ref{def:ch2-metric}\newline ص.~\pageref{cmp:ass:ch3-feature-metric}}
 \notationrowrefs{K}{شمار طبقه‌ها در مسئلهٔ تک‌برچسبی}{تعریف~\ref{def:ch2-classification}}
 \notationrowrefs{\mathrm{Acc},\ \mathrm{BA}}{دقت معمول و دقت متوازن طبقه‌بندی}{تعریف~\ref{def:ch2-accuracy}\newline\eqref{eq:ch2-balanced-accuracy}}
 \notationrowrefs{\mathrm{ROC\!-\!AUC},\ \mathrm{PR\!-\!AUC}}{مساحت زیر منحنی مشخصهٔ عملکرد گیرنده و زیر منحنی دقت مثبت--بازخوانی}{تعریف~\ref{def:ch2-ranking-curves}}
@@ -58,6 +58,8 @@
 \notationgroup{گشت تصادفی و احتمال انتقال}
 \notationrow{P,\ P_{ij}}{ماتریس انتقال زنجیرهٔ مارکوف و احتمال انتقال از حالت $i$ به حالت $j$؛ در مباحث توزیع‌ها، $P$ می‌تواند بردار احتمال باشد}{eq:ch2-markov-property}
 \notationrow{p^{(t)}}{توزیع سطری حالت زنجیره در گام $t$}{eq:ch2-markov-propagation}
+\notationrow{r,\ v}{بردار پیج‌رنک شخصی‌سازی‌شده و توزیع بازآغاز در تعریف آن}{eq:ch2-ppr}
+\notationrow{\rho,\ L_{\mathrm{PPR}}}{احتمال ادامهٔ حرکت و طول هندسی گشت در تفسیر رأس پایانی پیج‌رنک شخصی‌سازی‌شده}{eq:ch2-ppr-geometric-length}
 \notationrowpage{s,\ X_s}{اندیس نمونهٔ مبدأ و خود نمونهٔ مبدأ گشت}{cmp:par:ch3-walk-origin}
 \notationrowpage{\bot}{نماد عدم وجود یا عدم تعیین مقدار (Null)؛ در آغاز گشت، نبود ویژگی قبلی؛ در خروجی زیرروال‌ها، نبود خروجی معتبر؛ و در قرارداد تثبیت نرم، انتخاب‌نشدن نرم}{cmp:subsec:ch3-walk}
 \notationrow{q_b^{(s)}(j\mid i)}{احتمال انتقال عمودی از نمونهٔ $X_i$ به $X_j$ از طریق ویژگی $b$ با حذف مبدأ}{cmp:eq:ch3-vertical-transition}
@@ -65,7 +67,7 @@
 \notationrow{L,\ \beta}{طول تصادفی گشت و احتمال توقف پس از هر گام}{cmp:eq:ch3-geometric-length}
 \notationrow{\lambda}{ضریب وزن‌دهی مشاهدات دیرتر در یک گشت}{cmp:eq:ch3-walk-weight-normalizer}
 \notationrow{\mathcal N_\ell(\lambda)}{مجموع وزن‌های گشت با طول $\ell$؛ عامل نرمال‌سازی}{cmp:eq:ch3-walk-weight-normalizer}
-\notationsymbol{e_j} & بردار سطری یکهٔ استاندارد متناظر با مؤلفهٔ $j$؛ رأس متناظر سیمپلکس $\Delta_n$ در فضای نمونه‌ها و $\Delta_K$ در فضای طبقه‌ها & \eqref{cmp:eq:ch3-walk-vector}\newline\eqref{cmp:eq:ch3-label-simplex-vertex}\\ \hline
+\notationsymbol{e_j} & بردار سطری یکهٔ استاندارد متناظر با مؤلفهٔ $j$؛ رأس متناظر سیمپلکس $\Delta_n$ در فضای نمونه‌ها و $\Delta_K$ در فضای طبقه‌ها & \eqref{eq:ch2-ppr-endpoint-expectation}\newline\eqref{cmp:eq:ch3-walk-vector}\newline\eqref{cmp:eq:ch3-label-simplex-vertex}\\ \hline
 \notationrowrefs{J_t,\ W}{اندیس نمونهٔ مشاهده‌شده در گام $t$ و مسیر گشت؛ برای مبدأ ثابت $J_0=s$ و در آزمایش اطلاعاتی مبدأ تصادفی است}{تعریف~\ref{def:ch2-monte-carlo}\newline\eqref{cmp:eq:ch3-walk-vector}}
 \notationrowrefs{R(W)}{بردار احتمال همسایگی حاصل از یک گشت}{تعریف~\ref{def:ch2-monte-carlo}\newline\eqref{cmp:eq:ch3-walk-vector}}
 % Reviewed: Section 3.1.4 (Issue #100, N04).
