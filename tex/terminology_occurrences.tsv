@@ -18,7 +18,7 @@ affine-dimension	tex/chapter2.tex	564	44	بعد آفین
 affine-hull	tex/chapter2.tex	561	140	پوش آفین
 affine-hull	tex/chapter2.tex	561	327	پوش آفین
 affine-hull	tex/chapter2.tex	561	371	پوش آفین
-aggregation	tex/chapter1.tex	59	56	تجمیع
+aggregation	tex/chapter1.tex	61	56	تجمیع
 aggregation	tex/chapter2.tex	168	566	تجمیع
 aggregation	tex/chapter2.tex	200	331	تجمیع
 aggregation	tex/chapter2.tex	711	207	تجمیع
@@ -50,7 +50,7 @@ attention	tex/chapter2.tex	849	21	توجه چندگامی
 average-precision	tex/chapter2.tex	78	602	میانگین دقت مثبت
 average-precision	tex/chapter2.tex	78	624	AP
 average-precision	tex/chapter2.tex	78	686	AP
-balanced-accuracy	tex/chapter1.tex	85	615	دقت متوازن
+balanced-accuracy	tex/chapter1.tex	103	615	دقت متوازن
 balanced-accuracy	tex/chapter2.tex	55	74	دقت متوازن
 balanced-accuracy	tex/chapter2.tex	57	32	دقت متوازن
 balanced-accuracy	tex/chapter2.tex	59	98	دقت متوازن
@@ -76,14 +76,17 @@ bipartite-graph	tex/chapter2.tex	1009	20	گراف دوبخشی
 bregman-divergence	tex/chapter2.tex	908	49	واگرایی‌های برگمن
 calibration	tex/chapter2.tex	81	283	کالیبره بودن
 calibration	tex/chapter2.tex	467	36	کالیبره
-capacity	tex/chapter1.tex	70	94	ظرفیت مدل
-capacity	tex/chapter1.tex	76	1080	ظرفیت سیاست
-capacity	tex/chapter1.tex	83	285	ظرفیت
-capacity	tex/chapter1.tex	97	136	ظرفیت هندسی
-capacity	tex/chapter1.tex	100	312	ظرفیت هندسی
+capacity	tex/chapter1.tex	66	475	ظرفیت هندسی
+capacity	tex/chapter1.tex	72	94	ظرفیت مدل
+capacity	tex/chapter1.tex	87	108	ظرفیت
+capacity	tex/chapter1.tex	89	82	ظرفیت هندسی
+capacity	tex/chapter1.tex	94	1080	ظرفیت سیاست
+capacity	tex/chapter1.tex	101	285	ظرفیت
+capacity	tex/chapter1.tex	115	136	ظرفیت هندسی
+capacity	tex/chapter1.tex	118	312	ظرفیت هندسی
 capacity	tex/chapter2.tex	371	398	ظرفیت سیاست
 capacity	tex/chapter2.tex	553	242	ظرفیت
-capacity	tex/chapter2.tex	1366	289	ظرفیت هندسی
+capacity	tex/chapter2.tex	1366	510	ظرفیت هندسی
 categorical-feature	tex/chapter2.tex	104	502	متغیر دسته‌ای
 ccns	tex/chapter2.tex	857	199	شباهت همسایگی بین طبقات
 ccns	tex/chapter2.tex	857	272	CCNS
@@ -91,11 +94,11 @@ ccns	tex/chapter2.tex	866	503	CCNS
 ccns	tex/chapter2.tex	1190	5	CCNS
 ccns	tex/chapter2.tex	1321	5	CCNS
 ccns	tex/chapter2.tex	1330	351	CCNS
-center	tex/chapter1.tex	57	521	مراکز طبقه‌ها
-center	tex/chapter1.tex	59	387	مراکز طبقه‌ها
-center	tex/chapter1.tex	69	49	مراکز طبقه‌ها
-center	tex/chapter1.tex	83	225	مراکز طبقه‌ها
-center	tex/chapter1.tex	94	155	مراکز طبقه‌ها
+center	tex/chapter1.tex	59	521	مراکز طبقه‌ها
+center	tex/chapter1.tex	61	387	مراکز طبقه‌ها
+center	tex/chapter1.tex	71	49	مراکز طبقه‌ها
+center	tex/chapter1.tex	101	225	مراکز طبقه‌ها
+center	tex/chapter1.tex	112	155	مراکز طبقه‌ها
 center	tex/chapter2.tex	242	282	مراکز طبقه‌ها
 center	tex/chapter2.tex	259	406	مراکز طبقه‌ها
 center	tex/chapter2.tex	376	385	مراکز طبقه‌ها
@@ -111,8 +114,8 @@ center	tex/chapter2.tex	957	813	مراکز طبقهٔ
 center	tex/chapter2.tex	1035	47	مراکز طبقه
 center	tex/chapter2.tex	1153	55	مرکز طبقه
 center	tex/chapter2.tex	1230	56	مراکز طبقه
-center-based	tex/chapter1.tex	100	103	طبقه‌بندی مرکزمحور
-center-based	tex/chapter1.tex	105	246	طبقه‌بندی مرکزمحور
+center-based	tex/chapter1.tex	118	103	طبقه‌بندی مرکزمحور
+center-based	tex/chapter1.tex	123	246	طبقه‌بندی مرکزمحور
 center-based	tex/chapter2.tex	446	155	تصمیم مرکزمحور
 center-based	tex/chapter2.tex	448	24	قاعدهٔ تصمیم مرکزمحور
 center-based	tex/chapter2.tex	453	20	تصمیم مرکزمحور
@@ -127,24 +130,24 @@ center-based	tex/chapter2.tex	1330	359	تصمیم مرکزمحور
 center-based	tex/chapter2.tex	1335	520	مرکزمحور
 center-based	tex/chapter2.tex	1354	473	مرکزمحور
 class	tex/chapter1.tex	8	409	طبقه‌ها
-class	tex/chapter1.tex	55	551	طبقه
-class	tex/chapter1.tex	55	571	طبقه‌ای
-class	tex/chapter1.tex	55	645	طبقه‌ها
-class	tex/chapter1.tex	55	711	طبقه‌ها
-class	tex/chapter1.tex	57	32	طبقهٔ
-class	tex/chapter1.tex	57	116	طبقهٔ
-class	tex/chapter1.tex	57	153	طبقهٔ
-class	tex/chapter1.tex	57	226	طبقهٔ
-class	tex/chapter1.tex	57	527	طبقه‌ها
-class	tex/chapter1.tex	59	48	طبقه
-class	tex/chapter1.tex	59	105	طبقه
-class	tex/chapter1.tex	59	185	طبقه‌ها
-class	tex/chapter1.tex	59	393	طبقه‌ها
-class	tex/chapter1.tex	69	55	طبقه‌ها
-class	tex/chapter1.tex	81	59	طبقه‌ها
-class	tex/chapter1.tex	83	231	طبقه‌ها
-class	tex/chapter1.tex	94	161	طبقه‌ها
-class	tex/chapter1.tex	94	202	طبقه
+class	tex/chapter1.tex	57	551	طبقه
+class	tex/chapter1.tex	57	571	طبقه‌ای
+class	tex/chapter1.tex	57	645	طبقه‌ها
+class	tex/chapter1.tex	57	711	طبقه‌ها
+class	tex/chapter1.tex	59	32	طبقهٔ
+class	tex/chapter1.tex	59	116	طبقهٔ
+class	tex/chapter1.tex	59	153	طبقهٔ
+class	tex/chapter1.tex	59	226	طبقهٔ
+class	tex/chapter1.tex	59	527	طبقه‌ها
+class	tex/chapter1.tex	61	48	طبقه
+class	tex/chapter1.tex	61	105	طبقه
+class	tex/chapter1.tex	61	185	طبقه‌ها
+class	tex/chapter1.tex	61	393	طبقه‌ها
+class	tex/chapter1.tex	71	55	طبقه‌ها
+class	tex/chapter1.tex	99	59	طبقه‌ها
+class	tex/chapter1.tex	101	231	طبقه‌ها
+class	tex/chapter1.tex	112	161	طبقه‌ها
+class	tex/chapter1.tex	112	202	طبقه
 class	tex/chapter2.tex	39	353	طبقه
 class	tex/chapter2.tex	39	404	طبقه‌ای
 class	tex/chapter2.tex	55	40	طبقه‌ها
@@ -251,7 +254,7 @@ class-policy	tex/chapter2.tex	777	412	سیاست‌های طبقه‌محور
 class-policy	tex/chapter2.tex	777	489	سیاست طبقه‌محور
 class-policy	tex/chapter2.tex	929	16	سیاست طبقه‌محور
 class-policy	tex/chapter2.tex	1330	113	سیاست‌های طبقه‌محور
-class-separation	tex/chapter1.tex	76	1058	جدایی مراکز
+class-separation	tex/chapter1.tex	94	1058	جدایی مراکز
 class-separation	tex/chapter2.tex	852	54	جدایی طبقه‌ها
 class-separation	tex/chapter2.tex	854	335	جداپذیری
 class-separation	tex/chapter2.tex	1149	81	جدایی طبقه‌ها
@@ -260,22 +263,25 @@ classification	tex/chapter1.tex	20	41	طبقه‌بندی
 classification	tex/chapter1.tex	41	143	طبقه‌بندی
 classification	tex/chapter1.tex	41	363	طبقه‌بندی
 classification	tex/chapter1.tex	49	485	طبقه‌بندی
-classification	tex/chapter1.tex	55	11	طبقه‌بندی
-classification	tex/chapter1.tex	59	543	طبقه‌بندی
-classification	tex/chapter1.tex	64	41	طبقه‌بندی
-classification	tex/chapter1.tex	64	280	طبقه‌بندی
-classification	tex/chapter1.tex	71	126	طبقه‌بندی
-classification	tex/chapter1.tex	74	254	طبقه‌بندی
-classification	tex/chapter1.tex	76	1116	طبقه‌بندی
-classification	tex/chapter1.tex	81	25	طبقه‌بندی
-classification	tex/chapter1.tex	100	103	طبقه‌بندی
-classification	tex/chapter1.tex	105	246	طبقه‌بندی
+classification	tex/chapter1.tex	55	485	طبقه‌بندی
+classification	tex/chapter1.tex	57	11	طبقه‌بندی
+classification	tex/chapter1.tex	61	543	طبقه‌بندی
+classification	tex/chapter1.tex	66	41	طبقه‌بندی
+classification	tex/chapter1.tex	66	606	طبقه‌بندی
+classification	tex/chapter1.tex	73	126	طبقه‌بندی
+classification	tex/chapter1.tex	76	232	طبقه‌بندی
+classification	tex/chapter1.tex	94	1116	طبقه‌بندی
+classification	tex/chapter1.tex	99	25	طبقه‌بندی
+classification	tex/chapter1.tex	99	597	طبقه‌بندی
+classification	tex/chapter1.tex	118	103	طبقه‌بندی
+classification	tex/chapter1.tex	123	246	طبقه‌بندی
 classification	tex/chapter2.tex	13	216	طبقه‌بندی
 classification	tex/chapter2.tex	35	13	طبقه‌بندی
 classification	tex/chapter2.tex	37	20	طبقه‌بندی
 classification	tex/chapter2.tex	39	583	طبقه‌بندی
 classification	tex/chapter2.tex	81	142	طبقه‌بندی
 classification	tex/chapter2.tex	106	595	طبقه‌بندی
+classification	tex/chapter2.tex	106	939	طبقه‌بندی
 classification	tex/chapter2.tex	180	963	طبقه‌بندی
 classification	tex/chapter2.tex	638	52	طبقه‌بندی
 classification	tex/chapter2.tex	648	339	طبقه‌بندی
@@ -319,23 +325,27 @@ classification	tex/chapter2.tex	1330	768	طبقه‌بندی
 classification	tex/chapter2.tex	1335	1160	طبقه‌بندی
 classification	tex/chapter2.tex	1351	422	طبقه‌بندی
 classification	tex/chapter2.tex	1366	57	طبقه‌بندی
+classification	tex/chapter2.tex	1366	274	طبقه‌بندی
 classification	tex/chapter2.tex	1371	333	طبقه‌بندی
 classifier	tex/chapter1.tex	8	235	طبقه‌بندی
 classifier	tex/chapter1.tex	20	41	طبقه‌بندی
 classifier	tex/chapter1.tex	41	143	طبقه‌بندی
 classifier	tex/chapter1.tex	41	363	طبقه‌بندی
 classifier	tex/chapter1.tex	49	485	طبقه‌بندی
-classifier	tex/chapter1.tex	55	11	طبقه‌بندی
-classifier	tex/chapter1.tex	59	543	طبقه‌بندی
-classifier	tex/chapter1.tex	64	41	طبقه‌بندی
-classifier	tex/chapter1.tex	64	280	طبقه‌بندی
-classifier	tex/chapter1.tex	71	126	طبقه‌بندی
-classifier	tex/chapter1.tex	74	254	طبقه‌بندی
-classifier	tex/chapter1.tex	76	1116	طبقه‌بندی
-classifier	tex/chapter1.tex	81	25	طبقه‌بندی
-classifier	tex/chapter1.tex	97	195	طبقه‌بندهای
-classifier	tex/chapter1.tex	100	103	طبقه‌بندی
-classifier	tex/chapter1.tex	105	246	طبقه‌بندی
+classifier	tex/chapter1.tex	55	485	طبقه‌بندی
+classifier	tex/chapter1.tex	57	11	طبقه‌بندی
+classifier	tex/chapter1.tex	61	543	طبقه‌بندی
+classifier	tex/chapter1.tex	66	41	طبقه‌بندی
+classifier	tex/chapter1.tex	66	541	طبقه‌بند
+classifier	tex/chapter1.tex	66	606	طبقه‌بندی
+classifier	tex/chapter1.tex	73	126	طبقه‌بندی
+classifier	tex/chapter1.tex	76	232	طبقه‌بندی
+classifier	tex/chapter1.tex	94	1116	طبقه‌بندی
+classifier	tex/chapter1.tex	99	25	طبقه‌بندی
+classifier	tex/chapter1.tex	99	597	طبقه‌بندی
+classifier	tex/chapter1.tex	115	195	طبقه‌بندهای
+classifier	tex/chapter1.tex	118	103	طبقه‌بندی
+classifier	tex/chapter1.tex	123	246	طبقه‌بندی
 classifier	tex/chapter2.tex	13	216	طبقه‌بندی
 classifier	tex/chapter2.tex	35	13	طبقه‌بندی
 classifier	tex/chapter2.tex	37	20	طبقه‌بندی
@@ -347,6 +357,7 @@ classifier	tex/chapter2.tex	49	94	طبقه‌بند
 classifier	tex/chapter2.tex	59	11	طبقه‌بند
 classifier	tex/chapter2.tex	81	142	طبقه‌بندی
 classifier	tex/chapter2.tex	106	595	طبقه‌بندی
+classifier	tex/chapter2.tex	106	939	طبقه‌بندی
 classifier	tex/chapter2.tex	180	963	طبقه‌بندی
 classifier	tex/chapter2.tex	531	394	طبقه‌بندهای
 classifier	tex/chapter2.tex	638	52	طبقه‌بندی
@@ -399,6 +410,7 @@ classifier	tex/chapter2.tex	1330	768	طبقه‌بندی
 classifier	tex/chapter2.tex	1335	1160	طبقه‌بندی
 classifier	tex/chapter2.tex	1351	422	طبقه‌بندی
 classifier	tex/chapter2.tex	1366	57	طبقه‌بندی
+classifier	tex/chapter2.tex	1366	274	طبقه‌بندی
 classifier	tex/chapter2.tex	1371	333	طبقه‌بندی
 combined-feature	tex/chapter2.tex	33	457	ویژگی ترکیبی
 combined-feature	tex/chapter2.tex	350	36	ویژگی ترکیبی
@@ -406,8 +418,12 @@ combined-feature	tex/chapter2.tex	360	66	ویژگی ترکیبی قطعی
 combined-feature	tex/chapter2.tex	369	12	ویژگی ترکیبی
 combined-feature	tex/chapter2.tex	369	529	ویژگی ترکیبی
 combined-feature	tex/chapter2.tex	371	129	ویژگی ترکیبی
-computational-complexity	tex/chapter1.tex	68	197	هزینهٔ محاسبه
-computational-complexity	tex/chapter1.tex	95	129	هزینهٔ محاسبه
+computational-complexity	tex/chapter1.tex	55	497	هزینهٔ محاسبه
+computational-complexity	tex/chapter1.tex	66	640	هزینهٔ محاسباتی
+computational-complexity	tex/chapter1.tex	70	197	هزینهٔ محاسبه
+computational-complexity	tex/chapter1.tex	76	295	هزینهٔ محاسبه
+computational-complexity	tex/chapter1.tex	89	67	هزینهٔ محاسبه
+computational-complexity	tex/chapter1.tex	113	129	هزینهٔ محاسبه
 computational-complexity	tex/chapter2.tex	33	371	هزینهٔ محاسباتی
 computational-complexity	tex/chapter2.tex	622	545	هزینهٔ محاسبه
 computational-complexity	tex/chapter2.tex	951	42	هزینهٔ محاسبه
@@ -441,12 +457,14 @@ conditional-probability	tex/chapter2.tex	94	80	احتمال شرطی
 conditional-uninformative	tex/chapter2.tex	331	33	بی‌اطلاعی شرطی
 conditional-uninformative	tex/chapter2.tex	345	38	بی‌اطلاعی شرطی
 contrastive-loss	tex/chapter2.tex	888	489	زیان تقابلی
+convergence	tex/chapter1.tex	55	329	همگرایی
 convergence	tex/chapter2.tex	161	172	همگرا
 convergence	tex/chapter2.tex	161	269	همگرایی
 convergence	tex/chapter2.tex	161	367	همگرایی
 convergence	tex/chapter2.tex	168	113	همگرایی
 convergence	tex/chapter2.tex	180	209	همگرا
 convergence	tex/chapter2.tex	198	185	همگرا
+convergence	tex/chapter2.tex	200	832	همگرایی
 convex-hull	tex/chapter2.tex	217	63	ترکیب محدب
 convex-hull	tex/chapter2.tex	557	154	ترکیب محدب
 convex-hull	tex/chapter2.tex	559	20	پوش محدب
@@ -481,8 +499,8 @@ dataset	tex/chapter1.tex	15	434	مجموعه‌داده‌هایی
 dataset	tex/chapter1.tex	39	18	مجموعهٔ داده
 dataset	tex/chapter1.tex	41	58	مجموعهٔ دادهٔ
 dataset	tex/chapter1.tex	49	7	مجموعه‌دادهٔ
-dataset	tex/chapter1.tex	85	24	مجموعه‌داده‌های
-dataset	tex/chapter1.tex	97	220	مجموعه‌دادهٔ
+dataset	tex/chapter1.tex	103	24	مجموعه‌داده‌های
+dataset	tex/chapter1.tex	115	220	مجموعه‌دادهٔ
 dataset	tex/chapter2.tex	53	173	مجموعه‌دادهٔ
 dataset	tex/chapter2.tex	329	396	مجموعه‌دادهٔ
 dataset	tex/chapter2.tex	622	578	مجموعهٔ داده
@@ -493,16 +511,17 @@ dataset	tex/chapter2.tex	783	110	مجموعه‌دادهٔ
 dataset	tex/chapter2.tex	1210	94	مجموعهٔ داده
 dataset	tex/chapter2.tex	1335	1040	مجموعهٔ داده
 dataset	tex/chapter2.tex	1371	363	مجموعهٔ داده
-decision-rule	tex/chapter1.tex	59	127	قاعدهٔ تصمیم
-decision-rule	tex/chapter1.tex	83	97	قاعدهٔ پیش‌بینی
+decision-rule	tex/chapter1.tex	61	127	قاعدهٔ تصمیم
+decision-rule	tex/chapter1.tex	101	97	قاعدهٔ پیش‌بینی
 decision-rule	tex/chapter2.tex	446	97	قاعدهٔ تصمیم
 decision-rule	tex/chapter2.tex	448	24	قاعدهٔ تصمیم
 decision-rule	tex/chapter2.tex	931	47	قاعدهٔ تصمیم
-degree-of-freedom	tex/chapter1.tex	96	163	درجات آزادی
+degree-of-freedom	tex/chapter1.tex	114	163	درجات آزادی
 degree-of-freedom	tex/chapter2.tex	1360	427	درجات آزادی
+degree-of-freedom	tex/chapter2.tex	1366	437	درجات آزادی
 density	tex/chapter2.tex	65	174	چگالی
 density	tex/chapter2.tex	65	535	چگالی
-diffusion	tex/chapter1.tex	105	213	انتشار
+diffusion	tex/chapter1.tex	123	213	انتشار
 diffusion	tex/chapter2.tex	622	750	انتشار
 diffusion	tex/chapter2.tex	791	530	انتشار
 diffusion	tex/chapter2.tex	793	435	انتشار
@@ -696,14 +715,16 @@ entropy	tex/chapter2.tex	398	58	آنتروپی
 entropy	tex/chapter2.tex	793	381	آنتروپی
 euclidean-distance	tex/chapter1.tex	20	510	فاصلهٔ اقلیدسی
 euclidean-distance	tex/chapter2.tex	31	88	فاصلهٔ اقلیدسی
-exact-computation	tex/chapter1.tex	76	153	محاسبهٔ دقیق
-exact-computation	tex/chapter1.tex	76	231	محاسبهٔ دقیق
-exact-computation	tex/chapter1.tex	105	357	محاسبات دقیق
+exact-computation	tex/chapter1.tex	94	153	محاسبهٔ دقیق
+exact-computation	tex/chapter1.tex	94	231	محاسبهٔ دقیق
+exact-computation	tex/chapter1.tex	123	357	محاسبات دقیق
 exact-computation	tex/chapter2.tex	111	235	محاسبهٔ دقیق
 exact-computation	tex/chapter2.tex	170	32	محاسبهٔ دقیق
 exact-computation	tex/chapter2.tex	180	679	محاسبهٔ دقیق
 exact-computation	tex/chapter2.tex	1357	96	محاسبهٔ دقیق
-expectation	tex/chapter1.tex	83	69	امید گشت
+expectation	tex/chapter1.tex	55	264	امید
+expectation	tex/chapter1.tex	86	60	امید گشت
+expectation	tex/chapter1.tex	101	69	امید گشت
 expectation	tex/chapter2.tex	168	237	امید
 expectation	tex/chapter2.tex	168	303	امید
 expectation	tex/chapter2.tex	168	426	امید گشت
@@ -713,6 +734,7 @@ expectation	tex/chapter2.tex	180	48	امید ریاضی
 expectation	tex/chapter2.tex	180	68	امید
 expectation	tex/chapter2.tex	180	198	امید حقیقی
 expectation	tex/chapter2.tex	180	601	امید گشت
+expectation	tex/chapter2.tex	200	710	امید گشت
 expectation	tex/chapter2.tex	259	89	امید
 expectation	tex/chapter2.tex	749	207	امید
 expectation	tex/chapter2.tex	814	179	امید
@@ -770,24 +792,29 @@ feature	tex/chapter1.tex	53	114	ویژگی
 feature	tex/chapter1.tex	53	345	ویژگی
 feature	tex/chapter1.tex	53	423	ویژگی‌ها
 feature	tex/chapter1.tex	53	465	ویژگی
-feature	tex/chapter1.tex	59	261	ویژگی
-feature	tex/chapter1.tex	59	516	ویژگی‌ها
-feature	tex/chapter1.tex	64	245	ویژگی
-feature	tex/chapter1.tex	67	39	ویژگی
-feature	tex/chapter1.tex	67	87	ویژگی
-feature	tex/chapter1.tex	67	135	ویژگی
-feature	tex/chapter1.tex	70	14	ویژگی‌های
-feature	tex/chapter1.tex	71	168	ویژگی
-feature	tex/chapter1.tex	74	173	ویژگی
-feature	tex/chapter1.tex	76	676	ویژگی‌های
-feature	tex/chapter1.tex	76	698	ویژگی
-feature	tex/chapter1.tex	81	102	ویژگی‌ها
-feature	tex/chapter1.tex	81	237	ویژگی
-feature	tex/chapter1.tex	85	567	ویژگی‌ها
-feature	tex/chapter1.tex	94	58	ویژگی
-feature	tex/chapter1.tex	94	115	ویژگی
-feature	tex/chapter1.tex	96	219	ویژگی‌ها
-feature	tex/chapter1.tex	97	107	ویژگی‌ها
+feature	tex/chapter1.tex	61	261	ویژگی
+feature	tex/chapter1.tex	61	516	ویژگی‌ها
+feature	tex/chapter1.tex	66	245	ویژگی
+feature	tex/chapter1.tex	66	356	ویژگی‌ها
+feature	tex/chapter1.tex	69	39	ویژگی
+feature	tex/chapter1.tex	69	87	ویژگی
+feature	tex/chapter1.tex	69	135	ویژگی
+feature	tex/chapter1.tex	72	14	ویژگی‌های
+feature	tex/chapter1.tex	73	176	ویژگی‌ها
+feature	tex/chapter1.tex	76	173	ویژگی
+feature	tex/chapter1.tex	83	117	ویژگی
+feature	tex/chapter1.tex	84	81	ویژگی
+feature	tex/chapter1.tex	89	157	ویژگی‌ها
+feature	tex/chapter1.tex	94	676	ویژگی‌های
+feature	tex/chapter1.tex	94	698	ویژگی
+feature	tex/chapter1.tex	99	102	ویژگی‌ها
+feature	tex/chapter1.tex	99	237	ویژگی
+feature	tex/chapter1.tex	99	385	ویژگی‌ها
+feature	tex/chapter1.tex	103	567	ویژگی‌ها
+feature	tex/chapter1.tex	112	58	ویژگی
+feature	tex/chapter1.tex	112	115	ویژگی
+feature	tex/chapter1.tex	114	219	ویژگی‌ها
+feature	tex/chapter1.tex	115	107	ویژگی‌ها
 feature	tex/chapter2.tex	13	165	ویژگی
 feature	tex/chapter2.tex	15	13	ویژگی‌ها
 feature	tex/chapter2.tex	15	49	ویژگی
@@ -814,6 +841,8 @@ feature	tex/chapter2.tex	104	467	ویژگی
 feature	tex/chapter2.tex	104	561	ویژگی
 feature	tex/chapter2.tex	104	676	ویژگی
 feature	tex/chapter2.tex	106	40	ویژگی‌ها
+feature	tex/chapter2.tex	106	804	ویژگی
+feature	tex/chapter2.tex	106	1061	ویژگی‌ها
 feature	tex/chapter2.tex	127	322	ویژگی
 feature	tex/chapter2.tex	180	617	ویژگی
 feature	tex/chapter2.tex	205	233	ویژگی‌ها
@@ -1014,7 +1043,8 @@ feature	tex/chapter2.tex	1363	67	ویژگی‌ها
 feature	tex/chapter2.tex	1363	205	ویژگی‌ها
 feature	tex/chapter2.tex	1363	359	ویژگی‌های
 feature	tex/chapter2.tex	1363	439	ویژگی
-feature	tex/chapter2.tex	1366	634	ویژگی‌ها
+feature	tex/chapter2.tex	1366	341	ویژگی‌ها
+feature	tex/chapter2.tex	1366	944	ویژگی‌ها
 feature	tex/chapter2.tex	1371	305	ویژگی
 feature	tex/chapter2.tex	1371	577	ویژگی
 feature-engineering	tex/chapter1.tex	10	435	مهندسی ویژگی
@@ -1034,10 +1064,10 @@ feature-selection	tex/chapter1.tex	22	355	انتخاب ویژگی
 feature-selection	tex/chapter1.tex	37	451	انتخاب ویژگی‌ها
 feature-selection	tex/chapter1.tex	41	275	انتخاب ویژگی
 feature-selection	tex/chapter1.tex	53	458	انتخاب ویژگی
-feature-selection	tex/chapter1.tex	59	254	انتخاب ویژگی
-feature-selection	tex/chapter1.tex	64	238	انتخاب ویژگی
-feature-selection	tex/chapter1.tex	67	128	انتخاب ویژگی
-feature-selection	tex/chapter1.tex	71	161	انتخاب ویژگی
+feature-selection	tex/chapter1.tex	61	254	انتخاب ویژگی
+feature-selection	tex/chapter1.tex	66	238	انتخاب ویژگی
+feature-selection	tex/chapter1.tex	69	128	انتخاب ویژگی
+feature-selection	tex/chapter1.tex	84	74	انتخاب ویژگی
 feature-selection	tex/chapter2.tex	33	131	انتخاب ویژگی
 feature-selection	tex/chapter2.tex	302	11	انتخاب ویژگی
 feature-selection	tex/chapter2.tex	334	27	انتخاب ویژگی
@@ -1068,19 +1098,20 @@ feature-selection	tex/chapter2.tex	1371	570	انتخاب ویژگی
 feature-selection-policy	tex/chapter1.tex	22	349	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter1.tex	41	269	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter1.tex	53	452	سیاست انتخاب ویژگی
-feature-selection-policy	tex/chapter1.tex	59	248	سیاست انتخاب ویژگی
-feature-selection-policy	tex/chapter1.tex	67	122	سیاست انتخاب ویژگی
+feature-selection-policy	tex/chapter1.tex	61	248	سیاست انتخاب ویژگی
+feature-selection-policy	tex/chapter1.tex	69	122	سیاست انتخاب ویژگی
+feature-selection-policy	tex/chapter1.tex	84	68	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter2.tex	522	311	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter2.tex	675	106	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter2.tex	821	272	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter2.tex	828	403	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter2.tex	1140	46	سیاست انتخاب ویژگی
 feature-selection-policy	tex/chapter2.tex	1330	477	سیاست انتخاب ویژگی
-feature-space	tex/chapter1.tex	67	34	فضای ویژگی
-feature-space	tex/chapter1.tex	81	97	فضای ویژگی‌ها
+feature-space	tex/chapter1.tex	69	34	فضای ویژگی
+feature-space	tex/chapter1.tex	99	97	فضای ویژگی‌ها
 feature-space	tex/chapter2.tex	327	218	فضای ویژگی
 feature-value	tex/chapter1.tex	53	416	مقادیر ویژگی‌ها
-feature-value	tex/chapter1.tex	85	560	مقادیر ویژگی‌ها
+feature-value	tex/chapter1.tex	103	560	مقادیر ویژگی‌ها
 feature-value	tex/chapter2.tex	329	132	مقدار ویژگی
 feature-value	tex/chapter2.tex	675	36	مقادیر ویژگی
 feature-value	tex/chapter2.tex	708	304	مقادیر ویژگی‌ها
@@ -1088,8 +1119,10 @@ feature-value	tex/chapter2.tex	734	487	مقدار ویژگی
 feature-value	tex/chapter2.tex	758	62	مقدار ویژگی
 feature-value	tex/chapter2.tex	1039	54	مقدار ویژگی
 feature-value	tex/chapter2.tex	1279	53	مقادیر ویژگی‌ها
-finite-horizon	tex/chapter1.tex	68	33	افق متناهی
-finite-horizon	tex/chapter1.tex	95	111	افق متناهی
+finite-horizon	tex/chapter1.tex	55	284	افق متناهی
+finite-horizon	tex/chapter1.tex	70	33	افق متناهی
+finite-horizon	tex/chapter1.tex	86	72	افق متناهی
+finite-horizon	tex/chapter1.tex	113	111	افق متناهی
 finite-horizon	tex/chapter2.tex	180	307	افق متناهی
 finite-horizon	tex/chapter2.tex	765	713	افق متناهی
 finite-horizon	tex/chapter2.tex	879	254	افق متناهی
@@ -1101,8 +1134,12 @@ fpr	tex/chapter2.tex	78	150	نرخ مثبت کاذب
 frequency	tex/chapter2.tex	55	100	فراوانی
 frequency	tex/chapter2.tex	174	27	بسامدهای
 frequency	tex/chapter2.tex	180	129	بسامد
+generalization	tex/chapter1.tex	66	535	تعمیم
+generalization	tex/chapter1.tex	85	278	تعمیم
+generalization	tex/chapter1.tex	92	160	تعمیم
 generalization	tex/chapter2.tex	39	384	تعمیم
 generalization	tex/chapter2.tex	59	299	تعمیم
+generalization	tex/chapter2.tex	106	746	تعمیم
 generalization	tex/chapter2.tex	117	576	تعمیم
 generalization	tex/chapter2.tex	318	423	تعمیم
 generalization	tex/chapter2.tex	329	753	تعمیم
@@ -1114,8 +1151,9 @@ generalization	tex/chapter2.tex	659	146	تعمیمی
 generalization	tex/chapter2.tex	1197	44	تعمیم
 generalization	tex/chapter2.tex	1262	1	تعمیم
 generalization	tex/chapter2.tex	1335	1216	تعمیم
-generative-distribution	tex/chapter1.tex	85	50	سازوکار تولید
-generative-distribution	tex/chapter1.tex	85	96	توزیع مولد
+generalization	tex/chapter2.tex	1366	566	تعمیم
+generative-distribution	tex/chapter1.tex	103	50	سازوکار تولید
+generative-distribution	tex/chapter1.tex	103	96	توزیع مولد
 generative-distribution	tex/chapter2.tex	53	16	توزیع مولد
 generative-distribution	tex/chapter2.tex	53	210	توزیع مولد
 generative-distribution	tex/chapter2.tex	65	729	سازوکار تولید
@@ -1133,9 +1171,10 @@ gnn	tex/chapter2.tex	886	127	شبکهٔ عصبی گرافی
 gnn	tex/chapter2.tex	1137	8	GNN
 gnn	tex/chapter2.tex	1205	37	GNN
 gnn	tex/chapter2.tex	1314	8	GNN
-gradient	tex/chapter1.tex	68	67	گرادیان
-gradient	tex/chapter1.tex	83	139	گرادیان
-gradient	tex/chapter1.tex	95	79	گرادیان
+gradient	tex/chapter1.tex	70	67	گرادیان
+gradient	tex/chapter1.tex	84	129	گرادیان
+gradient	tex/chapter1.tex	101	139	گرادیان
+gradient	tex/chapter1.tex	113	79	گرادیان
 gradient	tex/chapter2.tex	553	176	گرادیان
 gradient	tex/chapter2.tex	765	169	گرادیان
 gradient	tex/chapter2.tex	1226	51	گرادیان
@@ -1150,12 +1189,15 @@ graph	tex/chapter1.tex	47	55	گرافی
 graph	tex/chapter1.tex	49	57	گراف
 graph	tex/chapter1.tex	51	583	گراف
 graph	tex/chapter1.tex	53	226	گراف
-graph	tex/chapter1.tex	67	75	گراف
-graph	tex/chapter1.tex	70	87	گراف
-graph	tex/chapter1.tex	76	38	گراف
-graph	tex/chapter1.tex	83	50	گراف
-graph	tex/chapter1.tex	105	176	گرافی
-graph	tex/chapter1.tex	105	316	گراف
+graph	tex/chapter1.tex	69	75	گراف
+graph	tex/chapter1.tex	72	87	گراف
+graph	tex/chapter1.tex	76	321	گراف
+graph	tex/chapter1.tex	89	61	گراف
+graph	tex/chapter1.tex	94	38	گراف
+graph	tex/chapter1.tex	99	397	گراف
+graph	tex/chapter1.tex	101	50	گراف
+graph	tex/chapter1.tex	123	176	گرافی
+graph	tex/chapter1.tex	123	316	گراف
 graph	tex/chapter2.tex	8	73	گراف
 graph	tex/chapter2.tex	106	490	گراف
 graph	tex/chapter2.tex	106	580	گراف
@@ -1323,9 +1365,12 @@ homophily	tex/chapter2.tex	869	62	هم‌برچسبی
 homophily	tex/chapter2.tex	888	103	هم‌برچسب
 homophily	tex/chapter2.tex	892	64	هم‌برچسبی
 homophily	tex/chapter2.tex	1335	479	هم‌برچسبی
-horizon	tex/chapter1.tex	68	33	افق متناهی
-horizon	tex/chapter1.tex	71	80	افق گشت
-horizon	tex/chapter1.tex	95	111	افق متناهی
+horizon	tex/chapter1.tex	55	284	افق متناهی
+horizon	tex/chapter1.tex	55	413	افق گشت
+horizon	tex/chapter1.tex	70	33	افق متناهی
+horizon	tex/chapter1.tex	73	80	افق گشت
+horizon	tex/chapter1.tex	86	72	افق متناهی
+horizon	tex/chapter1.tex	113	111	افق متناهی
 horizon	tex/chapter2.tex	149	41	افق محدود
 horizon	tex/chapter2.tex	180	307	افق متناهی
 horizon	tex/chapter2.tex	765	713	افق متناهی
@@ -1335,12 +1380,13 @@ horizon	tex/chapter2.tex	959	418	افق متناهی
 horizon	tex/chapter2.tex	1357	8	افق متناهی
 horizon	tex/chapter2.tex	1371	85	افق محدود
 horizontal-relation	tex/chapter1.tex	51	397	رابطهٔ افقی
+horizontal-relation	tex/chapter1.tex	84	34	روابط افقی
 horizontal-relation	tex/chapter2.tex	706	13	روابط افقی
 horizontal-relation	tex/chapter2.tex	706	140	روابط افقی
 hyperedge	tex/chapter2.tex	661	302	ابر‌یال‌هایی
 hyperedge	tex/chapter2.tex	661	686	ابر‌یال‌ها
 hypergraph	tex/chapter2.tex	661	234	ابرگراف‌ها
-image	tex/chapter1.tex	87	566	تصویری
+image	tex/chapter1.tex	105	566	تصویری
 image	tex/chapter2.tex	441	248	تصویر
 image	tex/chapter2.tex	557	82	تصویر نگاشت
 image	tex/chapter2.tex	566	26	تصویر
@@ -1412,7 +1458,7 @@ imc	tex/chapter2.tex	1294	56	زنجیره‌های مارکوف درهم‌تن�
 imc	tex/chapter2.tex	1326	13	IMC
 imc	tex/chapter2.tex	1330	10	IMC
 imputation	tex/chapter1.tex	29	344	جایگذاری
-imputation	tex/chapter1.tex	74	116	جایگذاری
+imputation	tex/chapter1.tex	76	118	جایگذاری
 imputation	tex/chapter2.tex	104	658	جایگذاری
 imputation	tex/chapter2.tex	106	51	جایگذاری
 imputation	tex/chapter2.tex	106	148	جایگذاری
@@ -1427,6 +1473,8 @@ imputation	tex/chapter2.tex	1063	81	جایگذاری
 imputation	tex/chapter2.tex	1075	33	جایگذاری
 imputation	tex/chapter2.tex	1287	602	جایگذاری
 independence	tex/chapter1.tex	51	192	مستقل
+independence	tex/chapter1.tex	85	213	مستقل
+independence	tex/chapter1.tex	105	874	مستقل
 independence	tex/chapter2.tex	93	51	مستقل
 independence	tex/chapter2.tex	100	61	استقلال
 independence	tex/chapter2.tex	163	124	مستقل
@@ -1463,10 +1511,11 @@ independence	tex/chapter2.tex	1161	84	مستقل
 independence	tex/chapter2.tex	1278	58	مستقل
 independence	tex/chapter2.tex	1282	160	مستقل
 independence	tex/chapter2.tex	1351	20	مستقل
+independence	tex/chapter2.tex	1366	555	مستقل
 independent-noise	tex/chapter2.tex	371	525	نویز مستقل
 inference	tex/chapter1.tex	39	103	استنتاج
-inference	tex/chapter1.tex	87	688	استنتاج
-inference	tex/chapter1.tex	95	167	استنتاج
+inference	tex/chapter1.tex	105	688	استنتاج
+inference	tex/chapter1.tex	113	167	استنتاج
 inference	tex/chapter2.tex	659	173	استنتاج
 inference	tex/chapter2.tex	661	721	استنتاج
 inference	tex/chapter2.tex	690	269	استنتاج
@@ -1563,22 +1612,22 @@ label	tex/chapter1.tex	20	76	برچسب‌های
 label	tex/chapter1.tex	27	165	برچسب
 label	tex/chapter1.tex	37	251	برچسب
 label	tex/chapter1.tex	41	230	برچسب‌های
-label	tex/chapter1.tex	55	138	برچسب‌های
-label	tex/chapter1.tex	55	237	برچسب
-label	tex/chapter1.tex	55	433	برچسب
-label	tex/chapter1.tex	57	86	برچسب
-label	tex/chapter1.tex	57	281	برچسب
-label	tex/chapter1.tex	57	350	برچسب
-label	tex/chapter1.tex	57	586	برچسب
-label	tex/chapter1.tex	64	147	برچسب‌های
-label	tex/chapter1.tex	68	51	برچسب
-label	tex/chapter1.tex	74	238	برچسب
-label	tex/chapter1.tex	94	140	برچسب
-label	tex/chapter1.tex	100	290	برچسب
+label	tex/chapter1.tex	57	138	برچسب‌های
+label	tex/chapter1.tex	57	237	برچسب
+label	tex/chapter1.tex	57	433	برچسب
+label	tex/chapter1.tex	59	86	برچسب
+label	tex/chapter1.tex	59	281	برچسب
+label	tex/chapter1.tex	59	350	برچسب
+label	tex/chapter1.tex	59	586	برچسب
+label	tex/chapter1.tex	66	147	برچسب‌های
+label	tex/chapter1.tex	70	51	برچسب
+label	tex/chapter1.tex	112	140	برچسب
+label	tex/chapter1.tex	118	290	برچسب
 label	tex/chapter2.tex	39	114	برچسب
 label	tex/chapter2.tex	39	285	برچسب‌ها
 label	tex/chapter2.tex	85	240	برچسب
 label	tex/chapter2.tex	100	342	برچسب
+label	tex/chapter2.tex	106	911	برچسب
 label	tex/chapter2.tex	217	163	برچسب‌های
 label	tex/chapter2.tex	233	261	برچسبی
 label	tex/chapter2.tex	318	152	برچسب
@@ -1764,12 +1813,14 @@ link-prediction	tex/chapter2.tex	1092	5	پیش‌بینی پیوند
 local-linearization	tex/chapter2.tex	580	151	تقریب مرتبهٔ اول
 local-linearization	tex/chapter2.tex	589	48	مرتبهٔ اول
 local-linearization	tex/chapter2.tex	605	192	مرتبهٔ اول
-loss	tex/chapter1.tex	69	105	توابع زیان
-loss	tex/chapter1.tex	71	106	تابع زیان
-loss	tex/chapter1.tex	76	1045	زیان
-loss	tex/chapter1.tex	83	114	توابع زیان
-loss	tex/chapter1.tex	95	87	زیان‌های
-loss	tex/chapter1.tex	97	65	توابع زیان
+loss	tex/chapter1.tex	71	105	توابع زیان
+loss	tex/chapter1.tex	73	106	تابع زیان
+loss	tex/chapter1.tex	84	108	توابع زیان
+loss	tex/chapter1.tex	87	53	زیان
+loss	tex/chapter1.tex	94	1045	زیان
+loss	tex/chapter1.tex	101	114	توابع زیان
+loss	tex/chapter1.tex	113	87	زیان‌های
+loss	tex/chapter1.tex	115	65	توابع زیان
 loss	tex/chapter2.tex	44	39	زیان
 loss	tex/chapter2.tex	46	20	زیان
 loss	tex/chapter2.tex	446	193	زیان‌های
@@ -1802,9 +1853,10 @@ mar	tex/chapter2.tex	94	7	فقدان تصادفی مشروط بر مشاهدات
 mar	tex/chapter2.tex	94	51	MAR
 mar	tex/chapter2.tex	97	89	MAR
 mar	tex/chapter2.tex	100	36	فقدان تصادفی مشروط
-margin	tex/chapter1.tex	59	195	حاشیهٔ
-margin	tex/chapter1.tex	69	97	حاشیه
-margin	tex/chapter1.tex	85	654	حاشیه‌ها
+margin	tex/chapter1.tex	61	195	حاشیهٔ
+margin	tex/chapter1.tex	71	97	حاشیه
+margin	tex/chapter1.tex	87	90	حاشیه‌های
+margin	tex/chapter1.tex	103	654	حاشیه‌ها
 margin	tex/chapter2.tex	276	43	حاشیه‌ای
 margin	tex/chapter2.tex	285	129	حاشیه‌ای
 margin	tex/chapter2.tex	294	74	حاشیه‌ای
@@ -1843,7 +1895,7 @@ margin	tex/chapter2.tex	1360	63	حاشیه‌های
 margin	tex/chapter2.tex	1363	241	حاشیه‌های
 marginal-uninformative	tex/chapter2.tex	331	12	بی‌اطلاعی حاشیه‌ای
 markov-chain	tex/chapter1.tex	51	21	زنجیره‌های مارکوف
-markov-chain	tex/chapter1.tex	100	52	زنجیره‌های مارکوف
+markov-chain	tex/chapter1.tex	118	52	زنجیره‌های مارکوف
 markov-chain	tex/chapter2.tex	108	20	زنجیره‌های مارکوف
 markov-chain	tex/chapter2.tex	111	133	زنجیرهٔ مارکوف
 markov-chain	tex/chapter2.tex	129	13	زنجیرهٔ مارکوف
@@ -1861,6 +1913,7 @@ markov-chain	tex/chapter2.tex	736	255	زنجیرهٔ مارکوف
 markov-chain	tex/chapter2.tex	976	56	زنجیره‌های مارکوف
 markov-chain	tex/chapter2.tex	1294	56	زنجیره‌های مارکوف
 markov-chain	tex/chapter2.tex	1371	59	زنجیره‌های مارکوف
+markov-property	tex/chapter1.tex	82	21	مارکوفی
 markov-property	tex/chapter2.tex	147	200	مارکوفی
 markov-property	tex/chapter2.tex	147	297	مارکوفی
 markov-property	tex/chapter2.tex	147	471	مارکوفی
@@ -1892,12 +1945,12 @@ metric	tex/chapter2.tex	423	62	متریک
 metric	tex/chapter2.tex	423	258	متریک
 metric	tex/chapter2.tex	428	75	متریک
 metric	tex/chapter2.tex	948	378	متریک
-metric-learning	tex/chapter1.tex	100	87	یادگیری معیار
+metric-learning	tex/chapter1.tex	118	87	یادگیری معیار
 metric-learning	tex/chapter2.tex	749	32	یادگیری معیار
 metric-learning	tex/chapter2.tex	1335	253	یادگیری معیار
 missing-data	tex/chapter1.tex	17	419	داده‌های ناموجود
 missing-data	tex/chapter1.tex	19	32	داده‌های ناقص
-missing-data	tex/chapter1.tex	76	706	دادهٔ ناقص
+missing-data	tex/chapter1.tex	94	706	دادهٔ ناقص
 missing-data	tex/chapter2.tex	87	11	داده‌های ناموجود
 missing-data	tex/chapter2.tex	654	533	دادهٔ ناقص
 missing-data	tex/chapter2.tex	654	1198	دادهٔ ناقص
@@ -1923,7 +1976,9 @@ missing-value	tex/chapter2.tex	1063	18	مقدار ناموجود
 missingness	tex/chapter1.tex	29	95	فقدان داده
 missingness	tex/chapter1.tex	29	156	فقدان مشاهده
 missingness	tex/chapter1.tex	29	456	الگوی فقدان
-missingness	tex/chapter1.tex	97	118	فقدان داده
+missingness	tex/chapter1.tex	89	114	فقدان مشاهده
+missingness	tex/chapter1.tex	99	696	فقدان مشاهده
+missingness	tex/chapter1.tex	115	118	فقدان داده
 missingness	tex/chapter2.tex	13	173	فقدان مشاهده
 missingness	tex/chapter2.tex	83	37	فقدان داده
 missingness	tex/chapter2.tex	89	31	فقدان داده
@@ -1931,6 +1986,7 @@ missingness	tex/chapter2.tex	97	211	الگوی فقدان
 missingness	tex/chapter2.tex	97	505	فقدان مشاهده
 missingness	tex/chapter2.tex	102	12	فقدان مشاهده
 missingness	tex/chapter2.tex	106	533	فقدان مشاهده
+missingness	tex/chapter2.tex	106	691	فقدان داده
 missingness	tex/chapter2.tex	329	306	فقدان داده
 missingness	tex/chapter2.tex	654	186	فقدان داده
 missingness	tex/chapter2.tex	654	289	فقدان داده
@@ -1942,7 +1998,7 @@ missingness-mechanism	tex/chapter2.tex	654	281	سازوکار فقدان
 missingness-mechanism	tex/chapter2.tex	1018	11	سازوکار فقدان
 mnar	tex/chapter2.tex	95	7	فقدان غیرتصادفی
 mnar	tex/chapter2.tex	95	28	MNAR
-monte-carlo	tex/chapter1.tex	76	253	مونت‌کارلو
+monte-carlo	tex/chapter1.tex	94	253	مونت‌کارلو
 monte-carlo	tex/chapter2.tex	168	405	مونت‌کارلو
 monte-carlo	tex/chapter2.tex	170	19	مونت‌کارلو
 monte-carlo	tex/chapter2.tex	174	213	مونت‌کارلو
@@ -2003,18 +2059,17 @@ neighbor	tex/chapter2.tex	1282	91	همسایگان
 neighbor	tex/chapter2.tex	1287	327	همسایه
 neighborhood	tex/chapter1.tex	17	31	همسایگی
 neighborhood	tex/chapter1.tex	37	484	همسایگی
-neighborhood	tex/chapter1.tex	55	243	همسایگی
-neighborhood	tex/chapter1.tex	55	442	همسایگی
-neighborhood	tex/chapter1.tex	55	617	همسایگی
-neighborhood	tex/chapter1.tex	57	571	همسایگی
-neighborhood	tex/chapter1.tex	57	592	همسایگی
-neighborhood	tex/chapter1.tex	59	94	همسایگی
-neighborhood	tex/chapter1.tex	64	157	همسایگی
-neighborhood	tex/chapter1.tex	68	57	همسایگی
-neighborhood	tex/chapter1.tex	74	244	همسایگی
-neighborhood	tex/chapter1.tex	94	146	همسایگی
-neighborhood	tex/chapter1.tex	95	69	همسایگی
-neighborhood	tex/chapter1.tex	100	296	همسایگی
+neighborhood	tex/chapter1.tex	57	243	همسایگی
+neighborhood	tex/chapter1.tex	57	442	همسایگی
+neighborhood	tex/chapter1.tex	57	617	همسایگی
+neighborhood	tex/chapter1.tex	59	571	همسایگی
+neighborhood	tex/chapter1.tex	59	592	همسایگی
+neighborhood	tex/chapter1.tex	61	94	همسایگی
+neighborhood	tex/chapter1.tex	66	157	همسایگی
+neighborhood	tex/chapter1.tex	70	57	همسایگی
+neighborhood	tex/chapter1.tex	112	146	همسایگی
+neighborhood	tex/chapter1.tex	113	69	همسایگی
+neighborhood	tex/chapter1.tex	118	296	همسایگی
 neighborhood	tex/chapter2.tex	200	361	همسایگی
 neighborhood	tex/chapter2.tex	580	38	همسایگی
 neighborhood	tex/chapter2.tex	589	183	همسایگی
@@ -2077,16 +2132,15 @@ neighborhood	tex/chapter2.tex	1366	145	همسایگی
 neighborhood	tex/chapter2.tex	1366	211	همسایگی
 neighborhood	tex/chapter2.tex	1371	546	همسایگی
 neighborhood-distribution	tex/chapter1.tex	37	478	توزیع همسایگی
-neighborhood-distribution	tex/chapter1.tex	57	565	توزیع همسایگی
-neighborhood-distribution	tex/chapter1.tex	95	63	توزیع همسایگی
+neighborhood-distribution	tex/chapter1.tex	59	565	توزیع همسایگی
+neighborhood-distribution	tex/chapter1.tex	113	63	توزیع همسایگی
 neighborhood-distribution	tex/chapter2.tex	200	355	توزیع همسایگی
 neighborhood-distribution	tex/chapter2.tex	830	42	توزیع همسایگی نمونه‌ها
 neighborhood-distribution	tex/chapter2.tex	1345	112	توزیع‌های همسایگی
-neighborhood-label-distribution	tex/chapter1.tex	55	231	توزیع برچسب همسایگی
-neighborhood-label-distribution	tex/chapter1.tex	57	580	توزیع برچسب همسایگی
-neighborhood-label-distribution	tex/chapter1.tex	68	45	توزیع برچسب همسایگی
-neighborhood-label-distribution	tex/chapter1.tex	74	232	توزیع برچسب همسایگی
-neighborhood-label-distribution	tex/chapter1.tex	94	134	توزیع برچسب همسایگی
+neighborhood-label-distribution	tex/chapter1.tex	57	231	توزیع برچسب همسایگی
+neighborhood-label-distribution	tex/chapter1.tex	59	580	توزیع برچسب همسایگی
+neighborhood-label-distribution	tex/chapter1.tex	70	45	توزیع برچسب همسایگی
+neighborhood-label-distribution	tex/chapter1.tex	112	134	توزیع برچسب همسایگی
 neighborhood-label-distribution	tex/chapter2.tex	708	394	توزیع برچسب همسایگی
 neighborhood-label-distribution	tex/chapter2.tex	726	120	توزیع برچسب همسایگی
 neighborhood-label-distribution	tex/chapter2.tex	791	139	توزیع برچسب همسایگی
@@ -2106,6 +2160,7 @@ neighborhood-label-distribution	tex/chapter2.tex	1330	324	توزیع برچسب 
 neighborhood-label-distribution	tex/chapter2.tex	1354	21	توزیع نرمال‌شدهٔ مشاهدهٔ برچسب‌های مرجع
 node-policy	tex/chapter2.tex	1360	285	گره‌محور
 noise	tex/chapter1.tex	37	590	نویز
+noise	tex/chapter1.tex	89	107	نویز
 noise	tex/chapter2.tex	205	305	نویز
 noise	tex/chapter2.tex	327	1	نویز
 noise	tex/chapter2.tex	327	42	نویز
@@ -2162,7 +2217,7 @@ numeric-feature	tex/chapter2.tex	31	854	ویژگی‌های عددی
 numeric-feature	tex/chapter2.tex	369	331	ویژگی عددی
 numeric-feature	tex/chapter2.tex	661	393	ویژگی‌های عددی
 numeric-feature	tex/chapter2.tex	711	508	ویژگی‌های عددی
-objective	tex/chapter1.tex	68	75	تابع هدف
+objective	tex/chapter1.tex	70	75	تابع هدف
 objective	tex/chapter2.tex	551	358	تابع هدف
 objective	tex/chapter2.tex	553	216	تابع هدف
 objective	tex/chapter2.tex	749	351	تابع هدف
@@ -2176,11 +2231,13 @@ observation	tex/chapter1.tex	29	162	مشاهده
 observation	tex/chapter1.tex	32	92	مشاهده
 observation	tex/chapter1.tex	32	204	مشاهده
 observation	tex/chapter1.tex	32	232	مشاهده
-observation	tex/chapter1.tex	55	113	مشاهدهٔ
-observation	tex/chapter1.tex	55	422	مشاهدهٔ
-observation	tex/chapter1.tex	57	78	مشاهدهٔ
-observation	tex/chapter1.tex	57	289	مشاهده
-observation	tex/chapter1.tex	70	121	مشاهده‌ها
+observation	tex/chapter1.tex	57	113	مشاهدهٔ
+observation	tex/chapter1.tex	57	422	مشاهدهٔ
+observation	tex/chapter1.tex	59	78	مشاهدهٔ
+observation	tex/chapter1.tex	59	289	مشاهده
+observation	tex/chapter1.tex	72	121	مشاهده‌ها
+observation	tex/chapter1.tex	89	120	مشاهده
+observation	tex/chapter1.tex	99	702	مشاهده
 observation	tex/chapter2.tex	13	179	مشاهده
 observation	tex/chapter2.tex	17	26	مشاهده‌ها
 observation	tex/chapter2.tex	17	73	مشاهده
@@ -2196,12 +2253,14 @@ observation	tex/chapter2.tex	100	263	مشاهده‌های
 observation	tex/chapter2.tex	102	18	مشاهده
 observation	tex/chapter2.tex	106	407	مشاهده‌های
 observation	tex/chapter2.tex	106	539	مشاهده
+observation	tex/chapter2.tex	106	646	مشاهده‌های
 observation	tex/chapter2.tex	147	17	مشاهدهٔ
 observation	tex/chapter2.tex	161	352	مشاهدهٔ
 observation	tex/chapter2.tex	163	109	مشاهده
 observation	tex/chapter2.tex	168	462	مشاهده
 observation	tex/chapter2.tex	174	47	مشاهده
 observation	tex/chapter2.tex	200	417	مشاهده
+observation	tex/chapter2.tex	200	587	مشاهده
 observation	tex/chapter2.tex	235	387	مشاهده
 observation	tex/chapter2.tex	294	161	مشاهدهٔ
 observation	tex/chapter2.tex	310	22	مشاهدهٔ
@@ -2232,7 +2291,11 @@ observation	tex/chapter2.tex	1345	496	مشاهده
 observation	tex/chapter2.tex	1354	38	مشاهدهٔ
 observation	tex/chapter2.tex	1354	413	مشاهدهٔ
 observation	tex/chapter2.tex	1366	128	مشاهدهٔ
-online-learning	tex/chapter1.tex	87	336	یادگیری برخط
+observation	tex/chapter2.tex	1366	307	مشاهدهٔ
+online-learning	tex/chapter1.tex	88	27	برخط
+online-learning	tex/chapter1.tex	88	91	یادگیری افزایشی
+online-learning	tex/chapter1.tex	92	139	یادگیری برخط
+online-learning	tex/chapter1.tex	105	336	یادگیری برخط
 online-learning	tex/chapter2.tex	624	314	یادگیری افزایشی
 online-learning	tex/chapter2.tex	953	154	یادگیری برخط
 online-learning	tex/chapter2.tex	953	250	برخط
@@ -2244,7 +2307,7 @@ online-learning	tex/chapter2.tex	1214	49	یادگیری افزایشی
 online-learning	tex/chapter2.tex	1222	10	برخط
 online-learning	tex/chapter2.tex	1235	15	برخط
 online-learning	tex/chapter2.tex	1335	974	برخط
-optimization	tex/chapter1.tex	59	416	بهینه‌سازی
+optimization	tex/chapter1.tex	61	416	بهینه‌سازی
 optimization	tex/chapter2.tex	553	205	بهینه‌سازی
 optimization	tex/chapter2.tex	553	435	بهینه‌سازی
 optimization	tex/chapter2.tex	654	591	بهینه‌سازی
@@ -2252,6 +2315,7 @@ optimization	tex/chapter2.tex	1360	534	بهینه‌سازی
 ordinal-feature	tex/chapter2.tex	1363	359	ویژگی‌های ترتیبی
 outlier	tex/chapter2.tex	786	28	نمونه‌های پرت
 outlier	tex/chapter2.tex	787	54	نمونه‌های پرت
+pagerank	tex/chapter1.tex	55	22	پیج‌رنک
 pagerank	tex/chapter2.tex	111	303	پیج‌رنک
 pagerank	tex/chapter2.tex	182	13	پیج‌رنک
 pagerank	tex/chapter2.tex	182	23	پیج‌رنک
@@ -2278,11 +2342,14 @@ pagerank	tex/chapter2.tex	1235	5	PageRank
 pagerank	tex/chapter2.tex	1237	12	PageRank
 pagerank	tex/chapter2.tex	1254	16	PageRank
 pagerank	tex/chapter2.tex	1266	11	PageRank
-parallelization	tex/chapter1.tex	68	174	اجرای موازی
+parallelization	tex/chapter1.tex	70	174	اجرای موازی
 parallelization	tex/chapter2.tex	959	461	موازی‌سازی
 parameter	tex/chapter1.tex	10	319	پارامترهای
-parameter	tex/chapter1.tex	59	237	پارامترهای
-parameter	tex/chapter1.tex	87	270	پارامترهای
+parameter	tex/chapter1.tex	61	237	پارامترهای
+parameter	tex/chapter1.tex	85	26	پارامترهای
+parameter	tex/chapter1.tex	85	87	پارامتر
+parameter	tex/chapter1.tex	85	222	پارامترها
+parameter	tex/chapter1.tex	105	270	پارامترهای
 parameter	tex/chapter2.tex	42	23	پارامترها
 parameter	tex/chapter2.tex	443	36	پارامترها
 parameter	tex/chapter2.tex	524	42	پارامترها
@@ -2322,28 +2389,33 @@ policy	tex/chapter1.tex	27	276	سیاست
 policy	tex/chapter1.tex	41	269	سیاست
 policy	tex/chapter1.tex	53	353	سیاست
 policy	tex/chapter1.tex	53	452	سیاست
-policy	tex/chapter1.tex	59	248	سیاست
-policy	tex/chapter1.tex	59	354	سیاست
-policy	tex/chapter1.tex	59	427	سیاست
-policy	tex/chapter1.tex	67	122	سیاست
-policy	tex/chapter1.tex	69	135	سیاست
-policy	tex/chapter1.tex	70	162	سیاست
-policy	tex/chapter1.tex	71	98	سیاست
-policy	tex/chapter1.tex	76	45	سیاست
-policy	tex/chapter1.tex	76	368	سیاست
-policy	tex/chapter1.tex	76	1011	سیاست
-policy	tex/chapter1.tex	76	1086	سیاست
-policy	tex/chapter1.tex	83	202	سیاست
-policy	tex/chapter1.tex	83	308	سیاست
-policy	tex/chapter1.tex	85	528	سیاست
-policy	tex/chapter1.tex	87	293	سیاست
-policy	tex/chapter1.tex	94	91	سیاست
-policy	tex/chapter1.tex	96	148	سیاست
-policy	tex/chapter1.tex	96	188	سیاست
-policy	tex/chapter1.tex	97	57	سیاست
-policy	tex/chapter1.tex	97	164	سیاست
-policy	tex/chapter1.tex	100	324	سیاست
-policy	tex/chapter1.tex	105	350	سیاست
+policy	tex/chapter1.tex	61	248	سیاست
+policy	tex/chapter1.tex	61	354	سیاست
+policy	tex/chapter1.tex	61	427	سیاست
+policy	tex/chapter1.tex	66	326	سیاست
+policy	tex/chapter1.tex	66	454	سیاست
+policy	tex/chapter1.tex	69	122	سیاست
+policy	tex/chapter1.tex	71	135	سیاست
+policy	tex/chapter1.tex	72	162	سیاست
+policy	tex/chapter1.tex	73	98	سیاست
+policy	tex/chapter1.tex	84	68	سیاست
+policy	tex/chapter1.tex	85	59	سیاست
+policy	tex/chapter1.tex	89	94	سیاست
+policy	tex/chapter1.tex	94	45	سیاست
+policy	tex/chapter1.tex	94	368	سیاست
+policy	tex/chapter1.tex	94	1011	سیاست
+policy	tex/chapter1.tex	94	1086	سیاست
+policy	tex/chapter1.tex	101	202	سیاست
+policy	tex/chapter1.tex	101	308	سیاست
+policy	tex/chapter1.tex	103	528	سیاست
+policy	tex/chapter1.tex	105	293	سیاست
+policy	tex/chapter1.tex	112	91	سیاست
+policy	tex/chapter1.tex	114	148	سیاست
+policy	tex/chapter1.tex	114	188	سیاست
+policy	tex/chapter1.tex	115	57	سیاست
+policy	tex/chapter1.tex	115	164	سیاست
+policy	tex/chapter1.tex	118	324	سیاست
+policy	tex/chapter1.tex	123	350	سیاست
 policy	tex/chapter2.tex	371	404	سیاست
 policy	tex/chapter2.tex	446	320	سیاست
 policy	tex/chapter2.tex	522	311	سیاست
@@ -2425,11 +2497,13 @@ policy	tex/chapter2.tex	1360	342	سیاست
 policy	tex/chapter2.tex	1363	15	سیاست
 policy	tex/chapter2.tex	1363	159	سیاست‌های
 policy	tex/chapter2.tex	1363	272	سیاست
-policy	tex/chapter2.tex	1366	301	سیاست
+policy	tex/chapter2.tex	1366	315	سیاست
+policy	tex/chapter2.tex	1366	522	سیاست
 polytope	tex/chapter2.tex	736	302	چندوجهی
 polytope	tex/chapter2.tex	1360	251	چندوجهی‌های محدب
 posterior	tex/chapter2.tex	53	223	احتمال پسین
 posterior	tex/chapter2.tex	624	222	احتمال پسین
+ppr	tex/chapter1.tex	55	22	پیج‌رنک شخصی‌سازی‌شده
 ppr	tex/chapter2.tex	182	23	پیج‌رنک شخصی‌سازی‌شده
 ppr	tex/chapter2.tex	185	151	پیج‌رنک شخصی‌سازی‌شده
 ppr	tex/chapter2.tex	198	202	پیج‌رنک شخصی‌سازی‌شده
@@ -2455,10 +2529,11 @@ precision	tex/chapter2.tex	78	261	دقت مثبت
 precision	tex/chapter2.tex	78	610	دقت مثبت
 precision	tex/chapter2.tex	81	73	دقت مثبت
 prediction	tex/chapter1.tex	27	242	پیش‌بینی
-prediction	tex/chapter1.tex	57	602	پیش‌بینی
-prediction	tex/chapter1.tex	83	104	پیش‌بینی
-prediction	tex/chapter1.tex	87	1	پیش‌بینی
-prediction	tex/chapter1.tex	94	177	پیش‌بینی
+prediction	tex/chapter1.tex	59	602	پیش‌بینی
+prediction	tex/chapter1.tex	88	34	پیش‌بینی
+prediction	tex/chapter1.tex	101	104	پیش‌بینی
+prediction	tex/chapter1.tex	105	1	پیش‌بینی
+prediction	tex/chapter1.tex	112	177	پیش‌بینی
 prediction	tex/chapter2.tex	78	35	پیش‌بینی
 prediction	tex/chapter2.tex	446	28	پیش‌بینی
 prediction	tex/chapter2.tex	622	514	پیش‌بینی
@@ -2513,14 +2588,15 @@ presence-mask	tex/chapter2.tex	85	144	شاخص‌های حضور
 presence-mask	tex/chapter2.tex	85	198	بردار حضور
 prior	tex/chapter2.tex	65	411	پیشین طبقه‌ها
 probability	tex/chapter1.tex	27	209	احتمالاتی
-probability	tex/chapter1.tex	55	106	احتمال
-probability	tex/chapter1.tex	55	192	احتمال‌ها
-probability	tex/chapter1.tex	55	415	احتمال
-probability	tex/chapter1.tex	55	482	احتمال
-probability	tex/chapter1.tex	67	182	احتمالاتی
-probability	tex/chapter1.tex	69	37	احتمالاتی
-probability	tex/chapter1.tex	87	209	احتمال‌های
-probability	tex/chapter1.tex	100	280	احتمالاتی
+probability	tex/chapter1.tex	57	106	احتمال
+probability	tex/chapter1.tex	57	192	احتمال‌ها
+probability	tex/chapter1.tex	57	415	احتمال
+probability	tex/chapter1.tex	57	482	احتمال
+probability	tex/chapter1.tex	69	182	احتمالاتی
+probability	tex/chapter1.tex	71	37	احتمالاتی
+probability	tex/chapter1.tex	76	220	احتمالاتی
+probability	tex/chapter1.tex	105	209	احتمال‌های
+probability	tex/chapter1.tex	118	280	احتمالاتی
 probability	tex/chapter2.tex	8	112	احتمالاتی
 probability	tex/chapter2.tex	53	223	احتمال
 probability	tex/chapter2.tex	59	134	احتمال
@@ -2630,8 +2706,8 @@ probability	tex/chapter2.tex	1354	240	احتمال
 probability	tex/chapter2.tex	1371	140	احتمال
 probability	tex/chapter2.tex	1371	321	احتمالاتی
 probability	tex/chapter2.tex	1371	530	احتمالاتی
-probability-distribution	tex/chapter1.tex	55	100	توزیع احتمال
-probability-distribution	tex/chapter1.tex	55	476	توزیع احتمال
+probability-distribution	tex/chapter1.tex	57	100	توزیع احتمال
+probability-distribution	tex/chapter1.tex	57	476	توزیع احتمال
 probability-distribution	tex/chapter2.tex	87	60	توزیع احتمال
 probability-distribution	tex/chapter2.tex	168	22	توزیع احتمال
 probability-distribution	tex/chapter2.tex	168	51	توزیع احتمال
@@ -2676,8 +2752,8 @@ random-variable	tex/chapter2.tex	267	23	متغیر تصادفی
 random-variable	tex/chapter2.tex	285	9	متغیر تصادفی
 random-variable	tex/chapter2.tex	304	9	متغیر تصادفی
 random-walk	tex/chapter1.tex	10	236	گشت تصادفی
-random-walk	tex/chapter1.tex	64	128	گشت تصادفی
-random-walk	tex/chapter1.tex	100	169	گشت تصادفی
+random-walk	tex/chapter1.tex	66	128	گشت تصادفی
+random-walk	tex/chapter1.tex	118	169	گشت تصادفی
 random-walk	tex/chapter2.tex	8	58	گشت تصادفی
 random-walk	tex/chapter2.tex	634	45	گشت تصادفی
 random-walk	tex/chapter2.tex	634	472	گشت تصادفی
@@ -2705,8 +2781,9 @@ rank	tex/chapter2.tex	994	11	رتبهٔ
 rank	tex/chapter2.tex	1225	19	رتبهٔ
 rank	tex/chapter2.tex	1238	13	رتبه‌ها
 rank	tex/chapter2.tex	1363	397	رتبه‌ای
-reachability	tex/chapter1.tex	69	199	دست‌یافتنی
-reachability	tex/chapter1.tex	96	122	دست‌یافتنی
+reachability	tex/chapter1.tex	71	199	دست‌یافتنی
+reachability	tex/chapter1.tex	87	114	دست‌یافتنی
+reachability	tex/chapter1.tex	114	122	دست‌یافتنی
 reachability	tex/chapter2.tex	138	251	دست‌یافتنی
 reachability	tex/chapter2.tex	158	22	دست‌یافتنی
 reachability	tex/chapter2.tex	158	137	دست‌یافتنی
@@ -2718,7 +2795,7 @@ reachability	tex/chapter2.tex	1357	264	قابل دسترسی
 reachability	tex/chapter2.tex	1359	49	دست‌یافتنی
 reachability	tex/chapter2.tex	1360	212	دست‌یافتنی
 reachability	tex/chapter2.tex	1360	408	دست‌یافتنی
-reachability	tex/chapter2.tex	1366	276	دست‌یافتنی
+reachability	tex/chapter2.tex	1366	398	دست‌یابی
 recall	tex/chapter2.tex	59	325	بازخوانی
 recall	tex/chapter2.tex	59	354	بازخوانی
 recall	tex/chapter2.tex	69	51	بازخوانی
@@ -2753,7 +2830,8 @@ redundancy	tex/chapter2.tex	787	538	افزونگی
 redundancy	tex/chapter2.tex	1095	25	افزونگی
 redundancy	tex/chapter2.tex	1363	197	افزونگی
 reference-sample	tex/chapter1.tex	10	399	نمونه‌های مرجع
-reference-sample	tex/chapter1.tex	55	121	نمونه‌های مرجع
+reference-sample	tex/chapter1.tex	57	121	نمونه‌های مرجع
+reference-sample	tex/chapter1.tex	85	191	نمونهٔ مرجع
 reference-sample	tex/chapter2.tex	217	138	نمونه‌های مرجع
 reference-sample	tex/chapter2.tex	734	41	نمونهٔ مرجع
 reference-sample	tex/chapter2.tex	763	385	نمونه‌های مرجع
@@ -2771,47 +2849,55 @@ reference-sample	tex/chapter2.tex	1152	13	نمونه‌های مرجع
 reference-set	tex/chapter1.tex	29	543	مجموعهٔ مرجع
 reference-set	tex/chapter1.tex	39	114	مجموعهٔ مرجع
 reference-set	tex/chapter1.tex	39	144	مجموعهٔ مرجع
-reference-set	tex/chapter1.tex	74	435	مجموعهٔ مرجع
-reference-set	tex/chapter1.tex	81	69	مجموعهٔ مرجع
-reference-set	tex/chapter1.tex	87	48	مجموعهٔ مرجع
-reference-set	tex/chapter1.tex	87	125	مرجع آموزشی
-reference-set	tex/chapter1.tex	87	382	مجموعهٔ مرجع
+reference-set	tex/chapter1.tex	88	130	مجموعهٔ مرجع
+reference-set	tex/chapter1.tex	99	69	مجموعهٔ مرجع
+reference-set	tex/chapter1.tex	105	48	مجموعهٔ مرجع
+reference-set	tex/chapter1.tex	105	125	مرجع آموزشی
+reference-set	tex/chapter1.tex	105	382	مجموعهٔ مرجع
 reference-set	tex/chapter2.tex	624	339	مجموعهٔ مرجع
 reference-set	tex/chapter2.tex	751	95	مجموعهٔ مرجع
 reference-set	tex/chapter2.tex	783	583	مجموعهٔ مرجع
 reference-set	tex/chapter2.tex	959	76	مجموعهٔ مرجع
-reference-set	tex/chapter2.tex	1366	599	مجموعهٔ مرجع
+reference-set	tex/chapter2.tex	1366	909	مجموعهٔ مرجع
 representation	tex/chapter1.tex	8	45	بازنمایی
 representation	tex/chapter1.tex	8	77	بازنمایی‌ای
 representation	tex/chapter1.tex	10	500	بازنمایی
 representation	tex/chapter1.tex	41	257	بازنمایی
-representation	tex/chapter1.tex	57	487	بازنمایی
-representation	tex/chapter1.tex	59	30	بازنمایی
-representation	tex/chapter1.tex	59	157	بازنمایی
-representation	tex/chapter1.tex	59	292	بازنمایی‌های
-representation	tex/chapter1.tex	59	364	بازنمایی
-representation	tex/chapter1.tex	59	443	بازنمایی‌ها
-representation	tex/chapter1.tex	59	532	بازنمایی
-representation	tex/chapter1.tex	64	171	بازنمایی
-representation	tex/chapter1.tex	64	219	بازنمایی‌ها
-representation	tex/chapter1.tex	67	173	بازنمایی
-representation	tex/chapter1.tex	69	24	بازنمایی‌های
-representation	tex/chapter1.tex	69	159	بازنمایی‌ها
-representation	tex/chapter1.tex	71	144	بازنمایی
-representation	tex/chapter1.tex	76	347	بازنمایی‌ها
-representation	tex/chapter1.tex	83	171	بازنمایی
-representation	tex/chapter1.tex	83	211	بازنمایی‌ها
-representation	tex/chapter1.tex	87	228	بازنمایی‌ها
-representation	tex/chapter1.tex	96	48	بازنمایی‌ها
-representation	tex/chapter1.tex	100	271	بازنمایی
-representation	tex/chapter1.tex	105	229	بازنمایی
-representation	tex/chapter1.tex	105	386	بازنمایی
+representation	tex/chapter1.tex	55	389	بازنمایی
+representation	tex/chapter1.tex	55	468	بازنمایی
+representation	tex/chapter1.tex	59	487	بازنمایی
+representation	tex/chapter1.tex	61	30	بازنمایی
+representation	tex/chapter1.tex	61	157	بازنمایی
+representation	tex/chapter1.tex	61	292	بازنمایی‌های
+representation	tex/chapter1.tex	61	364	بازنمایی
+representation	tex/chapter1.tex	61	443	بازنمایی‌ها
+representation	tex/chapter1.tex	61	532	بازنمایی
+representation	tex/chapter1.tex	66	171	بازنمایی
+representation	tex/chapter1.tex	66	219	بازنمایی‌ها
+representation	tex/chapter1.tex	66	302	بازنمایی
+representation	tex/chapter1.tex	66	378	بازنمایی‌ها
+representation	tex/chapter1.tex	66	505	بازنمایی
+representation	tex/chapter1.tex	69	173	بازنمایی
+representation	tex/chapter1.tex	71	24	بازنمایی‌های
+representation	tex/chapter1.tex	71	159	بازنمایی‌ها
+representation	tex/chapter1.tex	71	238	بازنمایی‌ها
+representation	tex/chapter1.tex	73	144	بازنمایی
+representation	tex/chapter1.tex	76	211	بازنمایی
+representation	tex/chapter1.tex	94	347	بازنمایی‌ها
+representation	tex/chapter1.tex	101	171	بازنمایی
+representation	tex/chapter1.tex	101	211	بازنمایی‌ها
+representation	tex/chapter1.tex	105	228	بازنمایی‌ها
+representation	tex/chapter1.tex	114	48	بازنمایی‌ها
+representation	tex/chapter1.tex	118	271	بازنمایی
+representation	tex/chapter1.tex	123	229	بازنمایی
+representation	tex/chapter1.tex	123	386	بازنمایی
 representation	tex/chapter2.tex	8	99	بازنمایی‌های
 representation	tex/chapter2.tex	8	280	بازنمایی‌ای
 representation	tex/chapter2.tex	8	418	بازنمایی‌ها
 representation	tex/chapter2.tex	10	16	بازنمایی
 representation	tex/chapter2.tex	33	613	بازنمایی
 representation	tex/chapter2.tex	33	656	بازنمایی
+representation	tex/chapter2.tex	106	918	بازنمایی‌ها
 representation	tex/chapter2.tex	111	248	بازنمایی
 representation	tex/chapter2.tex	180	946	بازنمایی
 representation	tex/chapter2.tex	200	129	بازنمایی
@@ -2948,9 +3034,13 @@ representation	tex/chapter2.tex	1360	144	بازنمایی
 representation	tex/chapter2.tex	1360	223	بازنمایی‌ها
 representation	tex/chapter2.tex	1360	455	بازنمایی
 representation	tex/chapter2.tex	1363	221	بازنمایی‌ها
+representation	tex/chapter2.tex	1366	360	بازنمایی‌های
+representation	tex/chapter2.tex	1366	463	بازنمایی
 representation	tex/chapter2.tex	1371	14	بازنمایی
 representation	tex/chapter2.tex	1371	312	بازنمایی
 representation	tex/chapter2.tex	1371	521	بازنمایی
+restart	tex/chapter1.tex	55	103	بازآغاز
+restart	tex/chapter1.tex	86	116	بازآغاز
 restart	tex/chapter2.tex	187	78	بازآغاز
 restart	tex/chapter2.tex	187	302	بازآغاز
 restart	tex/chapter2.tex	187	469	بازآغاز
@@ -2993,26 +3083,32 @@ sample	tex/chapter1.tex	51	436	نمونه
 sample	tex/chapter1.tex	51	454	نمونهٔ
 sample	tex/chapter1.tex	51	523	نمونه
 sample	tex/chapter1.tex	53	317	نمونه‌ها
-sample	tex/chapter1.tex	55	44	نمونه‌های
-sample	tex/chapter1.tex	55	121	نمونه‌های
-sample	tex/chapter1.tex	55	175	نمونه
-sample	tex/chapter1.tex	55	455	نمونه
-sample	tex/chapter1.tex	55	500	نمونه
-sample	tex/chapter1.tex	57	185	نمونه‌ای
-sample	tex/chapter1.tex	57	373	نمونهٔ
-sample	tex/chapter1.tex	59	166	نمونه
-sample	tex/chapter1.tex	59	373	نمونه‌ها
-sample	tex/chapter1.tex	64	79	نمونه‌ها
-sample	tex/chapter1.tex	67	80	نمونه
-sample	tex/chapter1.tex	67	162	نمونه‌ها
-sample	tex/chapter1.tex	74	83	نمونه‌های
-sample	tex/chapter1.tex	76	1126	نمونه‌های
-sample	tex/chapter1.tex	81	207	نمونه‌ها
-sample	tex/chapter1.tex	87	10	نمونهٔ
-sample	tex/chapter1.tex	87	116	نمونه
-sample	tex/chapter1.tex	87	153	نمونه‌های
-sample	tex/chapter1.tex	94	51	نمونه
-sample	tex/chapter1.tex	95	180	نمونهٔ
+sample	tex/chapter1.tex	55	62	نمونه‌ها
+sample	tex/chapter1.tex	55	215	نمونهٔ
+sample	tex/chapter1.tex	57	44	نمونه‌های
+sample	tex/chapter1.tex	57	121	نمونه‌های
+sample	tex/chapter1.tex	57	175	نمونه
+sample	tex/chapter1.tex	57	455	نمونه
+sample	tex/chapter1.tex	57	500	نمونه
+sample	tex/chapter1.tex	59	185	نمونه‌ای
+sample	tex/chapter1.tex	59	373	نمونهٔ
+sample	tex/chapter1.tex	61	166	نمونه
+sample	tex/chapter1.tex	61	373	نمونه‌ها
+sample	tex/chapter1.tex	66	79	نمونه‌ها
+sample	tex/chapter1.tex	69	80	نمونه
+sample	tex/chapter1.tex	69	162	نمونه‌ها
+sample	tex/chapter1.tex	76	85	نمونه‌های
+sample	tex/chapter1.tex	85	166	نمونه
+sample	tex/chapter1.tex	85	191	نمونهٔ
+sample	tex/chapter1.tex	87	252	نمونه‌های
+sample	tex/chapter1.tex	88	43	نمونهٔ
+sample	tex/chapter1.tex	94	1126	نمونه‌های
+sample	tex/chapter1.tex	99	207	نمونه‌ها
+sample	tex/chapter1.tex	105	10	نمونهٔ
+sample	tex/chapter1.tex	105	116	نمونه
+sample	tex/chapter1.tex	105	153	نمونه‌های
+sample	tex/chapter1.tex	112	51	نمونه
+sample	tex/chapter1.tex	113	180	نمونهٔ
 sample	tex/chapter2.tex	13	46	نمونه‌ها
 sample	tex/chapter2.tex	15	31	نمونه‌ها
 sample	tex/chapter2.tex	17	1	نمونهٔ
@@ -3181,8 +3277,8 @@ sample	tex/chapter2.tex	1371	251	نمونه‌های
 sample-feature	tex/chapter1.tex	29	252	نمونه--ویژگی
 sample-feature	tex/chapter1.tex	47	640	نمونه--ویژگی
 sample-feature	tex/chapter1.tex	51	213	زوج نمونه--ویژگی
-sample-feature	tex/chapter1.tex	67	80	نمونه--ویژگی
-sample-feature	tex/chapter1.tex	94	51	نمونه--ویژگی
+sample-feature	tex/chapter1.tex	69	80	نمونه--ویژگی
+sample-feature	tex/chapter1.tex	112	51	نمونه--ویژگی
 sample-feature	tex/chapter2.tex	127	315	نمونه--ویژگی
 sample-feature	tex/chapter2.tex	180	610	نمونه--ویژگی
 sample-feature	tex/chapter2.tex	665	90	نمونه--ویژگی
@@ -3249,8 +3345,8 @@ score	tex/chapter2.tex	900	89	امتیازهای
 score	tex/chapter2.tex	1185	8	امتیاز
 semi-supervised	tex/chapter2.tex	793	41	یادگیری نیمه‌نظارتی
 semi-supervised	tex/chapter2.tex	1157	43	نیمه‌نظارتی
-shared-policy	tex/chapter1.tex	85	528	سیاست مشترک
-shared-policy	tex/chapter1.tex	97	164	سیاست مشترک
+shared-policy	tex/chapter1.tex	103	528	سیاست مشترک
+shared-policy	tex/chapter1.tex	115	164	سیاست مشترک
 shared-policy	tex/chapter2.tex	841	249	سیاست مشترک
 shared-policy	tex/chapter2.tex	915	6	سیاست مشترک
 shared-policy	tex/chapter2.tex	1351	219	سیاست مشترک
@@ -3317,7 +3413,8 @@ softmax	tex/chapter2.tex	900	71	بیشینهٔ هموار
 softplus	tex/chapter2.tex	540	95	سافت‌پلاس
 softplus	tex/chapter2.tex	935	16	سافت‌پلاس
 softplus	tex/chapter2.tex	1173	45	سافت‌پلاس
-source-sample	tex/chapter1.tex	57	373	نمونهٔ مبدأ
+source-sample	tex/chapter1.tex	55	215	نمونهٔ مبدأ
+source-sample	tex/chapter1.tex	59	373	نمونهٔ مبدأ
 source-sample	tex/chapter2.tex	675	135	نمونهٔ مبدأ
 source-sample	tex/chapter2.tex	677	279	نمونهٔ مبدأ
 source-sample	tex/chapter2.tex	734	502	نمونهٔ مبدأ
@@ -3326,8 +3423,8 @@ source-sample	tex/chapter2.tex	821	671	مبدأ گشت
 source-sample	tex/chapter2.tex	830	22	نمونهٔ مبدأ
 source-sample	tex/chapter2.tex	835	224	نمونهٔ مبدأ
 source-sample	tex/chapter2.tex	879	342	نمونهٔ مبدأ
-sparsification	tex/chapter1.tex	68	157	تنک‌سازی
-sparsification	tex/chapter1.tex	95	145	تنک‌سازی
+sparsification	tex/chapter1.tex	70	157	تنک‌سازی
+sparsification	tex/chapter1.tex	113	145	تنک‌سازی
 sparsification	tex/chapter2.tex	654	828	تنکی
 sparsification	tex/chapter2.tex	706	248	تنک‌سازی
 sparsification	tex/chapter2.tex	959	450	تنک‌سازی
@@ -3341,6 +3438,7 @@ sqrt-js	tex/chapter2.tex	948	378	متریک جذر جنسن--شنون
 squared-distance	tex/chapter2.tex	369	362	فاصلهٔ مربعی
 state	tex/chapter1.tex	29	279	حالت
 state	tex/chapter1.tex	29	298	حالت
+state	tex/chapter1.tex	82	45	حالت
 state	tex/chapter2.tex	134	62	حالت
 state	tex/chapter2.tex	134	242	حالت
 state	tex/chapter2.tex	138	126	حالت
@@ -3383,6 +3481,7 @@ state	tex/chapter2.tex	1350	56	حالت‌های
 state	tex/chapter2.tex	1351	166	حالت
 state	tex/chapter2.tex	1357	255	حالت‌های
 state-space	tex/chapter1.tex	29	274	فضای حالت
+state-space	tex/chapter1.tex	82	40	فضای حالت
 state-space	tex/chapter2.tex	134	57	فضای حالت
 state-space	tex/chapter2.tex	147	247	فضای حالت
 state-space	tex/chapter2.tex	180	276	فضای حالت
@@ -3391,11 +3490,16 @@ state-space	tex/chapter2.tex	677	77	فضای حالت
 state-space	tex/chapter2.tex	679	151	فضای حالت
 state-space	tex/chapter2.tex	693	522	فضای حالت
 state-space	tex/chapter2.tex	1351	161	فضای حالت گسترش‌یافته
+stationary-distribution	tex/chapter1.tex	55	84	توزیع مانای
+stationary-distribution	tex/chapter1.tex	55	340	توزیع مانا
+stationary-distribution	tex/chapter1.tex	86	97	توزیع مانای
 stationary-distribution	tex/chapter2.tex	149	13	توزیع مانا
 stationary-distribution	tex/chapter2.tex	152	20	توزیع مانا
 stationary-distribution	tex/chapter2.tex	161	35	توزیع مانای
 stationary-distribution	tex/chapter2.tex	168	93	توزیع مانای
 stationary-distribution	tex/chapter2.tex	200	200	توزیع مانای
+stationary-distribution	tex/chapter2.tex	200	514	توزیع مانای
+stationary-distribution	tex/chapter2.tex	200	843	توزیع مانا
 stationary-distribution	tex/chapter2.tex	628	226	توزیع مانا
 stationary-distribution	tex/chapter2.tex	661	619	توزیع مانای
 stationary-distribution	tex/chapter2.tex	990	1	توزیع مانا
@@ -3440,6 +3544,7 @@ structural-absence	tex/chapter2.tex	1297	48	فقدان ساختاری
 structural-absence	tex/chapter2.tex	1300	48	فقدان ساختاری
 subgraph	tex/chapter2.tex	127	367	زیرگراف
 subgraph	tex/chapter2.tex	706	291	زیرگرافی
+supervised-learning	tex/chapter1.tex	84	15	یادگیری نظارت‌شدهٔ
 supervised-learning	tex/chapter2.tex	8	80	یادگیری نظارت‌شدهٔ
 supervised-learning	tex/chapter2.tex	10	27	یادگیری نظارت‌شده
 supervised-learning	tex/chapter2.tex	42	4	یادگیری نظارت‌شده
@@ -3464,11 +3569,12 @@ temperature	tex/chapter2.tex	551	129	دمای
 temperature	tex/chapter2.tex	551	250	دما
 temperature	tex/chapter2.tex	935	85	دمای
 temperature	tex/chapter2.tex	946	24	دمای
-test	tex/chapter1.tex	76	657	آزمون‌های
-test	tex/chapter1.tex	76	854	آزمون
-test	tex/chapter1.tex	87	719	آزمون‌های
+test	tex/chapter1.tex	94	657	آزمون‌های
+test	tex/chapter1.tex	94	854	آزمون
+test	tex/chapter1.tex	105	719	آزمون‌های
 test	tex/chapter2.tex	81	361	آزمون
 test	tex/chapter2.tex	100	305	آزمون‌ها
+test	tex/chapter2.tex	106	1007	آزمون‌ها
 test	tex/chapter2.tex	205	333	آزمون‌های
 test	tex/chapter2.tex	763	368	آزمون
 test	tex/chapter2.tex	763	577	آزمون
@@ -3488,20 +3594,26 @@ test-sample	tex/chapter2.tex	763	570	نمونهٔ آزمون
 test-sample	tex/chapter2.tex	777	386	نمونهٔ آزمون
 test-sample	tex/chapter2.tex	959	22	نمونهٔ آزمون
 test-sample	tex/chapter2.tex	1218	36	نمونهٔ آزمون
+threshold	tex/chapter1.tex	89	190	آستانه‌ای
+threshold	tex/chapter1.tex	89	256	آستانهٔ
 threshold	tex/chapter2.tex	67	128	آستانه
 threshold	tex/chapter2.tex	71	67	آستانهٔ
 threshold	tex/chapter2.tex	78	13	آستانه‌هایی
 threshold	tex/chapter2.tex	78	184	آستانه‌های
 threshold	tex/chapter2.tex	81	267	آستانهٔ
+threshold	tex/chapter2.tex	106	1025	آستانهٔ
 threshold	tex/chapter2.tex	540	338	آستانهٔ
 tpr	tex/chapter2.tex	71	247	نرخ مثبت واقعی
 tpr	tex/chapter2.tex	74	15	TPR
 tpr	tex/chapter2.tex	78	166	نرخ مثبت واقعی
-training	tex/chapter1.tex	59	230	آموزش
-training	tex/chapter1.tex	74	360	آموزش
-training	tex/chapter1.tex	76	172	آموزش
-training	tex/chapter1.tex	83	330	آموزش
-training	tex/chapter1.tex	87	130	آموزشی
+training	tex/chapter1.tex	61	230	آموزش
+training	tex/chapter1.tex	76	311	آموزش
+training	tex/chapter1.tex	87	82	آموزشی
+training	tex/chapter1.tex	88	21	آموزش
+training	tex/chapter1.tex	94	172	آموزش
+training	tex/chapter1.tex	101	330	آموزش
+training	tex/chapter1.tex	105	130	آموزشی
+training	tex/chapter1.tex	105	846	آموزش
 training	tex/chapter2.tex	31	831	آموزش
 training	tex/chapter2.tex	33	684	آموزش
 training	tex/chapter2.tex	42	75	آموزشی
@@ -3573,8 +3685,11 @@ training	tex/chapter2.tex	1366	227	آموزش
 transductive-inference	tex/chapter2.tex	659	173	استنتاج انتقالی
 transductive-inference	tex/chapter2.tex	1023	18	استنتاج انتقالی
 transition	tex/chapter1.tex	51	627	گذار
-transition	tex/chapter1.tex	83	62	گذار
-transition	tex/chapter1.tex	94	71	گذار
+transition	tex/chapter1.tex	55	199	گذار
+transition	tex/chapter1.tex	82	58	گذار
+transition	tex/chapter1.tex	99	484	گذار
+transition	tex/chapter1.tex	101	62	گذار
+transition	tex/chapter1.tex	112	71	گذار
 transition	tex/chapter2.tex	111	228	گذار
 transition	tex/chapter2.tex	120	272	گذاری
 transition	tex/chapter2.tex	145	29	گذارهای
@@ -3623,7 +3738,7 @@ undirected-graph	tex/chapter2.tex	127	1	گراف بدون جهتی
 uniform-distribution	tex/chapter2.tex	235	191	توزیع یکنواخت
 uniform-distribution	tex/chapter2.tex	798	106	توزیع یکنواخت
 uniform-policy	tex/chapter2.tex	679	335	سیاست یکنواخت
-uninformative-feature	tex/chapter1.tex	70	14	ویژگی‌های بی‌اطلاع
+uninformative-feature	tex/chapter1.tex	72	14	ویژگی‌های بی‌اطلاع
 uninformative-feature	tex/chapter2.tex	327	150	ویژگی‌های بی‌اطلاع
 uninformative-feature	tex/chapter2.tex	331	12	بی‌اطلاعی
 uninformative-feature	tex/chapter2.tex	331	33	بی‌اطلاعی
@@ -3704,6 +3819,8 @@ vertical-relation	tex/chapter1.tex	27	263	روابط عمودی
 vertical-relation	tex/chapter1.tex	47	576	روابط عمودی
 vertical-relation	tex/chapter1.tex	51	341	رابطهٔ عمودی
 vertical-relation	tex/chapter1.tex	53	387	روابط عمودی
+vertical-relation	tex/chapter1.tex	83	54	روابط عمودی
+vertical-relation	tex/chapter1.tex	83	201	رابطهٔ عمودی
 vertical-relation	tex/chapter2.tex	650	204	روابط عمودی
 vertical-relation	tex/chapter2.tex	706	37	روابط عمودی
 vertical-relation	tex/chapter2.tex	706	257	روابط عمودی
@@ -3723,20 +3840,30 @@ walk	tex/chapter1.tex	37	500	گشت
 walk	tex/chapter1.tex	47	406	گشت
 walk	tex/chapter1.tex	51	572	گشت
 walk	tex/chapter1.tex	53	517	گشت
-walk	tex/chapter1.tex	55	29	گشت
-walk	tex/chapter1.tex	55	157	گشت
-walk	tex/chapter1.tex	55	450	گشتی
-walk	tex/chapter1.tex	57	95	گشت
-walk	tex/chapter1.tex	57	257	گشت
-walk	tex/chapter1.tex	64	128	گشت
-walk	tex/chapter1.tex	68	26	گشت
-walk	tex/chapter1.tex	71	84	گشت
-walk	tex/chapter1.tex	76	166	گشت
-walk	tex/chapter1.tex	81	340	گشت
-walk	tex/chapter1.tex	83	74	گشت
-walk	tex/chapter1.tex	100	169	گشت
-walk	tex/chapter1.tex	105	184	گشت‌های
-walk	tex/chapter1.tex	105	329	گشت
+walk	tex/chapter1.tex	55	96	گشت
+walk	tex/chapter1.tex	55	125	گشت
+walk	tex/chapter1.tex	55	277	گشت
+walk	tex/chapter1.tex	55	417	گشت
+walk	tex/chapter1.tex	57	29	گشت
+walk	tex/chapter1.tex	57	157	گشت
+walk	tex/chapter1.tex	57	450	گشتی
+walk	tex/chapter1.tex	59	95	گشت
+walk	tex/chapter1.tex	59	257	گشت
+walk	tex/chapter1.tex	66	128	گشت
+walk	tex/chapter1.tex	70	26	گشت
+walk	tex/chapter1.tex	73	84	گشت
+walk	tex/chapter1.tex	82	34	گشت
+walk	tex/chapter1.tex	86	39	گشت
+walk	tex/chapter1.tex	86	65	گشت
+walk	tex/chapter1.tex	86	109	گشت
+walk	tex/chapter1.tex	86	179	گشت
+walk	tex/chapter1.tex	89	177	گشت
+walk	tex/chapter1.tex	94	166	گشت
+walk	tex/chapter1.tex	99	343	گشت
+walk	tex/chapter1.tex	101	74	گشت
+walk	tex/chapter1.tex	118	169	گشت
+walk	tex/chapter1.tex	123	184	گشت‌های
+walk	tex/chapter1.tex	123	329	گشت
 walk	tex/chapter2.tex	8	58	گشت
 walk	tex/chapter2.tex	8	398	گشت
 walk	tex/chapter2.tex	111	176	گشت
@@ -3752,6 +3879,8 @@ walk	tex/chapter2.tex	180	606	گشت
 walk	tex/chapter2.tex	180	915	گشت‌های
 walk	tex/chapter2.tex	200	212	گشت
 walk	tex/chapter2.tex	200	295	گشت
+walk	tex/chapter2.tex	200	526	گشت
+walk	tex/chapter2.tex	200	715	گشت
 walk	tex/chapter2.tex	205	18	گشت
 walk	tex/chapter2.tex	233	324	گشت
 walk	tex/chapter2.tex	503	45	گشت
@@ -3856,7 +3985,11 @@ walk-path	tex/chapter2.tex	174	60	مسیر تصادفی
 weight	tex/chapter1.tex	20	134	وزن
 weight	tex/chapter1.tex	20	186	وزن
 weight	tex/chapter1.tex	37	447	وزن
-weight	tex/chapter1.tex	87	200	وزن‌ها
+weight	tex/chapter1.tex	55	297	وزن‌دهی
+weight	tex/chapter1.tex	83	96	وزن‌دهی
+weight	tex/chapter1.tex	86	190	وزن‌دهی
+weight	tex/chapter1.tex	99	416	وزن‌های
+weight	tex/chapter1.tex	105	200	وزن‌ها
 weight	tex/chapter2.tex	55	119	وزن‌دهی
 weight	tex/chapter2.tex	117	278	وزن
 weight	tex/chapter2.tex	120	56	وزن
