@@ -1,0 +1,42 @@
+% !TeX root=../main.tex
+\chapter{روش تحقیق}
+\label{cmp:ch:method}
+\begingroup
+% Permit a last-resort line-breaking pass in reviewed text; do not suppress box diagnostics.
+\edef\IMCPreviousEmergencyStretch{\the\emergencystretch}
+\setlength{\emergencystretch}{1.5em}
+% Chapter-local equation and definition numbering.
+\renewcommand{\theequation}{\thechapter-\arabic{equation}}
+\renewcommand{\thedefinition}{\thechapter-\arabic{definition}}
+
+در فصل~\ref{ch:introduction}، مسئله و انگیزهٔ استفاده از روابط ویژگی‌محور را بیان کردیم و در فصل~\ref{ch:background}، مبانی گشت تصادفی، مقایسهٔ توزیع‌های احتمال و پیشینهٔ پژوهش را بررسی کردیم. در این فصل، روش پیشنهادی را برای طبقه‌بندی تک‌برچسبی صورت‌بندی می‌کنیم. گراف نمونه--ویژگی و قانون انتخاب ویژگی، فرایند حرکت میان نمونه‌ها را تعیین می‌کنند؛ حاصل این فرایند توزیع همسایگی و بازنمایی احتمالاتی برچسب است. سپس از بازنمایی‌ها برای تشکیل مراکز طبقه، تعریف قاعدهٔ تصمیم و آموزش سیاست استفاده می‌کنیم. تحلیل خواص ریاضی این نگاشت و اثر تغییر ساختار ویژگی‌ها نیز بخشی از این فصل است.
+
+در بخش‌های~\ref{cmp:sec:ch3-interwoven} تا~\ref{cmp:sec:ch3-exact-walk-calculation}، گراف نمونه--ویژگی، قانون گشت و خانواده‌های سیاست انتخاب ویژگی را معرفی می‌کنیم و روش محاسبهٔ دقیق توزیع همسایگی را به دست می‌آوریم. در بخش‌های~\ref{cmp:sec:ch3-neighborhood-to-label-prediction} تا~\ref{cmp:sec:ch3-gradient-calculation}، از توزیع برچسب همسایگی برای تشکیل مراکز طبقه‌ها و پیش‌بینی برچسب استفاده می‌کنیم و توابع زیان و روش محاسبهٔ گرادیان آن‌ها را برای یادگیری سیاست شرح می‌دهیم.
+
+در بخش‌های~\ref{cmp:sec:ch3-quality-criteria} و~\ref{cmp:sec:ch3-interclass-geometry}، تراکم بازنمایی‌های هر طبقه و جدایی طبقه‌ها را بررسی می‌کنیم. سپس در بخش~\ref{cmp:sec:ch3-policy-geometry} می‌پرسیم کدام آرایش‌های بازنمایی‌ها و مراکز را می‌توان با تغییر سیاست به دست آورد. بخش~\ref{cmp:sec:ch3-noise-feature-analysis} به اثر افزودن ویژگی‌ها و ناموجود بودن مقادیر آن‌ها بر گراف و رفتار سیاست اختصاص دارد. در بخش~\ref{cmp:sec:ch3-summary-and-future-directions}، مسیرهای توسعهٔ مدل را مطرح و فصل را جمع‌بندی می‌کنیم.
+
+\input{./tex/chapter3/section3_1/section}
+
+\input{./tex/chapter3/section3_2/section}
+
+\input{./tex/chapter3/section3_3/section}
+
+\input{./tex/chapter3/section3_4/section_integrated}
+
+\input{./tex/chapter3/section3_5/section}
+
+\input{./tex/chapter3/section3_6/section}
+
+\input{./tex/chapter3/section3_7/section}
+
+\input{./tex/chapter3/section3_8/section}
+
+\input{./tex/chapter3/section3_9/section}
+
+\input{./tex/chapter3/section3_10/section}
+
+\input{./tex/chapter3/section3_11/section}
+
+\endgroup
+
+
