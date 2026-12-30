@@ -1,4 +1,4 @@
-% فهرست نمادهای ریاضی با ارجاع به محل معرفی در فصل سوم و پیوست‌های آن.
+% فهرست نمادهای ریاضی با ارجاع به نخستین محل تعریف و صورت‌بندی اختصاصی مدل.
 \cleardoublepage
 \setRTL
 \chapter*{\raggedright فهرست نمادها}
@@ -8,7 +8,7 @@
 % Longtable continuation pages must not inherit the previous list's running head.
 \fancypagestyle{notations}{\fancyhead[OL,ER]{\small فهرست نمادها}}
 \pagestyle{notations}
-ستون مرجع معرفی به رابطه یا بخش معرفی‌کنندهٔ نماد در فصل سوم یا پیوست‌های آن ارجاع می‌دهد؛ برای قراردادهای صرفاً متنی، شمارهٔ صفحهٔ توضیح درج می‌شود.
+ستون مرجع معرفی به نخستین محل تعریف نماد یا مفهوم در متن پایان‌نامه ارجاع می‌دهد. برای نمادهای اختصاصی مدل، محل تعریف آن‌ها و در صورت نیاز مرجع تعریف عمومی نیز درج شده است؛ برای قراردادهای صرفاً متنی، شمارهٔ صفحهٔ توضیح آمده است.
 اندیس‌های موقتی و متغیرهای صرفاً اثباتی فهرست نشده‌اند.
 ارجاع‌ها با تغییر شمارهٔ معادلات و صفحه‌ها به‌طور خودکار به‌روز می‌شوند.
 
@@ -33,6 +33,8 @@
 \endhead
 % Reviewed: Section 3.1.1 (Issue #100, N02).
 \notationgroup{داده، ویژگی‌ها و برچسب‌ها}
+\notationrowrefs{X,\ C,\ f}{متغیر تصادفی مشاهدات، برچسب تصادفی و تابع تصمیم طبقه‌بندی تک‌برچسبی}{تعریف~\ref{def:ch2-classification}}
+\notationrow{f^*}{طبقه‌بند بیزی برای زیان صفر و یک}{eq:ch2-bayes-classifier}
 \notationrow{D,\ X_i,\ n}{مجموعه‌داده، نمونهٔ $i$ و شمار نمونه‌ها}{cmp:eq:ch3-feature-space}
 \notationrow{A_{X_i}}{مجموعهٔ ویژگی‌های موجود نمونهٔ $X_i$}{cmp:eq:ch3-feature-space}
 \notationrow{A_D}{فضای ویژگی مجموعه‌داده؛ اجتماع ویژگی‌های موجود نمونه‌ها}{cmp:eq:ch3-feature-space}
@@ -42,15 +44,20 @@
 \notationrow{\mathcal S_{X_i}}{مجموعهٔ نمونه--ویژگی‌های متعلق به نمونهٔ $X_i$}{cmp:eq:ch3-sample-feature-partitions}
 \notationrow{\mathcal S_a}{مجموعهٔ نمونه--ویژگی‌های متعلق به ویژگی $a$}{cmp:eq:ch3-sample-feature-partitions}
 \notationrowpage{\mu_a}{متریک فضای مقادیر ویژگی $a$}{cmp:ass:ch3-feature-metric}
-\notationrowpage{K}{شمار طبقه‌ها در مسئلهٔ تک‌برچسبی}{cmp:ass:ch3-single-label}
+\notationrowrefs{K}{شمار طبقه‌ها در مسئلهٔ تک‌برچسبی}{تعریف~\ref{def:ch2-classification}}
+\notationrowrefs{\mathrm{Acc},\ \mathrm{BA}}{دقت معمول و دقت متوازن طبقه‌بندی}{تعریف~\ref{def:ch2-accuracy}\newline\eqref{eq:ch2-balanced-accuracy}}
+\notationrowrefs{\mathrm{ROC\!-\!AUC},\ \mathrm{PR\!-\!AUC}}{مساحت زیر منحنی مشخصهٔ عملکرد گیرنده و زیر منحنی دقت مثبت--بازخوانی}{تعریف~\ref{def:ch2-ranking-curves}}
 \notationrowpage{y_i}{برچسب واقعی نمونهٔ برچسب‌دار $X_i$}{cmp:ass:ch3-single-label}
 % Reviewed: Section 3.1.2.
 \notationgroup{ساختار گراف و وزن یال‌ها}
+\notationrowrefs{G=(V,E)}{گراف با مجموعهٔ رأس‌های $V$ و مجموعهٔ یال‌های $E$}{تعریف~\ref{def:ch2-graph-walk}}
 \notationrowpage{G_a,\ G_{X_i}}{زیرگراف عمودی ویژگی $a$ و زیرگراف افقی نمونهٔ $X_i$}{cmp:subsec:ch3-graph}
 \notationrow{\kappa_a}{تابع مثبت و نزولی تبدیل فاصله به وزن در ویژگی $a$}{cmp:eq:ch3-edge-weight}
 \notationrow{w_a(X_i,X_j)}{وزن خام و متقارن ارتباط عمودی دو نمونه از دید ویژگی $a$}{cmp:eq:ch3-edge-weight}
 % Reviewed: Section 3.1.3 (Issue #100, N03).
 \notationgroup{گشت تصادفی و احتمال انتقال}
+\notationrow{P,\ P_{ij}}{ماتریس انتقال زنجیرهٔ مارکوف و احتمال انتقال از حالت $i$ به حالت $j$؛ در مباحث توزیع‌ها، $P$ می‌تواند بردار احتمال باشد}{eq:ch2-markov-property}
+\notationrow{p^{(t)}}{توزیع سطری حالت زنجیره در گام $t$}{eq:ch2-markov-propagation}
 \notationrowpage{s,\ X_s}{اندیس نمونهٔ مبدأ و خود نمونهٔ مبدأ گشت}{cmp:par:ch3-walk-origin}
 \notationrowpage{\bot}{نماد عدم وجود یا عدم تعیین مقدار (Null)؛ در آغاز گشت، نبود ویژگی قبلی؛ در خروجی زیرروال‌ها، نبود خروجی معتبر؛ و در قرارداد تثبیت نرم، انتخاب‌نشدن نرم}{cmp:subsec:ch3-walk}
 \notationrow{q_b^{(s)}(j\mid i)}{احتمال انتقال عمودی از نمونهٔ $X_i$ به $X_j$ از طریق ویژگی $b$ با حذف مبدأ}{cmp:eq:ch3-vertical-transition}
@@ -59,8 +66,8 @@
 \notationrow{\lambda}{ضریب وزن‌دهی مشاهدات دیرتر در یک گشت}{cmp:eq:ch3-walk-weight-normalizer}
 \notationrow{\mathcal N_\ell(\lambda)}{مجموع وزن‌های گشت با طول $\ell$؛ عامل نرمال‌سازی}{cmp:eq:ch3-walk-weight-normalizer}
 \notationsymbol{e_j} & بردار سطری یکهٔ استاندارد متناظر با مؤلفهٔ $j$؛ رأس متناظر سیمپلکس $\Delta_n$ در فضای نمونه‌ها و $\Delta_K$ در فضای طبقه‌ها & \eqref{cmp:eq:ch3-walk-vector}\newline\eqref{cmp:eq:ch3-label-simplex-vertex}\\ \hline
-\notationrow{J_t,\ W}{اندیس نمونهٔ مشاهده‌شده در گام $t$ و مسیر گشت؛ برای مبدأ ثابت $J_0=s$ و در آزمایش اطلاعاتی مبدأ تصادفی است}{cmp:eq:ch3-walk-vector}
-\notationrow{R(W)}{بردار احتمال همسایگی حاصل از یک گشت}{cmp:eq:ch3-walk-vector}
+\notationrowrefs{J_t,\ W}{اندیس نمونهٔ مشاهده‌شده در گام $t$ و مسیر گشت؛ برای مبدأ ثابت $J_0=s$ و در آزمایش اطلاعاتی مبدأ تصادفی است}{تعریف~\ref{def:ch2-monte-carlo}\newline\eqref{cmp:eq:ch3-walk-vector}}
+\notationrowrefs{R(W)}{بردار احتمال همسایگی حاصل از یک گشت}{تعریف~\ref{def:ch2-monte-carlo}\newline\eqref{cmp:eq:ch3-walk-vector}}
 % Reviewed: Section 3.1.4 (Issue #100, N04).
 \notationgroup{توزیع همسایگی و بازنمایی برچسب}
 \notationrow{\widehat h_s,\ h_s}{برآورد میانگین گشت‌ها و امید دقیق توزیع همسایگی مبدأ $X_s$}{cmp:eq:ch3-h-estimate}
@@ -71,7 +78,7 @@
 \notationrow{\mathscr Y,\ \mathscr Y_i}{ماتریس توزیع برچسب همسایگی و سطر نمونهٔ $X_i$؛ درایهٔ طبقهٔ $k$ با $\mathscr Y_{ik}$ نشان داده می‌شود}{cmp:eq:ch3-Y-script}
 % Reviewed: Section 3.2.1 (Issue #100, N05/N06).
 \notationgroup{سیاست پارامتری انتخاب ویژگی}
-\notationrowpage{d}{شمار ویژگی‌های فضای $A_D$؛ $d=|A_D|$}{cmp:par:ch3-parametric-families}
+\notationrowrefs{d}{شمار ویژگی‌های فضای $A_D$؛ $d=|A_D|$}{تعریف~\ref{def:ch2-missing-mechanisms}\newline ص.~\pageref{cmp:par:ch3-parametric-families}}
 \notationrow{\mathcal F(\Theta),\ \mathcal F_c(\Theta)}{ماتریس توابع امتیاز مشترک و ماتریس توابع عضو طبقهٔ $c$}{cmp:eq:ch3-parametric-score-matrix}
 \notationrowpage{\Theta}{پارامترهای قابل‌آموزش توابع تولید امتیاز}{cmp:par:ch3-parametric-families}
 \notationrow{F_{c,a,b},\ F_{c,b}}{توابع امتیاز میانی و آغاز در عضو طبقهٔ $c$؛ در خانوادهٔ مشترک بدون اندیس $c$}{cmp:eq:ch3-parametric-score-matrix}
@@ -90,7 +97,8 @@
 \notationrow{Z(X_i)=Z_i,\ Z^{(c)}(X_i)=Z_i^{(c)}}{ماتریس‌های امتیاز گره‌محور و گره--طبقهٔ نمونهٔ جاری؛ درایه‌ها $z_{i,a,b}$ و $z^{(c)}_{i,a,b}$ و اندیس $c$ نشان‌دهندهٔ عضو سیاست مبدأ است}{cmp:eq:ch3-policy-family-shapes}
 % Reviewed: General softmax properties; references point to the active text.
 \notationgroup{نرمال‌سازی با بیشینهٔ هموار}
-\notationrow{\tau_\psi}{دمای مثبت نرمال‌سازی امتیازهای حاصل از سنجهٔ $\psi$؛ در تحلیل عمومی پیوست با $\tau$ نشان داده می‌شود}{cmp:eq:ch3-fixed-margin-softmax}
+\notationrowrefs{\tau,\ \tau_\psi}{دمای مثبت نرمال‌سازی بیشینهٔ هموار؛ $\tau_\psi$ دمای امتیازهای حاصل از سنجهٔ $\psi$ در مدل است}{\eqref{eq:ch2-softmax}\newline\eqref{cmp:eq:ch3-fixed-margin-softmax}}
+\notationrow{\operatorname{Softmax}}{نگاشت نرمال‌سازی نمایی امتیازها به بردار احتمال}{eq:ch2-softmax}
 \notationrowalg{q\in\{\bot,1,2\}}{انتخاب اختیاری تثبیت نرم یک یا دو امتیازها؛ $\bot$ به معنی عدم تثبیت نرم است؛ این قرارداد با احتمال انتقال عمودی $q_b^{(s)}$ متفاوت است}{cmp:alg:ch3-margin-probabilities}
 % Reviewed: Section 3.2.5 (Issue #100, N07–N09).
 \notationgroup{سیاست آغاز نمونهٔ جدید}
@@ -120,13 +128,13 @@
 \notationrow{\mathsf F^{(c)},\ \mathsf V,\ \mathsf P^{(c)}}{عوامل ضربی و ماتریس سراسری کمکیِ $nd$بعدی}{cmp:eq:ch3-block-factorization}
 % Reviewed: Section 3.3.2, observation proof and shared precompute.
 \notationgroup{انتقال چندگامی، امید دقیق و تقریب}
-\notationrow{\Delta_k}{سیمپلکس توزیع‌های احتمال روی $k$ عضو؛ دارای بعد افاین $k-1$؛ $\Delta_n$ برای نمونه‌ها و $\Delta_K$ برای برچسب‌ها}{cmp:eq:ch3-probability-simplex}
-\notationrow{\xi}{اندیس تصادفی گام مشاهده‌شده؛ نه پارامتر هموارسازی}{cmp:eq:ch3-weighted-observation-position}
+\notationrow{\Delta_k}{سیمپلکس توزیع‌های احتمال روی $k$ عضو؛ دارای بعد آفین $k-1$؛ $\Delta_n$ برای نمونه‌ها و $\Delta_K$ برای برچسب‌ها}{eq:ch2-probability-simplex}
+\notationrowrefs{\xi}{اندیس تصادفی گام مشاهده‌شده؛ نه پارامتر هموارسازی}{\eqref{eq:ch2-finite-walk-mixture}\newline\eqref{cmp:eq:ch3-weighted-observation-position}}
 \notationrow{\mathscr Y_\star,\ \mathscr Y_\star^{(c)}}{بازنمایی برچسبی مشترک نمونهٔ جدید یا بازنمایی آن تحت فرض تعلق به طبقهٔ $c$}{cmp:eq:ch3-new-sample-representation}
 \notationrow{\mathsf M^{(X)}}{ماتریس تجمیع حالت‌های گراف مرجع به نمونه}{cmp:eq:ch3-sample-aggregation-matrix}
 \notationrow{\mathsf M^{(Y)}}{ماتریس تجمیع حالت‌های گراف مرجع به برچسب}{cmp:eq:ch3-state-aggregation-matrices}
 \notationrow{\mathsf M_s^{(X)},\ \mathsf M_s^{(Y)}}{ماتریس‌های تجمیع حالت‌ها به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
-\notationrow{H}{سقف عددی طول گشت؛ متمایز از تابع آنتروپی $H(\cdot)$}{cmp:eq:ch3-capped-length}
+\notationrowrefs{H}{سقف عددی طول گشت؛ متمایز از تابع آنتروپی $H(\cdot)$}{\eqref{eq:ch2-finite-walk-mixture}\newline\eqref{cmp:eq:ch3-capped-length}}
 \notationrow{L_H}{طول گشت سقف‌دار}{cmp:eq:ch3-capped-length}
 \notationrow{p_\ell^{(H)}}{احتمال طول گشت سقف‌دار}{cmp:eq:ch3-capped-length}
 \notationrow{\alpha_t^{(H)}}{وزن دقیق گام $t$ با سقف $H$}{cmp:eq:ch3-capped-alpha}
@@ -170,8 +178,10 @@
 \notationgroup{تعبیر احتمالاتی و تشکیل مراکز طبقه‌ها}
 \notationrow{D_c,\ \mathcal V_c}{مجموعهٔ نمونه‌های آموزشی طبقهٔ $c$ و مرکز توزیعی آن}{cmp:eq:ch3-class-center}
 \notationrow{\mathcal V}{ماتریس مراکز طبقه‌ها}{cmp:eq:ch3-class-centers-matrix}
-\notationrow{\eta_r,\ \overline P}{وزن گروه و میانگین توزیع‌های مخلوط؛ g شمار گروه‌ها}{cmp:eq:ch3-mixture-distribution}
+\notationrowrefs{\eta_r,\ \overline P}{وزن مؤلفهٔ $r$ و توزیع مخلوط؛ در تجمیع گروهی مدل $g$ شمار گروه‌هاست}{\eqref{eq:ch2-entropy-mixture}\newline\eqref{cmp:eq:ch3-mixture-distribution}}
 \notationrow{H(\cdot)}{تابع آنتروپی شانون؛ $H(P)$ مقدار آنتروپی توزیع $P$ است، نه سقف عددی گشت $H$}{eq:app-pd-kl}
+\notationrow{\operatorname{KL}(P\|Q)}{واگرایی جهت‌دار کولبک--لایبلر از توزیع $P$ نسبت به $Q$}{eq:app-pd-kl}
+\notationrowpage{\operatorname{supp}(P)}{تکیه‌گاه توزیع گسستهٔ $P$؛ مجموعهٔ مؤلفه‌های دارای احتمال مثبت}{par:ch2-distribution-support}
 \notationrow{\psi,\ d_\psi(P,Q)}{شناسهٔ سنجه و تابع ناهمانندی میان دو توزیع؛ KL، JSD یا جذر JSD}{cmp:eq:ch3-dissimilarity-map}
 \notationrow{\widehat y_s^{\mathrm{nbr}}}{برچسب حاصل از قاعدهٔ سادهٔ بیشترین مؤلفهٔ توزیع برچسب همسایگی مبدأ $s$}{cmp:eq:ch3-simple-label-decision}
 \notationrow{\mathcal L(Q)}{میانگین لگاریتم درست‌نمایی مورد انتظار مدل مشترک $Q$ در توجیه تشکیل مرکز}{cmp:eq:ch3-expected-mixture-likelihood}
@@ -183,6 +193,7 @@
 \notationrow{d_{\mathrm{KL}}(P,Q)}{سنجهٔ ناهمانندی مبتنی بر واگرایی کولبک--لایبلر، با جهت مقایسهٔ آرگومان نخست نسبت به دوم}{cmp:eq:ch3-KL-definition}
 % Reviewed: Section 3.4.4 through training margins (N18/N19; inference pending).
 \notationgroup{حاشیه‌های تعلق به طبقه}
+\notationrow{m_r,\ \gamma}{حاشیهٔ امتیاز طبقهٔ واقعی نسبت به رقیب $r$ و کمینهٔ حاشیه‌ها در صورت‌بندی عمومی}{eq:ch2-generic-margin}
 \notationrow{d_c^{(\psi)}(P)}{ناهمانندی بازنمایی ثابت $P$ با مرکز طبقهٔ $c$}{cmp:eq:ch3-fixed-representation-dissimilarity}
 \notationrow{m_{c,r}^{(\psi)}(P),\ m_{c,r}^{(s)}(P)}{حاشیهٔ دوتایی تعلق بازنمایی ثابت $P$ به طبقهٔ $c$ در برابر طبقهٔ رقیب $r\ne c$، بر پایهٔ ناهمانندی یا شباهت}{cmp:eq:ch3-pairwise-margin}
 \notationrow{\gamma_c^{(\psi)}(P),\ \gamma_c^{(s)}(P)}{حاشیهٔ تعلق بازنمایی ثابت به طبقهٔ $c$؛ کمینهٔ حاشیه‌های دوتایی در برابر تمام رقبا}{cmp:eq:ch3-fixed-representation-margin}
@@ -216,7 +227,7 @@
 \notationrow{\mathcal L_{\mathrm{tr}}(\theta)}{تابع زیان وزن‌دار کل آموزش؛ با وزن یکسان طبقه‌ها متوازن است}{cmp:eq:ch3-training-weighted-loss}
 \notationrow{\tau_{\mathrm{SG}}}{پهنای گذار زیان سیگموئیدی}{cmp:eq:ch3-training-sigmoid-sample}
 \notationrow{\widehat y_i}{برچسب پیش‌بینی‌شده از بازنمایی آموزشی ثابت نمونهٔ $i$ با قرارداد رفع تساوی}{cmp:eq:ch3-margin-sigmoid-error-bound}
-\notationrow{\mathrm{BA}_{\mathrm{tr}}}{دقت متوازن تجربی روی بازنمایی‌های آموزشی؛ میانگین یکنواخت دقت در طبقه‌ها}{cmp:eq:ch3-margin-sigmoid-error-bound}
+\notationrowrefs{\mathrm{BA}_{\mathrm{tr}}}{دقت متوازن تجربی روی بازنمایی‌های آموزشی؛ میانگین یکنواخت دقت در طبقه‌ها}{\eqref{eq:ch2-balanced-accuracy}\newline\eqref{cmp:eq:ch3-margin-sigmoid-error-bound}}
 \notationrow{g_{\tau_{\mathrm{SG}}}(\gamma_{i,y_i}^{(\psi)})}{حساسیت نرمال‌شدهٔ زیان سیگموئیدی نسبت به حاشیه با بیشینهٔ یک؛ نه گرادیان سیاست}{cmp:eq:ch3-training-sigmoid-sensitivity}
 \notationrow{\tau_{\mathrm{SP}}}{پارامتر مثبت مقیاس زیان سافت‌پلاس}{cmp:eq:ch3-training-softplus-sample}
 \notationrowsec{\ell_i^{\mathrm{SP}},\ \ell_i^{\mathrm{NLL}}}{زیان سافت‌پلاس و زیان لگاریتمی مبتنی بر حاشیه‌های تعلق، هنگام مقایسهٔ دو صورت}{cmp:subsec:ch3-training-softplus-loss}
@@ -272,8 +283,8 @@
 \notationrow{BT(\mathcal V)}{معیار بهترین اثر جایگشتی}{cmp:eq:ch3-best-trace-score}
 \notationrow{BTNL(\mathcal V)}{هزینه لگاریتمی جایگشتی}{cmp:eq:ch3-best-trace-log-cost}
 % Reviewed: Section 3.8.2.
-\notationrow{H(A,B),\ H(A\mid B)}{آنتروپی مشترک و شرطی متغیرهای تصادفی گسسته}{cmp:eq:ch3-joint-conditional-entropy}
-\notationrow{\mathcal I(A;B)}{اطلاعات متقابل دو متغیر تصادفی؛ صورت شرطی با میانگین‌گیری روی متغیر شرطی}{cmp:eq:ch3-mutual-information-definition}
+\notationrow{H(U,V),\ H(U\mid V)}{آنتروپی مشترک و شرطی متغیرهای تصادفی گسسته}{eq:ch2-joint-conditional-entropy}
+\notationrowrefs{\mathcal I(U;V),\ \mathcal I(U;V\mid W)}{اطلاعات متقابل دو متغیر تصادفی و اطلاعات متقابل شرطی نسبت به متغیر سوم}{\eqref{eq:ch2-mutual-information}\newline\eqref{eq:ch2-conditional-mi}}
 \notationrowsec{C_0,\ C_\xi}{برچسب طبقهٔ مبدأ و برچسب نمونهٔ مشاهده‌شده در گام تصادفی $\xi$}{cmp:subsec:ch3-information-separation}
 \notationrow{\overline{\mathcal V}}{میانگین وزن‌دار مراکز طبقه‌ها و توزیع حاشیه‌ای برچسب همسایگی}{cmp:eq:ch3-weighted-center-mixture}
 \notationrow{I(\mathcal V)}{معیار تمایز اطلاعاتی مراکز با وزن‌های ثابت طبقه‌ها؛ متمایز از نماد عمومی اطلاعات متقابل $\mathcal I$}{cmp:eq:ch3-center-information-matrix}
@@ -327,17 +338,20 @@
 \notationrow{\mathcal E}{فضای جهت‌های بالقوهٔ تغییر بازنمایی‌ها با حفظ مراکز}{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
 \notationrow{\theta_\bot,\ \theta_{\mathrm{mid}}}{بلوک پارامترهای آغاز و میانی سیاست}{cmp:eq:ch3-geometry-parametric-start-split}
 \notationrow{\boldsymbol\pi_\bot}{بردار ستونی احتمال‌های مؤثر آغاز روی دادهٔ مرجع}{cmp:eq:ch3-geometry-parametric-start-chain}
-\notationrowpage{\operatorname{vec}(L)}{برداری‌سازی ستونی ماتریس $L$}{cmp:ch3-column-vectorization}
+\notationrowpage{\operatorname{vec}(L)}{برداری‌سازی ستونی ماتریس $L$}{par:ch2-column-vectorization}
+\notationrowrefs{J_F(\theta)}{ژاکوبین نگاشت $F$ نسبت به پارامترها در نقطهٔ $\theta$}{تعریف~\ref{def:ch2-jacobian}}
 \notationrow{J_\pi,\ J_{\mathscr Y},\ J_{\mathcal V}}{ژاکوبین‌های احتمال‌های آغاز، بازنمایی‌ها و مراکز نسبت به پارامترهای آغاز}{cmp:eq:ch3-geometry-parametric-start-jacobians}
-\notationrowpage{\ker L}{هستهٔ نگاشت خطی $L$؛ مجموعهٔ اعضای دامنه که به صفر نگاشته می‌شوند}{cmp:ch3-linear-map-kernel-image}
-\notationrowpage{\operatorname{Im}(L)}{تصویر نگاشت خطی $L$؛ مجموعهٔ خروجی‌های آن}{cmp:ch3-linear-map-kernel-image}
+\notationrow{\ker L}{هستهٔ نگاشت خطی $L$؛ مجموعهٔ اعضای دامنه که به صفر نگاشته می‌شوند}{eq:ch2-kernel-image}
+\notationrow{\operatorname{Im}(L)}{تصویر نگاشت خطی $L$؛ مجموعهٔ خروجی‌های آن}{eq:ch2-kernel-image}
+\notationrowrefs{\operatorname{rank}L}{رتبهٔ نگاشت خطی؛ بعد تصویر آن}{تعریف~\ref{def:ch2-kernel-image-rank}}
 \notationrow{r_\pi,\ r_{\mathscr Y},\ r_{\mathcal V}}{رتبهٔ ژاکوبین‌های متناظر در تحلیل موضعی درجات آزادی}{cmp:eq:ch3-geometry-parametric-ranks}
 \notationrow{\boldsymbol\pi_\bot^{(c)},\ \boldsymbol\pi_\bot^{(\mathrm{sh})}}{بردار سطری احتمال آغاز مشترک اعضای طبقه و بردار احتمال آغاز سیاست مشترک پیش از محدودسازی به ویژگی‌های موجود نمونه}{cmp:eq:ch3-geometry-fixed-class-freedom-summary}
 \notationrow{\overline{\mathscr Y}_{c\mid\bot}}{میانگین ماتریس‌های بازنمایی شرطی آغاز اعضای طبقه در سیاست ثابت ماتریسی با ویژگی‌های موجود یکسان}{cmp:eq:ch3-geometry-fixed-start-average-U}
 \notationrow{\mathcal T_{\mathscr Y}}{فضای جهت‌های تغییر بازنمایی‌ها با حفظ مراکز در مرتبهٔ اول در خانوادهٔ پارامتری}{cmp:eq:ch3-geometry-parametric-geometric-tangent}
-\notationrowpage{\operatorname{Proj}_M}{فرافکن متعامد روی زیرفضای $M$؛ نگاشت هر بردار به نزدیک‌ترین عضو آن زیرفضا}{cmp:ch3-orthogonal-projector-definition}
-\notationrowpage{L^+}{شبه‌معکوس مور--پنروز ماتریس $L$}{cmp:ch3-moore-penrose-notation}
+\notationrowrefs{P_M,\ \operatorname{Proj}_M}{فرافکن متعامد روی زیرفضای $M$؛ در فصل دوم با $P_M$ و در مدل با $\operatorname{Proj}_M$ نشان داده می‌شود}{تعریف~\ref{def:ch2-projection-pseudoinverse}\newline ص.~\pageref{cmp:ch3-orthogonal-projector-definition}}
+\notationrowrefs{L^+}{شبه‌معکوس مور--پنروز ماتریس $L$}{تعریف~\ref{def:ch2-projection-pseudoinverse}}
 \notationrow{J_{\mathscr Y\mid\mathcal V}}{ژاکوبین مؤثر تغییر بازنمایی‌ها با حفظ مراکز در مرتبهٔ اول}{cmp:eq:ch3-geometry-effective-representation-Jacobian}
+\notationrowrefs{\sigma_i}{مقدار تکین ناصفر ماتریس در تجزیهٔ فشردهٔ مقادیر تکین}{تعریف~\ref{def:ch2-svd}}
 \notationrow{\sigma_{\min}^{+}(L)}{کوچک‌ترین مقدار تکین ناصفر ماتریس $L$ با رتبهٔ مثبت}{cmp:eq:ch3-geometry-parametric-feasible-Jacobian-inverse-norm}
 % Appendix-only exact-equivalence sets; retained because used across proofs.
 \notationrow{\mathfrak F_\pi^\bot,\ \mathfrak F_{\mathscr Y}^\bot,\ \mathfrak F_{\mathcal V}^\bot}{مجموعه‌های پارامترهای آغاز بازتولیدکنندهٔ سیاست مؤثر، بازنمایی‌ها و مراکز مرجع}{cmp:eq:ch3-geometry-parametric-fiber-sets}
@@ -349,7 +363,7 @@
 % Section 3.10.2: general feature-selection measures.
 \notationgroup{سنجه‌های انتخاب ویژگی}
 \notationrow{\Pi^{(c)},\ \Pi^{(\mathrm{sh})}}{بلوک انتخاب میانی بدون ماسک در عضو طبقهٔ $c$ و در سیاست مشترک؛ صورت مستقل از نمونهٔ بلوک انتخاب میانی}{cmp:eq:ch3-noise-policy-probabilities}
-\notationrow{A_0,\ \overline A_0}{مجموعهٔ دلخواه ویژگی‌های مورد بررسی و مکمل آن در فضای ویژگی}{cmp:eq:ch3-noise-qt}
+\notationrowrefs{A_0,\ \overline A_0}{مجموعهٔ دلخواه ویژگی‌های مورد بررسی و مکمل آن در فضای ویژگی}{\eqref{eq:ch2-feature-conditional-information}\newline\eqref{cmp:eq:ch3-noise-qt}}
 \notationrow{\mathbf 1_{A_0}}{بردار ستونی شاخص عضویت در مجموعهٔ ویژگی‌های مورد بررسی}{cmp:eq:ch3-noise-qt}
 \notationrow{q_t(A_0)}{احتمال انتخاب عضوی از مجموعهٔ مورد بررسی در نوبت $t$ام زنجیرهٔ مارکوف انتخاب ویژگی}{cmp:eq:ch3-noise-qt}
 \notationrow{h}{افق ثابت تحلیل سنجه‌های انتخاب ویژگی در زنجیرهٔ بدون ماسک یا گشت ادامه‌یافته؛ متمایز از سقف طول گشت $H$}{cmp:eq:ch3-noise-general-horizon}
