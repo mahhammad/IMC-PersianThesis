@@ -82,7 +82,7 @@ ccns	tex/chapter2.tex	1245	5	CCNS
 ccns	tex/chapter2.tex	1376	5	CCNS
 ccns	tex/chapter2.tex	1389	77	CCNS
 center	tex/chapter1.tex	107	155	مراکز طبقه‌ها
-center	tex/chapter2.tex	261	147	مراکز طبقه‌ها
+center	tex/chapter2.tex	261	114	مراکز طبقه‌ها
 center	tex/chapter2.tex	809	198	مراکز طبقه‌ها
 center	tex/chapter2.tex	899	210	مراکز طبقه‌های
 center	tex/chapter2.tex	951	221	مرکز طبقهٔ
@@ -128,7 +128,7 @@ class	tex/chapter2.tex	71	9	طبقهٔ
 class	tex/chapter2.tex	71	160	طبقهٔ
 class	tex/chapter2.tex	223	74	طبقه‌ها
 class	tex/chapter2.tex	235	170	طبقه‌ها
-class	tex/chapter2.tex	261	153	طبقه‌ها
+class	tex/chapter2.tex	261	120	طبقه‌ها
 class	tex/chapter2.tex	518	7	طبقهٔ
 class	tex/chapter2.tex	530	62	طبقه
 class	tex/chapter2.tex	560	72	طبقه
@@ -321,7 +321,7 @@ computational-complexity	tex/chapter1.tex	108	129	هزینهٔ محاسبه
 computational-complexity	tex/chapter2.tex	33	337	هزینهٔ محاسبه
 computational-complexity	tex/chapter2.tex	684	226	هزینهٔ محاسبه
 computational-complexity	tex/chapter2.tex	1006	42	هزینهٔ محاسبه
-concavity	tex/chapter2.tex	261	56	مقعر
+concavity	tex/chapter2.tex	261	23	مقعر
 concavity	tex/chapter2.tex	504	70	مقعر
 concept-drift	tex/chapter2.tex	1010	234	تغییر مفهوم
 concept-drift	tex/chapter2.tex	1014	246	تغییر مفهوم
@@ -471,7 +471,7 @@ divergence	tex/chapter2.tex	241	262	واگرایی
 divergence	tex/chapter2.tex	241	346	واگرایی
 divergence	tex/chapter2.tex	248	146	واگرایی
 divergence	tex/chapter2.tex	252	69	واگرایی
-divergence	tex/chapter2.tex	256	288	واگرایی
+divergence	tex/chapter2.tex	256	267	واگرایی
 divergence	tex/chapter2.tex	265	178	واگرایی‌های
 divergence	tex/chapter2.tex	273	34	واگرایی
 divergence	tex/chapter2.tex	278	257	واگرایی
@@ -541,10 +541,10 @@ entropy	tex/chapter2.tex	241	67	آنتروپی
 entropy	tex/chapter2.tex	248	114	آنتروپی
 entropy	tex/chapter2.tex	252	205	آنتروپی
 entropy	tex/chapter2.tex	254	93	آنتروپی
-entropy	tex/chapter2.tex	256	199	آنتروپی
-entropy	tex/chapter2.tex	256	231	آنتروپی
-entropy	tex/chapter2.tex	256	255	آنتروپی‌ها
-entropy	tex/chapter2.tex	261	66	آنتروپی
+entropy	tex/chapter2.tex	256	178	آنتروپی
+entropy	tex/chapter2.tex	256	210	آنتروپی
+entropy	tex/chapter2.tex	256	234	آنتروپی‌ها
+entropy	tex/chapter2.tex	261	33	آنتروپی
 entropy	tex/chapter2.tex	280	13	آنتروپی
 entropy	tex/chapter2.tex	283	12	آنتروپی
 entropy	tex/chapter2.tex	286	68	آنتروپی
@@ -1236,7 +1236,7 @@ joint-distribution	tex/chapter2.tex	371	173	توزیع مشترک
 joint-entropy	tex/chapter2.tex	283	12	آنتروپی مشترک
 joint-entropy	tex/chapter2.tex	286	68	آنتروپی مشترک
 js-similarity	tex/chapter2.tex	493	12	شباهت متناظر با جنسن--شنون
-jsd	tex/chapter2.tex	256	288	واگرایی جنسن--شنون
+jsd	tex/chapter2.tex	256	267	واگرایی جنسن--شنون
 jsd	tex/chapter2.tex	278	271	واگرایی جنسن--شنون
 jsd	tex/chapter2.tex	278	295	JSD
 jsd	tex/chapter2.tex	448	12	واگرایی جنسن--شنون
@@ -1273,12 +1273,12 @@ kl	tex/chapter2.tex	252	77	KL
 kl	tex/chapter2.tex	254	264	KL
 kl	tex/chapter2.tex	254	470	KL
 kl	tex/chapter2.tex	254	500	KL
-kl	tex/chapter2.tex	256	209	KL
+kl	tex/chapter2.tex	256	188	KL
 kl	tex/chapter2.tex	259	29	KL
 kl	tex/chapter2.tex	268	27	KL
 kl	tex/chapter2.tex	269	31	KL
 kl	tex/chapter2.tex	270	17	KL
-kl	tex/chapter2.tex	273	332	KL
+kl	tex/chapter2.tex	273	296	KL
 kl	tex/chapter2.tex	276	27	KL
 kl	tex/chapter2.tex	278	134	KL
 kl	tex/chapter2.tex	278	227	KL
@@ -2322,7 +2322,7 @@ representation	tex/chapter2.tex	106	437	بازنمایی‌ها
 representation	tex/chapter2.tex	180	637	بازنمایی
 representation	tex/chapter2.tex	223	30	بازنمایی‌های
 representation	tex/chapter2.tex	252	168	بازنمایی‌های
-representation	tex/chapter2.tex	261	127	بازنمایی‌ها
+representation	tex/chapter2.tex	261	94	بازنمایی‌ها
 representation	tex/chapter2.tex	491	180	بازنمایی‌ها
 representation	tex/chapter2.tex	506	10	بازنمایی
 representation	tex/chapter2.tex	509	34	بازنمایی‌های
@@ -2656,7 +2656,7 @@ simple-graph	tex/chapter2.tex	768	70	گراف سادهٔ
 simplex	tex/chapter2.tex	225	13	سیمپلکس احتمال
 simplex	tex/chapter2.tex	227	20	سیمپلکس احتمال
 simplex	tex/chapter2.tex	229	85	سیمپلکس احتمال
-simplex	tex/chapter2.tex	256	167	سیمپلکس
+simplex	tex/chapter2.tex	256	146	سیمپلکس
 simplex	tex/chapter2.tex	486	326	سیمپلکس
 simplex	tex/chapter2.tex	627	18	سیمپلکس
 simplex	tex/chapter2.tex	870	280	سیمپلکس
@@ -3141,10 +3141,8 @@ weight	tex/chapter2.tex	168	146	وزن‌دهی
 weight	tex/chapter2.tex	216	331	وزنی
 weight	tex/chapter2.tex	216	417	وزن‌ها
 weight	tex/chapter2.tex	218	388	وزن
-weight	tex/chapter2.tex	256	61	وزن‌های
-weight	tex/chapter2.tex	261	13	وزن
+weight	tex/chapter2.tex	256	57	وزن‌های
 weight	tex/chapter2.tex	265	25	وزن‌های
-weight	tex/chapter2.tex	273	94	وزن
 weight	tex/chapter2.tex	278	163	وزن‌های
 weight	tex/chapter2.tex	434	198	وزن
 weight	tex/chapter2.tex	451	60	وزن‌های
