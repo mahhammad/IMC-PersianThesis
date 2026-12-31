@@ -112,7 +112,9 @@ conditional-entropy	آنتروپی شرطی	conditional entropy	میانگین �
 joint-entropy	آنتروپی مشترک	joint entropy	آنتروپی توزیع مشترک متغیرها.	با مجموع آنتروپی‌ها یکی نیست مگر با شرط مناسب.	def:ch2-joint-conditional-entropy		
 mutual-information	اطلاعات متقابل	mutual information	میزان وابستگی اطلاعاتی دو متغیر طبق تعریف نظریهٔ اطلاعات.	با هم‌بستگی خطی یا شباهت عمومی برابر نیست.	def:ch2-mutual-information		
 conditional-mi	اطلاعات متقابل شرطی	conditional mutual information	اطلاعات متقابل دو متغیر با شرط متغیر دیگر.	شرط از تعریف حذف نشود.	def:ch2-conditional-mi		
-data-processing	نامساوی پردازش داده	data processing inequality	عدم افزایش اطلاعات متقابل طبق زنجیرهٔ مارکوف مناسب.	فرض ساختار مارکوفی ذکر شود.	def:ch2-conditional-mi		
+data-processing	نامساوی پردازش داده	data processing inequality	عدم افزایش اطلاعات متقابل طبق زنجیرهٔ مارکوف مناسب.	فرض ساختار مارکوفی ذکر شود.	eq:ch2-data-processing		
+discrete-channel	کانال گسسته	discrete channel	کانال مشخص‌شده با مجموعه‌های ورودی و خروجی گسسته و توزیع شرطی خروجی به شرط هر ورودی.	قانون شرطی کانال از توزیع ورودی متمایز است.	def:ch2-discrete-channel	کانال گسستهٔ متناهی;کانال اطلاعاتی	
+information-channel-capacity	ظرفیت اطلاعاتی	information channel capacity	بیشینهٔ اطلاعات متقابل ورودی و خروجی کانال ثابت نسبت به تمام توزیع‌های ورودی.	با اطلاعات متقابل برای توزیع ورودی ثابت یکی نیست.	eq:ch2-channel-capacity	ظرفیت اطلاعاتی کانال;ظرفیت کانال	
 independence	استقلال	independence	فاکتور شدن قانون توزیع مشترک طبق تعریف احتمال.	استقلال حاشیه‌ای و شرطی تفکیک شوند.	def:ch2-feature-information	مستقل;استقلال شرطی	
 uninformative-feature	ویژگی بی‌اطلاع	uninformative feature	ویژگی بدون اطلاعات متقابل با هدف تحت قرارداد حاشیه‌ای یا شرطی مشخص.	نوع بی‌اطلاعی تصریح شود؛ با نویز مستقل یا زائد یکسان نیست.	def:ch2-feature-information	ویژگی‌های بی‌اطلاع;بی‌اطلاعی	نامطلع
 marginal-uninformative	بی‌اطلاعی حاشیه‌ای	marginal uninformative feature	صفر بودن اطلاعات متقابل ویژگی و برچسب.	به معنی بی‌اطلاعی شرطی یا زائد بودن نیست.	def:ch2-feature-information	بی‌اطلاع حاشیه‌ای	
