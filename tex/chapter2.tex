@@ -611,6 +611,52 @@ d_{\mathrm{KL}}(P,R)-d_{\mathrm{KL}}(P,Q)
 \end{equation}
 این مجموعه، برش سیمپلکس با ابرصفحه‌ای گذرنده از مبدأ فضای محیط $\mathbb R^k$ است. در پوش آفین سیمپلکس، مرز تساوی یک ابرصفحهٔ آفین است و سیمپلکس را به دو بخش محدب تقسیم می‌کند؛ در سمت مثبت، ناهمانندی نقطه با $Q$ کمتر از ناهمانندی آن با $R$ است و در سمت منفی عکس آن برقرار است. برخلاف عمودمنصف اقلیدسی، بردار عمود بر این ابرصفحه عموماً در راستای $Q-R$ نیست. برای مراکز دارای مؤلفهٔ صفر، رابطهٔ خطی در دامنهٔ مشترک متناهی، یعنی $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)\cap\operatorname{supp}(R)$، با محدود کردن جمع به اشتراک تکیه‌گاه‌ها معتبر است؛ در آن دامنه ممکن است مکان تساوی تهی یا تمام دامنه باشد. تساوی دو مقدار نامتناهی در تعریف مکان هندسی منظور نمی‌شود.
 
+\emph{فاصلهٔ علامت‌دار و حد آن در هندسهٔ KL.}
+برای دو مرکز متمایز با مؤلفه‌های مثبت، فاصلهٔ علامت‌دار نقطهٔ $P$ تا ابرصفحهٔ تساوی در فضای محیط اقلیدسی برابر است با
+\begin{equation}\label{eq:ch2-kl-signed-hyperplane-distance}
+h_{Q,R}^{(\mathrm{KL})}(P)
+:=\frac{\langle P,\log Q-\log R\rangle}
+{\|\log Q-\log R\|_2}.
+\end{equation}
+سمت مثبت در جهت مرکز $Q$ است. این تعریف را می‌توان به مراکز دارای مؤلفه‌های صفر تعمیم داد. برای هر نقطهٔ $A\in\Delta_k$، هموارسازی مشترک را به صورت
+\begin{equation}\label{eq:ch2-kl-common-smoothing}
+A^{(\eta)}=(1-\eta)A+\eta U,\qquad
+U=(1/k,\ldots,1/k),\qquad 0<\eta<1
+\end{equation}
+در نظر می‌گیریم و فاصلهٔ علامت‌دار هموارشده را با
+\[
+h_{Q,R}^{(\mathrm{KL},\eta)}(P)
+:=h_{Q^{(\eta)},R^{(\eta)}}^{(\mathrm{KL})}(P^{(\eta)})
+\]
+نشان می‌دهیم. دو مرکز هموارشده همچنان متمایزند و تمام مؤلفه‌های آن‌ها مثبت‌اند. با تعریف مجموعه‌های
+\[
+\begin{aligned}
+\mathcal U_0&=\operatorname{supp}(Q)\cap\operatorname{supp}(R),\\
+\mathcal U_+&=\operatorname{supp}(Q)\setminus\operatorname{supp}(R),\\
+\mathcal U_-&=\operatorname{supp}(R)\setminus\operatorname{supp}(Q),
+\end{aligned}
+\]
+برای هر $P\in\Delta_k$ و هر دو مرکز متمایز $Q,R\in\Delta_k$، حد فاصلهٔ علامت‌دار وجود دارد و به صورت زیر محاسبه می‌شود:
+\begin{equation}\label{eq:ch2-kl-limit-distance}
+\begin{aligned}
+&h_{Q,R}^{(\mathrm{KL})}(P)
+:=\lim_{\eta\to0^+}h_{Q,R}^{(\mathrm{KL},\eta)}(P)\\
+&=\begin{cases}
+\displaystyle
+\frac{\sum_{u\in\mathcal U_0}P(u)\log\frac{Q(u)}{R(u)}}
+{\sqrt{\sum_{u\in\mathcal U_0}\left(\log\frac{Q(u)}{R(u)}\right)^2}},
+&\mathcal U_+\cup\mathcal U_-=\varnothing,\\[12pt]
+\displaystyle
+\frac{\sum_{u\in\mathcal U_+}P(u)-\sum_{u\in\mathcal U_-}P(u)}
+{\sqrt{|\mathcal U_+|+|\mathcal U_-|}},
+&\mathcal U_+\cup\mathcal U_-\ne\varnothing.
+\end{cases}
+\end{aligned}
+\end{equation}
+در صورت برابر بودن تکیه‌گاه‌ها، بردار عمود هموارشده به اختلاف لگاریتم‌ها روی تکیه‌گاه مشترک میل می‌کند. در غیر این صورت، مؤلفه‌های متمایزکنندهٔ تکیه‌گاه‌ها با مرتبهٔ $\log(1/\eta)$ و با علامت‌های مخالف غالب می‌شوند. با نرمال‌سازی این بردار، رابطهٔ حدی بالا حاصل می‌شود (اثبات در بخش~\ref{app:geometry-kl-smoothed-distance} از پیوست~\ref{app:model-geometry}). برای مراکز دارای مؤلفه‌های مثبت، حد با رابطهٔ~\eqref{eq:ch2-kl-signed-hyperplane-distance} یکسان است. در صورت انطباق دو مرکز، بردار عمود صفر است و فاصلهٔ علامت‌دار تعریف نمی‌شود.
+
+از نامساوی کوشی--شوارتس، $|h_{Q,R}^{(\mathrm{KL})}(P)|\le\|P\|_2\le1$؛ بنابراین این کمیت برای هر دو مرکز متمایز متناهی و کراندار است. در تکیه‌گاه‌های برابر، حد در دامنهٔ مشترک متناهی علامت اختلاف دو واگرایی را حفظ می‌کند. اگر تکیه‌گاه مراکز متفاوت باشد، حد تنها به جرم‌های احتمال روی $\mathcal U_+$ و $\mathcal U_-$ وابسته است؛ برای مثال، با $Q=e_1$ و $R=e_2$ داریم $h_{Q,R}^{(\mathrm{KL})}(P)=(P(1)-P(2))/\sqrt2$. این رابطه حتی زمانی معتبر است که هر دو واگرایی اصلی نامتناهی باشند. بنابراین حد، فاصلهٔ علامت‌دار از ابرصفحهٔ حدیِ حاصل از هموارسازی است، نه لزوماً فاصله تا مکان تساوی متناهی KL؛ به‌خصوص در تکیه‌گاه‌های متفاوت، علامت یا ترتیب اختلاف اصلی ناهمانندی‌ها لزوماً حفظ نمی‌شود.
+
 \emph{خانوادهٔ جنسن--شنون.}
 از رابطهٔ آنتروپی JSD، شرط تساوی در سیمپلکس به صورت
 \begin{equation}\label{eq:ch2-js-equal-dissimilarity-entropy}
@@ -705,11 +751,14 @@ m_{c,r}^{(s)}(P)&=s(P,\mathcal V_c)-s(P,\mathcal V_r)
 چون نقاط بازنماییِ فرضیه‌های متفاوت الزاماً یکسان نیستند، قاعدهٔ بیشترین حاشیه لزوماً با کمینه‌کردن $d_\psi(P^{(c)},\mathcal V_c)$ نسبت به $c$ معادل نیست. دو صورت تصمیم در فصل سوم به‌ترتیب برای خانوادهٔ سیاست مشترک و خانوادهٔ سیاست شرطی به طبقه صورت‌بندی می‌شوند (زیربخش~\ref{cmp:subsec:ch3-general-label-prediction}).
 
 \paragraph{تعبیر هندسی حاشیهٔ نسبی.}
-در این بند، مراکز دوبه‌دو متمایزند و در حالت KL تمام مؤلفه‌های آن‌ها مثبت‌اند. حاشیهٔ دوتایی KL، طبق رابطهٔ~\eqref{eq:ch2-kl-equal-dissimilarity-linear}، مضربی مثبت از فاصلهٔ علامت‌دار نقطه تا ابرصفحهٔ تساوی است:
+در این بند، مراکز دوبه‌دو متمایزند و در حالت KL تمام مؤلفه‌های آن‌ها مثبت‌اند. با جایگذاری $Q=\mathcal V_c$ و $R=\mathcal V_r$ در رابطهٔ~\eqref{eq:ch2-kl-signed-hyperplane-distance} و با استفاده از تعریف حاشیهٔ دوتایی، داریم
 \[
-\frac{m_{c,r}^{(\mathrm{KL})}(P)}
+h_{c,r}^{(\mathrm{KL})}(P)
+:=h_{\mathcal V_c,\mathcal V_r}^{(\mathrm{KL})}(P)
+=\frac{m_{c,r}^{(\mathrm{KL})}(P)}
 {\|\log\mathcal V_c-\log\mathcal V_r\|_2}.
 \]
+تعمیم حدی رابطهٔ~\eqref{eq:ch2-kl-limit-distance} نیز وجود دارد، اما نسبت حاشیهٔ نسبی مبتنی بر واگرایی اصلی را در تکیه‌گاه‌های متفاوت لزوماً حفظ نمی‌کند.
 در فضای هیلبرت نیز از رابطهٔ~\eqref{eq:ch2-js-equal-dissimilarity-hyperplane} و هویت~\eqref{eq:ch2-js-hilbert-inner-product} نتیجه می‌شود که فاصلهٔ علامت‌دار تصویر نقطه از ابرصفحهٔ تساوی متناظر با جنسن--شنون برابر است با
 \[
 \frac{m_{c,r}^{(\mathrm{JS})}(P)}

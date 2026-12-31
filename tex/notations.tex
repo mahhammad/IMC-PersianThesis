@@ -193,6 +193,10 @@
 \notationrow{s(P,Q)}{شباهت نرمال‌شده جنسن–شنون}{cmp:eq:ch3-decision-js-similarity}
 \notationrow{d_{\mathrm{JS}}(P,Q)}{ناهمانندی JSD، متمایز از متریک جذر JSD}{cmp:eq:ch3-decision-js}
 \notationrow{d_{\mathrm{KL}}(P,Q)}{سنجهٔ ناهمانندی مبتنی بر واگرایی کولبک--لایبلر، با جهت مقایسهٔ آرگومان نخست نسبت به دوم}{cmp:eq:ch3-KL-definition}
+\notationrow{\eta,\ U}{پارامتر هموارسازی مشترک ($0<\eta<1$) و توزیع یکنواخت روی مؤلفه‌های سیمپلکس؛ متمایز از وزن گروه $\eta_r$}{eq:ch2-kl-common-smoothing}
+\notationrow{h_{Q,R}^{(\mathrm{KL})}(P),\ h_{c,r}^{(\mathrm{KL})}(P)}{فاصلهٔ علامت‌دار از ابرصفحهٔ تساوی KL، با تعمیم حدی برای دو مرکز متمایز؛ در شکل دوم مراکز به طبقه‌های $c,r$ تعلق دارند}{eq:ch2-kl-limit-distance}
+\notationrow{h_{Q,R}^{(\mathrm{KL},\eta)}(P)}{فاصلهٔ علامت‌دار در هندسهٔ KL با هموارسازی مشترک}{eq:ch2-kl-common-smoothing}
+\notationrow{\mathcal U_0,\ \mathcal U_+,\ \mathcal U_-}{اشتراک تکیه‌گاه‌های دو مرکز و مؤلفه‌های اختصاصی تکیه‌گاه مرکز نخست و دوم در فاصلهٔ حدی KL}{eq:ch2-kl-limit-distance}
 % Reviewed: Section 3.4.4 through training margins (N18/N19; inference pending).
 \notationgroup{حاشیه‌های تعلق به طبقه}
 \notationrow{m_r,\ \gamma}{حاشیهٔ امتیاز طبقهٔ واقعی نسبت به رقیب $r$ و کمینهٔ حاشیه‌ها در صورت‌بندی عمومی}{eq:ch2-generic-margin}
@@ -240,7 +244,7 @@
 \notationrow{r_i(c)}{اندیس نزدیک‌ترین رقیب منتخب؛ کوچک‌ترین اندیس در مجموعهٔ رقبای فعال}{cmp:eq:ch3-gradient-nearest-rival}
 % Reviewed: Section 3.6.2.
 \notationgroup{مشتق سنجه‌ها و هموارسازی}
-\notationrow{\eta,\ U,\ \mathscr Y_i^{(\eta)},\ \mathcal V_c^{(\eta)}}{ضریب ثابت هموارسازی مشترک ($0<\eta<1$)، بردار توزیع یکنواخت روی $K$ طبقه، بازنمایی هموارشدهٔ نمونهٔ $i$ و مرکز هموارشدهٔ طبقهٔ $c$؛ متمایز از وزن گروه $\eta_r$}{cmp:eq:ch3-stable-smoothed-representations}
+\notationrow{\mathscr Y_i^{(\eta)},\ \mathcal V_c^{(\eta)}}{بازنمایی هموارشدهٔ نمونهٔ $i$ و مرکز هموارشدهٔ طبقهٔ $c$}{cmp:eq:ch3-stable-smoothed-representations}
 % Reviewed: Section 3.6.3.
 \notationgroup{انتقال مشتق به بازنمایی‌ها و مراکز طبقه‌ها}
 \notationrow{\mathbf g_s}{بردار ستونی $K$ مؤلفه‌ای گرادیان کل تابع هدف آموزش نسبت به بازنمایی نمونهٔ مبدأ $X_s$، شامل مسیر مستقیم و مسیر وابسته به مرکز طبقهٔ واقعی}{cmp:eq:ch3-gradient-representation-total}
