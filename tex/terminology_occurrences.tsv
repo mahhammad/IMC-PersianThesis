@@ -87,8 +87,7 @@ ccns	tex/chapter2.tex	1640	77	CCNS
 center	tex/chapter1.tex	107	155	مراکز طبقه‌ها
 center	tex/chapter2.tex	265	146	مراکز طبقه‌ها
 center	tex/chapter2.tex	703	131	مرکز طبقهٔ
-center	tex/chapter2.tex	730	560	مرکز طبقهٔ
-center	tex/chapter2.tex	730	905	مرکز طبقهٔ
+center	tex/chapter2.tex	730	625	مرکز طبقهٔ
 center	tex/chapter2.tex	783	322	مرکز طبقهٔ
 center	tex/chapter2.tex	1060	198	مراکز طبقه‌ها
 center	tex/chapter2.tex	1150	210	مراکز طبقه‌های
@@ -146,9 +145,9 @@ class	tex/chapter2.tex	703	136	طبقهٔ
 class	tex/chapter2.tex	707	114	طبقهٔ
 class	tex/chapter2.tex	712	16	طبقهٔ
 class	tex/chapter2.tex	730	183	طبقهٔ
-class	tex/chapter2.tex	730	565	طبقهٔ
-class	tex/chapter2.tex	730	752	طبقه
-class	tex/chapter2.tex	730	910	طبقهٔ
+class	tex/chapter2.tex	730	482	طبقهٔ
+class	tex/chapter2.tex	730	630	طبقهٔ
+class	tex/chapter2.tex	730	688	طبقه
 class	tex/chapter2.tex	733	13	طبقهٔ
 class	tex/chapter2.tex	733	117	طبقهٔ
 class	tex/chapter2.tex	738	86	طبقه‌های
@@ -491,7 +490,7 @@ dissimilarity	tex/chapter2.tex	703	115	ناهمانندی
 dissimilarity	tex/chapter2.tex	707	19	ناهمانندی‌ها
 dissimilarity	tex/chapter2.tex	707	61	ناهمانندی
 dissimilarity	tex/chapter2.tex	730	56	ناهمانندی
-dissimilarity	tex/chapter2.tex	730	799	ناهمانندی‌های
+dissimilarity	tex/chapter2.tex	730	604	ناهمانندی
 dissimilarity	tex/chapter2.tex	746	28	ناهمانندی
 dissimilarity	tex/chapter2.tex	1175	294	ناهمانندی
 dissimilarity	tex/chapter2.tex	1215	123	ناهمانندی‌ها
@@ -567,7 +566,6 @@ divergence	tex/chapter2.tex	606	7	واگرایی
 divergence	tex/chapter2.tex	607	54	واگرایی
 divergence	tex/chapter2.tex	662	200	واگرایی
 divergence	tex/chapter2.tex	662	455	واگرایی
-divergence	tex/chapter2.tex	730	481	واگرایی
 divergence	tex/chapter2.tex	783	299	واگرایی
 divergence	tex/chapter2.tex	783	555	واگرایی
 divergence	tex/chapter2.tex	1215	42	واگرایی‌های
@@ -1429,8 +1427,7 @@ kl	tex/chapter2.tex	662	46	KL
 kl	tex/chapter2.tex	662	386	KL
 kl	tex/chapter2.tex	662	591	KL
 kl	tex/chapter2.tex	679	578	KL
-kl	tex/chapter2.tex	730	467	KL
-kl	tex/chapter2.tex	730	686	KL
+kl	tex/chapter2.tex	730	614	KL
 kl	tex/chapter2.tex	758	46	KL
 kl	tex/chapter2.tex	760	19	KL
 kl	tex/chapter2.tex	761	43	KL
@@ -1660,7 +1657,7 @@ margin	tex/chapter2.tex	730	22	حاشیهٔ
 margin	tex/chapter2.tex	730	168	حاشیهٔ
 margin	tex/chapter2.tex	730	341	حاشیهٔ
 margin	tex/chapter2.tex	730	395	حاشیهٔ
-margin	tex/chapter2.tex	730	726	حاشیهٔ
+margin	tex/chapter2.tex	730	663	حاشیهٔ
 margin	tex/chapter2.tex	733	137	حاشیهٔ
 margin	tex/chapter2.tex	738	39	حاشیهٔ
 margin	tex/chapter2.tex	746	38	حاشیهٔ
@@ -2511,8 +2508,7 @@ representation	tex/chapter2.tex	686	13	بازنمایی
 representation	tex/chapter2.tex	689	12	بازنمایی
 representation	tex/chapter2.tex	689	87	بازنمایی
 representation	tex/chapter2.tex	703	90	بازنمایی
-representation	tex/chapter2.tex	730	881	بازنمایی
-representation	tex/chapter2.tex	730	970	بازنمایی
+representation	tex/chapter2.tex	730	453	بازنمایی
 representation	tex/chapter2.tex	733	29	بازنمایی
 representation	tex/chapter2.tex	740	7	بازنمایی
 representation	tex/chapter2.tex	741	5	بازنمایی
@@ -2658,7 +2654,6 @@ sample	tex/chapter2.tex	218	219	نمونه‌های
 sample	tex/chapter2.tex	218	335	نمونهٔ
 sample	tex/chapter2.tex	235	146	نمونه‌های
 sample	tex/chapter2.tex	396	44	نمونهٔ
-sample	tex/chapter2.tex	730	979	نمونه‌ای
 sample	tex/chapter2.tex	733	38	نمونه
 sample	tex/chapter2.tex	741	14	نمونه
 sample	tex/chapter2.tex	935	126	نمونه‌های
@@ -3075,7 +3070,7 @@ training	tex/chapter2.tex	33	432	آموزش
 training	tex/chapter2.tex	42	75	آموزشی
 training	tex/chapter2.tex	42	159	آموزشی
 training	tex/chapter2.tex	684	6	آموزش
-training	tex/chapter2.tex	730	890	آموزشی
+training	tex/chapter2.tex	730	462	آموزشی
 training	tex/chapter2.tex	850	129	آموزش
 training	tex/chapter2.tex	867	46	آموزش
 training	tex/chapter2.tex	983	32	آموزشی
@@ -3387,7 +3382,7 @@ weight	tex/chapter2.tex	438	198	وزن
 weight	tex/chapter2.tex	468	60	وزن‌های
 weight	tex/chapter2.tex	468	185	وزن‌های
 weight	tex/chapter2.tex	478	36	وزن‌های
-weight	tex/chapter2.tex	730	578	وزن
+weight	tex/chapter2.tex	730	529	وزن
 weight	tex/chapter2.tex	957	232	وزن‌دهی
 weight	tex/chapter2.tex	974	645	وزن
 weight	tex/chapter2.tex	974	739	وزن‌دهی
